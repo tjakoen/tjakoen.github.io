@@ -7,7 +7,7 @@ author: "Tjakoen Stolk"
 status: DRAFT
 type: note
 date: 2026-11-24
-readingTime: "~11 min"
+readingTime: "~9 min"
 tags: [ai, leadership, code-review]
 summary: >
   The third chapter of my code reviewer story at Career Team. AI made code cheap to write and
