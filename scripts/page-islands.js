@@ -30,10 +30,7 @@ const nestBar = document.querySelector(".status-bar");
 if (nestModes && nestAside && nestMain && nestBar) {
   const nestStyle = document.createElement("style");
   nestStyle.textContent = `
-    .nest-switch { background: none; border: 0; padding: 2px 4px; margin: 0 6px; color: var(--ink-faint); cursor: pointer; line-height: 0; }
     .nest-switch[hidden], .nest-start[hidden] { display: none !important; }
-    .nest-switch:hover, .nest-switch:focus-visible { color: var(--ink); }
-    .nest-switch[aria-pressed="true"] { color: var(--color-accent); }
     .nest-switch.nest-pulse svg { animation: nest-pulse 1.1s ease-out 2; }
     @keyframes nest-pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.45); } }
     [data-nest-start] { font: 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; }
@@ -48,10 +45,13 @@ if (nestModes && nestAside && nestMain && nestBar) {
   const NEST_ANT_SVG = `<svg width="18" height="10" viewBox="0 0 22.4 12.8" fill="currentColor" aria-hidden="true">${NEST_ANT_POINTS.map(([x, y]) => `<circle cx="${x * 1.6 + 0.8}" cy="${y * 1.6 + 0.8}" r="0.72"/>`).join("")}</svg>`;
 
   const nestAnt = document.createElement("button");
-  nestAnt.type = "button"; nestAnt.className = "nest-switch"; nestAnt.title = "Nest";
+  nestAnt.type = "button"; nestAnt.className = "status-bar__control nest-switch"; nestAnt.title = "Nest";
   nestAnt.setAttribute("aria-label", "Open the Nest"); nestAnt.setAttribute("aria-pressed", "false");
-  nestAnt.innerHTML = NEST_ANT_SVG;
-  if (nestBar.querySelector(".status-bar__xray")) nestBar.insertBefore(nestAnt, nestBar.querySelector(".status-bar__xray"));
+  // The ant is icon-only like its neighbours in the bar; pointing at it (or tabbing to it) slides
+  // the name out, so the door is discoverable without a permanent word taking up the row.
+  nestAnt.innerHTML = `${NEST_ANT_SVG}<span class="ctl-label"><span>Nest</span></span>`;
+  const terminalToggle = nestBar.querySelector(".status-bar__terminal");
+  if (terminalToggle) terminalToggle.after(nestAnt);
   else nestBar.append(nestAnt);
 
   const playLinks = document.querySelectorAll(".nest-start");
