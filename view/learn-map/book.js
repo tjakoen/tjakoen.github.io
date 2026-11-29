@@ -1,5 +1,5 @@
 /* The quest book (plans/quest-map.md, "The lesson book is a quest book"; docs/mockups/quest-map/index.html, section 4).
-   A modal over the map, drawn as an open book. The LEFT page is the note itself, fetched from its own page and left untouched. The RIGHT page is
+   A modal over the map, drawn as an open book. The LEFT page is the note itself, fetched from its own page. The RIGHT page is
    the Guide, a pixel wizard standing for the author, with the spoken transcript as dialogue. While a line plays, the phrase it is about lights up
    on the left page, and a rune glows in the margin when a concept is taught.
 
@@ -55,8 +55,31 @@
       box.append(document.importNode(el, true));
     }
     box.querySelectorAll('a').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
-    box.querySelectorAll('[id]').forEach((n) => { if (!/^H[23]$/.test(n.tagName)) n.removeAttribute('id'); });
+    box.querySelectorAll('[id]').forEach((n) => { if (!/^H[23]$/.test(n.tagName) && !n.closest('svg')) n.removeAttribute('id'); });
     return (noteCache[slug] = box);
+  }
+
+  function setNoteBionic(box, on) {
+    if (!on) {
+      box.querySelectorAll('.bk__lead').forEach((el) => el.replaceWith(...el.childNodes));
+      box.normalize();
+      return;
+    }
+    const prose = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => {
+        const el = node.parentElement;
+        const excluded = el.closest('h1, h2, h3, h4, h5, h6, svg, figure, pre, code, kbd, math, strong, b, [aria-hidden="true"]');
+        return node.nodeValue.trim() && !excluded && el.closest('p, li, blockquote, td, th, dd')
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      },
+    });
+    const words = [];
+    while (prose.nextNode()) words.push(prose.currentNode);
+    for (const node of words) {
+      const template = document.createElement('template');
+      template.innerHTML = readingText(node.nodeValue);
+      node.replaceWith(template.content);
+    }
   }
 
   let marks = [], headingHl = null, figHl = null, root = null;
@@ -70,7 +93,7 @@
   function clearMarks() {
     for (const m of marks) { const p = m.parentNode; if (!p) continue; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); }
     marks = []; if (headingHl) { headingHl.classList.remove('hl'); headingHl = null; }
-    if (figHl) { figHl.classList.remove('hl-fig'); figHl.removeAttribute('aria-current'); figHl = null; }
+    if (figHl) { figHl.classList.remove('hl-fig'); figHl.removeAttribute('aria-current'); figHl.querySelector('.bk__fig-frame')?.remove(); figHl = null; }
     ui.noteBody?.querySelectorAll('canvas.margin-rune').forEach((c) => c.remove());
   }
   /* A figure is found by its accessible name: the aria-label of an inline SVG or of a figure element, the same name tools/lesson-data.ts checks. */
@@ -84,10 +107,23 @@
   /* Lights a figure: an outline, scrolled into view, and aria-current for a screen reader. The motion is skipped under reduced motion. */
   function lightFigure(sectionId, name) {
     clearMarks(); const fig = figureIn(sectionId, name);
-    if (!fig) { const hd = sectionId === 'intro' ? null : ui.noteBody.querySelector('[id="' + CSS.escape(sectionId) + '"]'); if (hd) { headingHl = hd; hd.classList.add('hl'); scrollNote(hd); } return false; }
-    fig.classList.add('hl-fig'); fig.setAttribute('aria-current', 'true'); figHl = fig; scrollNote(fig); return true;
+    if (!fig) { const hd = sectionId === 'intro' ? null : ui.noteBody?.querySelector('[id="' + CSS.escape(sectionId) + '"]'); if (hd) { headingHl = hd; hd.classList.add('hl'); scrollNote(hd); } return false; }
+    fig.classList.add('hl-fig'); fig.setAttribute('aria-current', 'true'); figHl = fig;
+    if (fig instanceof SVGSVGElement && fig.hasAttribute('viewBox')) {
+      const { x, y, width, height } = fig.viewBox.baseVal;
+      const frame = document.createElementNS(fig.namespaceURI, 'rect');
+      frame.classList.add('bk__fig-frame');
+      for (const [attr, value] of Object.entries({ x, y, width, height })) frame.setAttribute(attr, value);
+      frame.setAttribute('aria-hidden', 'true');
+      fig.append(frame);
+    }
+    scrollNote(fig); return true;
   }
-  function scrollNote(target) { const sc = ui.note, top = target.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight * 0.3; sc.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' }); }
+  function scrollNote(target) {
+    const sc = ui.note, bounds = target.getBoundingClientRect();
+    const top = bounds.top - sc.getBoundingClientRect().top + sc.scrollTop - Math.max(10, (sc.clientHeight - bounds.height) / 2);
+    sc.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' });
+  }
   /* Lights the quote inside its section. If the quote is gone the heading is lit instead, which is still addressable (plans/quest-lessons.md, rule 7). */
   function light(sectionId, quote, figure) {
     if (figure) return lightFigure(sectionId, figure);
@@ -109,8 +145,8 @@
       for (let k = at; k < at + want.length; k++) { const m = map[k]; if (!m) continue; const [node, off] = m, r = spans.get(node); if (r) r[1] = off + 1; else spans.set(node, [off, off + 1]); }
       for (const [node, [a, b]] of [...spans].reverse()) { const range = document.createRange(); range.setStart(node, a); range.setEnd(node, b); const mk = document.createElement('mark'); mk.className = 'hl'; range.surroundContents(mk); marks.push(mk); }
       target = marks.at(-1);
-    } else { const hd = sectionId === 'intro' ? null : ui.noteBody.querySelector('[id="' + CSS.escape(sectionId) + '"]'); if (hd) { headingHl = hd; hd.classList.add('hl'); target = hd; } }
-    if (target) { const sc = ui.note, top = target.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight * 0.3; sc.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' }); }
+    } else { const hd = sectionId === 'intro' ? null : ui.noteBody?.querySelector('[id="' + CSS.escape(sectionId) + '"]'); if (hd) { headingHl = hd; hd.classList.add('hl'); target = hd; } }
+    if (target) scrollNote(target);
     return at >= 0;
   }
   function marginRune(runeId) {
@@ -119,9 +155,9 @@
   }
 
   /* ---------- the pace: the transcript is the voice, so each line is timed from its words ---------- */
-  let token = 0, timer = 0, typer = 0;
-  const beatMs = (text) => Math.max(2200, text.split(/\s+/).length * 380 / S.speed);
-  function speak(text, done) { const mine = ++token; clearTimeout(timer); timer = setTimeout(() => { if (mine === token) done(); }, beatMs(text)); }
+  let token = 0, timer = 0, typer = 0, lineStart = 0;
+  const beatMs = (text) => Math.max(2200, text.split(/\s+/).length * 380) / S.speed;
+  function speak(ms, done) { const mine = ++token; clearTimeout(timer); timer = setTimeout(() => { if (mine === token) done(); }, ms); }
   function stopVoice() { token++; clearTimeout(timer); clearInterval(typer); }
 
   /* ---------- the book ---------- */
@@ -132,16 +168,44 @@
   const questOf = (i) => { const s = S.lesson.stops[i], qq = QUESTS.find((x) => x.id === s.note), k = qq && qq.ls ? qq.ls.findIndex((x) => x[0] === S.lesson.id && x[1] === i) : -1;
     return { id: s.note, local: k >= 0 ? k : S.lesson.stops.slice(0, i).filter((x) => x.note === s.note).length }; };
   const doneStop = (i) => { const q = questOf(i); return !!PROG[q.id]?.has(q.local); };
+  const sizes = [0.875, 1, 1.125, 1.25, 1.5, 1.75, 2];
+  let size = 1;
+  function readingText(text) {
+    return text.split(/(\p{L}[\p{L}\p{M}'’-]*)/u).map((part, i) => {
+      if (i % 2 === 0) return esc(part);
+      const letters = Array.from(part.matchAll(/\P{M}\p{M}*/gu), (match) => match[0]);
+      const mid = letters.length <= 3 ? 1 : Math.ceil(letters.length / 2);
+      return `<b class="bk__lead">${esc(letters.slice(0, mid).join(''))}</b>${esc(letters.slice(mid).join(''))}`;
+    }).join('');
+  }
+
+  function setFull(full) {
+    root.classList.toggle('bk--full', full);
+    const button = root.querySelector('[data-expand]');
+    button.setAttribute('aria-pressed', String(full));
+    button.title = full ? 'Exit full screen' : 'Full screen';
+    button.setAttribute('aria-label', button.title);
+  }
+
+  const icon = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 
   function build() {
     root = h('div', 'bk'); root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Quest book');
     root.innerHTML = `<div class="bk__shade"></div><div class="bk__sheet tome">
-      <div class="bk__bar"><div class="bk__crumb"></div><div class="bk__right"><div class="tb bk__tabs" role="tablist"><span data-tab="book" data-on role="tab" tabindex="0">Book</span><span data-tab="log" role="tab" tabindex="0">Log</span><span data-tab="codex" role="tab" tabindex="0">Codex</span><span data-tab="pack" role="tab" tabindex="0">Pack</span></div><button class="bk__x" aria-label="Close the book">\u00d7</button></div><div class="bk__pg"><button data-page="note">Note</button><button data-page="guide">Guide</button></div></div>
-      <div class="leaf bk__leafnote"><div class="bk__note"></div></div>
-      <div class="leaf bk__leafguide"><div class="bk__guide"></div><div class="bk__alt" hidden></div>
+      <div class="bk__bar"><div class="bk__crumb"></div>
+        <div class="bk__tools" role="group" aria-label="Reading controls">
+          <button data-size="-1" aria-label="Decrease text size" title="Decrease text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6')}</button><output aria-live="polite">100%</output>
+          <button data-size="1" aria-label="Increase text size" title="Increase text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6m-3-3v6')}</button>
+          <button data-bionic aria-label="Bionic" title="Bionic reading" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14"/><path d="M5 5h5M5 12h5M5 19h5" stroke-width="4"/></svg></button>
+          <button data-expand aria-label="Full screen" title="Full screen" aria-pressed="false">${icon('M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}${icon('M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5')}</button>
+          <button class="bk__x" aria-label="Back to map" title="Back to map">${icon('m6 6 12 12M18 6 6 18')}</button></div>
+        <div class="bk__pg"><button data-page="note">Note</button><button data-page="guide">Lesson</button></div></div>
+      <div class="tb bk__tabs" role="tablist" aria-label="Questbook pages"><span id="bk-tab-book" data-tab="book" role="tab" aria-controls="bk-current">Guide</span><span id="bk-tab-script" data-tab="script" role="tab" aria-controls="bk-extra">Script</span><span id="bk-tab-runes" data-tab="runes" role="tab" aria-controls="bk-extra">Runes</span><span id="bk-tab-pack" data-tab="pack" role="tab" aria-controls="bk-extra">Pack</span></div>
+      <div class="leaf bk__leafnote"><div class="bk__note" tabindex="0" role="region" aria-label="Lesson note"></div></div>
+      <div class="leaf bk__leafguide"><div class="bk__guide" id="bk-current" role="tabpanel" aria-labelledby="bk-tab-book"></div><div class="bk__alt" id="bk-extra" role="tabpanel" hidden></div>
         <div class="controls bk__ctl"><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span><span class="bk__time"></span></div></div>
-          <div class="row"><div><button data-do="prevstop" aria-label="Previous chapter" title="Previous chapter">\u23ee</button> <button data-do="prev" aria-label="Previous line" title="Previous line">\u25c0</button> <button data-do="play" class="primary" aria-label="Play">\u25b6 Play</button> <button data-do="replay" aria-label="Replay this chapter" hidden>\u21bb Replay</button> <button data-do="next" aria-label="Next line" title="Next line">\u25b6\u25b6</button> <button data-do="nextstop" aria-label="Next chapter" title="Next chapter">\u23ed</button></div>
-            <div><button data-do="speed">1x</button> <button data-do="rest">Rest at campfire</button></div></div>
+          <div class="row"><div><button data-do="prevstop" aria-label="Previous chapter" title="Previous chapter">\u23ee</button> <button data-do="prev" aria-label="Previous line" title="Previous line">\u25c0</button> <button data-do="play" class="primary">\u25b6 Play</button> <button data-do="replay" aria-label="Replay this chapter" hidden>\u21bb Replay</button> <button data-do="next" aria-label="Next line" title="Next line">\u25b6\u25b6</button> <button data-do="nextstop" aria-label="Next chapter" title="Next chapter">\u23ed</button></div>
+            <div><button data-do="speed" aria-label="Playback speed: 1×">1×</button> <button data-do="rest">Rest at campfire</button></div></div>
           </div></div>
       <div class="toast bk__toast" hidden></div></div>`;
     document.body.append(root);
@@ -149,57 +213,148 @@
     ui.crumb = root.querySelector('.bk__crumb'); ui.alt = root.querySelector('.bk__alt'); ui.sheet = root.querySelector('.bk__sheet'); ui.ctl = root.querySelector('.bk__ctl'); ui.toast = root.querySelector('.bk__toast');
     ui.fill = root.querySelector('.ribbonbar i'); ui.flag = root.querySelector('.ribbonbar u'); ui.dots = root.querySelector('.bk__dots'); ui.time = root.querySelector('.bk__time'); ui.playBtn = root.querySelector('[data-do="play"]'); ui.replayBtn = root.querySelector('[data-do="replay"]');
     root.querySelector('.bk__x').addEventListener('click', close); root.querySelector('.bk__shade').addEventListener('click', close);
+    const smaller = root.querySelector('[data-size="-1"]'), larger = root.querySelector('[data-size="1"]');
+    function zoom(delta) {
+      size = Math.max(0, Math.min(sizes.length - 1, size + delta));
+      root.style.setProperty('--bk-scale', sizes[size]);
+      root.querySelector('output').textContent = Math.round(sizes[size] * 100) + '%';
+      smaller.disabled = size === 0; larger.disabled = size === sizes.length - 1;
+    }
+    smaller.addEventListener('click', () => zoom(-1)); larger.addEventListener('click', () => zoom(1));
+    const bionic = root.querySelector('[data-bionic]');
+    bionic.addEventListener('click', () => {
+      const on = root.classList.toggle('bk--bionic');
+      bionic.setAttribute('aria-pressed', String(on));
+      if (!ui.noteBody) return;
+      clearMarks(); setNoteBionic(ui.noteBody, on);
+      if (!S.solo && !S.ended && S.lesson) {
+        const beat = beatOf(); light(beat.section, beat.quote, beat.figure); markRunes(beat);
+      }
+    });
+    const expand = root.querySelector('[data-expand]');
+    expand.addEventListener('click', () => {
+      const full = !root.classList.contains('bk--full');
+      setFull(full);
+      if (full) root.requestFullscreen?.().catch(() => {});
+      else if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFull(false); });
     root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-    root.querySelector('.bk__tabs').addEventListener('click', (e) => { const t = e.target.closest('[data-tab]'); if (t) setTab(t.dataset.tab); });
-    root.querySelector('.bk__tabs').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('[data-tab]'); if (t) { e.preventDefault(); setTab(t.dataset.tab); } } });
-    root.querySelector('.bk__pg').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) root.dataset.page = b.dataset.page; });
-    root.querySelector('.bk__ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const a = b.dataset.do;
+    root.querySelector('.bk__tabs').addEventListener('click', (e) => { const t = e.target.closest('[data-tab]'); if (t && !loading) setTab(t.dataset.tab); });
+    root.querySelector('.bk__tabs').addEventListener('keydown', (e) => {
+      const tabs = [...root.querySelectorAll('[data-tab]')], i = tabs.indexOf(e.target);
+      const next = { ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1, Enter: i, ' ': i }[e.key];
+      if (next === undefined || i < 0 || loading) return;
+      e.preventDefault(); setTab(tabs[next].dataset.tab); tabs[next].focus();
+    });
+    root.querySelector('.bk__pg').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-page]'); if (!b) return;
+      root.dataset.page = b.dataset.page;
+      if (b.dataset.page === 'note') {
+        const target = figHl || marks[0] || headingHl;
+        if (target) scrollNote(target);
+      } else if (S.tab === 'script') revealScriptLine();
+    });
+    root.querySelector('.bk__ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || loading) return; const a = b.dataset.do;
       if (a === 'replay') { resetEnd(); S.beat = 0; showBeat(); toggle(); } else if (a === 'play') toggle(); else if (a === 'next') step(1); else if (a === 'prev') step(-1); else if (a === 'nextstop') gotoStop(S.stop + 1); else if (a === 'prevstop') gotoStop(S.stop - 1);
-      else if (a === 'speed') { const sp = [1, 1.15, 1.3, 0.9]; S.speed = sp[(sp.indexOf(S.speed) + 1) % sp.length]; b.textContent = S.speed + 'x'; if (S.playing) { stopVoice(); say(); } }
+      else if (a === 'speed') {
+        const progress = S.playing ? Math.min(1, (performance.now() - lineStart) / beatMs(beatOf().text)) : 0;
+        const speeds = [1, 1.25, 1.5, 2, 0.75];
+        S.speed = speeds[(speeds.indexOf(S.speed) + 1) % speeds.length]; updateSpeed();
+        if (S.playing) say(progress);
+      }
       else if (a === 'rest') close(true); });
     root.dataset.page = 'note';
   }
 
+  function updateSpeed() {
+    const button = root.querySelector('[data-do="speed"]');
+    button.textContent = `${S.speed}×`;
+    button.setAttribute('aria-label', `Playback speed: ${button.textContent}`);
+  }
   function setTab(t) {
-    S.tab = t; root.querySelectorAll('[data-tab]').forEach((x) => x.toggleAttribute('data-on', x.dataset.tab === t));
-    const book = t === 'book'; root.classList.toggle('bk--alt', !book); ui.alt.hidden = book; ui.ctl.hidden = S.solo; if (!book) renderAlt(t);
+    S.tab = t;
+    root.querySelectorAll('[data-tab]').forEach((x) => {
+      const selected = x.dataset.tab === t;
+      x.toggleAttribute('data-on', selected); x.setAttribute('aria-selected', String(selected)); x.tabIndex = selected ? 0 : -1;
+    });
+    const book = t === 'book';
+    ui.guide.hidden = !book; ui.alt.hidden = book; ui.ctl.hidden = S.solo;
+    if (!book) {
+      ui.alt.setAttribute('aria-labelledby', `bk-tab-${t}`);
+      ui.alt.scrollTop = 0; renderAlt(t);
+      if (t === 'script') revealScriptLine();
+    }
+  }
+  function revealScriptLine() { ui.alt.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }
+  function renderLog() {
+    const log = ui.guide.querySelector('.bk__log'), s = stopOf();
+    log.innerHTML = `<summary>Log <small>Trial and objectives</small></summary>
+      <section class="trial"><h4>Trial</h4><span>${readingText(s.trial)}</span><label><input type="checkbox" ${doneStop(S.stop) ? 'checked' : ''}> Mark trial done · +100 XP</label></section>
+      <details><summary>Objectives</summary>${S.lesson.stops.map((stop, i) => `<button class="obj" data-go="${i}"><i ${doneStop(i) ? 'data-d' : ''}></i><span>Stop ${i + 1} · ${esc(stop.title)}<small>${doneStop(i) ? 'done' : (i === S.stop ? 'in progress' : 'open')}</small></span></button>`).join('')}</details>`;
+    log.querySelector('.trial input').addEventListener('change', (e) => {
+      const q = questOf(S.stop), set = PROG[q.id]; if (!set) return;
+      if (e.target.checked) { set.add(q.local); toast('+100 XP · Trial done'); } else set.delete(q.local);
+      persist(); renderDots(); log.querySelector(`[data-go="${S.stop}"] small`).textContent = e.target.checked ? 'done' : 'in progress';
+      log.querySelector(`[data-go="${S.stop}"] i`).toggleAttribute('data-d', e.target.checked);
+    });
+    log.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => { gotoStop(+el.dataset.go); ui.playBtn.focus(); }));
   }
   function renderAlt(t) {
     const L = S.lesson; if (!L) { ui.alt.innerHTML = ''; return; }
     const have = read(RUNE_KEY);
-    if (t === 'log') ui.alt.innerHTML = '<div class="mini"><h3>Log · objectives</h3>' + L.stops.map((s, i) => `<div class="obj" data-go="${i}" style="cursor:pointer"><i ${doneStop(i) ? 'data-d' : ''}></i><div>Stop ${i + 1} · ${esc(s.title)}<small>${doneStop(i) ? 'done' : (i === S.stop ? 'in progress' : 'open')} · ${esc(s.note)}</small></div></div>`).join('') + '</div>';
-    else if (t === 'codex') { ui.alt.innerHTML = '<div class="mini"><h3>Codex · runes</h3><div class="runes"></div><small>A rune is one concept taught in one stop. It is cosmetic and self-reported.</small></div>';
+    if (t === 'script') {
+      ui.alt.innerHTML = `<h4>Chapter ${S.stop + 1} · Script</h4><ol class="bk__script">${stopOf().beats.map((beat) => `<li>${readingText(beat.text)}</li>`).join('')}</ol>`;
+      markScriptLine();
+    } else if (t === 'runes') { ui.alt.innerHTML = '<div class="mini"><h3>Runes</h3><div class="runes"></div><small>A rune is one concept taught in one stop. It is cosmetic and self-reported.</small></div>';
       const grid = ui.alt.querySelector('.runes'); L.stops.forEach((s) => s.runes.forEach((r) => { const got = have[L.id + ':' + r.id]; const d = h('div', 'rn' + (got ? '' : ' off'), `<canvas width="7" height="7"></canvas><div>${esc(r.id.replace(/-/g, ' '))}<small>${got ? esc(r.quote) : 'not learned yet'}</small></div>`); drawRune(d.querySelector('canvas'), runeIndex(r.id), inkColor()); grid.append(d); })); }
     else if (t === 'pack') ui.alt.innerHTML = '<div class="mini"><h3>Pack · sources</h3>' + (L.external ? `<div class="pack"><div></div><div><a href="${esc(L.external)}" target="_blank" rel="noopener">Claude Academy</a><small>external · opens in a new tab · do these first</small></div></div>` : '') + [...new Set(L.stops.map((s) => s.note))].map((n) => { const q = QUESTS.find((x) => x.id === n); return `<div class="pack"><div></div><div><a href="${noteHref(q || { id: n })}" target="_blank" rel="noopener">${esc(q ? q.title : n)}</a><small>note · ${q && q.draft ? 'draft' : 'published'}</small></div></div>`; }).join('') + '</div>';
-    ui.alt.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => { setTab('book'); gotoStop(+el.dataset.go); }));
+  }
+  function markScriptLine() {
+    if (S.tab !== 'script') return;
+    const previous = ui.alt.querySelector('[aria-current]');
+    const line = ui.alt.querySelectorAll('.bk__script li')[S.beat];
+    if (previous === line) return;
+    previous?.removeAttribute('aria-current');
+    line?.setAttribute('aria-current', 'step');
+    if (previous && line) {
+      const panelBounds = ui.alt.getBoundingClientRect(), previousBounds = previous.getBoundingClientRect();
+      if (previousBounds.top < panelBounds.bottom && previousBounds.bottom > panelBounds.top) line.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   function toast(msg) { ui.toast.textContent = msg; ui.toast.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => (ui.toast.hidden = true), 2600); }
 
-  function say() {
-    const b = beatOf(); typeOut(b.text, beatMs(b.text));
-    speak(b.text, () => { if (!S.playing) return; if (S.beat >= stopOf().beats.length - 1) { endStop(); return; } S.beat++; showBeat(false); say(); });
+  function say(progress = 0) {
+    const b = beatOf(), ms = beatMs(b.text);
+    lineStart = performance.now() - ms * progress;
+    typeOut(b.text, ms);
+    speak(ms * (1 - progress), () => { if (!S.playing) return; if (S.beat >= stopOf().beats.length - 1) { endStop(); return; } S.beat++; showBeat(); say(); });
   }
   function typeOut(text, ms) {
     clearInterval(typer); const el = ui.guide.querySelector('.say'); if (!el) return;
-    if (reduced() || !S.playing) { el.innerHTML = esc(text) + '<span class="caret">▌</span>'; return; }
-    let n = 0; const total = text.length, tick = Math.max(16, ms / total * 0.8);
-    typer = setInterval(() => { n = Math.min(total, n + Math.ceil(16 / tick)); el.innerHTML = esc(text.slice(0, n)) + '<span class="caret">▌</span>'; if (n >= total) clearInterval(typer); }, 16);
+    if (reduced() || !S.playing) { el.innerHTML = readingText(text); return; }
+    const chars = Array.from(text), duration = ms * 0.75;
+    function render() {
+      const count = Math.min(chars.length, Math.floor((performance.now() - lineStart) / duration * chars.length));
+      el.innerHTML = readingText(chars.slice(0, count).join(''));
+      if (count === chars.length) clearInterval(typer);
+    }
+    typer = setInterval(render, 32);
+    render();
   }
   function markRunes(b) {
     const have = read(RUNE_KEY); const s = stopOf();
     for (const r of s.runes) if (r.section === b.section && b.quote && squash(b.quote).includes(squash(r.quote).slice(0, 24))) {
       marginRune(r.id); const key = S.lesson.id + ':' + r.id;
-      ui.guide.querySelector('.rune-card')?.remove(); const card = h('div', 'rune-card', `<canvas width="7" height="7"></canvas><div><strong>Rune learned</strong><br>${esc(r.id.replace(/-/g, ' '))}<small>${have[key] ? 'already in the Codex' : '+25 XP · added to the Codex'}</small></div>`);
-      drawRune(card.querySelector('canvas'), runeIndex(r.id), inkColor()); ui.guide.querySelector('.bk__after').before(card);
-      if (!have[key]) { have[key] = 1; write(RUNE_KEY, have); toast('+25 XP · Rune learned: ' + r.id.replace(/-/g, ' ')); }
+      if (!have[key]) { have[key] = 1; write(RUNE_KEY, have); toast('+25 XP · Rune learned: ' + r.id.replace(/-/g, ' ')); if (S.tab === 'runes') renderAlt('runes'); }
     }
   }
 
   function showBeat() {
-    const s = stopOf(), b = beatOf(); light(b.section, b.quote, b.figure); ui.guide.querySelector('.rune-card')?.remove(); markRunes(b);
-    const el = ui.guide.querySelector('.say'); if (el && !S.playing) el.innerHTML = esc(b.text) + '<span class="caret">▌</span>';
-    const hist = ui.guide.querySelector('.hist'); hist.innerHTML = s.beats.slice(Math.max(0, S.beat - 2), S.beat).map((x) => `<p class="fade">${esc(x.text)}</p>`).join('');
+    const s = stopOf(), b = beatOf(); light(b.section, b.quote, b.figure); markRunes(b);
+    if (!S.playing) typeOut(b.text, 0);
+    markScriptLine();
     const total = s.beats.length, pct = Math.round((S.beat + 1) / total * 100); ui.fill.style.width = pct + '%'; ui.flag.style.left = 'calc(' + pct + '% - ' + Math.round(pct / 10) + 'px)';
     ui.time.textContent = '· line ' + (S.beat + 1) + ' of ' + total; ui.playBtn.textContent = S.playing ? '❚❚ Pause' : '▶ Play';
   }
@@ -207,30 +362,46 @@
   function renderStop() {
     const s = stopOf(), q = questOf(S.stop), qq = QUESTS.find((x) => x.id === q.id), r = qq ? REG[qq.region - 1] : null;
     ui.crumb.textContent = (r ? r.name + ' · ' : '') + (qq ? 'Quest ' + qq.order + ' · ' : '') + 'Stop ' + (S.stop + 1) + ' of ' + S.lesson.stops.length + ' · ' + s.title;
-    ui.guide.innerHTML = `<h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="dlg"><canvas width="24" height="24"></canvas><div><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div><span class="adv">▼</span></div><div class="hist"></div>
-      <div class="bk__after"><h4>In plain words</h4><ul>${s.digest.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
-      <div class="trial"><h4>Trial</h4><span>${esc(s.trial)}</span><label><input type="checkbox" ${doneStop(S.stop) ? 'checked' : ''}> Mark trial done · +100 XP</label></div></div>`;
+    ui.guide.innerHTML = `<div class="dlg"><canvas width="24" height="24" aria-hidden="true"></canvas><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
+      <section class="bk__takeaways"><h4>Chapter takeaways</h4><ul>${s.digest.map((point) => `<li>${readingText(point)}</li>`).join('')}</ul></section>
+      <details class="bk__log"></details>`;
+    renderLog();
     drawGuide(ui.guide.querySelector('canvas'));
-    ui.guide.querySelector('.trial input').addEventListener('change', (e) => { const set = PROG[q.id]; if (!set) return; if (e.target.checked) { set.add(q.local); toast('+100 XP · Trial done'); } else set.delete(q.local); persist(); renderDots(); });
     renderDots(); showBeat(); if (S.tab !== 'book') renderAlt(S.tab);
   }
   function renderDots() { ui.dots.innerHTML = S.lesson.stops.map((_, i) => `<i ${doneStop(i) ? 'data-d' : ''} ${i === S.stop ? 'data-now' : ''}></i>`).join(''); }
 
-  async function mountNote(slug) {
+  let navigation = 0;
+  async function mountNote(slug, request) {
+    clearMarks(); ui.noteBody = null;
     ui.note.innerHTML = '<p class="sub">Opening the note…</p>';
-    try { const box = (await loadNote(slug)).cloneNode(true); ui.note.replaceChildren(box); ui.noteBody = box; ui.note.scrollTop = 0; }
-    catch { ui.noteBody = null; ui.note.innerHTML = `<p>The note could not be opened here. <a href="${noteHref(QUESTS.find((x) => x.id === slug) || { id: slug })}" target="_blank" rel="noopener">Open it on its own.</a></p>`; }
+    try {
+      const note = await loadNote(slug);
+      if (request !== navigation) return;
+      const box = note.cloneNode(true);
+      if (root.classList.contains('bk--bionic')) setNoteBionic(box, true);
+      ui.note.replaceChildren(box); ui.noteBody = box; ui.note.scrollTop = 0;
+    }
+    catch {
+      if (request !== navigation) return;
+      ui.note.innerHTML = `<p>The note could not be opened here. <a href="${noteHref(QUESTS.find((x) => x.id === slug) || { id: slug })}" target="_blank" rel="noopener">Open it on its own.</a></p>`;
+    }
   }
-  async function gotoStop(i) {
+  async function gotoStop(i, play = false) {
     if (!S.lesson || i < 0 || i >= S.lesson.stops.length) return;
+    const request = ++navigation;
     stopVoice(); S.playing = false; resetEnd(); const prev = S.lesson.stops[S.stop]?.note, next = S.lesson.stops[i].note; S.stop = i; S.beat = 0;
-    if (prev !== next || !ui.noteBody) await mountNote(next);
-    renderStop(); if (S.playing) say();
+    if (prev !== next || !ui.noteBody) {
+      setLoading(true); await mountNote(next, request);
+      if (request !== navigation) return;
+    }
+    S.playing = play; renderStop(); setLoading(false);
+    if (S.playing) say();
   }
   function step(d) {
     stopVoice(); const s = stopOf(); if (S.ended && d < 0) resetEnd();
     if (d > 0 && S.beat >= s.beats.length - 1) { endStop(); return; }
-    if (d < 0 && S.beat === 0) { if (S.stop > 0) gotoStop(S.stop - 1); return; }
+    if (d < 0 && S.beat === 0) { if (S.stop > 0) gotoStop(S.stop - 1); else if (S.playing) say(); return; }
     S.beat += d; showBeat(); if (S.playing) say();
   }
   /* The end of a chapter: the bar is full, so the main button becomes the way on. */
@@ -238,31 +409,80 @@
   function endStop() {
     stopVoice(); S.playing = false; S.ended = true; clearMarks();
     ui.playBtn.textContent = lastStop() ? '\u26fa Finish and rest' : 'Next chapter \u25b6'; ui.playBtn.classList.add('is-next'); ui.replayBtn.hidden = false;
-    const el = ui.guide.querySelector('.say'); if (el) el.innerHTML = esc(lastStop() ? "That's the last chapter. Tick your trial when you have done it, then finish and rest at the campfire." : "That's the chapter. Tick your trial when you have done it, then go on to the next chapter.") + '<span class="caret">▌</span>';
+    const el = ui.guide.querySelector('.say');
+    el.innerHTML = `${readingText(lastStop() ? "That's the last chapter." : "That's the chapter.")} <button type="button">Open trial in Log</button>`;
+    el.querySelector('button').addEventListener('click', () => {
+      if (loading) return;
+      const log = ui.guide.querySelector('.bk__log');
+      log.open = true; log.querySelector('.trial input').focus();
+    });
     ui.fill.style.width = '100%'; ui.flag.style.left = 'calc(100% - 10px)';
   }
   function resetEnd() { S.ended = false; ui.playBtn.classList.remove('is-next'); ui.replayBtn.hidden = true; }
   function toggle() {
-    if (S.ended) { if (lastStop()) { close(true); return; } resetEnd(); gotoStop(S.stop + 1).then(() => { S.playing = true; ui.playBtn.textContent = '\u275a\u275a Pause'; say(); }); return; }
+    if (S.ended) { if (lastStop()) { close(true); return; } gotoStop(S.stop + 1, true); return; }
     if (S.playing) { S.playing = false; stopVoice(); ui.playBtn.textContent = '▶ Play'; typeOut(beatOf().text, 0); return; }
     S.playing = true; ui.playBtn.textContent = '❚❚ Pause'; say();
   }
 
   /* ---------- open and close ---------- */
-  let opener = null;
+  let opener = null, background = [], loading = false;
+  function setLoading(on) {
+    loading = on;
+    ui.ctl.setAttribute('aria-disabled', String(on));
+    ui.alt.inert = on;
+    ui.guide.inert = on;
+    root.querySelector('.bk__tabs').setAttribute('aria-disabled', String(on));
+    ui.sheet.setAttribute('aria-busy', String(on));
+  }
   async function open(opts) {
-    if (!root) build(); opener = document.activeElement; root.hidden = false; document.body.style.overflow = 'hidden';
-    S.solo = !!opts.solo; S.ended = false; S.tab = 'book'; root.classList.toggle('bk--solo', S.solo); setTab('book'); S.playing = false; S.speed = 1; root.querySelector('[data-do="speed"]').textContent = '1x';
+    if (!root) build();
+    if (!root.hidden) return;
+    opener = opts.opener || document.activeElement;
+    root.hidden = false; document.body.style.overflow = 'hidden';
+    root.querySelector('.bk__x').focus();
+    background = Array.from(document.body.children).filter((el) => el instanceof HTMLElement && el !== root && !el.inert && !el.matches('script,style'));
+    background.forEach((el) => { el.inert = true; });
+    const request = ++navigation;
+    setLoading(true);
+    S.solo = !!opts.solo; root.classList.toggle('bk--solo', S.solo); setTab('book'); S.playing = false; S.speed = 1; updateSpeed(); resetEnd();
+    root.dataset.page = 'note';
+    ui.guide.textContent = ''; ui.crumb.textContent = ''; ui.note.textContent = '';
+    S.lesson = null;
     if (S.solo) {
-      S.lesson = null; ui.noteBody = null; ui.guide.innerHTML = ''; ui.crumb.textContent = (QUESTS.find((x) => x.id === opts.quest) || {}).title || ''; await mountNote(opts.quest); root.querySelector('.bk__x').focus(); return;
+      ui.crumb.textContent = (QUESTS.find((x) => x.id === opts.quest) || {}).title || '';
+      await mountNote(opts.quest, request);
+      if (request === navigation) setLoading(false);
+      return;
     }
-    try { S.lesson = await (await fetch('lessons/' + encodeURIComponent(opts.lesson) + '.json')).json(); } catch { toast('This lesson could not be loaded.'); return; }
+    try {
+      const lesson = await (await fetch('lessons/' + encodeURIComponent(opts.lesson) + '.json')).json();
+      if (request !== navigation) return;
+      S.lesson = lesson;
+    } catch {
+      if (request === navigation) toast('This lesson could not be loaded.');
+      return;
+    }
     S.stop = Math.min(opts.stop || 0, S.lesson.stops.length - 1); S.beat = 0; ui.noteBody = null;
-    await mountNote(S.lesson.stops[S.stop].note); renderStop(); ui.playBtn.focus();
+    await mountNote(S.lesson.stops[S.stop].note, request);
+    if (request !== navigation) return;
+    renderStop(); setLoading(false);
+    if (document.activeElement === root.querySelector('.bk__x')) {
+      if (ui.playBtn.getClientRects().length) ui.playBtn.focus(); else ui.note.focus();
+    }
   }
   function close(rest) {
-    if (!root || root.hidden) return; stopVoice(); S.playing = false; clearMarks(); root.hidden = true; document.body.style.overflow = ''; persist();
-    if (typeof onBookClosed === 'function') onBookClosed(rest === true); opener?.focus?.();
+    if (!root || root.hidden) return;
+    navigation++;
+    const exit = document.fullscreenElement === root ? document.exitFullscreen() : null;
+    stopVoice(); S.playing = false; clearMarks(); setFull(false); root.hidden = true; document.body.style.overflow = ''; persist();
+    background.forEach((el) => { el.inert = false; });
+    background = [];
+    if (typeof onBookClosed === 'function') onBookClosed(rest === true);
+    const action = opener?.dataset.act;
+    const button = opener?.isConnected ? opener : action && document.querySelector(`#panel button[data-act="${CSS.escape(action)}"]`);
+    if (exit) exit.then(() => button?.focus(), () => button?.focus());
+    else button?.focus();
   }
   window.Book = { open, close };
 })();

@@ -88,7 +88,8 @@
   const css = h('style'); css.textContent = `
 .gh { position:absolute; right:52px; top:0; display:flex; align-items:center; gap:.5rem; height:42px; padding:0 .6rem 0 .35rem; background:var(--q-panel); color:var(--q-ink); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); cursor:pointer; font:700 .7rem ui-monospace,monospace; }
 .gh canvas { width:30px; height:30px; image-rendering:pixelated; background:var(--q-ground2); border:2px solid var(--q-ink); }
-.gh .gh__t { display:grid; gap:3px; min-width:84px; text-align:left; } .gh .xpbar { height:8px; }
+.gh .gh__t { display:grid; gap:3px; min-width:84px; padding-bottom:4px; text-align:left; } .gh .xpbar { height:8px; }
+.gh .gh__lv { white-space:nowrap; }
 .xpbar { height:12px; border:2px solid var(--q-ink); background:var(--q-paper); } .xpbar i { display:block; height:100%; width:0; background:repeating-linear-gradient(90deg,var(--q-accent) 0 6px,color-mix(in srgb,var(--q-accent) 65%,var(--q-panel)) 6px 8px); }
 .gc { position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:12px; } .gc[hidden] { display:none; }
 .gc__shade { position:absolute; inset:0; background:rgba(20,12,6,.62); }
