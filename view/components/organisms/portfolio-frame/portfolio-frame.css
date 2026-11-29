@@ -40,7 +40,9 @@ body.app-window-backdrop[data-viewport="mobile"] { padding-block: 0; }
 html:not([data-desk-stage-support="on"]) [data-desk-stage-toggle] { display: none !important; }
 .desk-stage:not([data-view="flat"]) .desk-stage__page {
   box-sizing: border-box; background: color-mix(in srgb, var(--ink) 12%, var(--paper));
-  padding: var(--frame-gutter, clamp(var(--space-2), 2vh, var(--space-6)));
+  /* block only, as <body> has it: the window brings its own inline gutter (the container rule
+     above), and a second one here shifted the whole window sideways on the first frame of the zoom */
+  padding-block: var(--frame-gutter, clamp(var(--space-2), 2vh, var(--space-6)));
   --frame-gutter: clamp(var(--space-2), 2vh, var(--space-6));
   container: shell-frame / inline-size;   /* the shell's breakpoints query this, and the page is now the screen */
   overflow: hidden;

@@ -4,35 +4,33 @@ test("Desk view loads its scene on click and releases the single live page on ex
   const sceneRequests: string[] = [];
   page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
-    if (/desk-stage(?:-(?:scene|webgl)\.js|\.css|\/)/.test(path)) sceneRequests.push(path);
+    if (/desk-stage(?:-scene\.js|\.css|\/)/.test(path)) sceneRequests.push(path);
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   const response = await page.goto("/");
-  expect(await response?.text()).not.toMatch(/desk-stage-(?:scene|webgl)\.js|desk-stage\.css|\/assets\/desk-stage\/|desk-stage__rig/);
+  expect(await response?.text()).not.toMatch(/desk-stage-scene\.js|desk-stage\.css|\/assets\/desk-stage\/|data-m=/);
   const toggle = page.locator("[data-desk-stage-toggle]").first();
   await toggle.hover();
   await toggle.focus();
   await page.waitForLoadState("networkidle");
   expect(sceneRequests).toEqual([]);
-  await expect(page.locator(".desk-stage__rig")).toHaveCount(0);
+  await expect(page.locator(".desk-stage > i")).toHaveCount(0);
 
   const original = await page.locator(".desk-stage__page").elementHandle();
   const stage = page.locator("[data-desk-stage]");
   await toggle.click();
   await expect(stage).toHaveAttribute("data-view", "out");
-  expect(sceneRequests).toContain("/scripts/desk-stage-webgl.js");
   expect(sceneRequests).toContain("/scripts/desk-stage-scene.js");
   expect(sceneRequests).toContain("/scripts/desk-stage.css");
-  const canvas = page.locator("canvas.desk-stage__rig");
-  await expect(canvas).toBeVisible();
-  expect(await canvas.evaluate((element) => {
-    const gl = (element as HTMLCanvasElement).getContext("webgl");
-    return gl?.getParameter(gl.DEPTH_BITS) ?? 0;
-  })).toBeGreaterThan(0);
+  expect(sceneRequests).toContain("/assets/desk-stage/day/fabric.webp");
+  // the room is CSS 3D: planes beside the page in a fixed draw order, and no canvas
+  await expect(page.locator(".desk-stage canvas")).toHaveCount(0);
+  expect(await page.locator(".desk-stage > i[data-part=chair]").count()).toBeGreaterThan(40);
+  expect(await page.locator(".desk-stage__title").count()).toBeGreaterThan(8);   // titles from /reading
   await page.keyboard.press("Escape");
   await expect(stage).toHaveAttribute("data-view", "flat");
   expect(await original?.evaluate((element) => element === document.querySelector(".desk-stage__page"))).toBe(true);
-  await expect(page.locator(".desk-stage__rig, link[href$='desk-stage.css']")).toHaveCount(0);
+  await expect(page.locator(".desk-stage > i, link[href$='desk-stage.css']")).toHaveCount(0);
 
   await toggle.click();
   await expect(stage).toHaveAttribute("data-view", "out");
@@ -69,7 +67,7 @@ test("the monitor uses the same viewport and live page through drag and return",
   });
 
   const scheme = await page.locator("html").getAttribute("data-color-scheme");
-  const lampPoint = await page.locator("[data-part=shade] .desk-stage__facet").evaluateAll((facets) => {
+  const lampPoint = await page.locator(".desk-stage > i[data-part=lamp]").evaluateAll((facets) => {
     for (const facet of facets) {
       const r = facet.getBoundingClientRect();
       const x = r.x + r.width / 2;
@@ -83,15 +81,27 @@ test("the monitor uses the same viewport and live page through drag and return",
   await expect.poll(() => page.locator("html").getAttribute("data-color-scheme")).not.toBe(scheme);
   await expect(stage).toHaveAttribute("data-view", "out");
 
-  const screen = () => live.boundingBox();
-  const before = (await screen())!;
-  await page.mouse.move(viewport.width * .85, viewport.height * .63);
-  await page.mouse.down();
-  await page.mouse.move(viewport.width * .62, viewport.height * .57, { steps: 5 });
-  await expect.poll(async () => (await screen())!.x).not.toBeCloseTo(before.x, 0);
-  await page.mouse.up();
-  await expect.poll(async () => (await screen())!.x).toBeCloseTo(before.x, 0);
+  const before = (await live.boundingBox())!;
+  // the glass keeps one shape, sixteen by ten, whatever the window's shape is
+  expect(before.width / before.height).toBeGreaterThan(1.5);
+  expect(before.width / before.height).toBeLessThan(1.7);
   await page.mouse.click(before.x + before.width / 2, before.y + before.height / 2);
   await expect(stage).toHaveAttribute("data-view", "flat");
   await expect(page.locator("#desk-stage-state")).toHaveValue("state survives");
+});
+
+test("the camera leans toward the pointer, and a scroll goes back to the page", async ({ page }) => {
+  await page.goto("/");
+  const stage = page.locator("[data-desk-stage]");
+  await page.locator("[data-desk-stage-toggle]").first().click();
+  await expect(stage).toHaveAttribute("data-idle", "", { timeout: 10_000 });
+  const viewport = page.viewportSize()!;
+  const chair = async () => (await page.locator(".desk-stage > i[data-m=back-light]").boundingBox())!.x;
+  await page.mouse.move(viewport.width * 0.5, viewport.height * 0.5);
+  await page.waitForTimeout(900);
+  const centred = await chair();
+  await page.mouse.move(viewport.width * 0.04, viewport.height * 0.5, { steps: 4 });
+  await expect.poll(async () => Math.abs((await chair()) - centred), { timeout: 6_000 }).toBeGreaterThan(6);
+  await page.mouse.wheel(0, 120);
+  await expect(stage).toHaveAttribute("data-view", "flat", { timeout: 6_000 });
 });

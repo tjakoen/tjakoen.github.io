@@ -441,7 +441,7 @@ function withDeskStage(html: string): string {
   const close = html.lastIndexOf("</body>");
   if (close < 0) return html;
   const wrapped = html.slice(0, close) + "</div></div>" + html.slice(close);
-  return wrapped.replace(/(<body\b[^>]*>)/, '$1<div class="desk-stage" data-desk-stage data-view="flat"><div class="desk-stage__page">');
+  return wrapped.replace(/(<body\b[^>]*>)/, '$1<div class="desk-stage" data-desk-stage data-desk-stage-books="/reading" data-view="flat"><div class="desk-stage__page">');
 }
 
 function withShellState(html: string): string {
@@ -913,6 +913,17 @@ async function serveMedia(rel: string): Promise<Response> {
   return new Response(file, { headers: { "Cache-Control": "public, max-age=31536000, immutable" } });
 }
 
+// Binary Desk view art (grain's painted textures): the same reason again. The /assets static server
+// reads as text, which would corrupt a WebP. Only this folder is short-circuited, so the icon sprite
+// keeps its text path.
+const DESK_ART_ROOT = resolve(join(config.grainDir, "assets", "desk-stage"));
+async function serveDeskArt(rel: string): Promise<Response> {
+  if (!withinRoot(DESK_ART_ROOT, rel)) return new Response("Forbidden", { status: 403 });
+  const file = Bun.file(resolve(normalize(join(DESK_ART_ROOT, rel))));
+  if (!(await file.exists())) return new Response("Not found", { status: 404 });
+  return new Response(file, { headers: { "Cache-Control": "public, max-age=31536000, immutable" } });
+}
+
 // Guarded so a test can import this module (for withinRoot, the traversal guard) without opening a
 // port: the server boots only when this file is the entrypoint (bun src/server.ts), not on import.
 if (import.meta.main) {
@@ -1039,6 +1050,7 @@ Bun.serve({
     const p = new URL(req.url).pathname;
     if (p.startsWith("/fonts/")) return serveFont(p.slice("/fonts".length));   // binary: bytes preserved
     if (p.startsWith("/media/")) return serveMedia(p.slice("/media".length));  // binary: the og-card.png
+    if (p.startsWith("/assets/desk-stage/")) return serveDeskArt(p.slice("/assets/desk-stage".length));  // binary: the Desk view's painted textures
     if (p.startsWith("/modules/")) return modules.serve(p);                    // client-safe TS → browser JS
     // --- Open Badges assertion: /badges/<cert-slug>.json → the .ob.json twin the generator wrote
     // next to the cert's .md. A DATA route (raw JSON, no shell), so a credential is verifiable by a
