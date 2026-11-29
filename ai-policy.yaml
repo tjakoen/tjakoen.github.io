@@ -1,0 +1,18 @@
+version: 1
+summary: mixed
+statement: content/legal/ai-usage.md
+exceptions: true
+
+defaults:
+  stance: generated
+  disclosure: required
+  humanReview: required
+  accountability: contributor
+
+autonomousAgents:
+  allowed: false
+
+disclosureFormat:
+  method: [free-text]
+  content: [tool, usage]
+  notes: Disclose generated or substantially rewritten material in the pull request description.

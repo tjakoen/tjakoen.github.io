@@ -64,3 +64,5 @@ bun run export           # the static build GitHub Pages publishes
 
 ---
 🤖 **Built with [my AI loop](content/notes/one-loop-three-harnesses.md), and it is also the proof.** One loop runs Claude, Codex and DeepSeek on this repo. I made the calls, the models typed them, and the pages you are reading are the receipts. **I don't prompt and pray, I prompt and prove.** [How I actually work with AI, receipts and all →](content/notes/ten-times-zero.md)
+
+The [AI usage policy](content/legal/ai-usage.md) explains what contributors disclose and who reviews the work.

@@ -186,11 +186,20 @@
     document.querySelector("[data-window-refresh]")?.addEventListener("click", () => { void clearEverything(); });
     document.querySelector("[data-window-forward]")?.addEventListener("click", () => history.forward());
 
-    // ---- the breadcrumb (status bar, next to presence) = the open page's path, AS LINKS:
+    // ---- the breadcrumb = the open page's path, as links where it stays in the status bar:
     // every segment navigates to its level (the site name goes home); only the last — the page
     // you're on — stays plain text. Same paths as the explorer tree: one vocabulary.
     const crumb = document.querySelector("[data-breadcrumb]");
-    if (crumb) {
+    const parts = path === "/" ? ["welcome"] : path.split("/").filter(Boolean);
+    if (path === "/" || parts[0] === "legal") {
+      const search = document.querySelector(".window-bar__search");
+      const searchLabel = search?.querySelector(".window-bar__search-label");
+      if (searchLabel) {
+        searchLabel.textContent = ["portfolio.tjakoen.com", ...parts].join(" / ");
+        search.setAttribute("aria-label", `${searchLabel.textContent}, search the site`);
+      }
+      if (crumb) crumb.hidden = true;
+    } else if (crumb) {
       crumb.replaceChildren();
       const seg = (text, href) => {
         if (crumb.childNodes.length) crumb.appendChild(document.createTextNode(" / "));
@@ -198,8 +207,7 @@
         const a = document.createElement("a"); a.href = href; a.textContent = text;
         crumb.appendChild(a);
       };
-      const parts = path === "/" ? ["welcome"] : path.split("/").filter(Boolean);
-      seg("portfolio.tjakoen.com", path === "/" ? null : "/");
+      seg("portfolio.tjakoen.com", "/");
       parts.forEach((p, i) => seg(p, i < parts.length - 1 ? "/" + parts.slice(0, i + 1).join("/") : null));
     }
 
@@ -292,7 +300,7 @@
       });
     }
 
-    // ---- the ◐ button cycles three states: light, dark, then match the device. GRAIN's own
+    // ---- the color scheme button cycles day, night, and system. GRAIN's own
     // [data-toggle-scheme] only flips light and dark, which left following the device reachable
     // only from a checkbox at the foot of the welcome page. A person's click is caught here in the
     // capture phase, before theme.js's delegated listener sees it. A scripted .click() (the desk
@@ -300,18 +308,20 @@
     // "switch to dark" from the assistant keeps meaning exactly that.
     const SCHEME_ORDER = ["light", "dark", "auto"];
     const SCHEME_FACE = {
-      light: { icon: "☀", name: "Light" },
-      dark: { icon: "☾", name: "Dark" },
-      auto: { icon: "◐", name: "Match your device" },
+      light: "day",
+      dark: "night",
+      auto: "system",
     };
     const schemeNow = () => (window.grain && window.grain.theme ? window.grain.theme.scheme() : get("grain-color-scheme") || "auto");
     const paintSchemeButtons = () => {
       const cur = schemeNow();
       const next = SCHEME_ORDER[(SCHEME_ORDER.indexOf(cur) + 1) % SCHEME_ORDER.length];
       for (const btn of document.querySelectorAll("[data-scheme-cycle]")) {
-        btn.textContent = SCHEME_FACE[cur].icon;
-        btn.title = `Color scheme: ${SCHEME_FACE[cur].name}. Click for ${SCHEME_FACE[next].name.toLowerCase()}.`;
-        btn.setAttribute("aria-label", btn.title);
+        btn.dataset.schemeFace = cur;
+        const label = btn.querySelector("[data-scheme-name]");
+        if (label) label.textContent = SCHEME_FACE[cur];
+        btn.title = `Color scheme: ${SCHEME_FACE[cur]}. Click for ${SCHEME_FACE[next]}.`;
+        btn.setAttribute("aria-label", `Color scheme: ${SCHEME_FACE[cur]}`);
       }
     };
     document.addEventListener("click", (ev) => {
@@ -667,8 +677,17 @@
       }
 
       const viewportToggle = shell.querySelector('[data-shell="viewport-toggle"]');
-      const viewportLabel = viewportToggle?.querySelector("[data-viewport-name]");
-      if (viewportLabel) {
+      const terminalToggle = shell.querySelector(".status-bar__terminal");
+      if (terminalToggle) {
+        const syncTerminal = () => {
+          terminalToggle.setAttribute("aria-expanded", String(shell.hasAttribute("data-console-open")));
+        };
+        syncTerminal();
+        new MutationObserver(syncTerminal).observe(shell, { attributeFilter: ["data-console-open"] });
+      }
+
+      if (viewportToggle) {
+        const viewportLabel = viewportToggle.querySelector("[data-viewport-label]");
         // On a tablet the nav is collapsed, so the page gets the width, and it opens again on
         // desktop, whether the width changed or the preview toggle did. It only follows the width
         // until the visitor uses the collapse button, which grain remembers under its own key.
@@ -678,13 +697,17 @@
           if (chosen !== null) return;
           // A page that arrives with the rail collapsed on purpose (the /learn map) opts out of following the width.
           if (shell.hasAttribute("data-rail-arrival")) return;
-          const tablet = viewportLabel.textContent === "tablet";
+          const tablet = viewportToggle.dataset.viewportName === "tablet";
           if ((shell.getAttribute("data-rail-collapsed") === "true") !== tablet)
             shell.setAttribute("data-rail-collapsed", tablet ? "true" : "false");
         };
         const updateViewportLabel = () => {
           const width = document.body.getBoundingClientRect().width;
-          viewportLabel.textContent = width <= 768 ? "mobile" : width <= 1100 ? "tablet" : "desktop";
+          const device = width <= 768 ? "mobile" : width <= 1100 ? "tablet" : "desktop";
+          viewportToggle.dataset.viewportName = device;
+          if (viewportLabel) viewportLabel.textContent = device;
+          viewportToggle.title = `${device} preview. Click to cycle width.`;
+          viewportToggle.setAttribute("aria-label", `${device}, cycle preview width`);
           collapseOnTablet();
         };
         updateViewportLabel();
@@ -699,7 +722,7 @@
         new MutationObserver(updateViewportLabel).observe(document.body, { attributeFilter: ["data-viewport"] });
         viewportToggle.addEventListener("click", () => {
           // Let Grain start its preview cycle from the current width on a tablet.
-          if (!document.body.hasAttribute("data-viewport") && viewportLabel.textContent === "tablet") {
+          if (!document.body.hasAttribute("data-viewport") && viewportToggle.dataset.viewportName === "tablet") {
             document.body.setAttribute("data-viewport", "tablet");
           }
         }, { capture: true });

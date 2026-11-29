@@ -389,9 +389,26 @@ export const COLLECTION_DIRS = {
   "/crumb/docs": join(import.meta.dir, "..", "docs/crumb"),
   "/pantry/docs": join(import.meta.dir, "..", "docs/pantry"),
   "/standards": join(import.meta.dir, "..", "standards"),
+  "/legal": join(import.meta.dir, "..", "content", "legal"),
   "/calendar": join(import.meta.dir, "..", "content", "events"),
   "/badges": join(import.meta.dir, "..", "content", "badges"),
 } as const;
+
+const legalFiles = new Map([
+  ["license", "LICENSE"],
+  ["notice", "NOTICE"],
+]);
+const legalDocs = dirSource(COLLECTION_DIRS["/legal"]);
+const legalSource: ContentSource = {
+  list: async () => [...legalFiles.keys(), ...await legalDocs.list()],
+  read: async (slug) => {
+    const filename = legalFiles.get(slug);
+    if (!filename) return legalDocs.read(slug);
+    const text = await Bun.file(join(import.meta.dir, "..", filename)).text();
+    // Preserve the punctuation, spacing and line breaks of the repository text.
+    return `---\ntitle: ${filename}\n---\n\n~~~text\n${text.trimEnd()}\n~~~\n`;
+  },
+};
 
 // The collections — module-level so the routes AND the route list derive from
 // one definition (a new note or doc automatically reaches the sitemap and the export).
@@ -492,6 +509,13 @@ const collections: MillCollection[] = [
     source: dirSource(COLLECTION_DIRS["/badges"]),
     adapter: withHeadingAnchors({ resolveLink: badgesLink }),
     index: false,
+  },
+  {
+    prefix: "/legal",
+    title: "Project information",
+    description: "The repository license, copyright notice, and AI usage policy.",
+    source: legalSource,
+    adapter: withHeadingAnchors({}),
   },
 ];
 
