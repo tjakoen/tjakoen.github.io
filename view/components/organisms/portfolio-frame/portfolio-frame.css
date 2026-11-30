@@ -38,6 +38,17 @@ body.app-window-backdrop[data-viewport="mobile"] { padding-block: 0; }
 /* the button is hidden until the stage script has run (it sets the flag), so an install without the
    script, or a blocked request, never shows a control that does nothing */
 html:not([data-desk-stage-support="on"]) [data-desk-stage-toggle] { display: none !important; }
+/* The scene is fetched on the click, which on a first load can take a second or more. The stage
+   marks the button busy in the same frame, so it is shown pressed and pulsing until the camera
+   starts to move, and the pointer says the page is working. */
+[data-desk-stage-toggle][aria-busy="true"] {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 30%, transparent);
+  animation: desk-toggle-busy 700ms ease-in-out infinite alternate;
+}
+html[data-desk-stage-loading], html[data-desk-stage-loading] [data-desk-stage-toggle] { cursor: progress; }
+@keyframes desk-toggle-busy { to { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 8%, transparent); } }
+@media (prefers-reduced-motion: reduce) { [data-desk-stage-toggle][aria-busy="true"] { animation: none; } }
 .desk-stage:not([data-view="flat"]) .desk-stage__page {
   box-sizing: border-box; background: color-mix(in srgb, var(--ink) 12%, var(--paper));
   /* block only, as <body> has it: the window brings its own inline gutter (the container rule

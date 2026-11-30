@@ -105,3 +105,28 @@ test("the camera leans toward the pointer, and a scroll goes back to the page", 
   await page.mouse.wheel(0, 120);
   await expect(stage).toHaveAttribute("data-view", "flat", { timeout: 6_000 });
 });
+
+test("a slow first load marks the button busy at once and still ends in the camera move", async ({ page }) => {
+  // the scene script is held back, as on a cold cache over a slow connection
+  await page.route(/desk-stage-scene\.js/, async (route) => { await new Promise((done) => setTimeout(done, 900)); await route.continue(); });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const toggle = page.locator("[data-desk-stage-toggle]").first();
+  const stage = page.locator("[data-desk-stage]");
+  await page.evaluate(() => {
+    const seen = ((window as unknown as { __poses: Set<string> }).__poses = new Set<string>());
+    const pane = document.querySelector<HTMLElement>(".desk-stage__page")!;
+    const tick = () => { if (document.querySelector("[data-desk-stage]")?.getAttribute("data-view") === "out") seen.add(pane.style.transform); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-busy", "true", { timeout: 300 });
+  await expect(page.locator("html")).toHaveAttribute("data-desk-stage-loading", "");
+  await expect(stage).toHaveAttribute("data-view", "flat");
+  await expect(stage).toHaveAttribute("data-idle", "", { timeout: 10_000 });
+  await expect(toggle).not.toHaveAttribute("aria-busy", "true");
+  await expect(page.locator("html")).not.toHaveAttribute("data-desk-stage-loading", "");
+  // a jump to the room writes the camera once; the move writes it every frame for 1.6 seconds
+  expect(await page.evaluate(() => (window as unknown as { __poses: Set<string> }).__poses.size)).toBeGreaterThan(20);
+});
+
