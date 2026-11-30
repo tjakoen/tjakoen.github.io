@@ -441,7 +441,7 @@ function withDeskStage(html: string): string {
   const close = html.lastIndexOf("</body>");
   if (close < 0) return html;
   const wrapped = html.slice(0, close) + "</div></div>" + html.slice(close);
-  return wrapped.replace(/(<body\b[^>]*>)/, '$1<div class="desk-stage" data-desk-stage data-desk-stage-books="/reading" data-view="flat"><div class="desk-stage__page">');
+  return wrapped.replace(/(<body\b[^>]*>)/, '$1<div class="desk-stage" data-desk-stage data-desk-stage-books="/reading" data-desk-stage-picture="/media/desk/life-you-me.webp" data-view="flat"><div class="desk-stage__page">');
 }
 
 function withShellState(html: string): string {
