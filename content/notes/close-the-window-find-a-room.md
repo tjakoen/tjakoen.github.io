@@ -17,8 +17,8 @@ summary: >
   loads until the click. The room was settled in a throwaway mockup and a painting of it, and the
   final build cuts its paint straight out of that painting. It took 58 commits over three days and
   three coding models. The first built it out of boxes, the second turned it into a parallax
-  painting and then a WebGL scene, and the third got it done in CSS 3D after I corrected it twelve
-  times in one morning. The lesson I paid for was that my own handoff prompt carried the wrong
+  painting and then a WebGL scene, and the third got it done in CSS 3D after a morning of
+  corrections. The lesson I paid for was that my own handoff prompt carried the wrong
   recommendation from one model to the next.
 social: |
   Press the close button on my portfolio and the site does not close. The camera pulls back and the
@@ -33,7 +33,7 @@ social: |
 
   It took three days and three coding models, and I spent most of that time wrestling them. One built
   boxes. One built a sliding painting, then switched to WebGL when I complained. The third got
-  there, after I corrected it twelve times in one morning.
+  there, after a morning of corrections.
 
   The part I did not expect: the worst advice in the whole build came from my own handoff prompt.
 
@@ -72,7 +72,7 @@ Three rules made it harder than copying the idea:
   before I knew whether CSS 3D could look like anything.
 
 It took 58 commits across two repositories, six releases of the design system, three days and three
-models. I went back through the git log, the run reports and the chat transcripts to write this,
+coding models. I went back through the git log, the run reports and the chat transcripts to write this,
 and the transcripts are less flattering than my memory was.
 
 ### Three days, on one chart
@@ -457,7 +457,7 @@ has to be told that what it measured and what you saw are different things.
 <span id="lesson-switch" style="display:block;height:1px;scroll-margin-top:5rem"></span>
 
 **Switch when you are wrestling, and expect to keep wrestling.** Changing models helped. It did not
-turn the job into dictation. I still wrote twelve corrections in a morning. The difference was
+turn the job into dictation. I still spent a morning correcting it. The difference was
 that each correction moved the work forward and stayed fixed more often than not.
 
 **The constraint did the design.** No WebGL meant no engine to hide behind, which forced the paint
