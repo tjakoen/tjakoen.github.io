@@ -17,11 +17,12 @@ const needsFloor = ["whiplash", "buildorder", "rulegate", "roadmap", "agentloop"
   .some((name) => names.has(name));
 const needsNest = names.has("nest");
 const needsColony = names.has("colony");
+const needsLessons = names.has("lessons");
 
 // Static SVGs already carry the meaning when JavaScript is off. On routes with no live figure, do not
 // download the three interactive figure families just because this small upgrade hook is shared by
 // the shell. Notes and talk decks load only the family their own figures use.
-const [multiplier, widgets, floor, nest, colony, voice, pick, rules] = await Promise.all([
+const [multiplier, widgets, floor, nest, colony, voice, pick, rules, lessons] = await Promise.all([
   names.has("multiplier") ? import("/site/figure-multiplier.js") : null,
   needsWidgets ? import("/site/figure-widgets.js") : null,
   needsFloor ? import("/site/figure-floor.js") : null,
@@ -30,6 +31,7 @@ const [multiplier, widgets, floor, nest, colony, voice, pick, rules] = await Pro
   names.has("voice") ? import("/site/figure-voice.js") : null,
   names.has("pick") ? import("/site/figure-pick.js") : null,
   names.has("rules") ? import("/site/figure-rules.js") : null,
+  needsLessons ? import("/site/figure-lessons.js") : null,
 ]);
 
 const BUILDERS = {
@@ -50,6 +52,7 @@ const BUILDERS = {
   ...(voice ? { voice: voice.mountVoice } : {}),
   ...(pick ? { pick: pick.mountPick } : {}),
   ...(rules ? { rules: rules.mountRules } : {}),
+  ...(lessons ? { lessons: lessons.mountLessons } : {}),
 };
 
 for (const host of hosts) {

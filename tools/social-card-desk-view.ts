@@ -19,7 +19,6 @@ const HOST = new URL(SITE.origin).host;
 const PAPER = "#E2E0D8";
 const INK = "#1C1B17";
 const MUTED = "#6E6C64";
-const LINE = "rgba(28,27,23,.18)";
 
 // The screenshot is 2880×1800 and now fills the whole card, so the text sits on the room itself.
 const X0 = 96;

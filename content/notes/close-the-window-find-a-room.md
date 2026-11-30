@@ -8,7 +8,7 @@ status: DRAFT
 type: note
 layout: timeline
 date: 2026-12-01
-readingTime: "~19 min"
+readingTime: "~20 min"
 tags: [ai, web-platform, stack, design]
 summary: >
   How I built the Desk View on my portfolio, told from the git log and the chat transcripts. Pressing
@@ -409,41 +409,22 @@ run reports, so treat them as that.
 
 ## What I would tell someone trying this
 
-Five things, in the order they cost me the most.
+The whole build comes down to five things. Pick one to see it play, then jump to the paragraph that
+explains it.
 
-<svg viewBox="0 0 470 402" width="100%" role="img"
-     aria-label="Five steps, in the order they cost me the most. One, say why in one line and keep it. Two, find the picture. Three, read the handoff before you paste it. Four, look at it in a real window, the step that needs a person. Five, switch when you are wrestling. Under them all: the constraint did the design."
-     style="display:block;width:100%;max-width:470px;height:auto;margin:0 auto 1.5rem;
-            font-family:Georgia,'Times New Roman',serif;font-size:13.5px">
-  <defs>
-    <marker id="fl-closewindow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/>
-    </marker>
-  </defs>
-  <g style="fill:none;stroke:var(--color-line);stroke-width:1">
-    <rect x="20" y="12" width="310" height="42" rx="6"/>
-    <rect x="20" y="84" width="310" height="42" rx="6"/>
-    <rect x="20" y="156" width="310" height="42" rx="6"/>
-    <rect x="20" y="300" width="310" height="42" rx="6"/>
-  </g>
-  <rect x="20" y="228" width="310" height="42" rx="6" style="fill:var(--color-fg);stroke:var(--color-fg)"/>
-  <g style="stroke:var(--color-muted);stroke-width:1.5;fill:none">
-    <line x1="175" y1="54" x2="175" y2="82" marker-end="url(#fl-closewindow1)"/>
-    <line x1="175" y1="126" x2="175" y2="154" marker-end="url(#fl-closewindow1)"/>
-    <line x1="175" y1="198" x2="175" y2="226" marker-end="url(#fl-closewindow1)"/>
-    <line x1="175" y1="270" x2="175" y2="298" marker-end="url(#fl-closewindow1)"/>
-  </g>
-  <g text-anchor="middle">
-    <text x="175" y="38" style="fill:var(--color-fg)">1. Say why, in one line, and keep it</text>
-    <text x="175" y="110" style="fill:var(--color-fg)">2. Find the picture</text>
-    <text x="175" y="182" style="fill:var(--color-fg)">3. Read the handoff before you paste it</text>
-    <text x="175" y="254" style="fill:var(--color-bg)">4. Look at it in a real window</text>
-    <text x="175" y="326" style="fill:var(--color-fg)">5. Switch when you are wrestling</text>
-  </g>
-  <text x="20" y="376" style="fill:var(--color-accent);font-size:13px">The constraint did the design.</text>
-</svg>
+<div class="live-fig live-fig--lessons" data-live-figure="lessons" data-surface="figure:lessons">
+<nav class="lesson-cards" aria-label="The five things, each linking to the paragraph that explains it">
+<a class="lesson-card" href="#lesson-reason"><span class="lesson-card__n">1</span><b class="lesson-card__t">Say why, in one line</b><span class="lesson-card__d">The reason has to survive the handoff, so it goes in every prompt.</span></a>
+<a class="lesson-card" href="#lesson-picture"><span class="lesson-card__n">2</span><b class="lesson-card__t">Find the picture</b><span class="lesson-card__d">A look cannot be carried in words. A picture can be pointed at.</span></a>
+<a class="lesson-card" href="#lesson-handoff"><span class="lesson-card__n">3</span><b class="lesson-card__t">Read the handoff</b><span class="lesson-card__d">It is conclusions in a confident voice, so read the claim nobody checked.</span></a>
+<a class="lesson-card" href="#lesson-eyes"><span class="lesson-card__n">4</span><b class="lesson-card__t">Look with your own eyes</b><span class="lesson-card__d">Every suite was green while the room flashed, because the tests never saw a screen.</span></a>
+<a class="lesson-card" href="#lesson-switch"><span class="lesson-card__n">5</span><b class="lesson-card__t">Switch, then keep correcting</b><span class="lesson-card__d">A new model moved the work. The correcting never stopped.</span></a>
+</nav>
+</div>
 
 *The five things, in the order they cost me the most. The fourth one is the only one that needs a person.*
+
+<span id="lesson-reason" style="display:block;height:1px;scroll-margin-top:5rem"></span>
 
 **The reason has to survive the handoff.** I said why on day one: show that my stack can do 3D
 with what the browser already has. The handoff prompt listed a desk, a chair, a cat and a lamp,
@@ -451,10 +432,14 @@ and that sentence was not in it. The next model built the objects it was given. 
 purpose would have ruled out both the parallax and the WebGL, and I only typed it again once I
 was annoyed.
 
+<span id="lesson-picture" style="display:block;height:1px;scroll-margin-top:5rem"></span>
+
 **Find the picture before you ask for the build.** The room was settled in a throwaway mockup, and
 then in a painting of that mockup, and neither one was the real build. I had been handing models a
 description and asking them to invent a look from words, and a look is the one thing a description
 cannot carry. A picture is a specification you can point at, and pointing is most of the work.
+
+<span id="lesson-handoff" style="display:block;height:1px;scroll-margin-top:5rem"></span>
 
 **Read the handoff before you paste it.** A handoff prompt is a model's conclusions written in a
 confident voice. Mine said CSS 3D could not get the look, and the next model treated that as a
@@ -462,10 +447,14 @@ fact about the world, when it was a fact about one evening's attempt. The final 
 approach that prompt warned against. I now read the *do not repeat* section of a handoff the way
 I read a pull request, looking for the claim nobody checked.
 
+<span id="lesson-eyes" style="display:block;height:1px;scroll-margin-top:5rem"></span>
+
 **For visual work, your eyes are the test.** Every suite was green while the room flashed. The
 tests were not wrong. They were looking through a browser that does not draw to a screen. If the
 work is something a person looks at, a person has to look at it, in the real window, and the model
 has to be told that what it measured and what you saw are different things.
+
+<span id="lesson-switch" style="display:block;height:1px;scroll-margin-top:5rem"></span>
 
 **Switch when you are wrestling, and expect to keep wrestling.** Changing models helped. It did not
 turn the job into dictation. I still wrote twelve corrections in a morning. The difference was
