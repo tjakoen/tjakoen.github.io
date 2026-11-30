@@ -39,7 +39,7 @@ const card = `<!doctype html><html><head><meta charset="utf-8"><style>
     <text x="${X0}" y="320" style="fill:${MUTED};font-size:28px">My portfolio, zoomed out onto its own desk. Click the lamp for night.</text>
     <image href="${shot}" x="${X0}" y="${PIC_Y}" width="${PIC_W}" height="${PIC_H}"/>
     <rect x="${X0}" y="${PIC_Y}" width="${PIC_W}" height="${PIC_H}" style="fill:none;stroke:${LINE};stroke-width:1"/>
-    <text x="${X0}" y="${PIC_Y + PIC_H + 62}" style="fill:${INK};font-size:32px">432 planes of CSS, no WebGL, three days, three models.</text>
+    <text x="${X0}" y="${PIC_Y + PIC_H + 62}" style="fill:${INK};font-size:32px">432 planes of CSS, no WebGL, eleven pictures of design.</text>
     <line x1="${X0}" y1="1122" x2="${W - X0}" y2="1122" style="stroke:${LINE};stroke-width:1"/>
     <text x="${X0}" y="1158" style="fill:${INK};font-size:22px">Close the Window and There Is a Room Behind It</text>
     <text x="${W - X0}" y="1158" text-anchor="end" style="fill:${MUTED};font-size:21px">${HOST}</text>

@@ -2,22 +2,24 @@
 title: "Close the Window and There Is a Room Behind It"
 audience: [build]
 level: intro
-subtitle: "On vacation I decided my portfolio needed a 3D room, on a static site, with no framework and no 3D engine. It took three days, three models and four renderers. The fourth renderer was the one the first model told me could not work."
+subtitle: "On vacation I decided my portfolio needed a 3D room, on a static site, with no framework and no 3D engine. It took three days, three coding models, four renderers and eleven pictures. The fourth renderer was the one the first model told me could not work."
 author: "Tjakoen Stolk"
 status: DRAFT
 type: note
 layout: timeline
 date: 2026-12-01
-readingTime: "~12 min"
+readingTime: "~17 min"
 tags: [ai, web-platform, stack, design]
 summary: >
   How I built the Desk View on my portfolio, told from the git log and the chat transcripts. Pressing
   the close button zooms the live site out onto a monitor in a painted 3D room, with day and night.
   It is plain CSS 3D on a static GitHub Pages site: 432 planes, no WebGL, no canvas, and nothing
-  loads until the click. It took 58 commits over three days and three AI models. The first built it
-  out of boxes, the second turned it into a parallax painting and then a WebGL scene, and the third
-  got it done in CSS 3D after I corrected it twelve times in one morning. The lesson I paid for was
-  that my own handoff prompt carried the wrong recommendation from one model to the next.
+  loads until the click. The room was settled in a throwaway mockup and a painting of it, and the
+  final build cuts its paint straight out of that painting. It took 58 commits over three days and
+  three coding models. The first built it out of boxes, the second turned it into a parallax
+  painting and then a WebGL scene, and the third got it done in CSS 3D after I corrected it twelve
+  times in one morning. The lesson I paid for was that my own handoff prompt carried the wrong
+  recommendation from one model to the next.
 social: |
   Press the close button on my portfolio and the site does not close. The camera pulls back and the
   whole site turns out to be on a monitor, on a desk, in a room with a sleeping cat.
@@ -25,7 +27,11 @@ social: |
   It is a static site on GitHub Pages. No framework, no 3D engine, no WebGL. The room is 432 pieces
   of plain CSS, and none of it loads until you click.
 
-  It took three days and three AI models, and I spent most of that time wrestling them. One built
+  The room was not designed in code. I settled it in a throwaway mockup, had Gemini paint that
+  mockup, and handed the painting to the build. The paint on every surface is cut out of it, face
+  by face, and hung on flat planes.
+
+  It took three days and three coding models, and I spent most of that time wrestling them. One built
   boxes. One built a sliding painting, then switched to WebGL when I complained. The third got
   there, after I corrected it twelve times in one morning.
 
@@ -33,7 +39,7 @@ social: |
 
   #AI #WebDevelopment #CSS #BuildInPublic
 socialImage: "/media/notes/close-the-window-find-a-room-social.png"
-socialImageAlt: "A square card titled Close the window and there is a room behind it. Under the title is a screenshot of a painted room at night: a wooden desk with a monitor showing the portfolio, an office chair, a bookshelf with a cat on top, a lit lamp, fairy lights and a dog asleep in its bed. A line under the picture reads 432 planes of CSS, no WebGL, three days, three models."
+socialImageAlt: "A square card titled Close the window and there is a room behind it. Under the title is a screenshot of a painted room at night: a wooden desk with a monitor showing the portfolio, an office chair, a bookshelf with a cat on top, a lit lamp, fairy lights and a dog asleep in its bed. A line under the picture reads 432 planes of CSS, no WebGL, eleven pictures of design."
 ---
 
 Press the close button in the title bar of this site and the site does not close. The camera pulls
@@ -116,13 +122,69 @@ open tab all survive the trip out and back. That idea came through three models 
 
 The look did not survive at all. What went live that night was a monitor on a long block, with a
 lamp beside it. I told Claude twice that the block looked like it was floating, and a few messages
-later I was calling it the giant rectangle desk. We mocked up a cozier room, with the small props
-as line drawings that turn to face the camera, and it was better and still nowhere near the
-picture in my head. So I sent the picture: three reference images of a painted room, by day and by
-night.
+later I was calling it the giant rectangle desk.
 
-By then my usage was nearly gone. My message with the images ends *We're running out of tokens so
-just make me a prompt*, and Claude wrote a handoff for the next model. It wrote a careful one, with a section called *What I learned building the CSS 3D version
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/first-night.webp" width="1280" height="800" loading="lazy" data-lightbox
+       alt="The first version of the Desk View: a dark-framed monitor on a pale stand standing on a beige floor, with a keyboard lying flat in front of it, a soft shadow under the base and nothing else in the frame. The monitor shows the portfolio's home page. A light and dark toggle and a zoom in button sit in the top right corner, and a caption at the bottom reads that the page is live and non-interactive.">
+  <figcaption class="shot__cap">The first room, such as it was. A correct monitor, a keyboard on the floor, and a beige nothing behind it.</figcaption>
+</figure>
+
+It was correct, and it had the charm of a floor plan. The geometry was never the problem.
+
+## The room came from a picture
+
+I could not describe the room I wanted, and I had been handing models a description and asking them
+to invent a look out of words. Words are bad at that. So I went and found a picture: a stock device
+mockup, a monitor on a low plinth, sunlight across a wall, a curtain shadow, and the words YOUR
+DESIGN HERE where my site would go.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/first-reference.webp" width="740" height="494" loading="lazy" data-lightbox
+       alt="A stock device mockup: a slim silver monitor on a low white plinth, in a pale room with strong diagonal sunlight and curtain shadows across the wall behind it. The screen is blank white with the words YOUR DESIGN HERE in large black type, a horizontal rule, and the words Device Mockup and Customizable Color Option at the bottom.">
+  <figcaption class="shot__cap">The first reference. A stock mockup, borrowed, placeholder text still in it. It is the most ordinary version of the idea, and it moved the work further than hours of description.</figcaption>
+</figure>
+
+I am not embarrassed by that. I am slightly embarrassed by how much it helped. A screen, in a room,
+with light on the wall. I had been describing a desk and a lamp for hours, and it had not occurred to
+me to start from the plainest version of the thing and work outward.
+
+Claude rebuilt the scene against that picture. Still line art, still the site's own tokens, but now a
+real desk in a real room, a window with blinds, and light falling where light would fall.
+
+Then I asked for cozy in one line: a bookshelf with a cat on top, things on the desk, warm light.
+What came back had a shelf, a trailing plant, a mug with steam, framed art, fairy lights and a rug,
+and the cat had a tail that flicked.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/flat-room.webp" width="1400" height="438" loading="lazy" data-lightbox
+       alt="Two screenshots of the same mockup room side by side, day on the left and night on the right. Both show a room with a wooden desk and drawers, a monitor showing the portfolio, an office chair, a tall bookshelf with a black cat sitting on top, a framed picture, a plant, a mug and a desk lamp, a window on the right, fairy lights across the wall and a rug on the floor. The night half is the same room in warm brown light.">
+  <figcaption class="shot__cap">The cozy mockup, day and night. Nothing in it is photographic and all of it is a place. It was a single HTML file, thrown away by the next message, and it settled the room.</figcaption>
+</figure>
+
+It was better, and it was still nowhere near the picture in my head. The mockup was a room built from
+line drawings, and what I wanted was a room that had been painted. So I took that mockup to Gemini
+and asked it to paint the thing, by day and by night.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/reference-day.jpg" width="2000" height="1493" loading="lazy" data-lightbox
+       alt="The painted reference for the room: a soft painted room in daylight with a wooden desk and drawers, an upholstered office chair with curved arms, a monitor, a bookshelf with a trailing plant and a black cat sitting on top, a framed print, a shaggy rug and a curtained window. The text on the monitor is garbled, as generated images tend to be.">
+  <figcaption class="shot__cap">The painted reference, which is the mockup's composition with the line art taken away. This is the one I gave every model after this, and it was only ever meant to set the look.</figcaption>
+</figure>
+
+Eleven images in all, from the first screenshot of the empty room to the WebGL room the next
+morning. They are the design record for this note, and the painted one is the specification. The
+shelf, the cat, the fairy lights, the window on the right, the steam over the mug: none of that was
+decided in CSS. By the time a model touched the geometry that shipped, the room was already a
+picture and the only open question was how to build it.
+
+Which is my own rule, and it took me two sessions to notice I was allowed to follow it. Design
+before build. Iterate on paper, then type. The mockup was the paper. I had been treating the chat as
+the paper, and a chat gives you a build, not a design.
+
+Then I sent all three references to Claude. My usage was nearly gone by then, and my message with the
+images ends *We're running out of tokens so just make me a prompt*. Claude wrote a handoff for the
+next model. It wrote a careful one, with a section called *What I learned building the CSS 3D version
 (do not repeat)*. The first lesson on the list said CSS 3D boxes cannot reach a painted, soft look,
 and to stop pushing them toward it. The recommended approach, a few lines down, was *layered
 illustration with parallax, not geometry*.
@@ -136,27 +198,33 @@ Codex read the handoff and built what it recommended: the room as painted layers
 little when you drag. It took about half an hour of work, the tests passed, and the report was
 thorough about frame rates.
 
-<figure class="shot">
-  <img class="shot__img" src="/media/desk-view/reference-day.jpg" width="2000" height="1493" loading="lazy" data-lightbox
-       alt="The reference image for the room, a generated mockup: a soft painted room in daylight with a wooden desk and drawers, an upholstered office chair with curved arms, a monitor, a bookshelf with a trailing plant and a black cat sitting on top, a framed print, a shaggy rug and a curtained window. The text on the monitor is garbled, as generated images tend to be.">
-  <figcaption class="shot__cap">The reference I gave every model. It is a generated mockup, garbled monitor text and all, and it was only ever meant to set the look.</figcaption>
-</figure>
-
 It looked like a backdrop with furniture placed in front of it. Here is what I typed over the
 next hour, typos included, because the typos are part of the record:
 
 > wont those 2d elements not work well with 3d?
->
+
 > I thought you would 3d model?
->
+
 > it also isnt 3d, just a cheap parralax
->
+
 > Cant we make it truly 3D? The whole point of this is to feature that the portfolio can do 3d
 
-That last message is the first time Codex heard why I wanted the thing. I had said it to Claude
-in the first message of the first session, and the handoff prompt between them carried the desk,
-the cat and the lamp and left the reason behind. Codex agreed at once, and then overcorrected. About twelve minutes of work later the room was textured
-meshes in WebGL.
+That last message is the first time Codex heard why I wanted the thing. I had said it to Claude in
+the first message of the first session, and the handoff prompt between them carried the desk, the
+cat and the lamp and left the reason behind. Codex agreed at once, and then overcorrected. What came
+back was a render: real depth, the light falling across the desk, the actual page on the monitor.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/codex-target.webp" width="1440" height="900" loading="lazy" data-lightbox
+       alt="A rendered room in warm daylight: a wooden desk with three drawers, a gray upholstered office chair in front of it, a monitor showing a page titled TJ's Desk, a bookshelf on the left with a trailing plant and a black cat lying on top, a framed picture on the wall, a lamp, a mug and a stack of books, a curtained window with a tree outside on the right, and a shaggy rug. The surfaces are smooth and three-dimensional rather than painted.">
+  <figcaption class="shot__cap">The render that came back when I asked for real 3D. It is the most accomplished picture in this note, and it is the direction I did not want.</figcaption>
+</figure>
+
+I did not want it. It is the room as a renderer sees it, and I wanted the room as an illustrator
+sees it. I could not say that sentence yet, which is why the twelve minutes after it went the way
+they did.
+
+Then it built the room out of textured meshes in WebGL.
 
 <figure class="shot">
   <img class="shot__img" src="/media/desk-view/webgl-attempt.webp" width="1440" height="1080" loading="lazy" data-lightbox
@@ -216,8 +284,12 @@ At 08:30 I opened a new session on Fable, Anthropic's newest model, and my first
 a technical brief:
 
 > Im at a loss with the model im using
->
+
 > Time to try with the magic of of Fable.
+
+Under it were four pictures and one line about them: the first three are what I want, the fourth is
+what I got. The three were the references. The fourth was the WebGL room. It is the best brief I
+wrote in the whole build, and it is not words at all.
 
 Thirty-seven minutes later it reported a rebuilt room: CSS 3D, no renderer, 318 planes, about
 171 KB, and zero scene requests before the click.
@@ -229,20 +301,27 @@ to fit the plane it belongs to. The geometry is real, plain rectangles placed in
 perspective. The paint comes from the picture I already liked. The first model had concluded that
 I had to choose between geometry and paint, and the second had believed it.
 
-And then I spent five hours correcting it anyway. Of my seventeen messages in that session, twelve
-were corrections. A sample:
+The rebuild had the room. The life came forty minutes later, in one message of small things: the cat
+asleep with its tail moving and its breathing calm, steam that leaves the mug instead of hovering
+beside it, leaves moving on the tree outside, stars at night, a real drawing in the frame on the
+wall, and the shelf lettered with the titles from my reading list. Almost all of it shipped, and the
+shelf still letters the reading list I actually keep. One of them I dropped myself: I had asked for
+the shelf to open that list on a click, then decided the titles alone were better.
+
+And then I spent five hours correcting it anyway. I sent twelve messages in that session and eight of
+them were corrections. A sample:
 
 > Moving the camera around makes everything flash like crazy
->
+
 > It also still flashes when the camera moves
->
+
 > Still flashes on zoom out
->
+
 > The office chair looks bad, wheels are 2d, missing a wheel inconsistent textures
->
+
 > I still dont like the chair, its the focal point and needs to be perfect
 
-So it was not magic. I complained about the flashing three times and the chair five times, and at
+So it was not magic. I complained about the flashing three times and the chair four times, and at
 one point the screen stopped sticking to the monitor and followed the camera around, a regression
 the model owned in four words: *That was my doing.*
 
@@ -275,14 +354,20 @@ and always play the camera move once the room is ready.
 
 **A speed-up broke the chair.** Moving the chair's fade into the camera loop took the late frames
 to zero, and made the chair flash on the click. That was one release fixing what the previous
-release had caused, which is the regressing I complained about, on the model I liked.
+release had caused, which is the regression I complained about, on the model I liked.
+
+**The dog was the last request.** A dachshund asleep in a dog bed, chewing a bone, in the same art
+style as the cat. It came back with the bone floating near its mouth and a mouth I did not like, so
+it went back once, and the bone came back yellow.
 
 **Night is one layer.** I had a night version of the reference painting, and the plan was a second
 set of cut-out textures. It did not work, because the night painting is a slightly different
 picture and none of the cuts lined up. The answer was cheaper and better: keep the day room, and
 lay one large plane over it that multiplies everything toward dusk, with a warm hole where the
 lamp is. Whatever gives off light, the fairy bulbs, the lamp, the cat's eyes, is drawn after that
-plane so it stays bright. Night costs no extra images at all.
+plane so it stays bright. Night costs no extra images at all. It cost two rounds anyway: the chair
+flashed on the flip between the two, and at full zoom out the curtain on the right of the window was
+missing.
 
 <figure class="shot">
   <img class="shot__img" src="/media/desk-view/night.jpg" width="2880" height="1800" loading="lazy" data-lightbox
@@ -315,6 +400,11 @@ with what the browser already has. The handoff prompt listed a desk, a chair, a 
 and that sentence was not in it. The next model built the objects it was given. One line of
 purpose would have ruled out both the parallax and the WebGL, and I only typed it again once I
 was annoyed.
+
+**Find the picture before you ask for the build.** The room was settled in a throwaway mockup, and
+then in a painting of that mockup, and neither one was the real build. I had been handing models a
+description and asking them to invent a look from words, and a look is the one thing a description
+cannot carry. A picture is a specification you can point at, and pointing is most of the work.
 
 **Read the handoff before you paste it.** A handoff prompt is a model's conclusions written in a
 confident voice. Mine said CSS 3D could not get the look, and the next model treated that as a
@@ -355,7 +445,8 @@ day before the first commit, this same repository took 129 commits, most of them
 [/learn](/learn), which was the thing I was supposed to be building that week. A year ago a 3D
 room on a static site would have been a month of evenings and I would not have started it.
 
-I did not type the 432 planes. I looked at a chair five times and said no four times, and I
+I did not type the 432 planes. I did not draw the room either: I picked it out of eleven pictures
+and then argued with the build about it. I looked at a chair five times and said no four times, and I
 noticed, late, that the reason for the whole thing had fallen out of a prompt. The looking and the
 noticing were my share of the work, and they turn out to be the part that cannot be handed off.
 
