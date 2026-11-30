@@ -132,3 +132,32 @@ test("a slow first load marks the button busy at once and still ends in the came
   expect(await page.evaluate(() => (window as unknown as { __poses: Set<string> }).__poses.size)).toBeGreaterThan(4);
 });
 
+
+test("the chair is clear from the click until the camera has begun to move", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  // Every animation frame from the click on: the view, and how solid the chair is. The chair is
+  // drawn over the page, so if it is solid before the view is out it stands on the flat page.
+  await page.evaluate(() => {
+    const samples: { view: string; opacity: number; since: number }[] = [];
+    (window as unknown as { __chair: typeof samples }).__chair = samples;
+    let out = 0;
+    const tick = (now: number) => {
+      const stage = document.querySelector<HTMLElement>("[data-desk-stage]")!, chair = stage.querySelector("i[data-part=chair]");
+      const view = stage.dataset.view || "flat";
+      if (view === "out" && !out) out = now;
+      if (chair) samples.push({ view, opacity: Number(getComputedStyle(chair).opacity), since: out ? now - out : -1 });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await page.locator("[data-desk-stage-toggle]").first().click();
+  await expect(page.locator("[data-desk-stage]")).toHaveAttribute("data-idle", "", { timeout: 20_000 });
+  const samples = await page.evaluate(() => (window as unknown as { __chair: { view: string; opacity: number; since: number }[] }).__chair);
+  // The claim is about every frame that was drawn, so it holds at any frame rate. The fade starts
+  // half a second into the move; 300 ms leaves room for a late frame.
+  const early = samples.filter((s) => s.view !== "out" || s.since < 300);
+  expect(early.length).toBeGreaterThan(0);
+  expect(early.filter((s) => s.opacity > 0)).toEqual([]);
+  expect(samples[samples.length - 1].opacity).toBe(1);      // and at rest it is whole
+});
