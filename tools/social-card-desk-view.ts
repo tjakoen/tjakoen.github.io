@@ -42,7 +42,7 @@ const card = `<!doctype html><html><head><meta charset="utf-8"><style>
     <div class="top"></div>
     <div class="bottom"></div>
     <div class="title">Close the window and<br>there is a room behind it.</div>
-    <div class="note">432 planes of CSS, no WebGL, eleven pictures of design.</div>
+    <div class="note">425 planes of CSS, no WebGL, eleven pictures of design.</div>
     <div class="host">${HOST}</div>
   </div>
 </body></html>`;

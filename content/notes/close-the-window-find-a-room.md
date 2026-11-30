@@ -13,7 +13,7 @@ tags: [ai, web-platform, stack, design]
 summary: >
   How I built the Desk View on my portfolio, told from the git log and the chat transcripts. Pressing
   the close button zooms the live site out onto a monitor in a painted 3D room, with day and night.
-  It is plain CSS 3D on a static GitHub Pages site: 432 planes, no WebGL, no canvas, and nothing
+  It is plain CSS 3D on a static GitHub Pages site: 425 planes, no WebGL, no canvas, and nothing
   loads until the click. The room was settled in a throwaway mockup and a painting of it, and the
   final build cuts its paint straight out of that painting. It took 58 commits over three days and
   three coding models. The first built it out of boxes, the second turned it into a parallax
@@ -24,7 +24,7 @@ social: |
   Press the close button on my portfolio and the site does not close. The camera pulls back and the
   whole site turns out to be on a monitor, on a desk, in a room with a sleeping cat.
 
-  It is a static site on GitHub Pages. No framework, no 3D engine, no WebGL. The room is 432 pieces
+  It is a static site on GitHub Pages. No framework, no 3D engine, no WebGL. The room is 425 pieces
   of plain CSS, and none of it loads until you click.
 
   The room was not designed in code. I settled it in a throwaway mockup, had Gemini paint that
@@ -39,7 +39,7 @@ social: |
 
   #AI #WebDevelopment #CSS #BuildInPublic
 socialImage: "/media/notes/close-the-window-find-a-room-social.png"
-socialImageAlt: "A square card filled by the Desk View in daylight: a painted room with a wooden desk, an office chair, a bookshelf with a sleeping gray cat, a framed drawing, a monitor showing the portfolio, a steaming mug, a lamp and a curtained window. The title Close the window and there is a room behind it is written across the wall above the desk, and a line along the bottom reads 432 planes of CSS, no WebGL, eleven pictures of design."
+socialImageAlt: "A square card filled by the Desk View in daylight: a painted room with a wooden desk, an office chair, a bookshelf with a sleeping gray cat, a framed drawing, a monitor showing the portfolio, a steaming mug, a lamp and a curtained window. The title Close the window and there is a room behind it is written across the wall above the desk, and a line along the bottom reads 425 planes of CSS, no WebGL, eleven pictures of design."
 ---
 
 Press the close button in the title bar of this site and the site does not close. The camera pulls
@@ -72,36 +72,9 @@ Three rules made it harder than copying the idea:
   before I knew whether CSS 3D could look like anything.
 
 It took 58 commits across two repositories, six releases of the design system, three days and three
-coding models. I went back through the git log, the run reports and the chat transcripts to write this,
-and the transcripts are less flattering than my memory was.
-
-### Three days, on one chart
-
-<svg viewBox="0 0 620 250" width="100%" role="img"
-     aria-label="Bar chart of the commits behind the Desk View over three days, split between the design system repository and the portfolio. November 28, built with Claude: 8 and 3, 11 in total. November 29, Codex overnight and then Fable: 5 and 3, 8 in total. November 30, Fable: 26 and 13, 39 in total. 58 commits in all."
-     style="max-width:560px;height:auto;font-family:Georgia,'Times New Roman',serif;
-            --paper:#faf7f1;--edge:#e6ddd0;--ink:#2b2b2b;--muted:#6b6259;--bar:#cbc1b3;--accent:#d97757"
-     xmlns="http://www.w3.org/2000/svg">
-  <rect x="0.5" y="0.5" width="619" height="249" style="fill:var(--paper);stroke:var(--edge)"/>
-  <text x="28" y="30" style="fill:var(--muted);font-size:15px">Commits behind the Desk View, per day</text>
-  <rect x="330" y="19" width="12" height="12" style="fill:var(--ink)"/>
-  <text x="348" y="30" style="fill:var(--muted);font-size:12.5px">design system</text>
-  <rect x="450" y="19" width="12" height="12" style="fill:var(--bar)"/>
-  <text x="468" y="30" style="fill:var(--muted);font-size:12.5px">portfolio</text>
-  <text x="28" y="66" style="fill:var(--ink);font-size:14px">Nov 28 · Claude builds it out of boxes</text>
-  <rect x="28" y="76" width="78" height="20" style="fill:var(--ink)"/>
-  <rect x="106" y="76" width="29" height="20" style="fill:var(--bar)"/>
-  <text x="143" y="91" style="fill:var(--muted);font-size:12.5px">11</text>
-  <text x="28" y="124" style="fill:var(--ink);font-size:14px">Nov 29 · Codex overnight, then Fable</text>
-  <rect x="28" y="134" width="49" height="20" style="fill:var(--ink)"/>
-  <rect x="77" y="134" width="29" height="20" style="fill:var(--bar)"/>
-  <text x="114" y="149" style="fill:var(--muted);font-size:12.5px">8</text>
-  <text x="28" y="182" style="fill:var(--ink);font-size:14px">Nov 30 · Fable: the chair, the speed, the night</text>
-  <rect x="28" y="192" width="253" height="20" style="fill:var(--ink)"/>
-  <rect x="281" y="192" width="127" height="20" style="fill:var(--bar)"/>
-  <text x="416" y="207" style="fill:var(--muted);font-size:12.5px">39</text>
-  <text x="28" y="238" style="fill:var(--accent);font-size:13px">The quiet day in the middle is the one where the renderer changed three times.</text>
-</svg>
+coding models. They split 11, 8 and 39 across the three days, so the quiet day in the middle is the
+one where the renderer changed three times. I went back through the git log, the run reports and the
+chat transcripts to write this, and the transcripts are less flattering than my memory was.
 
 *Commits are a snapshot from the two repositories, and they undercount the middle day on purpose:
 most of what happened on Nov 29 was thrown away before it was committed.*
@@ -199,8 +172,7 @@ paragraph in this story.
 ## Nov 29, overnight · Codex did what the prompt said
 
 Codex read the handoff and built what it recommended: the room as painted layers that slide a
-little when you drag. It took about half an hour of work, the tests passed, and the report was
-thorough about frame rates.
+little when you drag. The tests passed, and the report was thorough about frame rates.
 
 It looked like a backdrop with furniture placed in front of it. Here is what I typed over the
 next hour, typos included, because the typos are part of the record:
@@ -354,10 +326,10 @@ proves.
 The last day has 39 of the 58 commits and five of the six releases, and almost all of it is finish
 work, which is where the hours go.
 
-**The chair got built four times.** One of those builds was the reference painting sliced into
+**The chair was the thing I kept sending back.** One attempt was the reference painting sliced into
 four depth layers, which I rejected in two lines: *I dont like that apprach on the chair. Model a
-proper chair.* The final one is real geometry, 215 planes of it, about half the room. It is the
-thing you look at first, so it got half the budget.
+proper chair.* The final one is real geometry, a little over 200 planes, about half the room. It is
+the thing you look at first, so it got half the budget.
 
 **The first click felt broken.** On the live site the first press took about a second, and then
 the room appeared already zoomed out, with no camera move at all. A safety timeout was swapping
@@ -400,7 +372,7 @@ run reports, so treat them as that.
 - **Before the click:** one small script of 72 lines, about 4.5 KB, that knows how to load the
   rest. A test fails the build if any part of the room is requested before the button is pressed.
 - **After the click:** the scene script, its stylesheet, and about 190 KB of paint in small WebP
-  files. The room itself is 432 flat planes. There is no canvas element on the page and no WebGL
+  files. The room itself is 425 flat planes. There is no canvas element on the page and no WebGL
   context. A guard in the test suite checks for that too, in case a future session gets ideas.
 - **While it runs:** the reported entry was 52 to 54 frames a second on a processor slowed down
   four times, against a bar of 50. That is a pass with no headroom.
@@ -530,7 +502,7 @@ no reason except that I wanted to see if it would work.
 
 The honest part, and the one I would keep if I could keep only one paragraph:
 
-I did not type the 432 planes. I did not draw the room either: I picked it out of eleven pictures
+I did not type the 425 planes. I did not draw the room either: I picked it out of eleven pictures
 and then argued with the build about it. I looked at a chair five times and said no four times, and I
 noticed, late, that the reason for the whole thing had fallen out of a prompt. The looking and the
 noticing were my share of the work, and they turn out to be the part that cannot be handed off.

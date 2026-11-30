@@ -10,8 +10,8 @@ touched: [content/notes/close-the-window-find-a-room.md, content/media/desk-view
 dirty: []
 plans: [chat-2026-11-30-7ed4f4d7]
 gates: ["bun run check | pass", "bun test | 1148 pass, 0 fail", "note-contract and note-diagrams | 9 pass, 0 fail", "lint:voice | 0 flags on the note", "lint:links | no dead relative links, 108 rendered files", "reading-time --check | ok, 20 min", "lint-gate | +1 unused var, view/learn-map/guild.js, not this run"]
-diffstat: 11 files, +463 −77 across three commits
-unpushed: "3 | c680554b, e408ff11, c8ee3821, not pushed"
+diffstat: 12 files, +480 −160 across four commits
+unpushed: "0 | pushed with the commit"
 consulted: [NOTE-STANDARD.md#frontmatter-template, NOTE-STANDARD.md#the-share-block, NOTE-STANDARD.md#the-footer-bottom-of-every-note, NOTE-STANDARD.md#guardrails-this-repo-is-public, VOICE.md#punctuation-formatting-conventions, VOICE.md#do-not-sound-like-the-machine, VOICE.md#the-honesty-clause-non-negotiable, FIGURES.md#three-figure-shapes-two-media-the-one-rule, FIGURES.md#the-data-viz-scaffold-copy-this-dont-freehand, FIGURES.md#the-flow-scaffold-steps-loops-relationships, skill:create-note, skill:note-standard, skill:voice, skill:figures]
 doctor: "Not rerun this session. pantry_orient reported the audit-freshness warning, the graphify-freshness warning and one plan with a bad status."
 verifiedBy: The dev server and Chromium through the in-app browser, plus the gates above
@@ -28,7 +28,7 @@ against NOTE-STANDARD, VOICE and FIGURES rather than against a feeling.
 | Frontmatter with the template's fields | Present, in the repo's order: title, audience, level, subtitle, author, status, type, layout, date, readingTime, tags, summary, social, socialImage, socialImageAlt |
 | The share block, a 1200×1200 card and its alt text | Present. The card was rebuilt this session, full bleed on the day room |
 | The exact sign-off footer | Present, unchanged |
-| At least one figure | Twelve |
+| At least one figure | Eleven |
 | No em-dashes, no backticks in prose | `lint:voice` reports zero on the note |
 | Money vague, no student data, company unnamed | Nothing to trip it: no money, no students, the partner is unnamed, Career Team is not mentioned |
 
@@ -48,22 +48,21 @@ scrollable and clickable in the room, which it does not, because the room is a v
 the WebGL room a 2004 life simulator. The proof section said I had been saying something for a year
 when it is six months.
 
-**Open. Twelve figures is over the range the standard records.** FIGURES and NOTE-STANDARD describe
-two to five as typical and zero to eight as seen. This note is a visual build story, so pictures are
-the argument, but twelve is still a choice rather than a rule. If it feels heavy, the per-day commit
-chart near the top is the one to cut: the three-days figure later covers the same ground with more in
-it.
+**Fixed. Eleven figures.** The per-day commit chart is gone and its numbers are folded into the
+prose, which is what this pass recommended. Eleven is still over the eight the standard records, and
+this note is a visual build story, so that is a deliberate choice rather than an oversight.
 
-**Open. Four numbers have no receipt I read.** About half an hour for the Codex prototype, the chair
-built four times, 215 planes for the chair, and 432 planes for the room. The planes come from the run
-reports. The half hour and the four builds are the previous session's reading, not mine, and the
-Codex share I have shows a six-minute fix, not the prototype's build time.
+**Fixed. The numbers.** The room is 425 planes. That is measured, not remembered: the installed
+0.1.45 was entered in the browser and the scene's elements counted, and the number now replaces 432
+in the prose, the share block, the card and the alt text. The chair's 215 became a little over 200,
+which is honest about a count nobody took, and the Codex half hour and the chair's four builds are
+gone because nothing I read supports them.
 
-**Open. The card looked unchanged.** The media route serves images with `max-age=31536000, immutable`,
-so a rebuilt card at the same path is cached for a year in any browser that already fetched it. The
-file on disk and in the commit is the new day-room card. A hard reload, or the same URL with a query
-string, shows it. If the note publishes, that cache is worth a versioned filename rather than a
-replacement.
+**Seen and explained. The card looked unchanged.** The media route serves images with
+`max-age=31536000, immutable`, so a rebuilt card at the same path is cached for a year in any browser
+that already fetched it. The file on disk, and in the commit, is the new day-room card, now reading
+425 planes. A hard reload, or the same URL with a query string, shows it. If the note publishes, that
+cache is worth a versioned filename rather than a replacement.
 
 **Open. The eleventh picture.** The count of eleven includes the two screenshots of the shipped room,
 which are not design pictures. It is the count Tjakoen gave, and the note prints it as his.
