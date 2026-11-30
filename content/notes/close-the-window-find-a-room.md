@@ -98,23 +98,31 @@ and the transcripts are less flattering than my memory was.
 *Commits are a snapshot from the two repositories, and they undercount the middle day on purpose:
 most of what happened on Nov 29 was thrown away before it was committed.*
 
-## Nov 28 · It worked in an hour and looked like a box
+## Nov 28 · It shipped the first night and looked like a box
 
-I started in Claude. The first commit in the design system is at 20:52, the release that ships it
-is 41 minutes later, and the portfolio commit that wires it in is titled *Add a Desk view button
-that zooms the app window out onto a 3D desk*. By 21:51 it was merged and live.
+I started in Claude, and my first message said what the whole thing was for:
+
+> I did a lot of 2d and I wanna show that my framework and design system can support 3d
+
+We went through several rounds of mockups before any of it touched the repository. Then it went quickly. The
+first commit in the design system is at 20:52, the release that ships it is 41 minutes later, and
+the portfolio commit that wires it in is titled *Add a Desk view button that zooms the app window
+out onto a 3D desk*. By 21:51 it was merged.
 
 The hard part was already right that first evening, and it stayed right through everything after.
 The page is one live node. It is never cloned, never screenshotted and never moved into an iframe.
 The zoom is one camera move over the real page, so your scroll position, a half-typed form and an
 open tab all survive the trip out and back. That idea came through three models untouched.
 
-The look did not survive at all. The first room was CSS boxes and line art: a correct desk, a
-correct monitor, and all the charm of a floor plan. I had reference images by then, a cozy painted
-room in day and night versions, and the boxes were nowhere near them.
+The look did not survive at all. What went live that night was a monitor on a long block, with a
+lamp beside it. I told Claude twice that the block looked like it was floating, and a few messages
+later I was calling it the giant rectangle desk. We mocked up a cozier room, with the small props
+as line drawings that turn to face the camera, and it was better and still nowhere near the
+picture in my head. So I sent the picture: three reference images of a painted room, by day and by
+night.
 
-So before my five hours of usage ran out, I asked Claude to write a handoff prompt for the next
-model. It wrote a careful one, with a section called *What I learned building the CSS 3D version
+By then my usage was nearly gone. My message with the images ends *We're running out of tokens so
+just make me a prompt*, and Claude wrote a handoff for the next model. It wrote a careful one, with a section called *What I learned building the CSS 3D version
 (do not repeat)*. The first lesson on the list said CSS 3D boxes cannot reach a painted, soft look,
 and to stop pushing them toward it. The recommended approach, a few lines down, was *layered
 illustration with parallax, not geometry*.
@@ -145,8 +153,9 @@ next hour, typos included, because the typos are part of the record:
 >
 > Cant we make it truly 3D? The whole point of this is to feature that the portfolio can do 3d
 
-That last message is the first time in two sessions that I said why I wanted the thing. Codex
-agreed at once, and then overcorrected. About twelve minutes of work later the room was textured
+That last message is the first time Codex heard why I wanted the thing. I had said it to Claude
+in the first message of the first session, and the handoff prompt between them carried the desk,
+the cat and the lamp and left the reason behind. Codex agreed at once, and then overcorrected. About twelve minutes of work later the room was textured
 meshes in WebGL.
 
 <figure class="shot">
@@ -301,10 +310,11 @@ run reports, so treat them as that.
 
 ## What I would tell someone trying this
 
-**Say why before you say what.** For two sessions I described objects: a desk, a chair, a cat, a
-lamp. The reason, that I wanted to show my stack can do 3D with what the browser already has, I
-only typed once I was annoyed. Every model built what I described. The one sentence that would
-have ruled out both the parallax and the WebGL was in my head the whole time.
+**The reason has to survive the handoff.** I said why on day one: show that my stack can do 3D
+with what the browser already has. The handoff prompt listed a desk, a chair, a cat and a lamp,
+and that sentence was not in it. The next model built the objects it was given. One line of
+purpose would have ruled out both the parallax and the WebGL, and I only typed it again once I
+was annoyed.
 
 **Read the handoff before you paste it.** A handoff prompt is a model's conclusions written in a
 confident voice. Mine said CSS 3D could not get the look, and the next model treated that as a
@@ -345,9 +355,9 @@ day before the first commit, this same repository took 129 commits, most of them
 [/learn](/learn), which was the thing I was supposed to be building that week. A year ago a 3D
 room on a static site would have been a month of evenings and I would not have started it.
 
-I did not type the 432 planes. I looked at a chair five times and said no four times, and I said
-why the thing should exist one session later than I should have. That was my share of the work,
-and it turns out it was the part that could not be handed off.
+I did not type the 432 planes. I looked at a chair five times and said no four times, and I
+noticed, late, that the reason for the whole thing had fallen out of a prompt. The looking and the
+noticing were my share of the work, and they turn out to be the part that cannot be handed off.
 
 In July I wrote that I built a whole stack because no to-do app would have me. The to-do app still
 does not exist. It does have a very nice room to not exist in.
