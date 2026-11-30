@@ -122,6 +122,24 @@ test("the wheel zooms in and out in even steps, without a jump when a level swap
   expect(back.at(-1)!).toBeGreaterThan(back[0]!);
 });
 
+test("wheel zoom-out keeps the map stage full screen and shows only available zoom steps", async ({ page }) => {
+  await page.goto("/learn#quest=start-here");
+  const frame = await frameOf(page);
+  await page.waitForTimeout(900);
+  expect(await frame.locator(".zlevels i:visible").count()).toBe(4);
+  await frame.evaluate(async () => {
+    const stage = document.querySelector<HTMLElement>("#stage")!;
+    for (let i = 0; i < 6; i++) {
+      stage.dispatchEvent(new WheelEvent("wheel", { deltaY: 100, clientX: 900, clientY: 400, cancelable: true }));
+      await new Promise(requestAnimationFrame);
+      const rect = stage.getBoundingClientRect();
+      if (rect.left > 0 || rect.top > 0 || rect.right < innerWidth || rect.bottom < innerHeight)
+        throw new Error("The map stage shrank inside the viewport during wheel zoom-out");
+    }
+  });
+  await expect.poll(() => frame.evaluate(() => V.z)).toBe(4);
+});
+
 test("#quest=<id> and #stop=<id>.<n> fly to the place on load", async ({ page }) => {
   await page.goto("/learn");
   const quest = await (await frameOf(page)).evaluate(() => QUESTS.find((q) => q.stops.length >= 2)!);

@@ -536,7 +536,7 @@ body { margin:0; background:var(--q-water); }
 .layerpop input { accent-color:var(--q-accent); }
 .zbar .tile { width:64px; height:64px; border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); background:var(--q-panel); position:relative; overflow:hidden; }
 .zbar .tile canvas { width:100%; height:100%; } .zbar .tile span { position:absolute; left:0; right:0; bottom:0; font-size:.6rem; text-align:center; background:var(--q-panel); border-top:2px solid var(--q-ink); }
-.zlevels { display:flex; gap:3px; margin-top:2px; } .zlevels i { width:16px; height:6px; border:2px solid var(--q-ink); background:var(--q-paper); } .zlevels i[data-on] { background:var(--q-accent); }
+.zlevels { display:flex; gap:3px; margin-top:2px; } .zlevels i { width:16px; height:6px; border:2px solid var(--q-ink); background:var(--q-paper); } .zlevels i[hidden] { display:none; } .zlevels i[data-on] { background:var(--q-accent); }
 .attrib2 { position:fixed; right:70px; bottom:6px; font-size:.6rem; color:var(--q-label); background:color-mix(in srgb,var(--q-halo) 80%,transparent); padding:0 .3rem; z-index:5; }
 .toast2 { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); background:var(--q-accent); color:var(--q-accent-ink); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); padding:.3rem .8rem; font-weight:700; z-index:9; }
 .toast2[hidden] { display:none; }
@@ -1443,16 +1443,16 @@ function previewZoom(){
     stage.style.transform=`translate(${g.dx}px,${g.dy}px) scale(${g.r})`;
   });
 }
-function settleZoom({r,dx,dy,sx,sy}){
+function settleZoom({r,dx,dy,sx,sy},wheel=false){
   cancelAnimationFrame(zoomFrame); zoomFrame=0;
   if(r===1&&!dx&&!dy){ endTween(); return; }
   const mx=sx+dx, my=sy+dy, z0=V.z, want=z0*r;
   const z1=LV.reduce((b,z)=>Math.abs(Math.log(z/want))<Math.abs(Math.log(b/want))?z:b,LV[0]);
-  // the size the reader is already looking at, so the swap keeps that exact size and eases to 1
-  const from=want/z1;
+  // Wheel zoom-out never previews a shrunken stage: start at the old level's size instead.
+  const from=wheel&&r<1?z0/z1:want/z1;
   tweenScale(from,1,mx,my,150,()=>{ V.cx-=dx/(z0*S); V.cy-=dy/(z0*S); if(z1!==z0) setZ(z1,mx,my); clampV(); draw(); });
 }
-function finishWheel(){ if(!wheelZoom) return; clearTimeout(wheelEnd); const g=wheelZoom; wheelZoom=null; settleZoom(g); }
+function finishWheel(){ if(!wheelZoom) return; clearTimeout(wheelEnd); const g=wheelZoom; wheelZoom=null; settleZoom(g,true); }
 const tspan=()=>{ const [a,b]=[...tp.values()]; return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}; };
 stage.addEventListener('pointerdown',e=>{ if(e.pointerType!=='touch'||tp.size>=2) return; tp.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(tp.size===2){
@@ -1473,7 +1473,8 @@ stage.addEventListener('wheel',e=>{
   /* one notch of a wheel moves a fifth, never a third, so a scroll cannot jump a whole level */
   const step=Math.max(.82,Math.min(1.22,Math.exp(-delta*.0035)));
   wheelZoom.r=Math.max(LV[0]/V.z,Math.min(LV.at(-1)/V.z,wheelZoom.r*step));
-  previewZoom(); clearTimeout(wheelEnd); wheelEnd=setTimeout(finishWheel,120);
+  if(wheelZoom.r>=1) previewZoom(); else { cancelAnimationFrame(zoomFrame); zoomFrame=0; stage.style.transform='none'; }
+  clearTimeout(wheelEnd); wheelEnd=setTimeout(finishWheel,120);
 },{passive:false});
 stage.addEventListener('dblclick',e=>{ if(e.target.closest('.hit')) return; stepZoom(1,e.clientX,e.clientY); });
 addEventListener('keydown',e=>{ if(document.querySelector('.bk:not([hidden])')||e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return; const st=60/(V.z*S)*S; if(e.key==='ArrowLeft') V.cx-=st/ S/ 1; else if(e.key==='ArrowRight') V.cx+=st/S; else if(e.key==='ArrowUp') V.cy-=st/S; else if(e.key==='ArrowDown') V.cy+=st/S; else if(e.key==='+'||e.key==='=') stepZoom(1); else if(e.key==='-') stepZoom(-1); else if(e.key==='Escape') goBack(); else if(e.key==='[') stepBy(-1); else if(e.key===']') stepBy(1); else return; e.preventDefault(); clampV(); draw(); });
