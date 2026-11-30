@@ -126,7 +126,9 @@ test("a slow first load marks the button busy at once and still ends in the came
   await expect(stage).toHaveAttribute("data-idle", "", { timeout: 10_000 });
   await expect(toggle).not.toHaveAttribute("aria-busy", "true");
   await expect(page.locator("html")).not.toHaveAttribute("data-desk-stage-loading", "");
-  // a jump to the room writes the camera once; the move writes it every frame for 1.6 seconds
-  expect(await page.evaluate(() => (window as unknown as { __poses: Set<string> }).__poses.size)).toBeGreaterThan(20);
+  // A jump to the room writes the camera once; the move writes it every frame for 1.6 seconds. The
+  // count of frames is the machine's: a shared CI runner drew 10 to 12 of them, so the bar is only
+  // that the camera took several poses, which a jump never does.
+  expect(await page.evaluate(() => (window as unknown as { __poses: Set<string> }).__poses.size)).toBeGreaterThan(4);
 });
 
