@@ -214,11 +214,8 @@ import {
     .nest-scent .hit { pointer-events: none; }
     .nest-layer[data-tool="wipe"] .nest-scent .hit { pointer-events: stroke; touch-action: none; }
     #nest-mock .tools button[disabled] { opacity: .45; cursor: default; }
-    .nest-switch { background: none; border: 0; padding: 2px 4px; margin: 0 6px; color: var(--ink-faint); cursor: pointer; line-height: 0; }
     [data-nest-start] { font: var(--text-2xs)/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; }
     [data-nest-start]:hover, [data-nest-start]:focus-visible { background: var(--paper-2); outline: 1px dashed var(--color-accent); outline-offset: 2px; }
-    .nest-switch:hover, .nest-switch:focus-visible { color: var(--ink); }
-    .nest-switch[aria-pressed="true"] { color: var(--color-accent); }
     .nest-switch.nest-pulse svg { animation: nest-pulse 1.1s ease-out 2; }
     @keyframes nest-pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.45); } }
     body.nest-links-locked a[href] { cursor: not-allowed; }
@@ -305,7 +302,7 @@ import {
   let antBtn = bar.querySelector(".nest-switch");
   if (!antBtn) {
     antBtn = document.createElement("button");
-    antBtn.type = "button"; antBtn.className = "nest-switch"; antBtn.title = "Nest"; antBtn.setAttribute("aria-label", "Open the Nest");
+    antBtn.type = "button"; antBtn.className = "status-bar__control nest-switch"; antBtn.title = "Nest"; antBtn.setAttribute("aria-label", "Open the Nest");
     antBtn.setAttribute("aria-pressed", "false");
     antBtn.innerHTML = `<svg width="18" height="10" viewBox="0 0 22.4 12.8" fill="currentColor" aria-hidden="true">${[
       [0, 0], [1, 1], [1, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [8, 3], [9, 3], [10, 3], [11, 3], [12, 3], [0, 4], [1, 4], [2, 4], [3, 4], [5, 4], [6, 4], [7, 4],

@@ -23,12 +23,12 @@ test.describe("THE EDITOR v3 — island state survives navigation", () => {
     const shell = page.locator(".app-shell");
     await expect(shell).not.toHaveAttribute("data-console-open", "");
     // open the terminal (the title-bar terminal button)
-    await page.locator('.window-bar [data-shell="console-toggle"]').click();
+    await page.locator(".status-bar__terminal").click();
     await expect(shell).toHaveAttribute("data-console-open", "");
     await page.goto("/grain");
     await expect(page.locator(".app-shell")).toHaveAttribute("data-console-open", "");
     // close it again; the closed state persists
-    await page.locator('.window-bar [data-shell="console-toggle"]').click();
+    await page.locator(".status-bar__terminal").click();
     await page.goto("/grain");
     await expect(page.locator(".app-shell")).not.toHaveAttribute("data-console-open", "");
   });

@@ -20,7 +20,7 @@ test.describe("portfolio umbrella", () => {
     await expect(page.locator(`${welcomeRecent} .recent__path`).first()).toContainText(".md");
     await expect(page.locator(".walks .walk").first()).toBeVisible();
     // the whole site sits in ONE editor window: title bar (nav + ⌘K search) + status bar
-    await expect(page.locator(".window-bar__nav button")).toHaveCount(3);   // back / refresh / forward
+    await expect(page.locator(".window-bar__nav button")).toHaveCount(4);
     await expect(page.locator(".window-bar__search")).toBeVisible();
     await expect(page.locator(".status-bar .presence")).toBeVisible();
     // a walkthrough is a real link — the visit opens as a tab (THE EDITOR v2). Use the /batch walk: a

@@ -7,7 +7,7 @@ test.describe("x-ray v2 — the AI view panel", () => {
   test("the status-bar switch opens a grouped panel and closes it again", async ({ page }) => {
     await page.goto("/mail");
     const toggle = page.locator(".status-bar__xray");
-    await expect(toggle).toHaveText("AI view");
+    await expect(toggle).toHaveAccessibleName("AI view");
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await toggle.click();
     const panel = page.locator("#xray-panel");

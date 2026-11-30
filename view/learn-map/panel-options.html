@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Learn side panel · Layout options</title>
+<style>
+  :root { color-scheme:light dark }
+  html, body { height:auto; overflow:auto }
+  body { margin:0; padding:clamp(1rem,3vw,2.5rem); background:var(--q-ground); color:var(--q-ink); font:15px/1.5 ui-monospace,monospace }
+  main { display:block; max-width:1250px; margin:auto; padding:0 }
+  h1 { margin:0 0 .35rem; font-size:clamp(1.4rem,4vw,2rem) }
+  .intro { max-width:65ch; margin:0 0 1.5rem }
+  .options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4rem; align-items:start }
+  .option h2 { font-size:1rem; margin:0 }
+  .option > p { margin:.35rem 0 .8rem; min-height:4.5em }
+  .option .panelcard { display:block; max-height:min(700px,77vh); position:relative; inset:auto; border-radius:0 }
+  .option .panelcard .pnav { position:static }
+  .option .panelcard .ribbon { justify-self:start }
+  .option .preview-links { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.2rem }
+  .option .pc-head canvas { height:80px; object-fit:cover }
+  .option .route-title { margin:.15rem 0 0; font-size:.85rem }
+  .option .pfoot { position:static }
+  .source { position:fixed; left:-10000px; width:1280px; height:850px; border:0 }
+  @media (max-width:920px) {
+    .options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width:620px) {
+    .options { grid-template-columns:1fr }
+    .option > p { min-height:0 }
+  }
+</style>
+<main>
+  <h1>Learn side panel</h1>
+  <p class="intro">Three ways to lay out the same quest. Compare where you look first and how far you have to scroll to see the stops. These previews are for layout review.</p>
+  <div class="options">
+    <section class="option" id="a">
+      <h2>A · Start first <small>(recommended)</small></h2>
+      <p>Start below the title, then see the stops. The scene is gone and the quest facts fit on one line.</p>
+    </section>
+    <section class="option" id="b">
+      <h2>B · Quest brief</h2>
+      <p>Keep the scene and show what the quest covers before the start button. The stops sit below the brief.</p>
+    </section>
+    <section class="option" id="c">
+      <h2>C · Stops first</h2>
+      <p>Put the main action beside the stop list. Keep the scope and the note-only action below it.</p>
+    </section>
+  </div>
+  <p id="loading" role="status">Loading the quest previews…</p>
+</main>
+<iframe class="source" title="Learn preview source" src="/learn#quest=plan-big-type-small" tabindex="-1" aria-hidden="true"></iframe>
+<script>
+  const source = document.querySelector('.source');
+  const loading = document.querySelector('#loading');
+  source.addEventListener('load', async () => {
+    try {
+      const map = source.contentDocument.querySelector('#learn-frame').contentWindow;
+      await map.qmReady;
+      const original = map.document.querySelector('#panel');
+      const localStyle = document.querySelector('style');
+      for (const style of map.document.querySelectorAll('head style')) {
+        document.head.insertBefore(style.cloneNode(true), localStyle);
+      }
+      const root = map.document.documentElement;
+      for (const key of ['theme', 'colorScheme']) document.documentElement.dataset[key] = root.dataset[key];
+      const tokens = map.getComputedStyle(root);
+      for (const name of tokens) if (name.startsWith('--')) document.documentElement.style.setProperty(name, tokens.getPropertyValue(name));
+
+      for (const option of document.querySelectorAll('.option')) {
+        const panel = original.cloneNode(true);
+        panel.removeAttribute('id');
+        panel.removeAttribute('aria-live');
+        const body = panel.querySelector('.pc-body');
+        const scene = panel.querySelector('.pc-head');
+        const badge = body.querySelector('.ribbon');
+        const title = body.querySelector('h3');
+        const scope = body.querySelector('.quest-topics');
+        const stops = body.querySelector('.stopbox');
+        const stopHeading = stops.querySelector('.stopbox__h');
+        const primary = stopHeading.querySelector('button');
+        const links = body.querySelector('.quest-actions');
+        links.classList.add('preview-links');
+        const meta = body.querySelector('.quest-meta');
+        const actions = document.createElement('div');
+        actions.className = 'quest-actions';
+        if (option.id !== 'c') {
+          actions.append(primary);
+          const hint = document.createElement('span');
+          hint.className = 'sub';
+          hint.textContent = 'in lesson order, along the route';
+          stopHeading.append(hint);
+        }
+
+        if (option.id === 'a') {
+          scene.remove();
+          body.replaceChildren(badge, title, actions, meta, stops, scope, links);
+        } else if (option.id === 'b') {
+          const art = scene.querySelector('canvas');
+          art.getContext('2d').drawImage(original.querySelector('.pc-head canvas'), 0, 0);
+          body.replaceChildren(badge, title, meta, scope, actions, stops, links);
+        } else {
+          scene.remove();
+          body.replaceChildren(badge, title, meta, stops, scope, links);
+        }
+        for (const button of panel.querySelectorAll('button')) button.tabIndex = -1;
+        option.append(panel);
+      }
+      loading.remove();
+    } catch (error) {
+      loading.textContent = 'The quest previews could not load. Reload this page to try again.';
+      console.error(error);
+    }
+  }, { once:true });
+</script>
+</html>

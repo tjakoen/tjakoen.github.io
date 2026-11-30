@@ -240,16 +240,14 @@ html:not([data-desk-stage-support="on"]) [data-desk-stage-toggle] { display: non
 /* status bar: the breadcrumb (moved here from the title bar) reads as quiet mono meta next to
    presence; the byline + contact keep the muted register and sharpen on hover. */
 .status-bar { font-family: var(--type-font); }
-.status-bar__crumb { color: var(--color-muted); }
+.status-bar__crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--color-muted); }
 /* the breadcrumb's segments are LINKS (site.js builds them): quiet until hovered, like the rest
    of the status bar; the current (last) segment stays plain text. */
 .status-bar__crumb a { color: inherit; text-decoration: none; }
 .status-bar__crumb a:hover { color: var(--color-fg); text-decoration: underline; }
-/* explicit mono (not just inherited) so the byline/contact links can't drift off the status
-   bar's font if a more specific `a` rule ever lands ahead of them in the bundle */
-.status-bar__byline, .status-bar__contact { color: inherit; text-decoration: none; }
-.status-bar__byline { display: inline-flex; align-items: center; gap: var(--space-1); }
-.status-bar__byline:hover, .status-bar__contact:hover { color: var(--color-fg); }
+.status-bar__project { display: inline-flex; gap: var(--space-2); white-space: nowrap; }
+.status-bar__project a { color: inherit; text-decoration: none; }
+.status-bar__project a:hover { color: var(--color-fg); text-decoration: underline; }
 /* the view counts (src/analytics.ts fills them at build time): the quietest thing on the bar, so
    the numbers are there to be looked up rather than announcing themselves. :empty collapses the
    gap entirely when there is no data, which is the normal state on a local run. */
@@ -517,8 +515,6 @@ body[data-desk-mode="browse"] .presence .presence__star { color: var(--ink-faint
   .app-shell.app-window .window-bar__search {
     flex: none; margin-inline: 0 auto; width: 2.25rem; min-height: 2rem; padding: 0;
   }
-  .app-shell.app-window .window-bar__ctl [data-shell="console-toggle"],
-  .app-shell.app-window .window-bar__ctl [data-xray-toggle] { display: none; }
 }
 
 /* ---- MILLED CONTENT: a `mermaid` fenced block (site-wide override; this file sorts last).
@@ -600,18 +596,98 @@ body[data-desk-mode="browse"] .presence .presence__star { color: var(--ink-faint
 .app-shell.app-window .window-bar__ctl button {
   min-width: 24px; min-height: 24px;
   display: inline-flex; align-items: center; justify-content: center;
-}
-.app-shell.app-window .window-bar__ctl button[data-cycle-theme],
-.app-shell.app-window .window-bar__ctl button[data-shell="viewport-toggle"] {
-  gap: var(--space-1);
+  gap: 0;
   white-space: nowrap;
 }
 
+/* ── the hover labels ───────────────────────────────────────────────────────────
+   The title bar and the status bar are icon-only rows. Pointing at a control (or reaching it with
+   Tab) slides its name out beside the glyph: "brioche theme", "day mode", "desktop view", "Open
+   terminal", "Nest", "AI view", "Contact". In the right-hand groups the row is anchored to the
+   window edge, so the label growing is what pushes the glyph left, which is the effect wanted
+   without a transform on the icon itself.
+   The collapse is a 0fr grid column rather than a guessed max-width, so nothing is clipped when a
+   theme name runs long and no magic number has to be kept in step with the copy. The buttons keep
+   their aria-label, so the accessible name never depends on hover, and the reveal follows
+   focus-visible for the keyboard. */
+.ctl-label {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns 460ms cubic-bezier(0.25, 0.7, 0.35, 1),
+    margin-left 460ms cubic-bezier(0.25, 0.7, 0.35, 1),
+    opacity 360ms ease-out;
+}
+.ctl-label > span {
+  min-width: 0; overflow: hidden; white-space: nowrap;
+  transform: translateX(2px);
+  transition: transform 460ms cubic-bezier(0.25, 0.7, 0.35, 1);
+}
+.window-bar__nav button:hover .ctl-label,
+.window-bar__nav button:focus-visible .ctl-label,
+.window-bar__ctl button:hover .ctl-label,
+.window-bar__ctl button:focus-visible .ctl-label,
+.status-bar__control:hover .ctl-label,
+.status-bar__control:focus-visible .ctl-label {
+  grid-template-columns: 1fr;
+  opacity: 1;
+  margin-left: var(--space-1);
+}
+.window-bar__nav button:is(:hover, :focus-visible) .ctl-label > span,
+.window-bar__ctl button:is(:hover, :focus-visible) .ctl-label > span,
+.status-bar__control:is(:hover, :focus-visible) .ctl-label > span {
+  transform: translateX(0);
+}
+/* The terminal says what its next click does, not what it is: "Open" while the panel is shut,
+   "Close" while it is up, following the same aria-expanded the button already reports. */
+.ctl-label__open { display: none; }
+.status-bar__control[aria-expanded="true"] .ctl-label__open { display: inline; }
+.status-bar__control[aria-expanded="true"] .ctl-label__closed { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ctl-label, .ctl-label > span { transition: none; }
+  .ctl-label > span { transform: none; }
+}
+/* The display labels — "brioche theme", "day mode", "desktop view" — sit one step below the bar's
+   13px. At 13 they read as loud as the search field, which is the bar's actual content; the glyphs
+   stay where they were, so only the words get quieter. */
+.app-shell.app-window .window-bar__ctl .ctl-label {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.01em;
+}
+/* A nav button is a 24px square until its label opens, then it grows to fit the word instead of
+   clipping it. */
+.app-shell.app-window .window-bar__nav button { width: auto; min-width: 24px; height: 24px; }
+.app-shell.app-window .window-bar__nav [data-window-refresh]:is(:hover, :focus-visible) {
+  border-radius: 999px;
+  padding-inline: 4px;
+}
+.window-bar__nav { flex: none; }
+.window-bar__search-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+.window-bar__ctl [data-device],
+.window-bar__ctl [data-scheme-icon] { display: none; }
+.window-bar__ctl [data-viewport-name="desktop"] [data-device="desktop"],
+.window-bar__ctl [data-viewport-name="tablet"] [data-device="tablet"],
+.window-bar__ctl [data-viewport-name="mobile"] [data-device="mobile"],
+.window-bar__ctl [data-scheme-face="light"] [data-scheme-icon="light"],
+.window-bar__ctl [data-scheme-face="dark"] [data-scheme-icon="dark"],
+.window-bar__ctl [data-scheme-face="auto"] [data-scheme-icon="auto"] { display: block; }
+
 /* x-ray v2 (src/ai/xray-panel.ts): the status-bar switch and the legend panel. The button reads like
    the rest of the bar until it is on, when it takes the accent so the state is visible at a glance. */
-.status-bar__xray { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.status-bar__xray:hover { color: var(--color-fg); }
-.status-bar__xray[aria-pressed="true"] { color: var(--color-accent); }
+.status-bar__controls { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.status-bar .status-bar__control {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px;
+  color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none;
+}
+.status-bar__control svg { width: 1rem; height: 1rem; }
+.status-bar .status-bar__control:hover { color: var(--color-fg); }
+.status-bar .status-bar__control:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 2px; }
+.status-bar .status-bar__control:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--color-accent); }
+.app-shell[data-console-hidden="true"] .status-bar__terminal,
+.app-shell[data-section="learn"] .status-bar__terminal { display: none; }
+[data-screen="legal"] main pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .xray-panel {
   position: fixed; right: var(--space-4); bottom: 2.5rem; z-index: 60;
   width: min(22rem, calc(100vw - 2 * var(--space-4))); max-height: 70vh; overflow: auto;
@@ -779,7 +855,7 @@ body:not([data-crumb-frame]):has(> dialog.crumb-pop[open]:not(.clear-dialog)):no
   .app-shell.app-window .window-bar__search { order: 2; margin-inline: 0; }
   .app-shell.app-window .window-bar__ctl { order: 3; gap: var(--space-2); }
   /* the flavor switch keeps its diamond but drops the flavor's name, so it fits the row as a square */
-  .app-shell.app-window .window-bar__ctl [data-cycle-theme] [data-theme-name] { display: none; }
+  .app-shell.app-window .window-bar__ctl .ctl-label { display: none; }
   /* the flavor and the light and dark switches wear the same square as search beside them, with a
      symbol big enough to read and tap */
   .app-shell.app-window .window-bar__ctl :is([data-toggle-scheme], [data-cycle-theme]) {

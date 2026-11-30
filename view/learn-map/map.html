@@ -176,13 +176,6 @@ code { background:var(--q-paper); border:1px solid var(--q-line); padding:0 .3re
 .dlg canvas { width:56px; height:56px; border:2px solid var(--q-ink); background:var(--q-ground2); }
 .dlg .plate { font:700 .62rem ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--q-muted); }
 .dlg .say { font:.8rem/1.45 Georgia,serif; color:var(--q-ink); }
-.dlg .caret { animation:blink 1s steps(2) infinite; } @keyframes blink { 50% { opacity:0 } }
-.dlg .adv { position:absolute; right:.35rem; bottom:.1rem; font-size:.7rem; color:var(--q-roof); }
-.hist p { margin:0 0 .3rem; color:var(--q-muted); }
-.hist p.fade { opacity:.6; }
-.rune-card { display:grid; grid-template-columns:44px 1fr; gap:.5rem; border:2px solid var(--q-ink); padding:.35rem; background:color-mix(in srgb,var(--q-accent) 14%,var(--q-paper)); }
-.rune-card canvas { width:44px; height:44px; border:2px solid var(--q-ink); background:var(--q-panel); }
-.rune-card strong { font:700 .72rem ui-monospace,monospace; } .rune-card small { color:var(--q-muted); font-size:.7rem; display:block; }
 .trial { border:2px dashed var(--q-muted); padding:.4rem .5rem; display:grid; gap:.25rem; }
 .trial label { font:.72rem ui-monospace,monospace; display:flex; gap:.4rem; align-items:center; }
 .leaf ul { margin:0; padding-left:1rem; }
@@ -222,17 +215,25 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 /* a draft note on the map is marked, never hidden */
 .draftmark { font-size:.66rem; letter-spacing:.05em; text-transform:uppercase; color:inherit; border:1px solid currentColor; padding:0 .25rem; }
 /* the quest book: a modal over the map, drawn as an open book (book.js). Left page: the note. Right page: the Guide. */
-.bk { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:2.5vh 2.5vw; }
+.bk { --bk-scale:1; position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:2.5vh 2.5vw; }
 .bk[hidden] { display:none; }
 .bk__shade { position:absolute; inset:0; background:rgba(24,18,12,.58); }
 /* the modal IS the book: the leather cover, the spine and the two leaves are the dialog. The title plate runs across the cover. */
-.bk__sheet { position:relative; width:min(1180px,100%); height:min(90vh,800px); grid-template-columns:1fr 1fr; grid-template-rows:auto minmax(0,1fr); gap:0 0; padding:8px 10px 10px; box-shadow:8px 8px 0 rgba(0,0,0,.35),4px 4px 0 var(--q-ink); color:var(--q-ink); }
+.bk__sheet { position:relative; width:min(1180px,100%); height:min(90vh,800px); grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto minmax(0,1fr); gap:0; padding:8px 10px 10px; box-shadow:8px 8px 0 rgba(0,0,0,.35),4px 4px 0 var(--q-ink); color:var(--q-ink); }
 .bk__sheet::before { top:2.7rem; }
-.bk__bar { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; align-items:end; padding:.3rem .15rem 0; position:relative; z-index:3; }
-.bk__right { display:flex; align-items:flex-end; gap:.5rem; min-width:0; } .bk__right .bk__x { align-self:center; margin:0 0 .3rem; flex:0 0 auto; }
+.bk__bar { grid-area:1 / 1 / 2 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.3rem .5rem; padding:.3rem .15rem .35rem; position:relative; z-index:3; }
+.bk__tools { display:flex; grid-column:2; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:.3rem; color:#f1e3c8; font:.72rem ui-monospace,monospace; }
+.bk__tools button, .bk__guide .say button { padding:.2rem .45rem; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); font:inherit; cursor:pointer; }
+.bk__tools button { display:grid; place-items:center; width:2rem; height:2rem; padding:0; }
+.bk__tools svg { width:1.15rem; height:1.15rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.bk__tools [data-expand][aria-pressed="false"] svg:nth-child(2), .bk__tools [data-expand][aria-pressed="true"] svg:first-child { display:none; }
+.bk__tools button[aria-pressed="true"] { background:var(--q-accent); color:var(--q-accent-ink); }
+.bk__tools button:disabled { opacity:.6; cursor:default; }
+.bk--full { padding:0; }
+.bk--full .bk__sheet { width:100%; height:100dvh; box-shadow:none; }
 .bk__crumb { align-self:center; padding:0 .8rem .35rem 0;  font:700 .68rem ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase; color:#f1e3c8; min-width:0; }
 /* page tabs: they stand in the brown bar over the right page; the open tab is the page's own colour and flares out into it */
-.bk .tb.bk__tabs { flex:1 1 auto; display:flex; gap:6px; padding:0 12px 0 10px; align-items:flex-end; }
+.bk .tb.bk__tabs { grid-area:2 / 2; display:flex; gap:6px; padding:0 12px 0 10px; align-items:flex-end; position:relative; z-index:3; }
 .bk .tb span { flex:1 1 0; position:relative; text-align:center; padding:.32rem .4rem .28rem; margin-top:4px; border:2px solid var(--q-ink); border-radius:8px 8px 0 0; font:.72rem ui-monospace,monospace; background:color-mix(in srgb,var(--q-paper) 62%,var(--q-ink)); color:var(--q-ink); cursor:pointer; user-select:none; }
 .bk .tb span:hover { background:color-mix(in srgb,var(--q-paper) 78%,var(--q-ink)); }
 .bk .tb span[data-on] { background:var(--q-paper); border-bottom-color:var(--q-paper); margin-top:0; padding-top:.5rem; padding-bottom:calc(.28rem + 2px); margin-bottom:-2px; font-weight:700; z-index:2; cursor:default; }
@@ -240,29 +241,47 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk .tb span[data-on]::before { left:-10px; background:radial-gradient(circle at 0 0, transparent 6px, var(--q-ink) 6px 8px, var(--q-paper) 8px); }
 .bk .tb span[data-on]::after { right:-10px; background:radial-gradient(circle at 100% 0, transparent 6px, var(--q-ink) 6px 8px, var(--q-paper) 8px); }
 .bk .tb span:first-child[data-on]::before, .bk .tb span:last-child[data-on]::after { display:none; }
-.bk--alt .bk__guide { flex:0 0 auto; } .bk--alt .bk__after { display:none; } .bk--alt .bk__alt { flex:1 1 auto; }
 .bk__tabs span:focus-visible, .bk button:focus-visible { outline:2px dashed var(--q-accent); outline-offset:2px; }
-.bk__x { font:700 1.1rem/1 ui-monospace,monospace; padding:.05rem .5rem; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); cursor:pointer; }
 .bk__pg { display:none; gap:.25rem; } .bk__pg button { padding:.05rem .5rem; font:.72rem ui-monospace,monospace; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); }
 .bk .leaf { min-height:0; overflow:hidden; position:relative; z-index:1; display:flex; flex-direction:column; padding:0; gap:0; }
-.bk__leafnote { border-radius:2px 0 0 2px; } .bk__leafguide { border-radius:0 2px 2px 0; }
-.bk__note { flex:1 1 auto; min-height:0; overflow:auto; font:15px/1.68 Georgia,serif; padding:.9rem 1.1rem .9rem 2.6rem; }
-.bk__guide, .bk__alt { flex:1 1 auto; min-height:0; overflow:auto; font:.82rem/1.5 Georgia,serif; padding:.8rem; display:grid; gap:.7rem; align-content:start; }
-.bk__text h3 { font-size:1.35rem; line-height:1.2; margin:.1rem 0 .9rem; font-family:Georgia,serif; color:var(--q-ink); }
-.bk__text h2 { font:700 1.05rem/1.3 Georgia,serif; margin:1.4rem 0 .5rem; }
+.bk__leafnote { grid-area:2 / 1 / 4 / 2; border-radius:2px 0 0 2px; } .bk__leafguide { grid-area:3 / 2; border-radius:0 2px 2px 0; }
+.bk__note { flex:1 1 auto; min-height:0; overflow:auto; font:calc(1rem * var(--bk-scale, 1))/1.68 Georgia,serif; padding:.9rem 1.1rem .9rem 2.6rem; }
+.bk__guide, .bk__alt { flex:1 1 auto; min-height:0; overflow:auto; font:calc(1rem * var(--bk-scale, 1))/1.5 Georgia,serif; padding:.8rem; display:grid; gap:.7rem; align-content:start; overflow-wrap:anywhere; }
+.bk__guide[hidden], .bk__alt[hidden], .bk__ctl[hidden] { display:none; }
+.bk__lead { font-weight:inherit; }
+.bk--bionic .bk__lead { font-weight:bolder; }
+.bk__text h3 { font-size:1.35em; line-height:1.2; margin:.1rem 0 .9rem; font-family:Georgia,serif; color:var(--q-ink); }
+.bk__text h2 { font:700 1.05em/1.3 Georgia,serif; margin:1.4rem 0 .5rem; }
 .bk__text p { margin:0 0 .85rem; }
 .bk__text ul, .bk__text ol { margin:0 0 .85rem; padding-left:1.2rem; } .bk__text li { margin:.15rem 0; }
 .bk__text blockquote { margin:0 0 .85rem; padding:.1rem .8rem; border-left:3px solid var(--q-accent); color:var(--q-muted); }
-.bk__text pre { overflow:auto; padding:.6rem; border:2px solid var(--q-line); background:var(--q-paper); font-size:.8rem; line-height:1.45; }
+.bk__text pre { overflow:auto; padding:.6rem; border:2px solid var(--q-line); background:var(--q-paper); font-size:.85em; line-height:1.45; }
 .bk__text code { font-size:.86em; } .bk__text a { color:var(--q-roof); }
 .bk__text svg, .bk__text img, .bk__text figure { max-width:100%; height:auto; } .bk__text hr { border:0; border-top:2px solid var(--q-line); margin:1.2rem 0; }
 .bk__text mark.hl { color:inherit; }
-.bk__text .hl-fig { outline:3px solid var(--q-accent); outline-offset:4px; border-radius:2px; box-shadow:0 0 0 8px color-mix(in srgb,var(--q-accent) 22%,transparent); }
+.bk--bionic .bk__text mark.hl { outline:none; font-weight:400; background:color-mix(in srgb,var(--q-accent) 28%,transparent); }
+.bk__text .hl-fig { display:block; outline:3px solid var(--q-accent); outline-offset:4px; border-radius:0; box-shadow:0 0 0 8px color-mix(in srgb,var(--q-accent) 22%,transparent); }
+.bk__fig-frame { fill:none; stroke:var(--q-accent); stroke-width:4; vector-effect:non-scaling-stroke; pointer-events:none; }
 @media (prefers-reduced-motion:no-preference) { .bk__text .hl-fig { transition:box-shadow .25s, outline-color .25s; } }
-.bk__text table { border-collapse:collapse; font-size:.85rem; } .bk__text td, .bk__text th { border:1px solid var(--q-line); padding:.2rem .45rem; }
-.bk__guide .dlg .say { font-size:.95rem; line-height:1.55; min-height:5.8em; } .bk__guide .dlg .plate small { text-transform:none; letter-spacing:0; font-weight:400; }
-.bk__guide .hist p { font-size:.78rem; }
-.bk__alt .mini { border:0; background:transparent; }
+.bk__text table { border-collapse:collapse; font-size:.9em; } .bk__text td, .bk__text th { border:1px solid var(--q-line); padding:.2rem .45rem; }
+.bk__guide .dlg { gap:.7rem; padding:.65rem; }
+.bk__guide .dlg .say { font-size:1em; line-height:1.55; margin-top:.45rem; }
+.bk__guide .dlg h4 { margin:0 0 .2rem; color:var(--q-accent); font-size:.78em; }
+.bk__script { margin:0; padding-left:1.6em; }
+.bk__script li { margin:0 0 .65rem; padding:.2rem; }
+.bk__script [aria-current] { border-inline-start:3px solid var(--q-accent); background:var(--q-panel); }
+.bk__log { border-top:1px solid var(--q-line); padding-top:.45rem; }
+.bk__takeaways { padding:.25rem 0 .4rem; }
+.bk__takeaways h4 { margin-bottom:.4rem; color:var(--q-accent); font-size:.78em; }
+.bk__takeaways li + li { margin-top:.3em; }
+.bk__log summary { cursor:pointer; font-weight:700; }
+.bk__log summary small { display:inline; margin-inline-start:.3em; color:var(--q-muted); font-weight:400; }
+.bk__log section, .bk__log details { margin-top:.65rem; }
+.bk__log .obj { width:100%; padding:.3em 0; text-align:left; background:transparent; border:0; color:inherit; font:inherit; cursor:pointer; }
+.bk__log .obj small { margin-top:.1em; }
+.bk__alt .mini { border:0; background:transparent; font-size:inherit; }
+.bk__alt .mini h3, .bk__alt .runes .rn { font-size:.9em; }
+.bk__alt small, .bk__log small, .bk__log .trial label { font-size:.85em; }
 /* the controls are pinned to the foot of the right page, like a ribbon marker */
 .bk__ctl { flex:0 0 auto; display:grid; gap:.4rem; padding:.5rem .8rem .55rem; border-top:3px double var(--q-line); background:var(--q-paper); }
 .bk__ctl button { font:.68rem/1.2 ui-monospace,monospace; padding:.15rem .4rem; border:2px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); cursor:pointer; }
@@ -273,14 +292,15 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk__ctl .row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.3rem .4rem; }
 .bk__ctl .row > div { display:flex; gap:.25rem; align-items:center; }
 .bk__prog { display:flex; align-items:center; gap:.6rem; } .bk__prog .ribbonbar { flex:1 1 auto; }
+.bk__prog .ribbonbar i, .bk__prog .ribbonbar u { background:var(--q-accent); }
 .bk__prog .stops { flex:0 0 auto; font-size:.66rem; }
-.bk__guide .trial { margin-top:.4rem; }
+.bk__log .trial { margin-top:.4rem; }
 .bk__dots { display:inline-flex; gap:.35rem; }
 .bk__toast { position:absolute; right:1.4rem; bottom:5.6rem; z-index:4; }
 .bk--solo .bk__sheet { grid-template-columns:1fr; } .bk--solo .bk__leafguide, .bk--solo .bk__pg, .bk--solo .bk__tabs { display:none !important; }
 .bk--solo .bk__sheet::before { display:none; } .bk--solo .bk__note { padding-left:1.4rem; }
 @media (max-width:860px) { .bk { padding:0; } .bk__sheet { height:100dvh; width:100%; border-width:0; box-shadow:none; grid-template-columns:1fr; padding-bottom:10px; }
-  .bk__pg { display:flex; grid-column:1 / -1; padding:.3rem 0; } .bk__ctl button, .bk__pg button, .bk .tb span { min-height:36px; } .bk__bar { grid-template-columns:1fr; } .bk__crumb { padding-bottom:.3rem; } .bk__sheet::before { display:none; }
+  .bk__pg { display:flex; grid-column:1 / -1; } .bk__ctl button, .bk__pg button, .bk .tb span, .bk__tools button { min-height:44px; } .bk__tools button { width:44px; } .bk__bar { grid-template-columns:minmax(0,1fr); } .bk__tools, .bk .tb.bk__tabs, .bk__leafguide { grid-column:1; } .bk__tools { justify-content:flex-start; } .bk[data-page="note"] .bk__tabs { display:none; } .bk__crumb { padding-bottom:.3rem; } .bk__sheet::before { display:none; }
   .bk[data-page="note"] .bk__leafguide { display:none; } .bk[data-page="guide"] .bk__leafnote { display:none; } .bk--solo .bk__leafnote { display:flex !important; } }
 @media (prefers-reduced-motion: reduce) { .bk * { transition:none !important; animation:none !important; } }
 /* 7. lesson card on a note */
@@ -394,14 +414,15 @@ body { margin:0; background:var(--q-water); }
 #over .lbl.faint { opacity:.6; }
 .col { position:fixed; left:12px; top:12px; bottom:40px; width:360px; display:grid; grid-template-rows:auto minmax(0,1fr); gap:10px; pointer-events:none; z-index:5; }
 .col > * { pointer-events:auto; }
-.searchbar { background:var(--q-panel); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); display:flex; gap:.5rem; align-items:center; padding:.3rem .5rem; }
-.searchbar input { flex:1; border:0; background:transparent; font:inherit; color:var(--q-ink); outline:none; min-width:0; }
+.searchbar { background:var(--q-panel); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); display:flex; gap:.35rem; align-items:center; padding:.3rem .5rem; }
+.searchbar input { flex:1; border:0; padding:0; background:transparent; font:inherit; font-size:.85rem; color:var(--q-ink); outline:none; min-width:0; }
 .searchbar button { box-shadow:none; border:2px solid var(--q-ink); padding:0 .4rem; }
+.searchbar #fold { flex:0 0 30px; padding:0; }
 .searchbar .qgo { width:30px; height:30px; padding:0; display:grid; place-items:center; background:var(--q-panel); color:var(--q-ink); cursor:pointer; }
 .searchbar .qgo svg { width:18px; height:18px; image-rendering:pixelated; }
 .searchbar .qgo:hover, .searchbar .qgo:focus-visible { background:var(--q-accent); color:var(--q-accent-ink); }
 .searchbar .qgo:hover svg path:last-child, .searchbar .qgo:focus-visible svg path:last-child { fill:var(--q-accent-ink); }
-.panelcard { --pfoot-h:47px; /* the height of the previous and next footer, so the pinned action bar sits just above it */ background:var(--q-panel); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); overflow:auto; align-self:start; max-height:100%; }
+.panelcard { background:var(--q-panel); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); overflow:auto; align-self:start; max-height:100%; }
 .panelcard[hidden] { display:none; }
 .pnav { position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:.6rem; padding:.45rem .6rem; background:var(--q-panel); border-bottom:3px solid var(--q-ink); }
 .pnav .back { display:inline-flex; align-items:center; gap:.35rem; flex:none; padding:.3rem .65rem .3rem .45rem; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); font:inherit; font-weight:700; font-size:.8rem; line-height:1.1; cursor:pointer; box-shadow:2px 2px 0 var(--q-ink); max-width:60%; }
@@ -419,6 +440,10 @@ body { margin:0; background:var(--q-water); }
 .pc-body { padding:.7rem .9rem 1rem; display:grid; gap:.6rem; font-size:.84rem; }
 .pc-body h3 { margin:0; font-size:1.15rem; line-height:1.2; }
 .pc-body .sub { color:var(--q-muted); font-size:.78rem; }
+.quest-scene canvas { height:80px; object-fit:cover; object-position:center 90%; }
+.quest-brief .ribbon { justify-self:start; }
+.quest-brief .quest-meta { margin:0; color:var(--q-muted); font-size:.75rem; }
+.quest-topics ul { margin:.2rem 0 0; padding-left:1rem; }
 .rowbtn { display:grid; grid-template-columns:28px 1fr auto; gap:.5rem; align-items:center; text-align:left; width:100%; box-shadow:none; border:2px solid var(--q-ink); padding:.3rem .5rem; margin-bottom:.35rem; }
 .rowbtn .n { width:24px; height:24px; background:var(--q-pin); color:#fff; display:grid; place-items:center; font-weight:700; border:2px solid var(--q-outline); }
 .rowbtn[data-done] .n { background:#4e9a52; } .rowbtn small { display:block; color:var(--q-muted); font-size:.7rem; } .rowbtn:hover { background:var(--q-ground); }
@@ -434,9 +459,12 @@ body { margin:0; background:var(--q-water); }
 .stopline:hover { background:color-mix(in srgb,var(--q-accent) 16%,transparent); }
 .stopline[data-sel] { background:var(--q-accent); color:var(--q-accent-ink); }
 .stopline[data-sel] .sn { background:var(--q-accent-ink); color:var(--q-accent); }
-.pcta { position:sticky; bottom:var(--pfoot-h,47px); z-index:3; display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; padding:.55rem .8rem; background:var(--q-panel); border-top:3px solid var(--q-ink); }
-.pcta button { min-height:34px; padding:.25rem .9rem; }
+.quest-brief .stopbox__h { align-items:center; }
+.quest-actions { display:flex; align-items:stretch; gap:.45rem; }
+.quest-actions button, .quest-brief .stopbox__h button { min-height:34px; padding:.25rem .7rem; }
+.quest-actions button { min-width:0; padding-inline:.35rem; font-size:.72rem; }
 .pfoot { position:sticky; bottom:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.45rem .6rem; background:var(--q-panel); border-top:3px solid var(--q-ink); }
+.pfoot--start { justify-content:flex-end; flex-wrap:wrap; }
 .pcount { color:var(--q-muted); font-size:.72rem; }
 .pfoot .steps { display:flex; gap:.3rem; margin-left:auto; }
 .pfoot .step { width:34px; height:30px; display:grid; place-items:center; padding:0; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; }
@@ -499,6 +527,8 @@ body { margin:0; background:var(--q-water); }
   .zbar { display:none; } .attrib2 { display:none; }
   /* the guide is a modal sheet; the map keeps its own previous and next */
   .panelcard { display:none; }
+  .quest-actions button, .quest-brief .stopbox__h button { min-height:44px; }
+  .pfoot--start button { min-height:44px; }
   body[data-pm] .panelcard { display:block; position:fixed; left:0; right:0; bottom:0; top:max(56px,11vh); max-height:none; align-self:auto; border-width:3px 0 0; border-radius:14px 14px 0 0; box-shadow:0 -6px 0 rgba(0,0,0,.25); overflow:auto; z-index:8; padding-top:0; }
   body[data-pm] .pscrim { display:block; position:fixed; inset:0; background:rgba(20,12,6,.5); z-index:4; }
   body[data-pm] .pclose { display:block; position:fixed; right:10px; top:calc(max(56px,11vh) + 8px); z-index:9; width:40px; height:40px; font:700 1.3rem ui-monospace,monospace; border:3px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; }
@@ -1381,7 +1411,7 @@ stage.addEventListener('pointerup',tpEnd,true); stage.addEventListener('pointerc
 stage.addEventListener('click',e=>{ if(performance.now()-lastPinch<350){ e.stopPropagation(); e.preventDefault(); } },true);
 let wheelT=0; stage.addEventListener('wheel',e=>{ e.preventDefault(); const now=performance.now(); if(now-wheelT<160) return; wheelT=now; stepZoom(e.deltaY<0?1:-1,e.clientX,e.clientY); },{passive:false});
 stage.addEventListener('dblclick',e=>{ if(e.target.closest('.hit')) return; stepZoom(1,e.clientX,e.clientY); });
-addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return; const st=60/(V.z*S)*S; if(e.key==='ArrowLeft') V.cx-=st/ S/ 1; else if(e.key==='ArrowRight') V.cx+=st/S; else if(e.key==='ArrowUp') V.cy-=st/S; else if(e.key==='ArrowDown') V.cy+=st/S; else if(e.key==='+'||e.key==='=') stepZoom(1); else if(e.key==='-') stepZoom(-1); else if(e.key==='Escape') goBack(); else if(e.key==='[') stepBy(-1); else if(e.key===']') stepBy(1); else return; e.preventDefault(); clampV(); draw(); });
+addEventListener('keydown',e=>{ if(document.querySelector('.bk:not([hidden])')||e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return; const st=60/(V.z*S)*S; if(e.key==='ArrowLeft') V.cx-=st/ S/ 1; else if(e.key==='ArrowRight') V.cx+=st/S; else if(e.key==='ArrowUp') V.cy-=st/S; else if(e.key==='ArrowDown') V.cy+=st/S; else if(e.key==='+'||e.key==='=') stepZoom(1); else if(e.key==='-') stepZoom(-1); else if(e.key==='Escape') goBack(); else if(e.key==='[') stepBy(-1); else if(e.key===']') stepBy(1); else return; e.preventDefault(); clampV(); draw(); });
 
 /* ===== selection and the place panel ===== */
 const panel=document.getElementById('panel');
@@ -1391,14 +1421,16 @@ function selectRegion(n){ sel={t:'region',id:n}; const r=REG[n-1]; openPanel(); 
 function selectQuest(id){ sel={t:'quest',id}; const qq=QUESTS.find(x=>x.id===id); openPanel(); renderPanel(); flyTo(qq.pos[0],qq.pos[1]+6,4); }
 function selectStop(id,i){ sel={t:'stop',id,i}; const qq=QUESTS.find(x=>x.id===id), p=stopPos(qq,i); openPanel(); renderPanel(); flyTo(p[0],p[1],6); }
 const hours=Math.round(QUESTS.reduce((a,x)=>a+x.min,0)/6)/10;
-function sceneHead(kind,h=44){ return `<div class="pc-head"><canvas class="scene" data-kind="${kind}" width="110" height="${h}"></canvas></div>`; }
+function sceneHead(kind,h=44,cls=''){ return `<div class="pc-head${cls?' '+cls:''}"><canvas class="scene" data-kind="${kind}" width="110" height="${h}"></canvas></div>`; }
 const ORDER=()=>QUESTS;
 /* Previous and next sit at the right of the pinned bar: regions in a region, quests along the whole route in a quest, stops in a stop. */
 function seq(){ if(sel.t==='region') return {kind:'regions',n:REG.length,i:sel.id-1,go:j=>selectRegion(j+1)};
   if(sel.t==='quest'){ const o=ORDER(), i=o.findIndex(x=>x.id===sel.id); return {kind:'quests',n:o.length,i,go:j=>selectQuest(o[j].id)}; }
   if(sel.t==='stop'){ const qq=QUESTS.find(x=>x.id===sel.id), n=Math.min(qq.stops.length,9); return {kind:'stops',n,i:sel.i,go:j=>selectStop(sel.id,j)}; } return null; }
 /* Panel controls, lower right: first, previous, next, last, at the level you are on (regions, quests or stops). */
-function footer(){ if(q.trim()) return ''; const sq=seq(); if(!sq) return ''; const ic={first:'M7 6v12M17 6l-6 6 6 6',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',last:'M17 6v12M7 6l6 6-6 6'}, lab={first:'First',prev:'Previous',next:'Next',last:'Last'}, atS=sq.i<=0, atE=sq.i>=sq.n-1;
+function footer(){ if(q.trim()) return ''; const sq=seq();
+  if(!sq) return '<div class="pfoot pfoot--start" role="group" aria-label="Start the learning path"><button class="primary" data-act="start">&#9654; Start at the Harbor</button><button data-act="cont">Continue</button></div>';
+  const ic={first:'M7 6v12M17 6l-6 6 6 6',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',last:'M17 6v12M7 6l6 6-6 6'}, lab={first:'First',prev:'Previous',next:'Next',last:'Last'}, atS=sq.i<=0, atE=sq.i>=sq.n-1;
   const btn=k=>{ const dis=(k==='first'||k==='prev')?atS:atE; return `<button class="step" data-nav="${k}" ${dis?'disabled':''} aria-label="${lab[k]} ${sq.kind.slice(0,-1)}" title="${lab[k]} ${sq.kind.slice(0,-1)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[k]}"/></svg></button>`; };
   return `<div class="pfoot" role="group" aria-label="Move between ${sq.kind}"><span class="pcount">${sq.i+1} of ${sq.n} ${sq.kind}</span><span class="steps">${btn('first')}${btn('prev')}${btn('next')}${btn('last')}</span></div>`; }
 const pnav=(label,attr,crumb,st)=>`<nav class="pnav" aria-label="Place navigation"><button class="back" ${attr}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>${label}</span></button><span class="crumb">${crumb}</span></nav>`;
@@ -1408,7 +1440,7 @@ function neighbours(){ if(sel.t==='region'){ const a=REG[sel.id-2], b=REG[sel.id
   return null; }
 function stepBy(d){ const nb=neighbours(); if(!nb) return; const o=d<0?nb.prev:nb.next; if(!o) return; const m=o.a.match(/data-(\w)="([^"]+)"/); if(m[1]==='r') selectRegion(+m[2]); else if(m[1]==='q') selectQuest(m[2]); else selectStop(sel.id,+m[2]); }
 function goBack(){ if(q.trim()){ q=''; document.getElementById('q').value=''; renderPanel(); } else if(sel.t==='stop') selectQuest(sel.id); else if(sel.t==='quest') selectRegion(QUESTS.find(x=>x.id===sel.id).region); else if(sel.t==='region') home(); }
-let pm=false, navStep=false, typing=false; /* pm: the panel modal is open on a phone */
+let pm=false, navStep=false, typing=false, panelKey=''; /* pm: the panel modal is open on a phone */
 function setPM(v){ pm=v; document.body.toggleAttribute('data-pm',v); if(!v&&motion&&!raf) raf=requestAnimationFrame(fxLoop); }
 function syncPhone(){ const ph=!wide();
   if(!ph){ if(pm) setPM(false); return; }
@@ -1419,13 +1451,13 @@ function syncPhone(){ const ph=!wide();
   lbl.textContent=sq.kind.charAt(0).toUpperCase()+sq.kind.slice(1,-1)+' '+(sq.i+1)+' of '+sq.n+' · '+name; pv.disabled=sq.i<=0; nx.disabled=sq.i>=sq.n-1; }
 function renderPanel(){
   const dn=QUESTS.filter(x=>x.done).length;
+  const nextPanelKey=q.trim()?'search':`${sel.t}:${sel.id ?? ''}:${sel.i ?? ''}`;
   let h='';
   if(q.trim()){ const m=QUESTS.filter(x=>(x.title+' '+x.short).toLowerCase().includes(q.trim().toLowerCase()));
     h=pnav('Back','data-act="clear"','Search results')+`<div class="pc-body"><h3>Search</h3><div class="sub">${m.length} quest${m.length===1?'':'s'} match</div><div class="results">${m.map(x=>`<button class="rowbtn" data-q="${x.id}"><span class="n">${x.order}</span><span>${x.title}<small>${REG[x.region-1].name} · ${x.min} min</small></span><span class="go">&#9654;</span></button>`).join('')||'<div class="sub">Nothing yet. A note joins the map when it publishes and has a lesson.</div>'}</div></div>`; }
   else if(sel.t==='none'){
     h=sceneHead('harbor')+`<div class="pc-body"><h3>Learn AI with me</h3><div class="sub">${QUESTS.length} quests · 6 regions · about ${hours} hours of reading</div>
       <p style="margin:0;font:.86rem/1.55 Georgia,serif">A guided path through what I have actually built and learned, in my own notes and the sources I used. Pick a region, or zoom in and wander.</p>
-      <div class="row"><button class="primary" data-act="start">&#9654; Start at the Harbor</button><button data-act="cont">Continue</button></div>
       <div><strong>The path</strong> <span class="sub">${PATH.stages.length} stages, in the order to read them</span></div>${PATH.stages.map(st=>{ const qs=st.quests.map(id=>QUESTS.find(x=>x.id===id)); return `<div class="sub" style="margin-top:.35rem">Stage ${st.n} · ${qs.length} quests · about ${qs.reduce((t,x)=>t+x.min,0)} min</div>`+qs.map(x=>`<button class="rowbtn" data-q="${x.id}" ${x.done?'data-done':''}><span class="n">${x.order}</span><span>${x.title}<small>Lv ${x.lv} ${x.level} · ${x.min} min · ${x.stops.length} stops${x.draft?' \u00b7 <b class="draftmark">Draft</b>':''}</small></span><span class="go">&#9654;</span></button>`).join(''); }).join('')}
       <div><strong>Regions</strong> <span class="sub">where the quests sit on the island</span></div>${REG.slice(1).map(r=>{ const qs=byReg(r.n), d=qs.filter(x=>x.done).length; return `<button class="rowbtn" data-r="${r.n}"><span class="n">${r.n}</span><span>${r.name}<small>${r.sub} · ${d}/${qs.length} done</small></span><span class="go">&#9654;</span></button>`; }).join('')}
       <div class="sub">${dn} of ${QUESTS.length} quests done. Drag to pan, scroll or +/- to zoom, Esc to return here.</div></div>`; }
@@ -1433,14 +1465,16 @@ function renderPanel(){
     h=pnav('All regions','data-act="home"',r.name,neighbours())+sceneHead(r.scene)+`<div class="pc-body"><h3>${r.name}</h3><div class="sub">${r.sub}</div><p style="margin:0;font:.86rem/1.55 Georgia,serif">${r.blurb}</p>
       ${r.n===1?'<div class="row"><button class="primary" data-act="academy">Open Claude Academy \u2197</button><button data-act="ferry">Ferry to the Guild Hall</button></div>':''}<div><strong>Route</strong> <span class="sub">${qs.length} quests · about ${qs.reduce((a,x)=>a+x.min,0)} min of reading</span></div>${qs.map((x,i)=>`<button class="rowbtn" data-q="${x.id}" ${x.done?'data-done':''}><span class="n">${x.order}</span><span>${x.title}<small>Lv ${x.lv} ${x.level} · ${x.min} min · ${x.stops.length} stops${x.draft?' \u00b7 <b class="draftmark">Draft</b>':''}${x.id===YOUQ.id?' \u00b7 <b class="here">You are here</b>':''}</small></span><span class="go">&#9654;</span></button>`).join('')||'<div class="sub">Outside this site: Claude Academy, for the basics.</div>'}</div>`; }
   else { const qq=QUESTS.find(x=>x.id===sel.id), r=REG[qq.region-1];
-    h=(sel.t==='stop'?pnav(qq.short,`data-q="${qq.id}"`,`${qq.short} › Stop ${sel.i+1}`,neighbours()):pnav(r.name,`data-r="${r.n}"`,`${r.name} › ${qq.short}`,neighbours()))+sceneHead(r.scene,40)+`<div class="pc-body"><span class="ribbon">Stage ${qq.stage} · Quest ${qq.order} of ${QUESTS.length}${qq.draft?' · Draft':''}</span><h3>${qq.title}</h3>
-      <div class="row"><span class="chip">Class: ${qq.cls}</span><span class="chip">Level: ${qq.level}</span></div>
-      <div class="stats"><div class="stat"><small>Quest level</small><strong>Lv ${qq.lv}</strong></div><div class="stat"><small>Experience</small><strong>+${qq.xp.toLocaleString()} XP</strong></div><div class="stat"><small>Reading</small><strong>~${qq.min} min</strong></div></div>
-      <div><strong>It covers</strong><ul style="margin:.2rem 0 0;padding-left:1rem">${qq.learn.map(l=>`<li>${l}</li>`).join('')}</ul></div>
-      <div class="stopbox"><div class="stopbox__h"><strong>${qq.stops.length} stops</strong><span class="sub">in lesson order, along the route</span></div>${qq.stops.map((st,j)=>`<div class="stopline" data-s="${j}" ${sel.t==='stop'&&sel.i===j?'data-sel':''} ${PROG[qq.id].has(j)?'data-done':''}><span class="sn">${PROG[qq.id].has(j)?'\u2713':j+1}</span><span>${st}</span>${(qq.id===YOUQ.id&&j===YOUQ.i)?'<b class="here">You are here</b>':''}</div>`).join('')}</div>
-      ${sel.t==='stop'||qq.lesson?`<div class="row">${sel.t==='stop'?`<button data-act="done">${PROG[qq.id].has(sel.i)?'Undo: open again':'Mark stop '+(sel.i+1)+' as done'}</button>`:''}${qq.lesson?'<button data-act="note">Read the note only</button>':''}</div>`:''}</div>
-      <div class="pcta" role="group" aria-label="Start here">${qq.lesson?`<button class="primary" data-act="begin">${sel.t==='stop'?'Begin this stop':'Begin quest'}</button>`:`<button class="primary" data-act="note">Read the note</button>`}${(qq.id===YOUQ.id&&(sel.t==='quest'||sel.i===YOUQ.i))?'':'<button data-act="where">\u25CE Where I am</button>'}</div>`; }
+    const primary=qq.lesson?`<button class="primary" data-act="begin">${sel.t==='stop'?'Begin this stop':'Begin quest'}</button>`:'<button class="primary" data-act="note">Read the note</button>';
+    const readOnly=qq.lesson?'<button data-act="note">Read the note only</button>':'';
+    const markStop=sel.t==='stop'?`<button data-act="done">${PROG[qq.id].has(sel.i)?'Undo: open again':'Mark stop '+(sel.i+1)+' as done'}</button>`:'';
+    h=(sel.t==='stop'?pnav(qq.short,`data-q="${qq.id}"`,`${qq.short} › Stop ${sel.i+1}`,neighbours()):pnav(r.name,`data-r="${r.n}"`,`${r.name} › ${qq.short}`,neighbours()))+sceneHead(r.scene,40,'quest-scene')+`<div class="pc-body quest-brief"><span class="ribbon">Stage ${qq.stage} · Quest ${qq.order} of ${QUESTS.length}${qq.draft?' · Draft':''}</span><h3>${qq.title}</h3>
+      <p class="quest-meta">Lv ${qq.lv} · +${qq.xp.toLocaleString()} XP · ~${qq.min} min</p>
+      <div class="quest-topics"><strong>It covers</strong><ul>${qq.learn.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+      <div class="stopbox"><div class="stopbox__h"><strong>${qq.stops.length} stops</strong>${primary}</div>${qq.stops.map((st,j)=>`<div class="stopline" data-s="${j}" ${sel.t==='stop'&&sel.i===j?'data-sel':''} ${PROG[qq.id].has(j)?'data-done':''}><span class="sn">${PROG[qq.id].has(j)?'\u2713':j+1}</span><span>${st}</span>${(qq.id===YOUQ.id&&j===YOUQ.i)?'<b class="here">You are here</b>':''}</div>`).join('')}</div>
+      ${readOnly||markStop?`<div class="quest-actions" role="group" aria-label="More quest actions">${readOnly}${markStop}</div>`:''}</div>`; }
   panel.innerHTML=h+footer(); panel.querySelectorAll('canvas.scene').forEach(c=>scene(c,c.dataset.kind)); syncPhone();
+  if(nextPanelKey!==panelKey){ panel.scrollTop=0; panelKey=nextPanelKey; }
 }
 panel.addEventListener('click',e=>{ const b=e.target.closest('[data-q],[data-r],[data-act],[data-s],[data-nav]'); if(!b) return; e.preventDefault();
   if(b.dataset.nav){ const sq=seq(); if(!sq||b.disabled) return; const j={first:0,prev:sq.i-1,next:sq.i+1,last:sq.n-1}[b.dataset.nav]; if(j>=0&&j<sq.n&&j!==sq.i) sq.go(j); return; }
@@ -1452,16 +1486,16 @@ panel.addEventListener('click',e=>{ const b=e.target.closest('[data-q],[data-r],
   else if(b.dataset.act==='start'){ selectRegion(1); }
   else if(b.dataset.act==='academy'){ window.open('https://academy.claude.com','_blank','noopener'); }
   else if(b.dataset.act==='ferry'){ selectRegion(4); }
-  else if(b.dataset.act==='cont'||b.dataset.act==='where') where();
+  else if(b.dataset.act==='cont') where();
   else if(b.dataset.act==='done') markDone();
-  else if(b.dataset.act==='begin'||b.dataset.act==='note') openQuest(sel.id,b.dataset.act==='begin',sel.t==='stop'?sel.i:-1); });
+  else if(b.dataset.act==='begin'||b.dataset.act==='note') openQuest(sel.id,b.dataset.act==='begin',sel.t==='stop'?sel.i:-1,b); });
 /* Where a quest opens. The note is fetched from its own page and shown in the book. A note that is still a draft lives at /drafts/<slug>, which sends
    the reader on to /notes/<slug> once it publishes, so a link to it never has to change by hand. */
 const noteHref=qq=>(qq.draft?'/drafts/':'/notes/')+qq.id;
-function openQuest(id,lesson,stop){ const qq=QUESTS.find(x=>x.id===id);
-  if(lesson&&qq.lesson){ let j=stop>=0?stop:0; if(stop<0) while(j<qq.stops.length-1&&PROG[qq.id].has(j)) j++; /* a note whose lesson is cut in two parts names each stop's lesson and place in ls */ const at=qq.ls?qq.ls[j]:[qq.lesson,qq.li[j]]; Book.open({lesson:at[0],stop:at[1]}); return; }
+function openQuest(id,lesson,stop,opener){ const qq=QUESTS.find(x=>x.id===id);
+  if(lesson&&qq.lesson){ let j=stop>=0?stop:0; if(stop<0) while(j<qq.stops.length-1&&PROG[qq.id].has(j)) j++; /* a note whose lesson is cut in two parts names each stop's lesson and place in ls */ const at=qq.ls?qq.ls[j]:[qq.lesson,qq.li[j]]; Book.open({lesson:at[0],stop:at[1],opener}); return; }
   if(lesson) toast('This note has no lesson yet. Opening the note.');
-  Book.open({quest:id,solo:true}); }
+  Book.open({quest:id,solo:true,opener}); }
 /* The book (book.js) calls this when it closes, so the map shows the stops the reader finished. */
 function onBookClosed(rest){ if(motion&&!raf) raf=requestAnimationFrame(fxLoop);  QUESTS.forEach(q=>{ const saved=loadSaved()[q.id]||[]; PROG[q.id]=new Set(saved.filter(i=>i<q.stops.length)); }); refreshProgress(); placeYou(); renderPanel(); draw(); if(rest) toast('Progress saved. Rest well.'); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2400); }

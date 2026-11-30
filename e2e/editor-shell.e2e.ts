@@ -10,9 +10,8 @@ test.describe("THE EDITOR — one window around the whole site", () => {
       await page.goto(path);
       await expect(page.locator(".app-shell.app-window")).toBeVisible();
       await expect(page.locator(".window-bar")).toBeVisible();
-      await expect(page.locator(".window-bar__nav button")).toHaveCount(3);   // back / refresh / forward
+      await expect(page.locator(".window-bar__nav button")).toHaveCount(4);
       await expect(page.locator(".status-bar")).toBeVisible();
-      await expect(page.locator(".status-bar [data-breadcrumb]")).toBeVisible();
     }
     // THE EDITOR v2: the tabs are the OPEN PAGES — visiting /grain put it in the strip, current
     await page.goto("/grain");
@@ -21,7 +20,12 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     await expect(page.locator('.file-tree a[href="/grain"]')).toHaveAttribute("aria-current", "page");
   });
 
-  test("the breadcrumb sits in the status bar; the title-bar search opens the palette", async ({ page }) => {
+  test("Welcome shows the breadcrumb in the search bar, which still opens the palette", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".window-bar__search")).toContainText("portfolio.tjakoen.com / welcome");
+    await expect(page.locator(".status-bar [data-breadcrumb]")).toBeHidden();
+    await page.locator(".window-bar__search").click();
+    await expect(page.locator(".cmdk[open]")).toBeVisible();
     await page.goto("/notes");
     await expect(page.locator(".status-bar [data-breadcrumb]")).toContainText("notes");
     await expect(page.locator(".window-bar__search")).toContainText("portfolio.tjakoen.com");   // static label, no breadcrumb
@@ -35,32 +39,33 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     const viewportToggle = page.locator('[data-shell="viewport-toggle"]');
     const shell = page.locator(".app-shell");
     const asideToggle = page.getByRole("button", { name: "Toggle the assistant panel" });
-    await expect(viewportToggle).toHaveText(/desktop/);
+    await expect(viewportToggle.locator('[data-device="desktop"]')).toBeVisible();
 
     await viewportToggle.click();
-    await expect(viewportToggle).toHaveText(/tablet/);
+    await expect(viewportToggle.locator('[data-device="tablet"]')).toBeVisible();
     await expect(asideToggle).toBeVisible();
     expect(await page.locator("html").evaluate((html) => getComputedStyle(html).backgroundColor))
       .toBe(await page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor));
 
     await viewportToggle.click();
-    await expect(viewportToggle).toHaveText(/mobile/);
+    await expect(viewportToggle.locator('[data-device="mobile"]')).toBeVisible();
     await expect(asideToggle).toBeHidden();
     await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Browse" }).click();
     await expect(shell).toHaveAttribute("data-aside-open", "");
     await page.keyboard.press("Escape");
 
     await page.setViewportSize({ width: 780, height: 720 });
-    await expect(viewportToggle).toHaveText(/tablet/);
+    await expect(viewportToggle).toHaveAccessibleName(/tablet/);
     await expect(asideToggle).toBeVisible();
     await viewportToggle.click();
-    await expect(viewportToggle).toHaveText(/mobile/);
+    await expect(viewportToggle).toHaveAccessibleName(/mobile/);
     await page.setViewportSize({ width: 640, height: 720 });
-    await expect(viewportToggle).toHaveText(/mobile/);
+    await expect(viewportToggle).toHaveAttribute("data-viewport-name", "mobile");
+    await expect(viewportToggle).toBeHidden();
     await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Browse" }).click();
     await expect(shell).toHaveAttribute("data-aside-open", "");
     await page.setViewportSize({ width: 1280, height: 720 });
-    await expect(viewportToggle).toHaveText(/desktop/);
+    await expect(viewportToggle).toHaveAccessibleName(/desktop/);
     await expect(shell).not.toHaveAttribute("data-aside-open");
   });
 
@@ -109,7 +114,8 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     await button.click();
     expect(await scheme()).toBeNull();
     await expect(box).toBeChecked();
-    await expect(button).toHaveText("◐");
+    await expect(button.locator("[data-scheme-name]")).toHaveText("system");
+    await expect(button.locator('[data-scheme-icon="auto"]')).toBeVisible();
     await button.click();
     expect(await scheme()).toBe("light");
     await expect(box).not.toBeChecked();
@@ -133,7 +139,7 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     await expect(html).not.toHaveAttribute("data-theme", "brioche");
   });
 
-  test("the Desk closes from its header and reopens from the editor tabs; the terminal expands from the title bar", async ({ page }) => {
+  test("the Desk closes from its header and reopens from the editor tabs; the terminal expands from the status bar", async ({ page }) => {
     await page.goto("/grain");
     const shell = page.locator(".app-shell");
     const asideToggle = page.locator(".app-shell__topbar").getByRole("button", { name: "Toggle the assistant panel" });
@@ -147,13 +153,17 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     await expect(page.locator(".app-shell__aside")).toBeHidden();
     await asideToggle.click();
     await expect(page.locator(".app-shell__aside")).toBeVisible();
-    // the title-bar terminal button EXPANDS/COLLAPSES the feed (it does not hide the strip)
+    const terminal = page.getByRole("button", { name: "Toggle terminal" });
     await expect(page.locator(".console__feed")).toBeHidden();
-    await page.locator('.window-bar__ctl [data-shell="console-toggle"]').click();
+    await terminal.click();
     await expect(shell).toHaveAttribute("data-console-open", "");
+    await expect(terminal).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator(".console__feed")).toBeVisible();
-    await page.locator('.window-bar__ctl [data-shell="console-toggle"]').click();
+    await terminal.click();
     await expect(shell).not.toHaveAttribute("data-console-open", "");
+    await page.goto("/learn");
+    await expect(shell).toHaveAttribute("data-section", "learn");
+    await expect(terminal).toHaveCount(0);
   });
 
   test("'Ask the desk' hands focus to the assistant composer (href stays the no-JS fallback)", async ({ page }) => {
@@ -171,18 +181,48 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     await page.evaluate(() => localStorage.removeItem("grain-theme"));
   });
 
-  test("window controls separate their symbols from labels and the status bar uses one typeface", async ({ page }) => {
+  test("display controls reveal labels on hover and the status bar links to the project documents", async ({ page }) => {
     await page.goto("/projects");
-    for (const control of ['[data-cycle-theme]', '[data-shell="viewport-toggle"]']) {
-      await expect(page.locator(control).first()).toHaveCSS("gap", "4px");
-    }
+    const nav = await page.locator(".window-bar__nav").boundingBox();
+    const search = await page.locator(".window-bar__search").boundingBox();
+    const display = await page.locator(".window-bar__ctl").boundingBox();
+    expect(nav!.x).toBeLessThan(search!.x);
+    expect(search!.x).toBeLessThan(display!.x);
+    const theme = page.locator("[data-cycle-theme]").first();
+    const themeAtRest = await theme.boundingBox();
+    await expect(theme.locator(".ctl-label")).toHaveCSS("opacity", "0");
+    await theme.hover();
+    await expect(theme.locator(".ctl-label")).toHaveCSS("opacity", "1");
+    await expect(theme.locator(".ctl-label")).toHaveText("brioche theme");
+    expect((await theme.boundingBox())!.x).toBeLessThan(themeAtRest!.x);
+    await page.mouse.move(700, 400);
 
     const font = await page.locator(".status-bar").evaluate((el) => getComputedStyle(el).fontFamily);
-    for (const selector of [".status-bar__crumb", ".status-bar__byline", ".status-bar__contact"]) {
+    await expect(page.locator('[data-scheme-icon="light"]')).toBeVisible();
+    await expect(page.locator("[data-scheme-name]")).toHaveText("day");
+    await expect(page.locator("[data-viewport-label]")).toHaveText("desktop");
+    const terminal = page.locator(".status-bar__terminal");
+    await expect(terminal.locator(".ctl-label")).toHaveCSS("opacity", "0");
+    await terminal.hover();
+    await expect(terminal.locator(".ctl-label__closed")).toBeVisible();
+    await expect(terminal.locator(".ctl-label")).toHaveCSS("opacity", "1");
+    await expect(page.locator(".nest-switch .ctl-label")).toHaveText("Nest");
+    await expect(page.locator(".status-bar__xray .ctl-label")).toHaveText("AI view");
+    await expect(page.locator(".status-bar__control[href='/mail'] .ctl-label")).toHaveText("Contact");
+    for (const selector of [".status-bar__crumb", ".status-bar__project", ".status-bar__control[href='/mail']"]) {
       await expect(page.locator(selector)).toHaveCSS("font-family", font);
     }
-    await expect(page.locator(".status-bar__byline")).not.toContainText("🤖");
-    await expect(page.locator(".status-bar__byline")).toContainText("I direct, Claude types.");
+    for (const [label, path, heading] of [
+      ["LICENSE", "/legal/license", "LICENSE"],
+      ["NOTICE", "/legal/notice", "NOTICE"],
+      ["AI USAGE", "/legal/ai-usage", "AI usage policy"],
+    ]) {
+      await page.locator(".status-bar__project").getByRole("link", { name: label, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+      await expect(page.locator(".window-bar__search")).toHaveText(`portfolio.tjakoen.com${path.replaceAll("/", " / ")}`);
+      await expect(page.locator(".status-bar [data-breadcrumb]")).toBeHidden();
+    }
   });
 
   test("fresh cache: the desk greets in the chat, and the conversation persists across navigation", async ({ page }) => {

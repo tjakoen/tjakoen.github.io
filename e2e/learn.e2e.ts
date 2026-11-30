@@ -215,18 +215,130 @@ test("Begin quest opens the book over the map: the note on the left, the Guide o
   const book = frame.locator(".bk");
   await expect(book).toBeVisible();
   await expect(book.locator(".bk__note h3")).toContainText("Six Months In");
+  const tabsTop = (await book.getByRole("tablist").boundingBox())!.y;
+  const noteTop = (await book.locator(".bk__leafnote").boundingBox())!.y;
+  expect(Math.abs(tabsTop - noteTop)).toBeLessThanOrEqual(1);
   await expect(book.locator(".bk__guide .plate")).toContainText("the Guide");
   await expect(book.locator("mark.hl")).toHaveText("I'm not an AI expert.");
   // the line is the transcript, so it reads without sound
   await expect(book.locator(".bk__guide .say")).toContainText("I'm not an expert");
   await book.locator('[data-do="next"]').click();
   await expect(book.locator("mark.hl")).toHaveText("This isn't a tutorial or a step-by-step guide.");
+  await book.getByRole("tab", { name: "Script" }).click();
+  await expect(book.locator(".bk__guide")).toBeHidden();
+  await expect(book.locator(".bk__script li").first()).toContainText("I'm not an expert");
+  await expect(book.locator(".bk__script [aria-current]")).toHaveCount(1);
+  await book.getByRole("tab", { name: "Guide" }).click();
+  const takeaways = book.locator(".bk__takeaways");
+  await expect(takeaways.getByRole("heading", { name: "Chapter takeaways" })).toBeVisible();
+  await expect(takeaways.getByRole("listitem").first()).toBeVisible();
+  const log = book.locator(".bk__log");
+  await expect(log).toHaveJSProperty("open", false);
+  await log.locator("summary").first().click();
+  const objectives = book.getByText("Objectives", { exact: true });
+  await expect(log.locator("details")).toHaveJSProperty("open", false);
+  await objectives.click();
+  await expect(log.locator("details")).toHaveJSProperty("open", true);
   // the trial is self-reported and kept in this browser only
   await book.locator(".trial input").check();
   expect(await frame.evaluate(() => localStorage.getItem("learn.progress.v1"))).toContain('"start-here":[0]');
   await page.keyboard.press("Escape");
   await expect(book).toBeHidden();
   await expect(frame.locator(".stopline[data-done]")).toHaveCount(1);
+});
+
+test("Questbook reading controls and transcript pacing work on the Harbor lesson", async ({ page }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  const note = book.locator(".bk__note");
+  await expect(note.locator("h3")).toBeVisible();
+  const size = await note.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  await book.getByRole("button", { name: "Increase text size" }).click();
+  expect(await note.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(size);
+  await book.getByRole("button", { name: "Bionic" }).click();
+  await expect(note.locator(".bk__lead").first()).toBeVisible();
+  await expect(note.locator("mark.hl").first()).toHaveCSS("outline-style", "none");
+  await expect(note.locator("mark.hl").first()).toHaveCSS("font-weight", "400");
+  await book.getByRole("button", { name: "Bionic" }).click();
+  await expect(note.locator(".bk__lead")).toHaveCount(0);
+  const say = book.locator(".say");
+  const firstLine = (await say.textContent())!;
+  await page.clock.install();
+  const play = book.locator('[data-do="play"]');
+  await play.click();
+  await page.clock.runFor(1200);
+  const normalCount = (await say.textContent())!.length;
+  expect(normalCount).toBeGreaterThan(0);
+  expect(normalCount).toBeLessThan(firstLine.length);
+  await play.click();
+  await expect(say).toHaveText(firstLine);
+  const speed = book.locator('[data-do="speed"]');
+  for (let i = 0; i < 3; i++) await speed.click();
+  await expect(speed).toHaveText("2×");
+  await play.click();
+  await page.clock.runFor(1200);
+  expect((await say.textContent())!.length).toBeGreaterThan(normalCount);
+  const duration = firstLine.split(/\s+/).length * 380;
+  await page.clock.runFor(duration / 2 - 1000);
+  await expect(book.locator(".bk__time")).toContainText("line 2");
+  await play.click();
+  const figure = note.locator('svg.hl-fig[aria-label*="learning path"]');
+  for (let i = 0; i < 6 && (await figure.count()) === 0; i++) await book.locator('[data-do="next"]').click();
+  await expect(figure.locator(".bk__fig-frame")).toBeAttached();
+  await expect(figure.locator('marker[id]')).toHaveCount(1);
+});
+
+test("full-screen Questbook returns to the map and restores focus", async ({ page }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  const begin = frame.locator('[data-act="begin"]');
+  await begin.click();
+  const book = frame.locator(".bk");
+  await expect(book.locator(".say")).toBeVisible();
+  await expect(book.getByRole("tab", { name: "Runes" })).toBeVisible();
+  const accent = () => book.evaluate((el) => {
+    const title = getComputedStyle(el.querySelector(".dlg h4")!).color;
+    const fill = getComputedStyle(el.querySelector(".ribbonbar i")!).backgroundColor;
+    return { title, fill };
+  });
+  await setShellTheme(page, "brioche", "light");
+  const light = await accent();
+  expect(light.title).toBe(light.fill);
+  await setShellTheme(page, "baguette", "dark");
+  const dark = await accent();
+  expect(dark.title).toBe(dark.fill);
+  expect(dark.title).not.toBe(light.title);
+  await book.getByRole("button", { name: "Full screen", exact: true }).click();
+  await expect(book).toHaveClass(/bk--full/);
+  await expect.poll(() => frame.evaluate(() => document.fullscreenElement?.classList.contains("bk"))).toBe(true);
+  await book.getByRole("button", { name: "Back to map" }).click();
+  await expect(book).toBeHidden();
+  await expect(begin).toBeFocused();
+});
+
+test("on a phone the Questbook takes keyboard focus and returns it to the selected map action", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  const book = frame.locator(".bk");
+  await frame.locator('[data-act="begin"]').click();
+  const note = book.getByRole("region", { name: "Lesson note" });
+  await expect(note).toBeFocused();
+  await expect(frame.locator("[inert] #panel, #panel[inert]")).toHaveCount(1);
+  await note.evaluate((el) => { el.scrollTop = 0; });
+  await note.press("ArrowDown");
+  await expect.poll(() => note.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await book.getByRole("button", { name: "Back to map" }).click();
+  const noteOnly = frame.getByRole("button", { name: "Read the note only" });
+  await noteOnly.click();
+  await book.getByRole("button", { name: "Back to map" }).click();
+  await expect(noteOnly).toBeFocused();
 });
 
 const resetGuild = (frame: Awaited<ReturnType<typeof frameOf>>) =>
@@ -476,22 +588,48 @@ test("a note whose lesson is cut in two parts opens at the first part and counts
   const book = frame.locator(".bk");
   await expect(book.locator(".bk__crumb")).toContainText("Stop 1 of 5");
   await book.locator('[data-do="nextstop"]').click();
+  await book.locator(".bk__log > summary").click();
   await book.locator(".trial input").check();
   expect(await frame.evaluate(() => localStorage.getItem("learn.progress.v1"))).toContain('"build-the-floor":[1]');
 });
 
-test("the panel's Begin quest and Where I am sit in a centered bar pinned above the footer, and a stop says Begin this stop", async ({ page }) => {
+test("the quest brief puts Begin quest by the stops and secondary actions together below", async ({ page }) => {
   await page.goto("/learn");
   const frame = await frameOf(page);
   await frame.evaluate(() => { selectQuest("ten-times-zero"); });
-  const bar = frame.locator("#panel .pcta");
-  await expect(bar).toBeVisible();
-  await expect(bar.locator("button.primary")).toHaveText("Begin quest");
-  await expect(bar.locator('[data-act="where"]')).toBeVisible();
-  // it stays in view while the panel scrolls, directly above the previous and next footer
-  await frame.locator("#panel").evaluate((el) => { el.scrollTop = el.scrollHeight; });
-  const box = await bar.boundingBox(), foot = await frame.locator("#panel .pfoot").boundingBox();
-  expect(Math.abs(box!.y + box!.height - foot!.y)).toBeLessThanOrEqual(2);
-  await frame.evaluate(() => { selectStop("start-here", 0); });
-  await expect(frame.locator("#panel .pcta button.primary")).toHaveText("Begin this stop");
+  const panel = frame.locator("#panel");
+  const start = panel.locator(".stopbox__h button.primary");
+  await expect(start).toHaveText("Begin quest");
+  await expect(panel.locator(".quest-topics + .stopbox")).toBeVisible();
+  const actions = panel.locator(".stopbox + .quest-actions");
+  const read = actions.getByRole("button", { name: "Read the note only" });
+  await expect(read).toBeVisible();
+  await expect(actions.getByRole("button")).toHaveCount(1);
+  await panel.evaluate((el) => { el.style.maxHeight = "300px"; el.scrollTop = el.scrollHeight; });
+  await expect(panel.locator(".pfoot")).toBeInViewport();
+  await frame.getByRole("button", { name: "Find my adventurer" }).click();
+  await expect(start).toHaveText("Begin this stop");
+  await expect(panel).toHaveJSProperty("scrollTop", 0);
+  const markStop = actions.getByRole("button", { name: "Mark stop 1 as done" });
+  await expect(markStop).toBeVisible();
+  expect(Math.abs((await read.boundingBox())!.y - (await markStop.boundingBox())!.y)).toBeLessThanOrEqual(1);
+});
+
+test("All regions pins Start and Continue in the panel footer", async ({ page }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  const panel = frame.locator("#panel");
+  const footer = panel.getByRole("group", { name: "Start the learning path" });
+  const start = footer.getByRole("button", { name: /Start at the Harbor/ });
+  const resume = footer.getByRole("button", { name: "Continue" });
+  await expect(start).toBeInViewport();
+  await expect(resume).toBeInViewport();
+  const top = (await footer.boundingBox())!.y;
+  await panel.evaluate((el) => { el.scrollTop = Math.round(el.scrollHeight / 2); });
+  expect(Math.abs((await footer.boundingBox())!.y - top)).toBeLessThanOrEqual(1);
+  await start.click();
+  await expect(panel.getByRole("group", { name: "Move between regions" })).toBeInViewport();
+  await panel.getByRole("button", { name: "All regions" }).click();
+  await resume.click();
+  await expect(panel.getByRole("button", { name: "Begin this stop" })).toBeVisible();
 });
