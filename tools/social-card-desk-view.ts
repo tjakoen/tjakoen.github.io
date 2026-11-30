@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { SITE } from "../src/seo.ts";
 
 const OUT = join(import.meta.dir, "..", "content", "media", "notes");
-const SHOT = join(import.meta.dir, "..", "content", "media", "desk-view", "night.jpg");
+const SHOT = join(import.meta.dir, "..", "content", "media", "desk-view", "day.jpg");
 const FILE = "close-the-window-find-a-room-social.png";
 const W = 1200;
 const H = 1200;
@@ -21,29 +21,31 @@ const INK = "#1C1B17";
 const MUTED = "#6E6C64";
 const LINE = "rgba(28,27,23,.18)";
 
-// The screenshot is 2880×1800. It sits full width inside the margins, so its height follows.
+// The screenshot is 2880×1800 and now fills the whole card, so the text sits on the room itself.
 const X0 = 96;
-const PIC_W = W - 2 * X0;
-const PIC_H = Math.round((PIC_W * 1800) / 2880);
-const PIC_Y = 380;
 const shot = `data:image/jpeg;base64,${(await readFile(SHOT)).toString("base64")}`;
 
 const card = `<!doctype html><html><head><meta charset="utf-8"><style>
-  html,body{margin:0;background:${PAPER}}
-  svg{display:block;font-family:Georgia,'Times New Roman',serif}
+  html,body{margin:0;width:${W}px;height:${H}px;background:${PAPER};overflow:hidden}
+  .card{position:relative;width:${W}px;height:${H}px;font-family:Georgia,'Times New Roman',serif}
+  .room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+  .top{position:absolute;inset:0 0 auto 0;height:520px;
+       background:linear-gradient(180deg,rgba(226,224,216,.55) 0%,rgba(226,224,216,.42) 45%,rgba(226,224,216,0) 100%)}
+  .bottom{position:absolute;inset:auto 0 0 0;height:230px;
+          background:linear-gradient(0deg,rgba(226,224,216,.8) 0%,rgba(226,224,216,.45) 55%,rgba(226,224,216,0) 100%)}
+  .title{position:absolute;left:${X0}px;top:92px;color:${INK};font-size:66px;line-height:1.16}
+  .lede{position:absolute;left:${X0}px;top:300px;color:${MUTED};font-size:27px}
+  .note{position:absolute;left:${X0}px;bottom:92px;color:${INK};font-size:30px}
+  .host{position:absolute;right:${X0}px;bottom:96px;color:${MUTED};font-size:21px}
 </style></head><body>
-  <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-    <rect width="${W}" height="${H}" style="fill:${PAPER}"/>
-    <text x="${X0}" y="170" style="fill:${INK};font-size:68px">Close the window and</text>
-    <text x="${X0}" y="250" style="fill:${INK};font-size:68px">there is a room behind it.</text>
-    <text x="${X0}" y="320" style="fill:${MUTED};font-size:28px">My portfolio, zoomed out onto its own desk. Click the lamp for night.</text>
-    <image href="${shot}" x="${X0}" y="${PIC_Y}" width="${PIC_W}" height="${PIC_H}"/>
-    <rect x="${X0}" y="${PIC_Y}" width="${PIC_W}" height="${PIC_H}" style="fill:none;stroke:${LINE};stroke-width:1"/>
-    <text x="${X0}" y="${PIC_Y + PIC_H + 62}" style="fill:${INK};font-size:32px">432 planes of CSS, no WebGL, eleven pictures of design.</text>
-    <line x1="${X0}" y1="1122" x2="${W - X0}" y2="1122" style="stroke:${LINE};stroke-width:1"/>
-    <text x="${X0}" y="1158" style="fill:${INK};font-size:22px">Close the Window and There Is a Room Behind It</text>
-    <text x="${W - X0}" y="1158" text-anchor="end" style="fill:${MUTED};font-size:21px">${HOST}</text>
-  </svg>
+  <div class="card">
+    <img class="room" src="${shot}" alt="">
+    <div class="top"></div>
+    <div class="bottom"></div>
+    <div class="title">Close the window and<br>there is a room behind it.</div>
+    <div class="note">432 planes of CSS, no WebGL, eleven pictures of design.</div>
+    <div class="host">${HOST}</div>
+  </div>
 </body></html>`;
 
 console.log("[social:card:desk-view] rendering…");

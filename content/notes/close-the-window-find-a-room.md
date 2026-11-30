@@ -8,7 +8,7 @@ status: DRAFT
 type: note
 layout: timeline
 date: 2026-12-01
-readingTime: "~17 min"
+readingTime: "~19 min"
 tags: [ai, web-platform, stack, design]
 summary: >
   How I built the Desk View on my portfolio, told from the git log and the chat transcripts. Pressing
@@ -39,7 +39,7 @@ social: |
 
   #AI #WebDevelopment #CSS #BuildInPublic
 socialImage: "/media/notes/close-the-window-find-a-room-social.png"
-socialImageAlt: "A square card titled Close the window and there is a room behind it. Under the title is a screenshot of a painted room at night: a wooden desk with a monitor showing the portfolio, an office chair, a bookshelf with a cat on top, a lit lamp, fairy lights and a dog asleep in its bed. A line under the picture reads 432 planes of CSS, no WebGL, eleven pictures of design."
+socialImageAlt: "A square card filled by the Desk View in daylight: a painted room with a wooden desk, an office chair, a bookshelf with a sleeping gray cat, a framed drawing, a monitor showing the portfolio, a steaming mug, a lamp and a curtained window. The title Close the window and there is a room behind it is written across the wall above the desk, and a line along the bottom reads 432 planes of CSS, no WebGL, eleven pictures of design."
 ---
 
 Press the close button in the title bar of this site and the site does not close. The camera pulls
@@ -53,19 +53,21 @@ about how I take vacations.
 <figure class="shot">
   <img class="shot__img" src="/media/desk-view/day.jpg" width="2880" height="1800" loading="lazy" data-lightbox
        alt="A warm painted room in daylight. In the middle is a wooden desk with three drawers, and on it a monitor showing the home page of this portfolio, a keyboard, a steaming mug, a stack of books and a shade lamp. An upholstered office chair stands in front of the desk on a shaggy rug. To the left is a bookshelf with a trailing plant and a gray cat curled asleep on top, a small framed drawing hangs on the wall under a string of fairy lights, and on the right a curtained window shows a leafy tree. A black dachshund sleeps in a dog bed in the corner.">
-  <figcaption class="shot__cap">The Desk View by day. The monitor is not a picture of the site. It is the site, the same live page, still scrollable and clickable.</figcaption>
+  <figcaption class="shot__cap">The Desk View by day. The monitor is not a picture of the site. It is the site, the same live page in the same tab, so a page with something moving on it keeps moving in the room.</figcaption>
 </figure>
 
 The idea came from two portfolios I kept going back to, [this one](https://github.com/henryjeff/portfolio-website)
 and [edh.dev](https://edh.dev/), where the site lives inside a 3D scene. I wanted that feeling, and
-I wanted it as proof. I have spent the year saying my design system and my little framework can
-carry real work. Nobody has ever asked whether they can do 3D. I wanted the answer to be yes anyway.
+I wanted it as proof. I have spent six months saying my design system and my little framework can
+carry real work, and the two things I point at first are both flat: [the ant colony](the-site-has-ants.md)
+that lives on this site, and the quest map on [/learn](/learn). Nobody has ever asked whether they
+can do 3D. I wanted the answer to be yes anyway.
 
 Three rules made it harder than copying the idea:
 
 - **The site is static.** It is files on GitHub Pages. There is no server to lean on.
 - **Vanilla first.** No framework and no 3D engine pulled in for one Easter egg. If the browser can
-  do it natively, the browser does it.
+  do it natively, the browser does it, which is the same bet [I made for the whole site](the-browser-grew-up.md).
 - **A visitor who never clicks pays nothing.** That pushed me toward CSS 3D and away from WebGL,
   before I knew whether CSS 3D could look like anything.
 
@@ -180,7 +182,9 @@ picture and the only open question was how to build it.
 
 Which is my own rule, and it took me two sessions to notice I was allowed to follow it. Design
 before build. Iterate on paper, then type. The mockup was the paper. I had been treating the chat as
-the paper, and a chat gives you a build, not a design.
+the paper, and a chat gives you a build, not a design. [I have written about this before](draw-it-before-the-ai-builds-it.md),
+and I still broke it: the drawing was supposed to come first, and I only found out why after two
+models had built the wrong room.
 
 Then I sent all three references to Claude. My usage was nearly gone by then, and my message with the
 images ends *We're running out of tokens so just make me a prompt*. Claude wrote a handoff for the
@@ -229,13 +233,19 @@ Then it built the room out of textured meshes in WebGL.
 <figure class="shot">
   <img class="shot__img" src="/media/desk-view/webgl-attempt.webp" width="1440" height="1080" loading="lazy" data-lightbox
        alt="The WebGL attempt: a flat-shaded 3D room with a plain orange-brown desk and drawers, a blocky brown office chair, a gray monitor showing the portfolio, a low bookshelf with a dark cat lying on top, a wall cabinet, a simple lamp and a window with rounded green hills outside. It has real depth and none of the painted softness of the reference.">
-  <figcaption class="shot__cap">The WebGL version. It really is 3D. It also looks like a house I built in a life simulator in 2004.</figcaption>
+  <figcaption class="shot__cap">The WebGL version. It really is 3D, and it is made of the same shapes as the render above.</figcaption>
 </figure>
 
 It was real 3D, and it was the wrong answer twice over. It looked nothing like the reference, and
 on a slowed-down processor the entry sampled 13 frames a second. The bigger problem was that it
 proved the opposite of my point. A WebGL scene shows that WebGL can do 3D, which nobody doubted.
 I wanted to show that my own stack could, using what the browser gives every page for free.
+
+It also explained something I had been noticing for months. AI short videos are full of rooms that
+look like this: flat-shaded, chunky, slightly plastic, everything lit the same. I never knew why one
+look kept turning up across so many people, and now I have a guess. Ask a coding model to make
+something 3D and this is where it goes, because this is what the shortest path to 3D looks like when
+nobody has given it a picture to match.
 
 So I asked the question I should have opened with: is WebGL ideal here, and did we not want CSS 3D?
 Codex said it would test CSS 3D first for this feature. That was the same Codex that had started
@@ -280,7 +290,7 @@ first one was missing.*
 
 ## Nov 29, morning · Then I tried the bigger model
 
-At 08:30 I opened a new session on Fable, Anthropic's newest model, and my first message was not
+At 08:30 I opened a new session on Fable 5.2, Anthropic's newest model, and my first message was not
 a technical brief:
 
 > Im at a loss with the model im using
@@ -307,6 +317,9 @@ beside it, leaves moving on the tree outside, stars at night, a real drawing in 
 wall, and the shelf lettered with the titles from my reading list. Almost all of it shipped, and the
 shelf still letters the reading list I actually keep. One of them I dropped myself: I had asked for
 the shelf to open that list on a click, then decided the titles alone were better.
+
+The drawing in the frame is one I made for my partner years ago, when we lived apart and sent each
+other a drawing every day. It is in the room because I wanted the room to be mine.
 
 And then I spent five hours correcting it anyway. I sent twelve messages in that session and eight of
 them were corrections. A sample:
@@ -356,9 +369,10 @@ and always play the camera move once the room is ready.
 to zero, and made the chair flash on the click. That was one release fixing what the previous
 release had caused, which is the regression I complained about, on the model I liked.
 
-**The dog was the last request.** A dachshund asleep in a dog bed, chewing a bone, in the same art
-style as the cat. It came back with the bone floating near its mouth and a mouth I did not like, so
-it went back once, and the bone came back yellow.
+**The dog was the last request.** I had just adopted a dachshund, and the cat asleep on the shelf is
+my old cat Aegon, so the new dog had to be in the room too: asleep in a dog bed, chewing a bone, in
+the same art style. It came back with the bone floating near its mouth and a mouth I did not like,
+so it went back once, and the bone came back yellow.
 
 **Night is one layer.** I had a night version of the reference painting, and the plan was a second
 set of cut-out textures. It did not work, because the night painting is a slightly different
@@ -394,6 +408,42 @@ run reports, so treat them as that.
   system for reduced motion gets a still room.
 
 ## What I would tell someone trying this
+
+Five things, in the order they cost me the most.
+
+<svg viewBox="0 0 470 402" width="100%" role="img"
+     aria-label="Five steps, in the order they cost me the most. One, say why in one line and keep it. Two, find the picture. Three, read the handoff before you paste it. Four, look at it in a real window, the step that needs a person. Five, switch when you are wrestling. Under them all: the constraint did the design."
+     style="display:block;width:100%;max-width:470px;height:auto;margin:0 auto 1.5rem;
+            font-family:Georgia,'Times New Roman',serif;font-size:13.5px">
+  <defs>
+    <marker id="fl-closewindow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/>
+    </marker>
+  </defs>
+  <g style="fill:none;stroke:var(--color-line);stroke-width:1">
+    <rect x="20" y="12" width="310" height="42" rx="6"/>
+    <rect x="20" y="84" width="310" height="42" rx="6"/>
+    <rect x="20" y="156" width="310" height="42" rx="6"/>
+    <rect x="20" y="300" width="310" height="42" rx="6"/>
+  </g>
+  <rect x="20" y="228" width="310" height="42" rx="6" style="fill:var(--color-fg);stroke:var(--color-fg)"/>
+  <g style="stroke:var(--color-muted);stroke-width:1.5;fill:none">
+    <line x1="175" y1="54" x2="175" y2="82" marker-end="url(#fl-closewindow1)"/>
+    <line x1="175" y1="126" x2="175" y2="154" marker-end="url(#fl-closewindow1)"/>
+    <line x1="175" y1="198" x2="175" y2="226" marker-end="url(#fl-closewindow1)"/>
+    <line x1="175" y1="270" x2="175" y2="298" marker-end="url(#fl-closewindow1)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="175" y="38" style="fill:var(--color-fg)">1. Say why, in one line, and keep it</text>
+    <text x="175" y="110" style="fill:var(--color-fg)">2. Find the picture</text>
+    <text x="175" y="182" style="fill:var(--color-fg)">3. Read the handoff before you paste it</text>
+    <text x="175" y="254" style="fill:var(--color-bg)">4. Look at it in a real window</text>
+    <text x="175" y="326" style="fill:var(--color-fg)">5. Switch when you are wrestling</text>
+  </g>
+  <text x="20" y="376" style="fill:var(--color-accent);font-size:13px">The constraint did the design.</text>
+</svg>
+
+*The five things, in the order they cost me the most. The fourth one is the only one that needs a person.*
 
 **The reason has to survive the handoff.** I said why on day one: show that my stack can do 3D
 with what the browser already has. The handoff prompt listed a desk, a chair, a cat and a lamp,
@@ -440,10 +490,56 @@ is not what people expect from a close button.
 
 ## Three days
 
-The part that still gets me is the calendar. This was three days, on vacation, in the gaps. The
-day before the first commit, this same repository took 129 commits, most of them the quest map on
-[/learn](/learn), which was the thing I was supposed to be building that week. A year ago a 3D
-room on a static site would have been a month of evenings and I would not have started it.
+The part that still gets me is the calendar. Three days, on vacation, and the gaps were full. The
+same week I shipped a chapter flow on [/learn](/learn), kept a side project moving, and did my day
+job. Today I did the last of it from a laptop parked beside me while I worked, a prompt every so
+often and a glance at the screen.
+
+<svg viewBox="0 0 620 272" width="100%" role="img"
+     aria-label="Three days, and what else was running. November 28: the box version ships, and the same day lands the Harbor notes, the notes feed and the loop wiring. November 29: Codex, then WebGL, then Fable, and the same day lands the Learn Questbook. November 30: the chair, the first click and the night, and the same day lands the Learn chapter flow. The desk was a thread through three days that were already full."
+     style="max-width:560px;height:auto;font-family:Georgia,'Times New Roman',serif;
+            --paper:#faf7f1;--edge:#e6ddd0;--ink:#2b2b2b;--muted:#6b6259;--bar:#cbc1b3;--accent:#d97757"
+     xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="619" height="271" style="fill:var(--paper);stroke:var(--edge)"/>
+  <text x="28" y="30" style="fill:var(--muted);font-size:15px">Three days, and what else was running</text>
+  <line x1="96" y1="52" x2="96" y2="212" style="stroke:var(--edge);stroke-width:1"/>
+  <g style="fill:var(--ink)">
+    <circle cx="96" cy="72" r="3.5"/>
+    <circle cx="96" cy="140" r="3.5"/>
+    <circle cx="96" cy="208" r="3.5"/>
+  </g>
+  <g text-anchor="end" style="fill:var(--ink);font-size:14px">
+    <text x="84" y="77">Nov 28</text>
+    <text x="84" y="145">Nov 29</text>
+    <text x="84" y="213">Nov 30</text>
+  </g>
+  <g style="fill:var(--ink);font-size:14px">
+    <text x="112" y="66">The box version ships</text>
+    <text x="112" y="134">Codex, WebGL, then Fable</text>
+    <text x="112" y="202">The chair, the first click, the night</text>
+  </g>
+  <g style="fill:var(--muted);font-size:12.5px">
+    <text x="112" y="88">also: the Harbor notes, the notes feed, the loop wiring</text>
+    <text x="112" y="156">also: the Learn Questbook</text>
+    <text x="112" y="224">also: the Learn chapter flow</text>
+  </g>
+  <text x="28" y="262" style="fill:var(--accent);font-size:13px">The desk was a thread through three days that were already full.</text>
+</svg>
+
+*Days and beats are from the commits. The "also" line is what else landed in this repository on the
+same day; the day job and the other project are not in any log.*
+
+That is the part I did not expect. I was in the zone in a way I have not been in years, fixated on
+one thing, and all I did was talk to [my loop](one-loop-every-repo.md). Not type, talk. A whole team
+in one person, in the gaps between other work.
+
+And the result is better than I expected. I am not being modest about the rest of this note: the room
+is close to the picture in my head, and it took three days. *AI is amazing* is a sentence I would
+normally edit out, so here it is with the reason attached. My imagination is the limit now, not my
+hands. I can be a builder instead of a coder, and I can do a lot in very little time, including for
+no reason except that I wanted to see if it would work.
+
+The honest part, and the one I would keep if I could keep only one paragraph:
 
 I did not type the 432 planes. I did not draw the room either: I picked it out of eleven pictures
 and then argued with the build about it. I looked at a chair five times and said no four times, and I
