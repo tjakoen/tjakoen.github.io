@@ -161,3 +161,46 @@ test("the chair is clear from the click until the camera has begun to move", asy
   expect(early.filter((s) => s.opacity > 0)).toEqual([]);
   expect(samples[samples.length - 1].opacity).toBe(1);      // and at rest it is whole
 });
+
+test("nothing jumps where the camera comes to rest or where the way back in begins", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  // Every animation frame: the view, the camera's turn, and the pose of one spray of leaves, one
+  // cloud and the steam. Each claim below is about the first frame after a change, so it holds at
+  // any frame rate.
+  await page.evaluate(() => {
+    type Sample = { view: string; idle: boolean; ry: number; spray: string; cloud: string; steam: number };
+    const samples: Sample[] = [];
+    (window as unknown as { __rest: Sample[] }).__rest = samples;
+    const tick = () => {
+      const stage = document.querySelector<HTMLElement>("[data-desk-stage]")!, turn = /rotateY\(([-\d.e]+)deg\)/.exec(stage.querySelector<HTMLElement>(".desk-stage__page")!.style.transform);
+      const pose = (sel: string) => { const n = stage.querySelector(sel); return n ? getComputedStyle(n).transform : "none"; };
+      const steam = Math.max(0, ...Array.from(stage.querySelectorAll(".desk-stage__steam b"), (b) => Number(getComputedStyle(b).opacity)));
+      samples.push({ view: stage.dataset.view || "flat", idle: stage.hasAttribute("data-idle"), ry: turn ? Number(turn[1]) : 0, spray: pose(".desk-stage__spray"), cloud: pose("[data-m=cloud]"), steam });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  const size = page.viewportSize()!;
+  await page.locator("[data-desk-stage-toggle]").first().click();
+  // the pointer comes to rest well to one side while the camera is still on its way out
+  await expect(page.locator("[data-desk-stage]")).toHaveAttribute("data-view", "out", { timeout: 20_000 });
+  await page.mouse.move(size.width - 40, size.height * 0.3, { steps: 3 });
+  await expect(page.locator("[data-desk-stage]")).toHaveAttribute("data-idle", "", { timeout: 20_000 });
+  // long enough for the camera to have leaned over toward the pointer
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __rest: { ry: number }[] }).__rest.at(-1)!.ry), { timeout: 15_000 }).toBeGreaterThan(-8);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-desk-stage]")).toHaveAttribute("data-view", "flat", { timeout: 20_000 });
+  const samples = await page.evaluate(() => (window as unknown as { __rest: { view: string; idle: boolean; ry: number; spray: string; cloud: string; steam: number }[] }).__rest);
+  const still = (pose: string) => pose === "none" || /^matrix\(1, 0, 0, 1, 0, 0\)$/.test(pose);
+  const rest = samples.findIndex((s) => s.idle), first = samples[rest];
+  // on the first frame at rest the leaves, the clouds and the steam are where they were painted
+  expect(still(first.spray)).toBe(true);
+  expect(still(first.cloud)).toBe(true);
+  expect(first.steam).toBeLessThan(0.1);
+  expect(Math.abs(first.ry - samples[rest - 1].ry)).toBeLessThan(0.2);
+  // on the first frame of the way in the camera is still where it had leaned to
+  const back = samples.findIndex((s, i) => i > rest && !s.idle);
+  expect(samples[back - 1].ry).toBeGreaterThan(-8);
+  expect(Math.abs(samples[back].ry - samples[back - 1].ry)).toBeLessThan(1);
+});
