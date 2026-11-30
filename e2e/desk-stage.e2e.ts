@@ -204,3 +204,37 @@ test("nothing jumps where the camera comes to rest or where the way back in begi
   expect(samples[back - 1].ry).toBeGreaterThan(-8);
   expect(Math.abs(samples[back].ry - samples[back - 1].ry)).toBeLessThan(1);
 });
+
+test("the lamp turns the room to night and back: the light map, the cat awake, the dog asleep", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.documentElement.setAttribute("data-color-scheme", "light"));
+  const stage = page.locator("[data-desk-stage]");
+  await page.locator("[data-desk-stage-toggle]").first().click();
+  await expect(stage).toHaveAttribute("data-idle", "", { timeout: 15000 });
+  // by day the night pieces are there and clear, and the map does not blend
+  const room = () => stage.evaluate((root) => {
+    const map = root.querySelector<HTMLElement>(':scope > i[data-m="night"]')!;
+    const style = (m: string) => getComputedStyle(root.querySelector(`[data-m="${m}"]`)!);
+    return {
+      night: root.hasAttribute("data-night"), map: Number(map.style.opacity), blend: getComputedStyle(map).mixBlendMode,
+      filters: [...root.querySelectorAll(":scope > i")].filter((n) => getComputedStyle(n).filter !== "none").length,
+      eyes: style("cat-eyes").opacity, catZ: style("cat-z").visibility, dogZ: style("dog-z").animationName, bone: style("dog-bone").opacity,
+    };
+  });
+  expect(await room()).toEqual({ night: false, map: 0, blend: "normal", filters: 0, eyes: "0", catZ: "visible", dogZ: "none", bone: "1" });
+  const lamp = async () => {
+    const point = await page.locator(".desk-stage > i[data-part=lamp]").evaluateAll((facets) => {
+      for (const facet of facets) { const r = facet.getBoundingClientRect(); if (r.width > 2 && r.height > 2) return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }
+      return null;
+    });
+    await page.mouse.click(point!.x, point!.y);
+  };
+  // The turn is a fade the scene writes, so it is waited for in time and never counted in frames.
+  await lamp();
+  await expect.poll(async () => (await room()).map, { timeout: 4000 }).toBe(1);
+  expect(await room()).toEqual({ night: true, map: 1, blend: "multiply", filters: 0, eyes: "1", catZ: "hidden", dogZ: "desk-zzz", bone: "0" });
+  await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "dark");
+  await lamp();
+  await expect.poll(async () => (await room()).map, { timeout: 4000 }).toBe(0);
+  expect(await room()).toEqual({ night: false, map: 0, blend: "normal", filters: 0, eyes: "0", catZ: "visible", dogZ: "none", bone: "1" });
+});
