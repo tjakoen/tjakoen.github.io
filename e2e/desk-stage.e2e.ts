@@ -218,7 +218,7 @@ test("the lamp turns the room to night and back: the light map, the cat awake, t
     return {
       night: root.hasAttribute("data-night"), map: Number(map.style.opacity), blend: getComputedStyle(map).mixBlendMode,
       filters: [...root.querySelectorAll(":scope > i")].filter((n) => getComputedStyle(n).filter !== "none").length,
-      eyes: style("cat-eyes").opacity, catZ: style("cat-z").visibility, dogZ: style("dog-z").animationName, bone: style("dog-bone").opacity,
+      eyes: root.querySelector<HTMLElement>('[data-m="cat-eyes"]')!.parentElement!.style.opacity, catZ: style("cat-z").visibility, dogZ: style("dog-z").animationName, bone: style("dog-bone").opacity,
     };
   });
   expect(await room()).toEqual({ night: false, map: 0, blend: "normal", filters: 0, eyes: "0", catZ: "visible", dogZ: "none", bone: "1" });
