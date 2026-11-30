@@ -236,5 +236,6 @@ test("the lamp turns the room to night and back: the light map, the cat awake, t
   await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "dark");
   await lamp();
   await expect.poll(async () => (await room()).map, { timeout: 4000 }).toBe(0);
-  expect(await room()).toEqual({ night: false, map: 0, blend: "normal", filters: 0, eyes: "0", catZ: "visible", dogZ: "none", bone: "1" });
+  // the map is clear again but keeps its blend: taking it off dropped other planes for a frame
+  expect(await room()).toEqual({ night: false, map: 0, blend: "multiply", filters: 0, eyes: "0", catZ: "visible", dogZ: "none", bone: "1" });
 });
