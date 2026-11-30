@@ -10,6 +10,7 @@
    reader's own, kept in this browser, and the lesson book writes the same save the map reads. */
 (function () {
   const RUNE_KEY = 'learn.runes.v1';
+  const OBJECTIVE_KEY = 'learn.objectives.v1';
   const RUNES = ['0110110|1001001|1000001|0100010|0010100|0001000|0001000', '0001000|0011100|0101010|1001001|0001000|0001000|0001000', '1111111|1000001|1011101|1010101|1011101|1000001|1111111', '0100010|0100010|0111110|0000100|0001000|0010000|0100000', '1001001|0101010|0011100|1111111|0011100|0101010|1001001', '0011100|0100010|1000001|1000001|1000001|0100010|0011100', '1110000|0010000|0011100|0000100|0000111|0000001|0000001', '0001000|0001000|1111111|0001000|0001000|1111111|0001000'];
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
@@ -168,6 +169,15 @@
   const questOf = (i) => { const s = S.lesson.stops[i], qq = QUESTS.find((x) => x.id === s.note), k = qq && qq.ls ? qq.ls.findIndex((x) => x[0] === S.lesson.id && x[1] === i) : -1;
     return { id: s.note, local: k >= 0 ? k : S.lesson.stops.slice(0, i).filter((x) => x.note === s.note).length }; };
   const doneStop = (i) => { const q = questOf(i); return !!PROG[q.id]?.has(q.local); };
+  /* A lesson can carry more than one quest, so the quest's first chapter is not always chapter 1. */
+  function questStart() {
+    const q = questOf(S.stop);
+    for (let i = 0; i < S.lesson.stops.length; i++) { const at = questOf(i); if (at.id === q.id && at.local === 0) return i; }
+    return S.stop;
+  }
+  const objectiveKey = () => `${S.lesson.id}:${S.stop}`;
+  let covered = new Set(), rewardQueue = [], resumeAfterReward = null;
+  const objectivesDone = () => covered.size === stopOf().beats.length;
   const sizes = [0.875, 1, 1.125, 1.25, 1.5, 1.75, 2];
   let size = 1;
   function readingText(text) {
@@ -203,15 +213,20 @@
       <div class="tb bk__tabs" role="tablist" aria-label="Questbook pages"><span id="bk-tab-book" data-tab="book" role="tab" aria-controls="bk-current">Guide</span><span id="bk-tab-script" data-tab="script" role="tab" aria-controls="bk-extra">Script</span><span id="bk-tab-runes" data-tab="runes" role="tab" aria-controls="bk-extra">Runes</span><span id="bk-tab-pack" data-tab="pack" role="tab" aria-controls="bk-extra">Pack</span></div>
       <div class="leaf bk__leafnote"><div class="bk__note" tabindex="0" role="region" aria-label="Lesson note"></div></div>
       <div class="leaf bk__leafguide"><div class="bk__guide" id="bk-current" role="tabpanel" aria-labelledby="bk-tab-book"></div><div class="bk__alt" id="bk-extra" role="tabpanel" hidden></div>
-        <div class="controls bk__ctl"><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span><span class="bk__time"></span></div></div>
-          <div class="row"><div><button data-do="prevstop" aria-label="Previous chapter" title="Previous chapter">\u23ee</button> <button data-do="prev" aria-label="Previous line" title="Previous line">\u25c0</button> <button data-do="play" class="primary">\u25b6 Play</button> <button data-do="replay" aria-label="Replay this chapter" hidden>\u21bb Replay</button> <button data-do="next" aria-label="Next line" title="Next line">\u25b6\u25b6</button> <button data-do="nextstop" aria-label="Next chapter" title="Next chapter">\u23ed</button></div>
-            <div><button data-do="speed" aria-label="Playback speed: 1×">1×</button> <button data-do="rest">Rest at campfire</button></div></div>
+        <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
+          <div class="row"><div class="bk__transport"><button data-do="firststop" aria-label="First chapter of this quest" title="Back to this quest's first chapter">Ch 1</button> <button data-do="prevstop" aria-label="Previous chapter" title="Previous chapter">\u23ee</button> <button data-do="prev" aria-label="Previous line" title="Previous line">\u25c0</button> <button data-do="play" class="primary">\u25b6 Play</button> <button data-do="replay" aria-label="Replay this chapter" hidden>\u21bb Replay</button> <button data-do="next" aria-label="Next line" title="Next line">\u25b6\u25b6</button> <button data-do="nextstop" aria-label="Next chapter" title="Next chapter">\u23ed</button> <button data-do="speed" aria-label="Playback speed: 1×">1×</button></div><span class="bk__time"></span></div>
           </div></div>
-      <div class="toast bk__toast" hidden></div></div>`;
+      <div class="toast bk__toast" hidden></div></div>
+      <dialog class="bk__reward" aria-labelledby="bk-rune-heading"><div class="bk__reward-card"><canvas width="7" height="7" aria-hidden="true"></canvas><h3 id="bk-rune-heading">Rune earned</h3><strong></strong><div class="bk__reward-block"><span>What it means</span><p class="bk__reward-means"></p></div><div class="bk__reward-block"><span>From the note</span><blockquote></blockquote></div><p class="bk__reward-where"></p><small class="bk__reward-xp"></small><button type="button" autofocus>Continue</button></div></dialog>`;
     document.body.append(root);
     ['note', 'guide'].forEach((k) => (ui[k] = root.querySelector('.bk__' + k)));
     ui.crumb = root.querySelector('.bk__crumb'); ui.alt = root.querySelector('.bk__alt'); ui.sheet = root.querySelector('.bk__sheet'); ui.ctl = root.querySelector('.bk__ctl'); ui.toast = root.querySelector('.bk__toast');
-    ui.fill = root.querySelector('.ribbonbar i'); ui.flag = root.querySelector('.ribbonbar u'); ui.dots = root.querySelector('.bk__dots'); ui.time = root.querySelector('.bk__time'); ui.playBtn = root.querySelector('[data-do="play"]'); ui.replayBtn = root.querySelector('[data-do="replay"]');
+    ui.finish = root.querySelector('.bk__finish');
+    ui.objectives = root.querySelector('.bk__objectives');
+    ui.reward = root.querySelector('.bk__reward');
+    ui.reward.addEventListener('click', dismissReward);
+    ui.reward.addEventListener('cancel', (e) => { e.preventDefault(); dismissReward(); });
+    ui.fill = root.querySelector('.ribbonbar i'); ui.flag = root.querySelector('.ribbonbar u'); ui.dots = root.querySelector('.bk__dots'); ui.time = root.querySelector('.bk__time'); ui.playBtn = root.querySelector('[data-do="play"]'); ui.firstBtn = root.querySelector('[data-do="firststop"]'); ui.replayBtn = root.querySelector('[data-do="replay"]');
     root.querySelector('.bk__x').addEventListener('click', close); root.querySelector('.bk__shade').addEventListener('click', close);
     const smaller = root.querySelector('[data-size="-1"]'), larger = root.querySelector('[data-size="1"]');
     function zoom(delta) {
@@ -239,7 +254,7 @@
       else if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
     });
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFull(false); });
-    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); if (!ui.reward.open) close(); } });
     root.querySelector('.bk__tabs').addEventListener('click', (e) => { const t = e.target.closest('[data-tab]'); if (t && !loading) setTab(t.dataset.tab); });
     root.querySelector('.bk__tabs').addEventListener('keydown', (e) => {
       const tabs = [...root.querySelectorAll('[data-tab]')], i = tabs.indexOf(e.target);
@@ -256,14 +271,22 @@
       } else if (S.tab === 'script') revealScriptLine();
     });
     root.querySelector('.bk__ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || loading) return; const a = b.dataset.do;
-      if (a === 'replay') { resetEnd(); S.beat = 0; showBeat(); toggle(); } else if (a === 'play') toggle(); else if (a === 'next') step(1); else if (a === 'prev') step(-1); else if (a === 'nextstop') gotoStop(S.stop + 1); else if (a === 'prevstop') gotoStop(S.stop - 1);
+      if (a === 'replay') { resetEnd(); S.beat = 0; showBeat(); toggle(); } else if (a === 'play') toggle(); else if (a === 'next') step(1); else if (a === 'prev') step(-1); else if (a === 'nextstop') gotoStop(S.stop + 1); else if (a === 'prevstop') gotoStop(S.stop - 1); else if (a === 'firststop') gotoStop(questStart());
+      else if (a === 'review') {
+        if (objectivesDone()) focusTrial();
+        else { ui.objectives.open = true; ui.objectives.querySelector('summary').focus(); }
+      }
+      else if (a === 'marktrial' && objectivesDone()) {
+        const checkbox = ui.guide.querySelector('.bk__trial input');
+        if (!checkbox.checked) checkbox.click();
+        ui.playBtn.focus();
+      }
       else if (a === 'speed') {
         const progress = S.playing ? Math.min(1, (performance.now() - lineStart) / beatMs(beatOf().text)) : 0;
         const speeds = [1, 1.25, 1.5, 2, 0.75];
         S.speed = speeds[(speeds.indexOf(S.speed) + 1) % speeds.length]; updateSpeed();
         if (S.playing) say(progress);
-      }
-      else if (a === 'rest') close(true); });
+      } });
     root.dataset.page = 'note';
   }
 
@@ -287,18 +310,40 @@
     }
   }
   function revealScriptLine() { ui.alt.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }
-  function renderLog() {
-    const log = ui.guide.querySelector('.bk__log'), s = stopOf();
-    log.innerHTML = `<summary>Log <small>Trial and objectives</small></summary>
-      <section class="trial"><h4>Trial</h4><span>${readingText(s.trial)}</span><label><input type="checkbox" ${doneStop(S.stop) ? 'checked' : ''}> Mark trial done · +100 XP</label></section>
-      <details><summary>Objectives</summary>${S.lesson.stops.map((stop, i) => `<button class="obj" data-go="${i}"><i ${doneStop(i) ? 'data-d' : ''}></i><span>Stop ${i + 1} · ${esc(stop.title)}<small>${doneStop(i) ? 'done' : (i === S.stop ? 'in progress' : 'open')}</small></span></button>`).join('')}</details>`;
-    log.querySelector('.trial input').addEventListener('change', (e) => {
+  function renderTrial() {
+    const trial = ui.guide.querySelector('.bk__trial');
+    trial.innerHTML = `<h4>Trial</h4><span>${readingText(stopOf().trial)}</span>
+      <label><input type="checkbox" ${doneStop(S.stop) ? 'checked' : ''}> Mark trial done · +100 XP</label>`;
+    trial.querySelector('input').addEventListener('change', (e) => {
       const q = questOf(S.stop), set = PROG[q.id]; if (!set) return;
       if (e.target.checked) { set.add(q.local); toast('+100 XP · Trial done'); } else set.delete(q.local);
-      persist(); renderDots(); log.querySelector(`[data-go="${S.stop}"] small`).textContent = e.target.checked ? 'done' : 'in progress';
-      log.querySelector(`[data-go="${S.stop}"] i`).toggleAttribute('data-d', e.target.checked);
+      persist(); renderDots();
+      if (S.ended) renderChapterFinish();
     });
-    log.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => { gotoStop(+el.dataset.go); ui.playBtn.focus(); }));
+  }
+  function focusTrial() {
+    setTab('book');
+    const trial = ui.guide.querySelector('.bk__trial');
+    trial.scrollIntoView({ block: 'nearest' });
+    trial.querySelector('input').focus({ preventScroll: true });
+  }
+  function renderObjectives() {
+    const beats = stopOf().beats;
+    ui.objectives.querySelector('summary small').textContent = `${covered.size} of ${beats.length}`;
+    const list = ui.objectives.querySelector('ol'), scroll = list.scrollTop;
+    list.innerHTML = beats.map((beat, i) => {
+      const done = covered.has(i);
+      return `<li><span role="img" aria-label="${done ? 'Covered' : 'Not covered'}">${done ? '✓' : '○'}</span><span>${readingText(beat.quote || beat.figure || `Line ${i + 1}`)}</span></li>`;
+    }).join('');
+    list.scrollTop = scroll;
+  }
+  function coverBeat() {
+    if (covered.has(S.beat)) return;
+    covered.add(S.beat);
+    const progress = read(OBJECTIVE_KEY);
+    progress[objectiveKey()] = [...covered];
+    write(OBJECTIVE_KEY, progress);
+    renderObjectives();
   }
   function renderAlt(t) {
     const L = S.lesson; if (!L) { ui.alt.innerHTML = ''; return; }
@@ -306,8 +351,20 @@
     if (t === 'script') {
       ui.alt.innerHTML = `<h4>Chapter ${S.stop + 1} · Script</h4><ol class="bk__script">${stopOf().beats.map((beat) => `<li>${readingText(beat.text)}</li>`).join('')}</ol>`;
       markScriptLine();
-    } else if (t === 'runes') { ui.alt.innerHTML = '<div class="mini"><h3>Runes</h3><div class="runes"></div><small>A rune is one concept taught in one stop. It is cosmetic and self-reported.</small></div>';
-      const grid = ui.alt.querySelector('.runes'); L.stops.forEach((s) => s.runes.forEach((r) => { const got = have[L.id + ':' + r.id]; const d = h('div', 'rn' + (got ? '' : ' off'), `<canvas width="7" height="7"></canvas><div>${esc(r.id.replace(/-/g, ' '))}<small>${got ? esc(r.quote) : 'not learned yet'}</small></div>`); drawRune(d.querySelector('canvas'), runeIndex(r.id), inkColor()); grid.append(d); })); }
+    } else if (t === 'runes') {
+      ui.alt.innerHTML = '<div class="mini"><h3>Runes</h3><div class="runes"></div><small>A rune is one idea from a chapter, collected the first time its line plays. Open one to read it again.</small></div>';
+      const grid = ui.alt.querySelector('.runes');
+      L.stops.forEach((stop, i) => stop.runes.forEach((r) => {
+        const got = have[`${L.id}:${r.id}`];
+        const b = h('button', 'rn' + (got ? '' : ' off'), `<canvas width="7" height="7" aria-hidden="true"></canvas><div>${esc(r.id.replace(/-/g, ' '))}<small>${got ? esc(r.quote) : `not learned yet · chapter ${i + 1}`}</small></div>`);
+        b.type = 'button';
+        b.setAttribute('aria-label', `${got ? 'Rune' : 'Rune not learned yet'}: ${r.id.replace(/-/g, ' ')}`);
+        if (!got) b.disabled = true;
+        drawRune(b.querySelector('canvas'), runeIndex(r.id), inkColor());
+        b.addEventListener('click', () => showRune(r, i));
+        grid.append(b);
+      }));
+    }
     else if (t === 'pack') ui.alt.innerHTML = '<div class="mini"><h3>Pack · sources</h3>' + (L.external ? `<div class="pack"><div></div><div><a href="${esc(L.external)}" target="_blank" rel="noopener">Claude Academy</a><small>external · opens in a new tab · do these first</small></div></div>` : '') + [...new Set(L.stops.map((s) => s.note))].map((n) => { const q = QUESTS.find((x) => x.id === n); return `<div class="pack"><div></div><div><a href="${noteHref(q || { id: n })}" target="_blank" rel="noopener">${esc(q ? q.title : n)}</a><small>note · ${q && q.draft ? 'draft' : 'published'}</small></div></div>`; }).join('') + '</div>';
   }
   function markScriptLine() {
@@ -329,7 +386,7 @@
     const b = beatOf(), ms = beatMs(b.text);
     lineStart = performance.now() - ms * progress;
     typeOut(b.text, ms);
-    speak(ms * (1 - progress), () => { if (!S.playing) return; if (S.beat >= stopOf().beats.length - 1) { endStop(); return; } S.beat++; showBeat(); say(); });
+    speak(ms * (1 - progress), () => { if (S.playing) advanceBeat(); });
   }
   function typeOut(text, ms) {
     clearInterval(typer); const el = ui.guide.querySelector('.say'); if (!el) return;
@@ -344,11 +401,53 @@
     render();
   }
   function markRunes(b) {
-    const have = read(RUNE_KEY); const s = stopOf();
-    for (const r of s.runes) if (r.section === b.section && b.quote && squash(b.quote).includes(squash(r.quote).slice(0, 24))) {
-      marginRune(r.id); const key = S.lesson.id + ':' + r.id;
-      if (!have[key]) { have[key] = 1; write(RUNE_KEY, have); toast('+25 XP · Rune learned: ' + r.id.replace(/-/g, ' ')); if (S.tab === 'runes') renderAlt('runes'); }
-    }
+    for (const r of runesFor(b)) marginRune(r.id);
+  }
+  function runesFor(beat) {
+    return stopOf().runes.filter((r) => r.section === beat.section && beat.quote && squash(beat.quote).includes(squash(r.quote).slice(0, 24)));
+  }
+  function advanceBeat() {
+    stopVoice();
+    coverBeat();
+    const beat = beatOf(), have = read(RUNE_KEY);
+    const fresh = runesFor(beat).filter((rune) => !have[`${S.lesson.id}:${rune.id}`]);
+    const next = () => {
+      if (S.beat >= stopOf().beats.length - 1) { endStop(); return; }
+      S.beat++; showBeat(); if (S.playing) say();
+    };
+    if (!fresh.length) { next(); return; }
+    for (const rune of fresh) have[`${S.lesson.id}:${rune.id}`] = 1;
+    write(RUNE_KEY, have);
+    if (S.tab === 'runes') renderAlt('runes');
+    ui.guide.querySelector('.say').innerHTML = readingText(beat.text);
+    rewardQueue = fresh; resumeAfterReward = next; showReward();
+  }
+  function beatForRune(stop, rune) {
+    return stop.beats.find((beat) => beat.section === rune.section && beat.quote && squash(beat.quote).includes(squash(rune.quote).slice(0, 24)));
+  }
+  function showRune(rune, chapterIndex, earned = true) {
+    const stop = S.lesson.stops[chapterIndex] || stopOf();
+    const card = ui.reward.firstElementChild, beat = beatForRune(stop, rune);
+    drawRune(card.querySelector('canvas'), runeIndex(rune.id), inkColor());
+    card.querySelector('h3').textContent = earned ? 'Rune earned' : 'Rune not learned yet';
+    card.querySelector('strong').textContent = rune.id.replace(/-/g, ' ');
+    card.querySelector('.bk__reward-means').textContent = rune.means || beat?.text || rune.quote;
+    card.querySelector('blockquote').textContent = rune.quote;
+    card.querySelector('.bk__reward-where').textContent = `Chapter ${chapterIndex + 1} · ${stop.title}`;
+    card.querySelector('.bk__reward-xp').textContent = earned ? '+25 XP' : 'Play its line to collect it';
+    card.dataset.earned = String(earned);
+    ui.reward.showModal();
+  }
+  function showReward() {
+    const rune = rewardQueue.shift();
+    showRune(rune, S.stop, true);
+  }
+  function dismissReward() {
+    if (!ui.reward.open) return;
+    ui.reward.close();
+    if (rewardQueue.length) { showReward(); return; }
+    const next = resumeAfterReward; resumeAfterReward = null;
+    next?.();
   }
 
   function showBeat() {
@@ -364,9 +463,13 @@
     ui.crumb.textContent = (r ? r.name + ' · ' : '') + (qq ? 'Quest ' + qq.order + ' · ' : '') + 'Stop ' + (S.stop + 1) + ' of ' + S.lesson.stops.length + ' · ' + s.title;
     ui.guide.innerHTML = `<div class="dlg"><canvas width="24" height="24" aria-hidden="true"></canvas><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
       <section class="bk__takeaways"><h4>Chapter takeaways</h4><ul>${s.digest.map((point) => `<li>${readingText(point)}</li>`).join('')}</ul></section>
-      <details class="bk__log"></details>`;
-    renderLog();
+      <section class="trial bk__trial"></section>`;
+    const saved = read(OBJECTIVE_KEY)[objectiveKey()];
+    covered = new Set(Array.isArray(saved) ? saved.filter((i) => Number.isInteger(i) && i >= 0 && i < s.beats.length) : []);
+    ui.objectives.open = false;
+    renderObjectives(); renderTrial();
     drawGuide(ui.guide.querySelector('canvas'));
+    ui.firstBtn.disabled = S.stop === questStart();
     renderDots(); showBeat(); if (S.tab !== 'book') renderAlt(S.tab);
   }
   function renderDots() { ui.dots.innerHTML = S.lesson.stops.map((_, i) => `<i ${doneStop(i) ? 'data-d' : ''} ${i === S.stop ? 'data-now' : ''}></i>`).join(''); }
@@ -399,26 +502,39 @@
     if (S.playing) say();
   }
   function step(d) {
-    stopVoice(); const s = stopOf(); if (S.ended && d < 0) resetEnd();
-    if (d > 0 && S.beat >= s.beats.length - 1) { endStop(); return; }
+    if (d > 0) { if (!S.ended) advanceBeat(); return; }
+    stopVoice(); if (S.ended) resetEnd();
     if (d < 0 && S.beat === 0) { if (S.stop > 0) gotoStop(S.stop - 1); else if (S.playing) say(); return; }
     S.beat += d; showBeat(); if (S.playing) say();
   }
   /* The end of a chapter: the bar is full, so the main button becomes the way on. */
   const lastStop = () => S.stop === S.lesson.stops.length - 1;
+  function renderChapterFinish() {
+    const objectives = objectivesDone(), done = objectives && doneStop(S.stop);
+    ui.finish.hidden = false;
+    ui.finish.querySelector('p').textContent = done ? 'Chapter complete.' :
+      objectives ? 'Objectives complete. Do the trial and mark it done before moving on.' :
+        'Some objectives are still open. Finish those lines, then do the trial.';
+    const review = ui.finish.querySelector('[data-do="review"]');
+    review.textContent = objectives ? 'Scroll to Trial' : 'Show objectives';
+    review.hidden = done;
+    ui.finish.querySelector('[data-do="marktrial"]').hidden = !objectives || done;
+    ui.playBtn.classList.toggle('primary', done);
+    ui.playBtn.classList.toggle('is-next', done);
+  }
   function endStop() {
     stopVoice(); S.playing = false; S.ended = true; clearMarks();
-    ui.playBtn.textContent = lastStop() ? '\u26fa Finish and rest' : 'Next chapter \u25b6'; ui.playBtn.classList.add('is-next'); ui.replayBtn.hidden = false;
-    const el = ui.guide.querySelector('.say');
-    el.innerHTML = `${readingText(lastStop() ? "That's the last chapter." : "That's the chapter.")} <button type="button">Open trial in Log</button>`;
-    el.querySelector('button').addEventListener('click', () => {
-      if (loading) return;
-      const log = ui.guide.querySelector('.bk__log');
-      log.open = true; log.querySelector('.trial input').focus();
-    });
+    ui.playBtn.textContent = lastStop() ? '\u26fa Finish and rest' : 'Next chapter \u25b6'; ui.replayBtn.hidden = false;
+    ui.guide.querySelector('.say').innerHTML = readingText(lastStop() ? "That's the last chapter." : "That's the chapter.");
+    renderChapterFinish();
+    if (objectivesDone() && !doneStop(S.stop)) {
+      ui.objectives.open = false;
+      setTab('book');
+      ui.guide.querySelector('.bk__trial').scrollIntoView({ block: 'nearest' });
+    }
     ui.fill.style.width = '100%'; ui.flag.style.left = 'calc(100% - 10px)';
   }
-  function resetEnd() { S.ended = false; ui.playBtn.classList.remove('is-next'); ui.replayBtn.hidden = true; }
+  function resetEnd() { S.ended = false; ui.playBtn.classList.remove('is-next'); ui.playBtn.classList.add('primary'); ui.replayBtn.hidden = true; ui.finish.hidden = true; }
   function toggle() {
     if (S.ended) { if (lastStop()) { close(true); return; } gotoStop(S.stop + 1, true); return; }
     if (S.playing) { S.playing = false; stopVoice(); ui.playBtn.textContent = '▶ Play'; typeOut(beatOf().text, 0); return; }
@@ -474,11 +590,13 @@
   function close(rest) {
     if (!root || root.hidden) return;
     navigation++;
+    rewardQueue = []; resumeAfterReward = null; if (ui.reward.open) ui.reward.close();
+    const at = S.lesson && !S.solo ? questOf(S.stop) : null;
     const exit = document.fullscreenElement === root ? document.exitFullscreen() : null;
     stopVoice(); S.playing = false; clearMarks(); setFull(false); root.hidden = true; document.body.style.overflow = ''; persist();
     background.forEach((el) => { el.inert = false; });
     background = [];
-    if (typeof onBookClosed === 'function') onBookClosed(rest === true);
+    if (typeof onBookClosed === 'function') onBookClosed(rest === true, at);
     const action = opener?.dataset.act;
     const button = opener?.isConnected ? opener : action && document.querySelector(`#panel button[data-act="${CSS.escape(action)}"]`);
     if (exit) exit.then(() => button?.focus(), () => button?.focus());

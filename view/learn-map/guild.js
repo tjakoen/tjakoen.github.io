@@ -81,6 +81,8 @@
     QUESTS.forEach((q) => { PROG[q.id] = new Set(bd.progress[q.id] || []); });
     persist(); write(RUNE_KEY, bd.runes); G = { name: bd.name, seed: bd.seed, since: bd.since, evidence: bd.evidence, lv: levelOf(xpOf(bd)).n }; write(GUILD_KEY, G);
     refreshProgress(); placeYou(); renderPanel(); draw(); refreshHud();
+    /* a loaded save arrives already finished, so its badges are sealed rather than celebrated */
+    const st = stateNow(); const fresh = {}; badgeRegions().forEach((r) => { if (regionDone(r.n, st)) fresh[r.n] = 1; }); seal = fresh; sealBadges(fresh);
   }
   const download = (name, text) => { const a = h('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 
@@ -106,6 +108,20 @@
 .gc__note { border:2px dashed var(--q-muted); padding:.4rem .6rem; font-size:.78rem; }
 .gc__skills { display:flex; gap:.35rem; flex-wrap:wrap; } .gc__skills span { border:2px solid var(--q-line); padding:.1rem .5rem; font:.7rem ui-monospace,monospace; }
 .gc__badge { display:flex; gap:1rem; align-items:flex-start; } .gc__badge canvas { width:112px; height:112px; image-rendering:pixelated; border:3px solid var(--q-ink); background:var(--q-paper); flex:0 0 auto; }
+/* the badge-earned overlay: bigger than a rune's, with the medal as the thing you look at */
+.gc__won { position:fixed; inset:0; z-index:70; display:grid; place-items:center; padding:1rem; }
+.gc__won-shade { position:absolute; inset:0; background:color-mix(in srgb,var(--q-ink) 72%,transparent); }
+.gc__won-card { position:relative; width:min(100%,44rem); display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(.9rem,3vw,1.6rem); align-items:center; padding:clamp(1rem,4vw,1.8rem); background:var(--q-paper); color:var(--q-ink); border:3px solid var(--q-accent); box-shadow:6px 6px 0 var(--q-ink); font:.86rem/1.55 Georgia,serif; text-align:left; }
+.gc__won-card small { color:var(--q-muted); font:.68rem ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; }
+.gc__won-card h3 { margin:.15rem 0 .5rem; font-size:1.35rem; }
+.gc__won-card p { margin:0 0 .5rem; }
+.gc__won-medal { display:grid; justify-items:center; gap:.35rem; }
+.gc__won-medal canvas { width:clamp(96px,18vw,148px); height:auto; image-rendering:pixelated; border:3px solid var(--q-ink); background:var(--q-paper); }
+.gc__won-medal span { font:700 .6rem ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--q-accent); }
+.gc__won-card button { font:.72rem ui-monospace,monospace; border:2px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); padding:.35rem .7rem; min-height:40px; cursor:pointer; }
+.gc__won-card button.primary { background:var(--q-accent); color:var(--q-accent-ink); }
+@media (max-width:640px) { .gc__won-card { grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; } }
+@media (prefers-reduced-motion:no-preference) { .gc__won-card { animation:wonin .45s cubic-bezier(.2,.9,.3,1) both; } @keyframes wonin { from { transform:translateY(18px) scale(.96); opacity:0; } to { transform:none; opacity:1; } } }
 .lvl { position:fixed; left:50%; top:14px; transform:translateX(-50%); z-index:80; display:flex; gap:.7rem; align-items:center; padding:.55rem 1.1rem; background:var(--q-accent); color:var(--q-accent-ink); border:3px solid var(--q-ink); box-shadow:4px 4px 0 var(--q-ink); font:700 .85rem ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; animation:lvlpop .5s steps(5) 1; }
 .lvl[hidden] { display:none; } @keyframes lvlpop { from { transform:translate(-50%,-40px); } to { transform:translate(-50%,0); } }
 @media (prefers-reduced-motion: reduce) { .lvl { animation:none; } }
@@ -137,6 +153,7 @@
     const { xp, lv } = refreshHud(); const had = G.lv || lv.n;
     if (lv.n > had) levelUp(LEVELS[had - 1] || LEVELS[0], lv);
     if (lv.n !== G.lv && (lv.n > (G.lv || 0))) { G.lv = lv.n; write(GUILD_KEY, G); }
+    checkBadges();
     return xp;
   }
 
@@ -153,24 +170,114 @@
 
   const medalCanvas = (n, on) => { const c = h('canvas'); c.width = c.height = 64; drawMedal(c, HUES[(n - 1) % HUES.length], on); return c; };
 
-  function badgeBody(bd, r, foreign) {
-    const st = { progress: bd.progress, runes: bd.runes }, qs = regionQuests(r.n), stops = qs.reduce((n, q) => n + q.stops.length, 0);
-    const done = qs.reduce((n, q) => n + (st.progress[q.id] || []).length, 0), earned = regionDone(r.n, st), lessons = new Set(qs.flatMap((q) => (q.ls ? q.ls.map((x) => x[0]) : [q.lesson])).filter(Boolean));
+  function badgeMeaning(r, bd) {
+    const st = { progress: bd.progress, runes: bd.runes }, qs = regionQuests(r.n);
+    const stops = qs.reduce((n, q) => n + q.stops.length, 0), done = qs.reduce((n, q) => n + (st.progress[q.id] || []).length, 0);
+    const first = qs[0], last = qs.at(-1);
+    return { stops, done, earned: regionDone(r.n, st), qs,
+      means: r.means || `The ${esc(r.name)} stretch of the path.`,
+      takes: `Every stop and its trial in the ${qs.length} ${esc(r.name)} quest${qs.length === 1 ? '' : 's'}${first && last && first !== last ? `, from ${esc(first.short)} to ${esc(last.short)}` : ''}.` };
+  }
+  /* Steps are the Guide's lines, not the chapters: a line you have heard is a step you have taken. The
+     lesson files carry the beat counts, so this reads them once per lesson and keeps them. */
+  const stepCache = new Map();
+  function lessonOf(id) {
+    if (!stepCache.has(id)) stepCache.set(id, fetch('lessons/' + encodeURIComponent(id) + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return stepCache.get(id);
+  }
+  async function stepsFor(r, bd) {
+    const covered = read("learn.objectives.v1");
+    let total = 0, done = 0;
+    for (const q of regionQuests(r.n)) {
+      const pairs = q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]);
+      for (const [lesson, at] of pairs) {
+        if (!lesson || at == null) continue;
+        const data = await lessonOf(lesson); if (!data) continue;
+        const stop = data.stops?.[at]; if (!stop) continue;
+        total += stop.beats.length;
+        done += Math.min(stop.beats.length, (covered[`${lesson}:${at}`] || []).length);
+      }
+    }
+    return { total, done };
+  }
+  function fillSteps(node, r, bd) {
+    if (!node) return;
+    stepsFor(r, bd).then(({ total, done }) => {
+      if (!node.isConnected) return;
+      node.textContent = total ? `${done} of ${total} steps read` : 'no steps recorded yet';
+    });
+  }
+  function badgeBody(bd, r, foreign, canGoBack) {
+    const st = { progress: bd.progress, runes: bd.runes }, qs = regionQuests(r.n), m = badgeMeaning(r, bd), earned = m.earned;
+    const lessons = new Set(qs.flatMap((q) => (q.ls ? q.ls.map((x) => x[0]) : [q.lesson])).filter(Boolean));
     const skills = Object.keys(st.runes).filter((k) => lessons.has(k.split(':')[0])).map((k) => esc(k.split(':')[1].replace(/-/g, ' ')));
     const who = bd.name ? esc(bd.name) : 'This adventurer';
     return `<div class="gc__badge"><canvas width="64" height="64" aria-hidden="true"></canvas><div style="display:grid;gap:.5rem">
       <h3>Walks the ${esc(r.name)}</h3><small>${earned ? 'Earned' : 'Not earned yet'} · ${who}</small>
-      <p style="margin:0"><strong>Criteria.</strong> Finish every stop and its trial in the ${qs.length} ${esc(r.name)} quest${qs.length === 1 ? '' : 's'}: ${stops} stops. ${done} of ${stops} done.</p>
+      <p style="margin:0"><strong>What it means.</strong> ${m.means}</p>
+      <p style="margin:0"><strong>What it takes.</strong> ${m.takes}</p>
+      <p style="margin:0"><strong>Progress.</strong> <span class="gc__steps">counting steps…</span> · ${m.done} of ${m.stops} chapters finished.</p>
       <div><strong>Skills shown.</strong> The runes collected on the way.</div>
       <div class="gc__skills">${skills.length ? skills.map((s) => '<span>' + s + '</span>').join('') : '<span>none collected yet</span>'}</div>
       <div><strong>Evidence.</strong> ${bd.evidence ? '<a href="' + esc(bd.evidence) + '" target="_blank" rel="noopener noreferrer">' + esc(bd.evidence) + '</a>' : (foreign ? 'The holder has not linked a roadmap page.' : 'Add the link to your roadmap page on your guild card. Claude Academy badges belong on that page too.')}</div>
       <div class="gc__note">Self-reported. This page rebuilds from the holder's save link and is not a signed credential. The evidence is the roadmap page, so judge the work there.</div>
-      ${foreign ? '' : '<div class="gc__row"><button class="primary" data-do="copylink">Copy badge link</button></div>'}</div></div>`;
+      ${foreign ? '' : `<div class="gc__row">${canGoBack ? '<button data-do="back">Back to guild card</button>' : ''}<button class="primary" data-do="copylink">Copy badge link</button></div>`}</div></div>`;
   }
-  function openBadge(r, bd, foreign) {
-    const d = openDialog(badgeBody(bd, r, foreign), 'Badge: Walks the ' + r.name);
+  /* ---------- a badge, when it is earned ---------- */
+  const BADGE_KEY = 'learn.badges.v1';
+  const badgeSeal = () => { try { const v = JSON.parse(localStorage.getItem(BADGE_KEY) || 'null'); return v && typeof v === 'object' ? v : null; } catch { return null; } };
+  const sealBadges = (map) => { try { localStorage.setItem(BADGE_KEY, JSON.stringify(map)); } catch { /* private mode */ } };
+  let seal = badgeSeal();
+  if (!seal) { seal = {}; const st = stateNow(); badgeRegions().forEach((r) => { if (regionDone(r.n, st)) seal[r.n] = 1; }); sealBadges(seal); }
+  const bookOpen = () => !!document.querySelector('.bk:not([hidden])');
+  let wonOpen = false;
+
+  function celebrateBadge(r) {
+    const bd = bundle(), m = badgeMeaning(r, bd), st = stateNow();
+    const lessons = new Set(m.qs.flatMap((q) => (q.ls ? q.ls.map((x) => x[0]) : [q.lesson])).filter(Boolean));
+    const runes = Object.keys(st.runes).filter((k) => lessons.has(k.split(':')[0])).length;
+    wonOpen = true;
+    const won = h('div', 'gc__won');
+    won.innerHTML = `<div class="gc__won-shade"></div><div class="gc__won-card" role="dialog" aria-modal="true" aria-labelledby="gc-won-h">
+      <div class="gc__won-medal"><canvas width="64" height="64" aria-hidden="true"></canvas><span>Badge earned</span></div>
+      <div><small>Region finished</small><h3 id="gc-won-h">Walks the ${esc(r.name)}</h3>
+        <p><strong>What it means.</strong> ${m.means}</p>
+        <p><strong>What you did.</strong> <span class="gc__steps">counting steps…</span> · ${m.done} of ${m.stops} chapters finished.</p>
+        <p><strong>What you carry.</strong> ${runes ? `${runes} rune${runes === 1 ? '' : 's'} collected on the way, one for each idea this badge stands for.` : 'No runes collected yet on the way. They collect as you play each chapter line.'}</p>
+        <div class="gc__row"><button type="button" data-do="view">View badge</button><button type="button" class="primary" data-do="continue">Continue</button></div></div></div>`;
+    document.body.append(won);
+    drawMedal(won.querySelector('canvas'), HUES[(r.n - 1) % HUES.length], true);
+    fillSteps(won.querySelector('.gc__steps'), r, bd);
+    const close = () => { won.remove(); wonOpen = false; };
+    won.querySelector('.gc__won-shade').addEventListener('click', close);
+    won.querySelector('[data-do=continue]').addEventListener('click', close);
+    won.querySelector('[data-do=view]').addEventListener('click', () => { close(); openBadge(r, bundle(), false, true); });
+    won.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    won.querySelector('[data-do=continue]').focus();
+  }
+  function checkBadges() {
+    if (wonOpen || bookOpen()) return;
+    const st = stateNow();
+    for (const r of badgeRegions()) {
+      if (seal[r.n] || !regionDone(r.n, st)) continue;
+      seal[r.n] = 1; sealBadges(seal); celebrateBadge(r); return;
+    }
+  }
+
+  function openBadge(r, bd, foreign, back = false) {
+    const d = openDialog(badgeBody(bd, r, foreign, back), 'Badge: Walks the ' + r.name);
     drawMedal(d.querySelector('.gc__badge canvas'), HUES[(r.n - 1) % HUES.length], regionDone(r.n, { progress: bd.progress, runes: bd.runes }));
+    fillSteps(d.querySelector('.gc__steps'), r, bd);
     d.querySelector('[data-do=copylink]')?.addEventListener('click', (e) => { copy(location.origin + '/learn#badge=' + r.n + '.' + codeOf(bundle()), e.target, 'Link copied'); });
+    if (!back) return;
+    /* opened from the guild card, so the close button and Escape return to the card rather than
+       dropping the reader out to the map */
+    const toCard = () => { removeEventListener('keydown', onEsc, true); openCard(); };
+    const onEsc = (e) => { if (e.key === 'Escape') toCard(); };
+    addEventListener('keydown', onEsc, true);
+    d.querySelector('[data-do=back]').addEventListener('click', toCard);
+    const cross = d.querySelector('.gc__x'), fresh = cross.cloneNode(true);
+    cross.replaceWith(fresh); fresh.addEventListener('click', toCard);
   }
   function copy(text, btn, msg) {
     const done = () => { const old = btn.textContent; btn.textContent = msg; setTimeout(() => { btn.textContent = old; }, 1600); };
@@ -189,7 +296,7 @@
       <div class="gc__note" data-msg role="status" aria-live="polite">Progress is saved in this browser. The file or code moves it to another device. It is self-reported and not a signed credential.</div>`, 'Guild card');
     drawHero(d.querySelector('.gc__head canvas'), G.name || G.seed);
     const row = d.querySelector('.gc__badges'), msg = d.querySelector('[data-msg]'), say = (t) => { msg.textContent = t; };
-    badgeRegions().forEach((r) => { const on = regionDone(r.n, st), b = h('button', on ? '' : 'off'); b.type = 'button'; b.append(medalCanvas(r.n, on)); b.append(h('span', '', esc(r.name))); b.setAttribute('aria-label', r.name + ' badge, ' + (on ? 'earned' : 'not earned yet')); b.addEventListener('click', () => openBadge(r, bundle(), false)); row.append(b); });
+    badgeRegions().forEach((r) => { const on = regionDone(r.n, st), b = h('button', on ? '' : 'off'); b.type = 'button'; b.append(medalCanvas(r.n, on)); b.append(h('span', '', esc(r.name))); b.setAttribute('aria-label', r.name + ' badge, ' + (on ? 'earned' : 'not earned yet')); b.addEventListener('click', () => openBadge(r, bundle(), false, true)); row.append(b); });
     const slug = () => (G.name || G.seed).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'adventurer';
     d.addEventListener('click', (e) => {
       const a = e.target.closest('[data-do]')?.dataset.do; if (!a) return;
