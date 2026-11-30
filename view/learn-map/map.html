@@ -1409,10 +1409,18 @@ function clampV(){ if(!CW){ V.cx=Math.max(-70,Math.min(WW+70,V.cx)); V.cy=Math.m
   V.cx=xl>xh?(xl+xh)/2:Math.max(xl,Math.min(xh,V.cx)); V.cy=yl>yh?(yl+yh)/2:Math.max(yl,Math.min(yh,V.cy)); }
 /* Zoom changes are a CSS scale on the whole stage (canvas and pins together), eased, with the camera panning in JS. Zooming in scales the old level up and swaps to the new crisp level at the end; zooming out swaps first and scales down. Only a transform animates, so the compositor does the work. */
 let zt=0;
-function tweenScale(from,to,ox,oy,dur){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) dur=0; stage.style.willChange='transform'; stage.style.transition='none'; stage.style.transformOrigin=ox+'px '+oy+'px'; stage.style.transform=from===1?'none':'scale('+from+')'; void stage.offsetWidth; stage.style.transition='transform '+dur+'ms cubic-bezier(.33,1,.68,1)'; stage.style.transform=to===1?'none':'scale('+to+')'; clearTimeout(tweenScale._w); tweenScale._w=setTimeout(()=>{ if(stage.style.transform==='none') stage.style.willChange='auto'; },dur+80); }
+/* Swap the drawn level while the stage is already holding the size the reader is looking at, then
+   ease that size to 1. The swap happens inside this frame, so there is no painted jump between the
+   old level and the new one. */
+function tweenScale(from,to,ox,oy,dur,swap){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) dur=0;
+  clearTimeout(zt); stage.style.willChange='transform'; stage.style.transition='none'; stage.style.transformOrigin=ox+'px '+oy+'px';
+  stage.style.transform=from===1?'none':'scale('+from+')';
+  if(swap) swap();
+  void stage.offsetWidth; stage.style.transition='transform '+dur+'ms cubic-bezier(.33,1,.68,1)'; stage.style.transform=to===1?'none':'scale('+to+')';
+  clearTimeout(tweenScale._w); tweenScale._w=setTimeout(()=>{ if(stage.style.transform==='none') stage.style.willChange='auto'; },dur+80); }
 function endTween(){ clearTimeout(zt); clearTimeout(tweenScale._w); stage.style.transition='none'; stage.style.transform='none'; stage.style.willChange='auto'; }
-function stepZoom(dir,ax,ay){ finishWheel(); ax=ax??innerWidth/2; ay=ay??innerHeight/2; const i=LV.indexOf(V.z), j=Math.max(0,Math.min(LV.length-1,i+dir)); if(j===i) return; const z0=V.z, z1=LV[j]; cancelAnimationFrame(anim); endTween();
-  if(z1<z0){ setZ(z1,ax,ay); clampV(); draw(); tweenScale(z0/z1,1,ax,ay,260); } else { tweenScale(1,z1/z0,ax,ay,240); zt=setTimeout(()=>{ endTween(); setZ(z1,ax,ay); clampV(); draw(); },matchMedia('(prefers-reduced-motion: reduce)').matches?0:245); } }
+function stepZoom(dir,ax,ay){ finishWheel(); ax=ax??innerWidth/2; ay=ay??innerHeight/2; const i=LV.indexOf(V.z), j=Math.max(0,Math.min(LV.length-1,i+dir)); if(j===i) return; const z0=V.z, z1=LV[j]; cancelAnimationFrame(anim);
+  tweenScale(z0/z1,1,ax,ay,190,()=>{ setZ(z1,ax,ay); clampV(); draw(); }); }
 function flyTo(cx,cy,z){ finishWheel(); cancelAnimationFrame(anim); endTween(); const f={...V}, t0=performance.now(), dur=z!==f.z?640:480, p=pads(), ox=innerWidth/2+p.l/2, oy=innerHeight/2-p.b/2, zin=z>f.z;
   if(zin) tweenScale(1,z/f.z,ox,oy,dur); else if(z<f.z){ V.z=z; tweenScale(f.z/z,1,ox,oy,dur); }
   (function step(now){ const t=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-t,3); V.cx=f.cx+(cx-f.cx)*e; V.cy=f.cy+(cy-f.cy)*e; if(t>=1&&zin){ endTween(); V.z=z; } draw(); if(t<1) anim=requestAnimationFrame(step); })(t0); }
@@ -1436,13 +1444,13 @@ function previewZoom(){
   });
 }
 function settleZoom({r,dx,dy,sx,sy}){
-  cancelAnimationFrame(zoomFrame); zoomFrame=0; endTween();
-  if(r===1&&!dx&&!dy) return;
+  cancelAnimationFrame(zoomFrame); zoomFrame=0;
+  if(r===1&&!dx&&!dy){ endTween(); return; }
   const mx=sx+dx, my=sy+dy, z0=V.z, want=z0*r;
   const z1=LV.reduce((b,z)=>Math.abs(Math.log(z/want))<Math.abs(Math.log(b/want))?z:b,LV[0]);
-  V.cx-=dx/(z0*S); V.cy-=dy/(z0*S);
-  if(z1!==z0) setZ(z1,mx,my); else clampV();
-  draw(); tweenScale(want/z1,1,mx,my,180);
+  // the size the reader is already looking at, so the swap keeps that exact size and eases to 1
+  const from=want/z1;
+  tweenScale(from,1,mx,my,150,()=>{ V.cx-=dx/(z0*S); V.cy-=dy/(z0*S); if(z1!==z0) setZ(z1,mx,my); clampV(); draw(); });
 }
 function finishWheel(){ if(!wheelZoom) return; clearTimeout(wheelEnd); const g=wheelZoom; wheelZoom=null; settleZoom(g); }
 const tspan=()=>{ const [a,b]=[...tp.values()]; return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}; };
@@ -1462,8 +1470,10 @@ stage.addEventListener('wheel',e=>{
   if(!e.deltaY) return; e.preventDefault(); if(pinch||drag) return;
   if(!wheelZoom) wheelZoom=startZoom(e.clientX,e.clientY);
   const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?stage.clientHeight:1);
-  wheelZoom.r=Math.max(LV[0]/V.z,Math.min(LV.at(-1)/V.z,wheelZoom.r*Math.exp(-delta*.004)));
-  previewZoom(); clearTimeout(wheelEnd); wheelEnd=setTimeout(finishWheel,140);
+  /* one notch of a wheel moves a fifth, never a third, so a scroll cannot jump a whole level */
+  const step=Math.max(.82,Math.min(1.22,Math.exp(-delta*.0035)));
+  wheelZoom.r=Math.max(LV[0]/V.z,Math.min(LV.at(-1)/V.z,wheelZoom.r*step));
+  previewZoom(); clearTimeout(wheelEnd); wheelEnd=setTimeout(finishWheel,120);
 },{passive:false});
 stage.addEventListener('dblclick',e=>{ if(e.target.closest('.hit')) return; stepZoom(1,e.clientX,e.clientY); });
 addEventListener('keydown',e=>{ if(document.querySelector('.bk:not([hidden])')||e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return; const st=60/(V.z*S)*S; if(e.key==='ArrowLeft') V.cx-=st/ S/ 1; else if(e.key==='ArrowRight') V.cx+=st/S; else if(e.key==='ArrowUp') V.cy-=st/S; else if(e.key==='ArrowDown') V.cy+=st/S; else if(e.key==='+'||e.key==='=') stepZoom(1); else if(e.key==='-') stepZoom(-1); else if(e.key==='Escape') goBack(); else if(e.key==='[') stepBy(-1); else if(e.key===']') stepBy(1); else return; e.preventDefault(); clampV(); draw(); });

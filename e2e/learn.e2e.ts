@@ -93,6 +93,35 @@ test("the fit control zooms out to the whole island in the space beside the pane
   expect(bounds.marks.b).toBeLessThan(bounds.h + 60);
 });
 
+test("the wheel zooms in and out in even steps, without a jump when a level swaps", async ({ page }) => {
+  await page.goto("/learn#quest=start-here");
+  const frame = await frameOf(page);
+  await page.waitForTimeout(900);
+  const run = (deltaY: number) => frame.evaluate(async (dy) => {
+    const stage = document.querySelector<HTMLElement>("#stage")!;
+    const px = () => +(new DOMMatrix(getComputedStyle(stage).transform).a * V.z).toFixed(3);
+    const samples: number[] = [px()];
+    for (let i = 0; i < 6; i++) {
+      stage.dispatchEvent(new WheelEvent("wheel", { deltaY: dy, clientX: 900, clientY: 400, cancelable: true }));
+      await new Promise(requestAnimationFrame);
+      samples.push(px());
+    }
+    const until = performance.now() + 360;
+    while (performance.now() < until) { await new Promise(requestAnimationFrame); samples.push(px()); }
+    return samples;
+  }, deltaY);
+  const out = await run(100);
+  const down = out.slice(1).map((v, i) => v / out[i]!);
+  expect(Math.max(...down), "zooming out never grows the map").toBeLessThanOrEqual(1.001);
+  expect(Math.min(...down), "no wheel frame drops more than a fifth").toBeGreaterThanOrEqual(0.8);
+  expect(out.at(-1)!).toBeLessThan(out[0]!);
+  const back = await run(-100);
+  const up = back.slice(1).map((v, i) => v / back[i]!);
+  expect(Math.min(...up), "zooming in never shrinks the map").toBeGreaterThanOrEqual(0.999);
+  expect(Math.max(...up), "no wheel frame jumps more than a quarter").toBeLessThanOrEqual(1.25);
+  expect(back.at(-1)!).toBeGreaterThan(back[0]!);
+});
+
 test("#quest=<id> and #stop=<id>.<n> fly to the place on load", async ({ page }) => {
   await page.goto("/learn");
   const quest = await (await frameOf(page)).evaluate(() => QUESTS.find((q) => q.stops.length >= 2)!);

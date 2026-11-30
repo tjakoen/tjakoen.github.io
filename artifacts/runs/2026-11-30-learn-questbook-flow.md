@@ -35,6 +35,9 @@ reader had open.
   reader.
 - The transport carries **Ch 1**, which returns to the quest's own first chapter, and the zoom stack
   carries a fit control that pulls back to the whole island in the space right of the panel.
+- Wheel zoom and the zoom buttons share one path: the drawn level swaps while the stage already holds
+  the size on screen, then eases to 1, so a level change cannot pop. One wheel notch moves a fifth of
+  the distance, never a third.
 
 ## Evidence
 
@@ -43,12 +46,15 @@ $ bun run check
 tsc --noEmit
 
 $ PORT=3001 bunx playwright test e2e/learn.e2e.ts --ignore-snapshots --workers=2
-46 passed (30.5s)
+47 passed (33.6s)
 ```
 
-Six of those tests are new: the transport width and the line count, the rune explanation and its
+The zoom test samples the on-screen scale every frame through a gesture in each direction and fails
+on any frame that grows while zooming out, shrinks while zooming in, or moves more than a quarter.
+
+Seven of those tests are new: the transport width and the line count, the rune explanation and its
 reopen, the panel after a close, the badge overlay on a finished region, the badge page's
-"What it marks" line with its way back, and a shared badge link having no back button.
+"What it marks" line with its way back, a shared badge link having no back button, the fit control, and even wheel zoom in both directions.
 
 ## What was not done
 
