@@ -1,0 +1,357 @@
+---
+title: "Close the Window and There Is a Room Behind It"
+audience: [build]
+level: intro
+subtitle: "On vacation I decided my portfolio needed a 3D room, on a static site, with no framework and no 3D engine. It took three days, three models and four renderers. The fourth renderer was the one the first model told me could not work."
+author: "Tjakoen Stolk"
+status: DRAFT
+type: note
+layout: timeline
+date: 2026-12-01
+readingTime: "~12 min"
+tags: [ai, web-platform, stack, design]
+summary: >
+  How I built the Desk View on my portfolio, told from the git log and the chat transcripts. Pressing
+  the close button zooms the live site out onto a monitor in a painted 3D room, with day and night.
+  It is plain CSS 3D on a static GitHub Pages site: 432 planes, no WebGL, no canvas, and nothing
+  loads until the click. It took 58 commits over three days and three AI models. The first built it
+  out of boxes, the second turned it into a parallax painting and then a WebGL scene, and the third
+  got it done in CSS 3D after I corrected it twelve times in one morning. The lesson I paid for was
+  that my own handoff prompt carried the wrong recommendation from one model to the next.
+social: |
+  Press the close button on my portfolio and the site does not close. The camera pulls back and the
+  whole site turns out to be on a monitor, on a desk, in a room with a sleeping cat.
+
+  It is a static site on GitHub Pages. No framework, no 3D engine, no WebGL. The room is 432 pieces
+  of plain CSS, and none of it loads until you click.
+
+  It took three days and three AI models, and I spent most of that time wrestling them. One built
+  boxes. One built a sliding painting, then switched to WebGL when I complained. The third got
+  there, after I corrected it twelve times in one morning.
+
+  The part I did not expect: the worst advice in the whole build came from my own handoff prompt.
+
+  #AI #WebDevelopment #CSS #BuildInPublic
+socialImage: "/media/notes/close-the-window-find-a-room-social.png"
+socialImageAlt: "A square card titled Close the window and there is a room behind it. Under the title is a screenshot of a painted room at night: a wooden desk with a monitor showing the portfolio, an office chair, a bookshelf with a cat on top, a lit lamp, fairy lights and a dog asleep in its bed. A line under the picture reads 432 planes of CSS, no WebGL, three days, three models."
+---
+
+Press the close button in the title bar of this site and the site does not close. The camera pulls
+back instead, and the page you were reading turns out to be on a monitor, on a wooden desk, in a
+room with a bookshelf, a plant and a cat asleep on top of the shelf. Click the lamp and it is
+night. Click the screen and you are back in the page, scrolled exactly where you left it.
+
+I decided this was necessary while I was on vacation, which tells you most of what you need to know
+about how I take vacations.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/day.jpg" width="2880" height="1800" loading="lazy" data-lightbox
+       alt="A warm painted room in daylight. In the middle is a wooden desk with three drawers, and on it a monitor showing the home page of this portfolio, a keyboard, a steaming mug, a stack of books and a shade lamp. An upholstered office chair stands in front of the desk on a shaggy rug. To the left is a bookshelf with a trailing plant and a gray cat curled asleep on top, a small framed drawing hangs on the wall under a string of fairy lights, and on the right a curtained window shows a leafy tree. A black dachshund sleeps in a dog bed in the corner.">
+  <figcaption class="shot__cap">The Desk View by day. The monitor is not a picture of the site. It is the site, the same live page, still scrollable and clickable.</figcaption>
+</figure>
+
+The idea came from two portfolios I kept going back to, [this one](https://github.com/henryjeff/portfolio-website)
+and [edh.dev](https://edh.dev/), where the site lives inside a 3D scene. I wanted that feeling, and
+I wanted it as proof. I have spent the year saying my design system and my little framework can
+carry real work. Nobody has ever asked whether they can do 3D. I wanted the answer to be yes anyway.
+
+Three rules made it harder than copying the idea:
+
+- **The site is static.** It is files on GitHub Pages. There is no server to lean on.
+- **Vanilla first.** No framework and no 3D engine pulled in for one Easter egg. If the browser can
+  do it natively, the browser does it.
+- **A visitor who never clicks pays nothing.** That pushed me toward CSS 3D and away from WebGL,
+  before I knew whether CSS 3D could look like anything.
+
+It took 58 commits across two repositories, six releases of the design system, three days and three
+models. I went back through the git log, the run reports and the chat transcripts to write this,
+and the transcripts are less flattering than my memory was.
+
+### Three days, on one chart
+
+<svg viewBox="0 0 620 250" width="100%" role="img"
+     aria-label="Bar chart of the commits behind the Desk View over three days, split between the design system repository and the portfolio. November 28, built with Claude: 8 and 3, 11 in total. November 29, Codex overnight and then Fable: 5 and 3, 8 in total. November 30, Fable: 26 and 13, 39 in total. 58 commits in all."
+     style="max-width:560px;height:auto;font-family:Georgia,'Times New Roman',serif;
+            --paper:#faf7f1;--edge:#e6ddd0;--ink:#2b2b2b;--muted:#6b6259;--bar:#cbc1b3;--accent:#d97757"
+     xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="619" height="249" style="fill:var(--paper);stroke:var(--edge)"/>
+  <text x="28" y="30" style="fill:var(--muted);font-size:15px">Commits behind the Desk View, per day</text>
+  <rect x="330" y="19" width="12" height="12" style="fill:var(--ink)"/>
+  <text x="348" y="30" style="fill:var(--muted);font-size:12.5px">design system</text>
+  <rect x="450" y="19" width="12" height="12" style="fill:var(--bar)"/>
+  <text x="468" y="30" style="fill:var(--muted);font-size:12.5px">portfolio</text>
+  <text x="28" y="66" style="fill:var(--ink);font-size:14px">Nov 28 · Claude builds it out of boxes</text>
+  <rect x="28" y="76" width="78" height="20" style="fill:var(--ink)"/>
+  <rect x="106" y="76" width="29" height="20" style="fill:var(--bar)"/>
+  <text x="143" y="91" style="fill:var(--muted);font-size:12.5px">11</text>
+  <text x="28" y="124" style="fill:var(--ink);font-size:14px">Nov 29 · Codex overnight, then Fable</text>
+  <rect x="28" y="134" width="49" height="20" style="fill:var(--ink)"/>
+  <rect x="77" y="134" width="29" height="20" style="fill:var(--bar)"/>
+  <text x="114" y="149" style="fill:var(--muted);font-size:12.5px">8</text>
+  <text x="28" y="182" style="fill:var(--ink);font-size:14px">Nov 30 · Fable: the chair, the speed, the night</text>
+  <rect x="28" y="192" width="253" height="20" style="fill:var(--ink)"/>
+  <rect x="281" y="192" width="127" height="20" style="fill:var(--bar)"/>
+  <text x="416" y="207" style="fill:var(--muted);font-size:12.5px">39</text>
+  <text x="28" y="238" style="fill:var(--accent);font-size:13px">The quiet day in the middle is the one where the renderer changed three times.</text>
+</svg>
+
+*Commits are a snapshot from the two repositories, and they undercount the middle day on purpose:
+most of what happened on Nov 29 was thrown away before it was committed.*
+
+## Nov 28 · It worked in an hour and looked like a box
+
+I started in Claude. The first commit in the design system is at 20:52, the release that ships it
+is 41 minutes later, and the portfolio commit that wires it in is titled *Add a Desk view button
+that zooms the app window out onto a 3D desk*. By 21:51 it was merged and live.
+
+The hard part was already right that first evening, and it stayed right through everything after.
+The page is one live node. It is never cloned, never screenshotted and never moved into an iframe.
+The zoom is one camera move over the real page, so your scroll position, a half-typed form and an
+open tab all survive the trip out and back. That idea came through three models untouched.
+
+The look did not survive at all. The first room was CSS boxes and line art: a correct desk, a
+correct monitor, and all the charm of a floor plan. I had reference images by then, a cozy painted
+room in day and night versions, and the boxes were nowhere near them.
+
+So before my five hours of usage ran out, I asked Claude to write a handoff prompt for the next
+model. It wrote a careful one, with a section called *What I learned building the CSS 3D version
+(do not repeat)*. The first lesson on the list said CSS 3D boxes cannot reach a painted, soft look,
+and to stop pushing them toward it. The recommended approach, a few lines down, was *layered
+illustration with parallax, not geometry*.
+
+I pasted that into Codex without arguing with it. Keep it in mind, because it is the most expensive
+paragraph in this story.
+
+## Nov 29, overnight · Codex did what the prompt said
+
+Codex read the handoff and built what it recommended: the room as painted layers that slide a
+little when you drag. It took about half an hour of work, the tests passed, and the report was
+thorough about frame rates.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/reference-day.jpg" width="2000" height="1493" loading="lazy" data-lightbox
+       alt="The reference image for the room, a generated mockup: a soft painted room in daylight with a wooden desk and drawers, an upholstered office chair with curved arms, a monitor, a bookshelf with a trailing plant and a black cat sitting on top, a framed print, a shaggy rug and a curtained window. The text on the monitor is garbled, as generated images tend to be.">
+  <figcaption class="shot__cap">The reference I gave every model. It is a generated mockup, garbled monitor text and all, and it was only ever meant to set the look.</figcaption>
+</figure>
+
+It looked like a backdrop with furniture placed in front of it. Here is what I typed over the
+next hour, typos included, because the typos are part of the record:
+
+> wont those 2d elements not work well with 3d?
+>
+> I thought you would 3d model?
+>
+> it also isnt 3d, just a cheap parralax
+>
+> Cant we make it truly 3D? The whole point of this is to feature that the portfolio can do 3d
+
+That last message is the first time in two sessions that I said why I wanted the thing. Codex
+agreed at once, and then overcorrected. About twelve minutes of work later the room was textured
+meshes in WebGL.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/webgl-attempt.webp" width="1440" height="1080" loading="lazy" data-lightbox
+       alt="The WebGL attempt: a flat-shaded 3D room with a plain orange-brown desk and drawers, a blocky brown office chair, a gray monitor showing the portfolio, a low bookshelf with a dark cat lying on top, a wall cabinet, a simple lamp and a window with rounded green hills outside. It has real depth and none of the painted softness of the reference.">
+  <figcaption class="shot__cap">The WebGL version. It really is 3D. It also looks like a house I built in a life simulator in 2004.</figcaption>
+</figure>
+
+It was real 3D, and it was the wrong answer twice over. It looked nothing like the reference, and
+on a slowed-down processor the entry sampled 13 frames a second. The bigger problem was that it
+proved the opposite of my point. A WebGL scene shows that WebGL can do 3D, which nobody doubted.
+I wanted to show that my own stack could, using what the browser gives every page for free.
+
+So I asked the question I should have opened with: is WebGL ideal here, and did we not want CSS 3D?
+Codex said it would test CSS 3D first for this feature. That was the same Codex that had started
+from a prompt telling it CSS 3D was a dead end. It wrote me a new prompt for the next model, and
+I pushed the branch at 08:36.
+
+<svg viewBox="0 0 420 356" width="100%" role="img"
+     aria-label="The four renderers the Desk View went through, in order. First, CSS boxes and line art, built with Claude on November 28: the layout was right and the look was flat. Second, painted layers with parallax, built with Codex: I called it a cheap parallax. Third, WebGL meshes, built with Codex: real depth, 13 frames a second on a slow processor, and beside the point. Fourth and final, CSS 3D planes wearing the painting, built with Fable: the one that shipped."
+     style="display:block;width:100%;max-width:470px;height:auto;margin:0 auto 1.5rem;
+            font-family:Georgia,'Times New Roman',serif;font-size:13.5px">
+  <defs>
+    <marker id="fl-closewindow0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/>
+    </marker>
+  </defs>
+  <g style="fill:none;stroke:var(--color-line);stroke-width:1">
+    <rect x="50" y="12" width="320" height="40" rx="6"/>
+    <rect x="50" y="108" width="320" height="40" rx="6"/>
+    <rect x="50" y="204" width="320" height="40" rx="6"/>
+  </g>
+  <rect x="50" y="300" width="320" height="40" rx="6" style="fill:var(--color-fg);stroke:var(--color-fg)"/>
+  <g style="stroke:var(--color-muted);stroke-width:1.5;fill:none">
+    <line x1="210" y1="52" x2="210" y2="106" marker-end="url(#fl-closewindow0)"/>
+    <line x1="210" y1="148" x2="210" y2="202" marker-end="url(#fl-closewindow0)"/>
+    <line x1="210" y1="244" x2="210" y2="298" marker-end="url(#fl-closewindow0)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="210" y="36.5" style="fill:var(--color-fg)">1. CSS boxes and line art (Claude)</text>
+    <text x="210" y="132.5" style="fill:var(--color-fg)">2. Painted layers with parallax (Codex)</text>
+    <text x="210" y="228.5" style="fill:var(--color-fg)">3. WebGL meshes (Codex)</text>
+    <text x="210" y="324.5" style="fill:var(--color-bg)">4. CSS 3D planes wearing the painting (Fable)</text>
+  </g>
+  <g text-anchor="middle" style="fill:var(--color-muted);font-size:12px;stroke:var(--color-bg);stroke-width:3;paint-order:stroke">
+    <text x="210" y="83">right layout, flat look</text>
+    <text x="210" y="179">"just a cheap parralax"</text>
+    <text x="210" y="275">real depth, 13 fps, beside the point</text>
+  </g>
+</svg>
+
+*Four renderers in about a day and a half. The fourth is the first one again, with the lesson the
+first one was missing.*
+
+## Nov 29, morning · Then I tried the bigger model
+
+At 08:30 I opened a new session on Fable, Anthropic's newest model, and my first message was not
+a technical brief:
+
+> Im at a loss with the model im using
+>
+> Time to try with the magic of of Fable.
+
+Thirty-seven minutes later it reported a rebuilt room: CSS 3D, no renderer, 318 planes, about
+171 KB, and zero scene requests before the click.
+
+The idea that made it work answers the lesson from the first night. CSS boxes cannot look painted,
+true. So the boxes stopped trying. A small build script takes the reference painting, cuts out
+each visible face of each object, the drawer fronts, the desk top, the rug, and flattens that cut
+to fit the plane it belongs to. The geometry is real, plain rectangles placed in space under one
+perspective. The paint comes from the picture I already liked. The first model had concluded that
+I had to choose between geometry and paint, and the second had believed it.
+
+And then I spent five hours correcting it anyway. Of my seventeen messages in that session, twelve
+were corrections. A sample:
+
+> Moving the camera around makes everything flash like crazy
+>
+> It also still flashes when the camera moves
+>
+> Still flashes on zoom out
+>
+> The office chair looks bad, wheels are 2d, missing a wheel inconsistent textures
+>
+> I still dont like the chair, its the focal point and needs to be perfect
+
+So it was not magic. I complained about the flashing three times and the chair five times, and at
+one point the screen stopped sticking to the monitor and followed the camera around, a regression
+the model owned in four words: *That was my doing.*
+
+What changed was what happened after each complaint. The flashing is the example I keep coming
+back to. The model's own checks had been clean every time, and I kept saying it flashed. It turned
+out the flashing only shows in a real, visible Chrome window. The headless browser the tests run
+in never showed it, so every automated check had been honestly reporting a room I was not looking
+at. Once it knew that, it found four separate causes stacked on top of each other and removed
+them one at a time, until eleven runs in a row showed no blank frames. Codex, given a complaint,
+had changed the renderer. Fable, given the same kind of complaint, went looking for the cause.
+
+That is one project and one tired person's impression, and I will come back to how little it
+proves.
+
+## Nov 30 · The chair, the first click, and the night
+
+The last day has 39 of the 58 commits and five of the six releases, and almost all of it is finish
+work, which is where the hours go.
+
+**The chair got built four times.** One of those builds was the reference painting sliced into
+four depth layers, which I rejected in two lines: *I dont like that apprach on the chair. Model a
+proper chair.* The final one is real geometry, 215 planes of it, about half the room. It is the
+thing you look at first, so it got half the budget.
+
+**The first click felt broken.** On the live site the first press took about a second, and then
+the room appeared already zoomed out, with no camera move at all. A safety timeout was swapping
+the zoom for a crossfade whenever loading ran long, and the first load always ran long. The fix
+was to show the button as busy the instant it is pressed, start fetching at that same instant,
+and always play the camera move once the room is ready.
+
+**A speed-up broke the chair.** Moving the chair's fade into the camera loop took the late frames
+to zero, and made the chair flash on the click. That was one release fixing what the previous
+release had caused, which is the regressing I complained about, on the model I liked.
+
+**Night is one layer.** I had a night version of the reference painting, and the plan was a second
+set of cut-out textures. It did not work, because the night painting is a slightly different
+picture and none of the cuts lined up. The answer was cheaper and better: keep the day room, and
+lay one large plane over it that multiplies everything toward dusk, with a warm hole where the
+lamp is. Whatever gives off light, the fairy bulbs, the lamp, the cat's eyes, is drawn after that
+plane so it stays bright. Night costs no extra images at all.
+
+<figure class="shot">
+  <img class="shot__img" src="/media/desk-view/night.jpg" width="2880" height="1800" loading="lazy" data-lightbox
+       alt="The same room at night. The walls are dusk purple, the fairy lights glow warm, the shade lamp on the desk is lit and casts a warm pool over the desk top, and the monitor shows the portfolio in its dark theme. The window shows a starry sky behind the tree. The cat on the bookshelf is awake with two bright yellow eyes, and the dachshund in the corner is asleep with small z letters above it.">
+  <figcaption class="shot__cap">Night, after one click on the lamp. The lamp also flips the real site to its dark theme, which is why the monitor changed. The cat wakes up at night. The dog does not.</figcaption>
+</figure>
+
+The last commit is at 23:03, a little over fifty hours after the first one.
+
+## What a visitor actually pays
+
+This is the part I care about most, because an Easter egg that slows the site down for everyone who
+never finds it is a bad trade. The numbers below are snapshots from my own machine and from the
+run reports, so treat them as that.
+
+- **Before the click:** one small script of 72 lines, about 4.5 KB, that knows how to load the
+  rest. A test fails the build if any part of the room is requested before the button is pressed.
+- **After the click:** the scene script, its stylesheet, and about 190 KB of paint in small WebP
+  files. The room itself is 432 flat planes. There is no canvas element on the page and no WebGL
+  context. A guard in the test suite checks for that too, in case a future session gets ideas.
+- **While it runs:** the reported entry was 52 to 54 frames a second on a processor slowed down
+  four times, against a bar of 50. That is a pass with no headroom.
+- **Where it stays off:** phones, devices with two cores or less, and anyone who asked their
+  system for reduced motion gets a still room.
+
+## What I would tell someone trying this
+
+**Say why before you say what.** For two sessions I described objects: a desk, a chair, a cat, a
+lamp. The reason, that I wanted to show my stack can do 3D with what the browser already has, I
+only typed once I was annoyed. Every model built what I described. The one sentence that would
+have ruled out both the parallax and the WebGL was in my head the whole time.
+
+**Read the handoff before you paste it.** A handoff prompt is a model's conclusions written in a
+confident voice. Mine said CSS 3D could not get the look, and the next model treated that as a
+fact about the world, when it was a fact about one evening's attempt. The final build is the
+approach that prompt warned against. I now read the *do not repeat* section of a handoff the way
+I read a pull request, looking for the claim nobody checked.
+
+**For visual work, your eyes are the test.** Every suite was green while the room flashed. The
+tests were not wrong. They were looking through a browser that does not draw to a screen. If the
+work is something a person looks at, a person has to look at it, in the real window, and the model
+has to be told that what it measured and what you saw are different things.
+
+**Switch when you are wrestling, and expect to keep wrestling.** Changing models helped. It did not
+turn the job into dictation. I still wrote twelve corrections in a morning. The difference was
+that each correction moved the work forward and stayed fixed more often than not.
+
+**The constraint did the design.** No WebGL meant no engine to hide behind, which forced the paint
+onto the planes and the night into one layer. Both are simpler than what an engine would have
+given me, and both are the parts I would show another developer first.
+
+## What I have not shown
+
+The model comparison is weak evidence, and I would rather say so than have it quoted. It is one
+project. Codex started from a handoff that pointed it at the wrong approach, and Fable started
+from a prompt that had already learned from two failures, so they did not run the same race. All
+I can honestly claim is that I was stuck twice and unstuck once.
+
+The low-end numbers come from a throttled laptop, not from a cheap laptop. I have not watched this
+run on old hardware.
+
+And I do not know if anyone will find it. It is a close button that does not close. I am told that
+is not what people expect from a close button.
+
+## Three days
+
+The part that still gets me is the calendar. This was three days, on vacation, in the gaps. The
+day before the first commit, this same repository took 129 commits, most of them the quest map on
+[/learn](/learn), which was the thing I was supposed to be building that week. A year ago a 3D
+room on a static site would have been a month of evenings and I would not have started it.
+
+I did not type the 432 planes. I looked at a chair five times and said no four times, and I said
+why the thing should exist one session later than I should have. That was my share of the work,
+and it turns out it was the part that could not be handed off.
+
+In July I wrote that I built a whole stack because no to-do app would have me. The to-do app still
+does not exist. It does have a very nice room to not exist in.
+
+---
+
+*The [judgment is human](ten-times-zero.md). The typing, by design, is not.*
