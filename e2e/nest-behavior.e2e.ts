@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
+import "./nest-fixture.ts";
 
 test("two workers can overwhelm a rival guard", async ({ page }) => {
   await page.goto("/?nest-debug");
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const at = [420, 420];
     n.spawnPageAnt("worker", at, null);
     n.spawnPageAnt("worker", at, null);
@@ -22,7 +23,7 @@ test("one worker cannot remove a rival guard", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const at = [440, 440];
     n.spawnPageAnt("worker", at, null);
     n.spawnRivalUnit("rival-guard", at, [[440, 440]], null);
@@ -41,7 +42,7 @@ test("staged combat does not throw frame errors", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     n.spawnPageAnt("soldier", [420, 420], null);
     n.spawnRivalUnit("rival-guard", [420, 420], [[420, 420]]);
   });
@@ -55,7 +56,7 @@ test("a rival guard breaks patrol to defend against a main intruder", async ({ p
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const job = await page.evaluate(async () => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const guard = n.spawnRivalUnit("rival-guard", [980, 500], [[980, 500], [1020, 500]], null);
     n.spawnPageAnt("soldier", [900, 500], null);
     await new Promise((r) => setTimeout(r, 400));
@@ -70,7 +71,7 @@ test("a rival cannot camp the main nest and kill the restart scout", async ({ pa
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const alive = await page.evaluate(async () => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const at = n.home.hole;
     const scout = n.spawnPageAnt("scout", [at[0], at[1]], null);
     n.spawnRivalUnit("rival-guard", [at[0] + 42, at[1]], [[at[0] + 42, at[1]]], null);
@@ -86,7 +87,7 @@ test("a main guard wins 60 percent of rival guard duels", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const run = (roll: number, at: [number, number], now: number) => {
       const old = Math.random; Math.random = () => roll;
       const m = n.spawnPageAnt("guard", at, null);
@@ -107,7 +108,7 @@ test("repeated combat scans only roll a guard duel once", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const outcome = await page.evaluate(() => {
-    const nest = window.__nest as any;
+    const nest = window.__nest!;
     const at: [number, number] = [900, 500];
     const main = nest.spawnPageAnt("guard", at, null);
     const rival = nest.spawnRivalUnit("rival-guard", at, [at], null);
@@ -133,7 +134,7 @@ test("a squashed rival cannot finish a pending duel", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const mainSurvives = await page.evaluate(() => {
-    const nest = window.__nest as any;
+    const nest = window.__nest!;
     const at: [number, number] = [900, 500];
     const main = nest.spawnPageAnt("guard", at, null);
     const rival = nest.spawnRivalUnit("rival-guard", at, [at], null);
@@ -156,7 +157,7 @@ test("two rival guards overwhelm one main guard", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const at = [1000, 600];
     const m = n.spawnPageAnt("guard", at, null);
     n.spawnRivalUnit("rival-guard", at, [[at[0], at[1]]], null);
@@ -173,7 +174,7 @@ test("a main flyer wins 75 percent of rival flyer fights", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const run = (roll: number, at: [number, number], now: number) => {
       const old = Math.random; Math.random = () => roll;
       const m = n.spawnPageAnt("flyer", at, null);
@@ -194,7 +195,7 @@ test("a fight animates open so another ant can join", async ({ page }) => {
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
   await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const at = [500, 500];
     n.spawnPageAnt("worker", at, null);
     n.spawnPageAnt("worker", [510, 500], null);
@@ -203,7 +204,7 @@ test("a fight animates open so another ant can join", async ({ page }) => {
   });
   await expect(page.locator(".nest-ant.fighting")).toHaveCount(3);
   await page.waitForTimeout(1200);
-  expect(await page.evaluate(() => (window.__nest as any).rival.ants.length)).toBe(0);
+  expect(await page.evaluate(() => window.__nest!.rival.ants.length)).toBe(0);
 });
 
 
@@ -214,7 +215,7 @@ test("fighters walk apart, face each other and keep moving until the duel resolv
   await expect(page.locator("#nest-mock")).toBeVisible();
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 5000));
   await page.evaluate(() => {
-    const nest = window.__nest as any;
+    const nest = window.__nest!;
     const at: [number, number] = [420, 340];
     nest.spawnPageAnt("guard", at, null);
     nest.spawnRivalUnit("rival-guard", at, [at], null);
@@ -245,7 +246,7 @@ test("workers leaving the same point form a moving trail queue", async ({ page }
   await expect(page.locator("#nest-mock")).toBeVisible();
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 5000));
   const ids = await page.evaluate(() => {
-    const nest = window.__nest as any;
+    const nest = window.__nest!;
     const trail = {};
     return Array.from({ length: 3 }, () => {
       const worker = nest.spawnPageAnt("worker", [240, 310], null);
@@ -255,7 +256,7 @@ test("workers leaving the same point form a moving trail queue", async ({ page }
   });
   await page.clock.runFor(1450);
   const row = await page.evaluate((workerIds) => workerIds.map((id) => {
-    const worker = (window.__nest as any).state.ants.find((ant: any) => ant.id === id);
+    const worker = window.__nest!.state.ants.find((ant) => ant.id === id)!;
     return [worker.x, worker.y];
   }), ids);
   expect(row[2][0]).toBeGreaterThan(250);
@@ -272,7 +273,7 @@ test("each attacker in a three-on-one fight faces the defender", async ({ page }
   await expect(page.locator("#nest-mock")).toBeVisible();
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 5000));
   const ids = await page.evaluate(() => {
-    const nest = window.__nest as any;
+    const nest = window.__nest!;
     const mains = [-10, 0, 10].map((offset) => nest.spawnPageAnt("guard", [395, 340 + offset], null));
     const rival = nest.spawnRivalUnit("rival-guard", [415, 340], [[415, 340]], null);
     nest.rivalCombat(performance.now() + 1000);
@@ -280,10 +281,10 @@ test("each attacker in a three-on-one fight faces the defender", async ({ page }
   });
   await page.clock.runFor(620);
   const facing = await page.evaluate((fighters) => {
-    const ants = (window.__nest as any).state.ants;
-    const rival = ants.find((ant: any) => ant.id === fighters.rival);
+    const ants = window.__nest!.state.ants;
+    const rival = ants.find((ant) => ant.id === fighters.rival)!;
     return fighters.mains.map((id) => {
-      const main = ants.find((ant: any) => ant.id === id);
+      const main = ants.find((ant) => ant.id === id)!;
       const dx = rival.x - main.x, dy = rival.y - main.y;
       return (Math.cos(main.heading) * dx + Math.sin(main.heading) * dy) / Math.hypot(dx, dy);
     });

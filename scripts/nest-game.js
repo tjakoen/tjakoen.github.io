@@ -2352,6 +2352,9 @@ import {
       }
       const far = spots.filter((p) => Math.hypot(p.x - home.base[0], p.y - home.base[1]) > 360);
       const opposite = far.filter((p) => (p.x - home.base[0]) * side > 260);
+      // The far side is the preference, not an invariant: on a page whose other side is full of text
+      // the rival still founds on the nearest open patch, because a colony that never appears is a
+      // worse read than one closer than intended.
       if (opposite.length) spots = opposite;
       else if (far.length) spots = far;
     }
@@ -2525,7 +2528,8 @@ import {
     const now = performance.now();
     if (now < (rival.retargetAt || 0)) return;
     rival.retargetAt = now + TUNING.rivalRetarget;
-    const pick = rivalTarget();
+    const avoid = rival.trails.map(({ end: [x, y] }) => ({ x, y }));
+    const pick = rivalTarget(new Set(), avoid);
     if (!pick) return;
     const t = rivalTrail(pick); queueRivalWorkers(t, 2);
     log("the rival retargets a trail");

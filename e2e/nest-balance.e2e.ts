@@ -1,22 +1,16 @@
 import { test, expect } from "@playwright/test";
-
-const open = async (page: import("@playwright/test").Page) => {
-  await page.goto("/?nest-debug");
-  await page.locator(".nest-switch").click();
-  await expect(page.locator("#nest-mock")).toBeVisible();
-  await page.waitForFunction(() => !!(window as any).__nest);
-};
+import { openDebugNest } from "./nest-fixture.ts";
 
 const startRival = async (page: import("@playwright/test").Page) => {
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.active), { timeout: 20_000 }).toBe(true);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.active), { timeout: 20_000 }).toBe(true);
 };
 
 test("page left never climbs back when a rival spends what it stole", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await startRival(page);
   const before = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     for (let i = 0; i < 8; i++) n.forceRivalSteal();
     const held = document.querySelector("[data-k='holds-val']")!.textContent!;
     return { held: Number(held.replace("%", "")), hidden: n.state.hiddenLetters.size, pageLetters: n.pageLetters };
@@ -26,7 +20,7 @@ test("page left never climbs back when a rival spends what it stole", async ({ p
   await page.waitForTimeout(300);
 
   const after = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     // Eating a stolen letter removes it from the rival's set. The page must not treat that as a
     // letter coming back to the copy.
     for (let i = 0; i < 4; i++) n.consumeRivalLetter();
@@ -40,23 +34,23 @@ test("page left never climbs back when a rival spends what it stole", async ({ p
 });
 
 test("a rival trail with no ants on it fades instead of staying forever", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await startRival(page);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.trails.length), { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.trails.length), { timeout: 20_000 }).toBeGreaterThan(0);
   const gone = await page.evaluate(() => {
-    const n = (window.__nest as any);
-    const trail = n.rival.trails.find((t: any) => t.ants.size > 0) || n.rival.trails[0];
+    const n = window.__nest!;
+    const trail = n.rival.trails.find((t) => t.ants.size > 0) || n.rival.trails[0];
     for (const ant of Array.from(trail.ants)) n.removeRivalAnt(ant);
     trail.lastUse = performance.now() / 1000 - 999;
     return trail.born;
   });
-  await expect.poll(() => page.evaluate((born) => (window.__nest as any).rival.trails.some((t: any) => t.born === born), gone), { timeout: 8_000 }).toBe(false);
+  await expect.poll(() => page.evaluate((born) => window.__nest!.rival.trails.some((t) => t.born === born), gone), { timeout: 8_000 }).toBe(false);
 });
 
 test("the first rival comes at worship 2, and each next one two worships after the last falls", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const found = (worship: number) => page.evaluate((w) => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     n.state.partyIndex = w;
     n.foundRival();
     return n.rival.active;
@@ -64,32 +58,32 @@ test("the first rival comes at worship 2, and each next one two worships after t
   expect(await found(1)).toBe(false);
   expect(await found(2)).toBe(true);
   // The rival survives several worships; no extra rival is owed for them.
-  await page.evaluate(() => { (window.__nest as any).state.partyIndex = 6; (window.__nest as any).retreatRival(); });
+  await page.evaluate(() => { window.__nest!.state.partyIndex = 6; window.__nest!.retreatRival(); });
   expect(await found(7)).toBe(false);
   expect(await found(8)).toBe(true);
-  await page.evaluate(() => (window.__nest as any).retreatRival());
+  await page.evaluate(() => window.__nest!.retreatRival());
   expect(await found(9)).toBe(false);
   expect(await found(10)).toBe(true);
 });
 
 test("worship keeps counting after the last fixed letter threshold", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     n.state.partyIndex = 9;
     n.rival.nextWorship = 10;
     n.state.speed = 4;
     n.startParty();
   });
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.partyIndex), { timeout: 25_000 }).toBe(10);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.active)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.partyIndex), { timeout: 25_000 }).toBe(10);
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.active)).toBe(true);
 });
 
 test("rival guards can break a main mini hill", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await startRival(page);
   const before = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     const spot = n.findMiniSpot();
     if (!spot) return null;
     const mini = n.makeMini(spot);
@@ -100,21 +94,21 @@ test("rival guards can break a main mini hill", async ({ page }) => {
     return { minis: n.minis.length, built: n.state.built };
   });
   expect(before).not.toBeNull();
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).minis.length), { timeout: 6_000 }).toBeLessThan(before!.minis);
-  expect(await page.evaluate(() => (window.__nest as any).state.built)).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.__nest!.minis.length), { timeout: 6_000 }).toBeLessThan(before!.minis);
+  expect(await page.evaluate(() => window.__nest!.state.built)).toBe(0);
 });
 
 test("mini-hill staff cannot crowd out the workers", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const result = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     for (let i = 0; i < 40; i++) n.spawnPageAnt("guard", [300, 300], null);
     for (let i = 0; i < 40; i++) n.spawnPageAnt("worker", [320, 320], null);
-    const main = n.state.ants.filter((a: any) => a.side !== "rival");
+    const main = n.state.ants.filter((a) => a.side !== "rival");
     return {
-      staff: main.filter((a: any) => a.role === "guard" || a.role === "flyer").length,
-      colony: main.filter((a: any) => a.role !== "guard" && a.role !== "flyer").length,
-      workers: main.filter((a: any) => a.role === "worker").length,
+      staff: main.filter((a) => a.role === "guard" || a.role === "flyer").length,
+      colony: main.filter((a) => a.role !== "guard" && a.role !== "flyer").length,
+      workers: main.filter((a) => a.role === "worker").length,
     };
   });
   expect(result.staff).toBeLessThanOrEqual(12);
@@ -123,23 +117,23 @@ test("mini-hill staff cannot crowd out the workers", async ({ page }) => {
 });
 
 test("mini hills raise more than one flyer", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     const spot = n.findMiniSpot();
     if (spot) n.makeMini(spot);
     n.state.built = 1;
     n.state.speed = 4;
   });
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.ants.filter((a: any) => a.side !== "rival" && a.role === "flyer").length), { timeout: 35_000 }).toBeGreaterThan(1);
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.ants.filter((a) => a.side !== "rival" && a.role === "flyer").length), { timeout: 35_000 }).toBeGreaterThan(1);
 });
 
 test("a broken rival mini does not grow straight back", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await startRival(page);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.minis.length), { timeout: 40_000 }).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.minis.length), { timeout: 40_000 }).toBeGreaterThan(0);
   const cooldown = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     const mini = n.rival.minis[0];
     mini.guards.clear();
     mini.hp = 1;
@@ -150,24 +144,24 @@ test("a broken rival mini does not grow straight back", async ({ page }) => {
 });
 
 test("a lost colony restarts even while a mini hill is still standing", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const colony = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     if (!n.minis.length) {
       const spot = n.findMiniSpot();
       if (spot) n.makeMini(spot);
     }
-    n.state.ants = n.state.ants.filter((a: any) => a.side === "rival");
+    n.state.ants = n.state.ants.filter((a) => a.side === "rival");
     n.checkWipe();
-    return n.state.ants.filter((a: any) => a.side !== "rival").length;
+    return n.state.ants.filter((a) => a.side !== "rival").length;
   });
   expect(colony).toBe(4);
 });
 
 test("the squashed counter belongs to the player, not to combat", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const result = await page.evaluate(async () => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     n.state.squashed = 0;
     const worker = n.spawnPageAnt("worker", [400, 400], null);
     n.squash(worker);
@@ -182,8 +176,8 @@ test("the squashed counter belongs to the player, not to combat", async ({ page 
 });
 
 test("a three-digit squash count stays readable in the stat grid", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => { (window.__nest as any).state.squashed = 127; });
+  await openDebugNest(page);
+  await page.evaluate(() => { window.__nest!.state.squashed = 127; });
   await page.waitForTimeout(500);
   const box = await page.evaluate(() => {
     const dd = document.querySelector("[data-k='squashed']") as HTMLElement;
@@ -196,7 +190,7 @@ test("a three-digit squash count stays readable in the stat grid", async ({ page
 });
 
 test("clear and close keeps the Nest visible until the clean page loads", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await expect(page.locator("#nest-mock .head")).toContainText("The Nest");
   await page.evaluate(() => {
     window.addEventListener("beforeunload", () => {
@@ -219,16 +213,16 @@ test("the page-emptied celebration is permanent and every hill dances", async ({
   await page.goto("/?nest-debug");
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
-  await page.waitForFunction(() => !!(window as any).__nest);
-  await page.evaluate(() => { (window.__nest as any).state.speed = 4; });
+  await page.waitForFunction(() => !!window.__nest);
+  await page.evaluate(() => { window.__nest!.state.speed = 4; });
   await page.clock.runFor(1_000);
-  await page.evaluate(() => (window.__nest as any).finishPage());
+  await page.evaluate(() => window.__nest!.finishPage());
   for (let i = 0; i < 20; i++) {
     await page.clock.runFor(1_000);
-    if (await page.evaluate(() => (window.__nest as any).state.over)) break;
+    if (await page.evaluate(() => window.__nest!.state.over)) break;
   }
   const party = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     return {
       over: n.state.over,
       final: n.state.party?.final,
@@ -248,7 +242,7 @@ test("the page-emptied celebration is permanent and every hill dances", async ({
   expect(party.holds).toBe("0%");
   await page.clock.runFor(30_000);
   const later = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     return { final: n.state.party?.final, queen: !!document.querySelector(".nest-queen"), hills: document.querySelectorAll(".nest-mound-dancer").length };
   });
   expect(later.final).toBe(true);
@@ -262,9 +256,9 @@ test("an uncontested colony eventually breaks its rival and still has workers", 
   await page.goto("/?nest-debug");
   await page.locator(".nest-switch").click();
   await expect(page.locator("#nest-mock")).toBeVisible();
-  await page.waitForFunction(() => !!(window as any).__nest);
+  await page.waitForFunction(() => !!window.__nest);
   await page.evaluate(() => {
-    (window.__nest as any).state.speed = 4;
+    window.__nest!.state.speed = 4;
     // This test only reads state. Hiding the page layer keeps a four-minute simulation from
     // competing with the frame-budget test for paint time in the parallel suite.
     const layer = document.querySelector<HTMLElement>(".nest-layer");
@@ -274,23 +268,23 @@ test("an uncontested colony eventually breaks its rival and still has workers", 
   for (let i = 0; i < 12 && !ended; i++) {
     await page.clock.runFor(30_000);
     ended = await page.evaluate(() => {
-      const n = (window.__nest as any);
+      const n = window.__nest!;
       return n.rival.tier >= 1 && !n.rival.active;
     });
   }
   const result = await page.evaluate(() => {
-    const n = (window.__nest as any);
+    const n = window.__nest!;
     return {
       ended: n.rival.tier >= 1 && !n.rival.active,
-      workers: n.state.ants.filter((a: any) => a.side !== "rival" && a.role === "worker").length,
-      colony: n.state.ants.filter((a: any) => a.side !== "rival" && a.role !== "guard" && a.role !== "flyer").length,
+      workers: n.state.ants.filter((a) => a.side !== "rival" && a.role === "worker").length,
+      colony: n.state.ants.filter((a) => a.side !== "rival" && a.role !== "guard" && a.role !== "flyer").length,
       rivals: n.rival.tier,
       partyIndex: n.state.partyIndex,
       war: n.rival.war,
       active: n.rival.active,
       hp: n.rival.hp,
       nextWorship: n.rival.nextWorship,
-      soldiers: n.state.ants.filter((a: any) => a.side !== "rival" && a.role === "soldier").map((a: any) => ({ job: a.job, hp: a.hp, fight: !!a.fightUntil })),
+      soldiers: n.state.ants.filter((a) => a.side !== "rival" && a.role === "soldier").map((a) => ({ job: a.job, hp: a.hp, fight: !!a.fightUntil })),
       rivalAnts: n.rival.ants.length,
       rivalHole: n.rival.mound?.hole,
     };

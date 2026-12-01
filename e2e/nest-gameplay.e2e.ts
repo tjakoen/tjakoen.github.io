@@ -1,10 +1,5 @@
 import { test, expect } from "@playwright/test";
-
-const open = async (page: import("@playwright/test").Page) => {
-  await page.goto("/?nest-debug");
-  await page.locator(".nest-switch").click();
-  await expect(page.locator("#nest-mock")).toBeVisible();
-};
+import { openDebugNest } from "./nest-fixture.ts";
 
 test("the home mound fits the page after opening a hidden sidebar", async ({ page }) => {
   await page.addInitScript(() => {
@@ -37,11 +32,11 @@ test("the home mound fits the page after opening a hidden sidebar", async ({ pag
 });
 
 test("the colony reads the page into the larder and stores", async ({ page }) => {
-  await open(page);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.stores), { timeout: 35_000 }).toBeGreaterThan(0);
+  await openDebugNest(page);
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.stores), { timeout: 35_000 }).toBeGreaterThan(0);
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
-    return { stores: n.state.stores, stolen: n.state.stolen.size, carried: n.state.ants.some((a: any) => a.letter && a.job === "carry") };
+    const n = window.__nest!;
+    return { stores: n.state.stores, stolen: n.state.stolen.size, carried: n.state.ants.some((a) => a.letter && a.job === "carry") };
   });
   expect(result.stores).toBeGreaterThan(0);
   expect(result.stolen).toBeGreaterThan(0);
@@ -50,10 +45,10 @@ test("the colony reads the page into the larder and stores", async ({ page }) =>
 
 test("the queen's first egg waits for the simulation to resume", async ({ page }) => {
   await page.clock.install();
-  await open(page);
+  await openDebugNest(page);
   const pause = page.getByRole("button", { name: "Pause", exact: true });
   await pause.click();
-  const eggs = () => page.evaluate(() => (window.__nest as any).state.eggs.length);
+  const eggs = () => page.evaluate(() => window.__nest!.state.eggs.length);
 
   await page.clock.fastForward(7_000);
   expect(await eggs()).toBe(0);
@@ -64,28 +59,28 @@ test("the queen's first egg waits for the simulation to resume", async ({ page }
 });
 
 test("bait pulls nearby ants off their trails", async ({ page }) => {
-  await open(page);
-  await page.waitForFunction(() => (window.__nest as any).state.ants.some((a: any) => a.el && a.where === "page"));
+  await openDebugNest(page);
+  await page.waitForFunction(() => window.__nest!.state.ants.some((a) => a.el && a.where === "page"));
   const point = await page.evaluate(() => {
-    const a = (window.__nest as any).state.ants.find((x: any) => x.el && x.where === "page");
+    const a = window.__nest!.state.ants.find((x) => x.el && x.where === "page")!;
     const r = a.el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   });
   await page.locator("button[data-k='bait']").click();
   await page.mouse.click(point.x, point.y);
   await expect(page.locator(".nest-bait")).toHaveCount(1);
-  expect(await page.evaluate(() => (window.__nest as any).state.ants.some((a: any) => a.job === "bait" || a.job === "baited"))).toBe(true);
+  expect(await page.evaluate(() => window.__nest!.state.ants.some((a) => a.job === "bait" || a.job === "baited"))).toBe(true);
 });
 
 test("the rival falls without dropping letters and celebrates", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.active), { timeout: 20_000 }).toBe(true);
-  await page.evaluate(() => (window.__nest as any).forceRivalSteal());
-  const before = await page.evaluate(() => ({ hidden: (window.__nest as any).state.hiddenLetters.size }));
-  await page.evaluate(() => (window.__nest as any).retreatRival());
+  await openDebugNest(page);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.active), { timeout: 20_000 }).toBe(true);
+  await page.evaluate(() => window.__nest!.forceRivalSteal());
+  const before = await page.evaluate(() => ({ hidden: window.__nest!.state.hiddenLetters.size }));
+  await page.evaluate(() => window.__nest!.retreatRival());
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     return { active: n.rival.active, cache: n.state.cache, letters: n.state.cacheLetters.length, stolen: n.rival.stolen.size, hidden: n.state.hiddenLetters.size, celebration: document.querySelectorAll(".nest-celebration").length };
   });
   expect(result.active).toBe(false);
@@ -97,20 +92,20 @@ test("the rival falls without dropping letters and celebrates", async ({ page })
 });
 
 test("the rival mound sends another ant when every rival ant dies", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.trails.length), { timeout: 20_000 }).toBeGreaterThan(0);
+  await openDebugNest(page);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.trails.length), { timeout: 20_000 }).toBeGreaterThan(0);
   await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     for (const a of n.rival.ants.slice()) n.removeRivalAnt(a);
   });
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.ants.length), { timeout: 12_000 }).toBeGreaterThan(0);
-  expect(await page.evaluate(() => (window.__nest as any).rival.active)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.ants.length), { timeout: 12_000 }).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__nest!.rival.active)).toBe(true);
 });
 
 
 test("sealing a hill stops its traffic until it reopens", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const seal = page.locator("button[data-k='seal']");
   await expect(seal).toBeEnabled();
   await seal.click();
@@ -119,9 +114,9 @@ test("sealing a hill stops its traffic until it reopens", async ({ page }) => {
 });
 
 test("a main worker beats a single rival worker", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const at = [480, 480];
     const soldier = n.spawnPageAnt("soldier", at, null);
     const worker = n.spawnRivalUnit("rival-worker", at, [[480, 480]]);
@@ -133,9 +128,9 @@ test("a main worker beats a single rival worker", async ({ page }) => {
 });
 
 test("the engine holds its frame budget under a 20-ant load", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     for (let i = 0; i < 14; i++) n.newAnt("worker", "up", 0.94 - i * 0.004);
   });
   await page.waitForTimeout(4_000);
@@ -157,32 +152,32 @@ test("the engine holds its frame budget under a 20-ant load", async ({ page }) =
 
 
 test("full stores send a builder out and the mini mound finishes", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => { const n = window.__nest as any; n.state.stores = 20; n.state.speed = 4; });
-  await expect.poll(() => page.evaluate(() => !!(window.__nest as any).state.builder), { timeout: 4_000 }).toBe(true);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.built), { timeout: 20_000 }).toBeGreaterThan(0);
+  await openDebugNest(page);
+  await page.evaluate(() => { const n = window.__nest!; n.state.stores = 20; n.state.speed = 4; });
+  await expect.poll(() => page.evaluate(() => !!window.__nest!.state.builder), { timeout: 4_000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.built), { timeout: 20_000 }).toBeGreaterThan(0);
   const result = await page.evaluate(() => document.querySelectorAll(".nest-mini").length);
   expect(result).toBeGreaterThan(0);
   await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     // Leave room under the colony cap for this mound's guards and flyer to spawn.
-    n.state.ants.filter((ant: any) => ant.role === "worker" && !ant.letter).slice(0, 8).forEach(n.squash);
+    n.state.ants.filter((ant) => ant.role === "worker" && !ant.letter).slice(0, 8).forEach(n.squash);
   });
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.ants.some((a: any) => a.role === "guard" && a.mini)), { timeout: 12_000 }).toBe(true);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.ants.some((a: any) => a.role === "flyer" && a.mini)), { timeout: 30_000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.ants.some((a) => a.role === "guard" && a.mini)), { timeout: 12_000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.ants.some((a) => a.role === "flyer" && a.mini)), { timeout: 30_000 }).toBe(true);
 });
 
 
 test("the queen turns meals into an egg", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => { const n = window.__nest as any; n.state.meals = 2; n.state.speed = 4; });
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.eggs.length), { timeout: 30_000 }).toBeGreaterThan(0);
+  await openDebugNest(page);
+  await page.evaluate(() => { const n = window.__nest!; n.state.meals = 2; n.state.speed = 4; });
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.eggs.length), { timeout: 30_000 }).toBeGreaterThan(0);
 });
 
 test("heading letters advertise a heavier crew than body letters", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const needs = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const heads = [...document.querySelectorAll("h1, h2, h3")].slice(0, 6);
     return heads.map((h) => { const t = [...h.childNodes].find((node) => node.nodeType === 3); return t ? n.needOf(t) : 1; });
   });
@@ -191,12 +186,12 @@ test("heading letters advertise a heavier crew than body letters", async ({ page
 
 
 test("a main guard can break the rival mound without a player wipe", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.active), { timeout: 20_000 }).toBe(true);
-  const hole = await page.evaluate(() => (window.__nest as any).rival.mound.hole.slice());
+  await openDebugNest(page);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.active), { timeout: 20_000 }).toBe(true);
+  const hole = await page.evaluate(() => window.__nest!.rival.mound!.hole.slice());
   await page.evaluate(([x, y]) => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     n.rival.hp = 1;
     for (let i = 0; i < 3; i++) {
       const guard = n.spawnPageAnt("guard", [x, y], null);
@@ -207,16 +202,16 @@ test("a main guard can break the rival mound without a player wipe", async ({ pa
       guard.nextBite = 0;
     }
   }, hole);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.active), { timeout: 15_000 }).toBe(false);
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.active), { timeout: 15_000 }).toBe(false);
 });
 
 
 test("main trails share a trunk and fork instead of running parallel", async ({ page }) => {
-  await open(page);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.trails.filter((t: any) => !t.side).length), { timeout: 45_000 }).toBeGreaterThanOrEqual(2);
+  await openDebugNest(page);
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.trails.filter((t) => !t.side).length), { timeout: 45_000 }).toBeGreaterThanOrEqual(2);
   const shared = await page.evaluate(() => {
-    const n = window.__nest as any;
-    const trails = n.state.trails.filter((t: any) => !t.side);
+    const n = window.__nest!;
+    const trails = n.state.trails.filter((t) => !t.side);
     let best = 0;
     for (let a = 0; a < trails.length; a++) for (let b = a + 1; b < trails.length; b++) {
       let count = 0;
@@ -229,9 +224,9 @@ test("main trails share a trunk and fork instead of running parallel", async ({ 
 });
 
 test("a contesting guard does not stand at an empty crossing forever", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const at = [400, 400];
     const guard = n.spawnPageAnt("guard", at, null);
     guard.job = "rival-contest";
@@ -240,14 +235,14 @@ test("a contesting guard does not stand at an empty crossing forever", async ({ 
     return { id: guard.id };
   });
   await page.waitForTimeout(3_200);
-  const job = await page.evaluate((id) => (window.__nest as any).state.ants.find((a: any) => a.id === id)?.job, result.id);
+  const job = await page.evaluate((id) => window.__nest!.state.ants.find((a) => a.id === id)?.job, result.id);
   expect(job).not.toBe("rival-contest");
 });
 
 test("soldiers and guards use the same ant art", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const same = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const a = n.spawnPageAnt("soldier", [300, 300], null);
     const b = n.spawnPageAnt("guard", [320, 300], null);
     return a.el.innerHTML === b.el.innerHTML;
@@ -257,11 +252,11 @@ test("soldiers and guards use the same ant art", async ({ page }) => {
 
 
 test("a soldier breaks a rival mini mound before the main mound", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.minis.length), { timeout: 40_000 }).toBeGreaterThan(0);
+  await openDebugNest(page);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.minis.length), { timeout: 40_000 }).toBeGreaterThan(0);
   const before = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     const mini = n.rival.minis[0];
     mini.hp = 1;
     for (let i = 0; i < 3; i++) {
@@ -270,17 +265,17 @@ test("a soldier breaks a rival mini mound before the main mound", async ({ page 
     }
     return { minis: n.rival.minis.length, hp: n.rival.hp };
   });
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.minis.length), { timeout: 12_000 }).toBeLessThan(before.minis);
-  expect(await page.evaluate(() => (window.__nest as any).rival.hp)).toBe(before.hp);
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.minis.length), { timeout: 12_000 }).toBeLessThan(before.minis);
+  expect(await page.evaluate(() => window.__nest!.rival.hp)).toBe(before.hp);
 });
 
 
 test("the worker stat matches the main worker castes", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   await page.waitForTimeout(8000);
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
-    const workers = n.state.ants.filter((a: any) => a.side !== "rival" && (a.role === "worker" || a.role === "builder")).length;
+    const n = window.__nest!;
+    const workers = n.state.ants.filter((a) => a.side !== "rival" && (a.role === "worker" || a.role === "builder")).length;
     return { workers, ui: Number(document.querySelector("[data-k='workers']")?.textContent) };
   });
   expect(result.ui).toBe(result.workers);
@@ -288,25 +283,25 @@ test("the worker stat matches the main worker castes", async ({ page }) => {
 
 
 test("reset restores letters taken by the rival", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.active), { timeout: 20_000 }).toBe(true);
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).forceRivalSteal() || (window.__nest as any).rival.stolen.size > 0), { timeout: 10_000 }).toBe(true);
-  await page.evaluate(() => (window.__nest as any).retreatRival());
-  expect(await page.evaluate(() => (window.__nest as any).state.hiddenLetters.size)).toBeGreaterThan(0);
+  await openDebugNest(page);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.active), { timeout: 20_000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__nest!.forceRivalSteal() || window.__nest!.rival.stolen.size > 0), { timeout: 10_000 }).toBe(true);
+  await page.evaluate(() => window.__nest!.retreatRival());
+  expect(await page.evaluate(() => window.__nest!.state.hiddenLetters.size)).toBeGreaterThan(0);
   await page.locator("button[data-k='restore']").click();
   await page.waitForTimeout(300);
   await page.locator("button[data-k='reset-go']").click();
   await page.waitForTimeout(800);
-  expect(await page.evaluate(() => (window.__nest as any).state.hiddenLetters.size)).toBe(0);
+  expect(await page.evaluate(() => window.__nest!.state.hiddenLetters.size)).toBe(0);
 });
 
 
 test("you can click a rival mini mound down", async ({ page }) => {
   test.setTimeout(90_000);
-  await open(page);
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.minis.length), { timeout: 45_000 }).toBeGreaterThan(0);
+  await openDebugNest(page);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.minis.length), { timeout: 45_000 }).toBeGreaterThan(0);
   // Hold the clicked hill, not the collection: the rival can found another mound while this one is
   // coming down, which made a count comparison pass or fail on timing rather than on the clicks.
   const mini = await page.locator(".nest-hill.rival.rival-mini").first().elementHandle();
@@ -317,23 +312,23 @@ test("you can click a rival mini mound down", async ({ page }) => {
 
 
 test("the main colony respects its ant cap", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const result = await page.evaluate(() => {
-    const n = window.__nest as any;
+    const n = window.__nest!;
     for (let i = 0; i < 40; i++) n.spawnPageAnt("worker", [500, 500], null);
-    return n.state.ants.filter((a: any) => a.side !== "rival").length;
+    return n.state.ants.filter((a) => a.side !== "rival").length;
   });
   expect(result).toBeLessThanOrEqual(20);
 });
 
 
 test("a lone main ant cannot break a rival mound", async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => (window.__nest as any).startRival());
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).rival.active), { timeout: 20_000 }).toBe(true);
+  await openDebugNest(page);
+  await page.evaluate(() => window.__nest!.startRival());
+  await expect.poll(() => page.evaluate(() => window.__nest!.rival.active), { timeout: 20_000 }).toBe(true);
   const result = await page.evaluate(async () => {
-    const n = window.__nest as any;
-    const hole = n.rival.mound.hole.slice();
+    const n = window.__nest!;
+    const hole = n.rival.mound!.hole.slice();
     n.rival.hp = 8;
     const guard = n.spawnPageAnt("guard", [hole[0], hole[1]], null);
     guard.hp = 99; guard.job = "rival-siege"; guard.path = [[hole[0], hole[1]]]; guard.k = 0; guard.nextBite = 0;
@@ -345,10 +340,10 @@ test("a lone main ant cannot break a rival mound", async ({ page }) => {
 
 
 test("a full colony can staff a second mini mound and count its builder", async ({ page }) => {
-  await open(page);
+  await openDebugNest(page);
   const population = await page.evaluate(() => {
-    const nest = window.__nest as any;
-    nest.makeMini(nest.findMiniSpot());
+    const nest = window.__nest!;
+    nest.makeMini(nest.findMiniSpot()!);
     nest.state.built = 1;
     nest.state.speed = 4;
     while (nest.state.ants.length < 20) {
@@ -359,14 +354,14 @@ test("a full colony can staff a second mini mound and count its builder", async 
       worker.k = 0;
     }
     nest.state.stores = 100;
-    return nest.state.ants.map((ant: any) => ant.id);
+    return nest.state.ants.map((ant) => ant.id);
   });
-  await expect.poll(() => page.evaluate(() => (window.__nest as any).state.builder?.id), { timeout: 8000 }).toBeDefined();
+  await expect.poll(() => page.evaluate(() => window.__nest!.state.builder?.id), { timeout: 8000 }).toBeDefined();
   const staffing = await page.evaluate(() => {
-    const nest = window.__nest as any;
+    const nest = window.__nest!;
     return {
-      builder: nest.state.builder.id,
-      workers: nest.state.ants.filter((ant: any) => ant.role === "worker" || ant.role === "builder").length,
+      builder: nest.state.builder!.id,
+      workers: nest.state.ants.filter((ant) => ant.role === "worker" || ant.role === "builder").length,
       displayed: Number(document.querySelector("[data-k='workers']")?.textContent),
     };
   });

@@ -35,6 +35,9 @@ import { renderBadgeEntry } from "./badge-page.ts";
 import { parsePhotos, type EventPhoto } from "./photos.ts";
 import { renderPhotoGrid, renderGallery, renderVideoCard } from "./event-media.ts";
 import { renderShareBlock, CONTENT_COPY_SCRIPT } from "./share.ts";
+import { NOTE_SERIES, readSeries, seriesMembersOf, type SeriesMember } from "./note-series.ts";
+
+export { NOTE_SERIES, readSeries, seriesMembersOf, type SeriesMember } from "./note-series.ts";
 // Re-exported so the renderers and parsers can move without every caller changing at once.
 export { renderBadgeEntry, badgeMedallionSvg, BADGE_COURSE_NAMES } from "./badge-page.ts";
 export { parsePhotos, type EventPhoto } from "./photos.ts";
@@ -896,6 +899,7 @@ async function computeSortedNoteEntries(): Promise<NoteFeedEntry[]> {
     const { data: fm, body } = parseFrontmatter(raw);
     const readingTime = typeof fm.readingTime === "string" ? fm.readingTime : "";
     const scoreMatch = readingTime.match(/\d+/);
+    const series = readSeries(fm);
     entries.push({
       slug,
       title: typeof fm.title === "string" ? fm.title : slug,
@@ -910,8 +914,8 @@ async function computeSortedNoteEntries(): Promise<NoteFeedEntry[]> {
         : typeof fm.audience === "string" ? [fm.audience] : [],
       level: fm.level === "deep" ? "deep" : fm.level === "intro" ? "intro" : "",
       sections: (body.match(/^## /gm) ?? []).length,
-      series: readSeries(fm)?.id ?? "",
-      seriesOrder: readSeries(fm)?.order ?? 0,
+      series: series?.id ?? "",
+      seriesOrder: series?.order ?? 0,
     });
   }
   entries.sort((a, b) => a.date === b.date ? a.slug.localeCompare(b.slug)
@@ -941,31 +945,6 @@ async function computeSortedNoteEntries(): Promise<NoteFeedEntry[]> {
 // the Learning to build tab. Every note in a series also carries previous and next links. Notes keep
 // their own addresses, so no link to one moves. The series is declared here, in the feed's own code,
 // and never derived from the quest map: the map consumes notes, it does not shape them.
-export const NOTE_SERIES: Readonly<Record<string, { title: string; blurb: string }>> = {
-  harbor: {
-    title: "The Harbor",
-    blurb: "The on-ramp to the learning path: short notes on the basics, in order, for someone who has used a chat assistant and never built their own loop.",
-  },
-};
-
-/** A note's series and its place in it, or null when the keys are absent or name no known series. */
-export function readSeries(fm: Record<string, unknown>): { id: string; order: number } | null {
-  const id = typeof fm.series === "string" ? fm.series.trim() : "";
-  const order = Number(fm.seriesOrder);
-  if (!id || !Object.hasOwn(NOTE_SERIES, id) || !Number.isInteger(order) || order < 1) return null;
-  return { id, order };
-}
-
-export interface SeriesMember { slug: string; title: string; order: number; published: boolean; minutes: number; date: string; audience: string[]; tags: string[] }
-
-/** The members of one series in reading order. A draft is a member too, so the notes can be
- *  walked before they are published, but a published note's links only ever lead to published ones. */
-export function seriesMembersOf(id: string, all: (SeriesMember & { series: string })[], includeDrafts: boolean): SeriesMember[] {
-  return all
-    .filter((m) => m.series === id && (includeDrafts || m.published))
-    .toSorted((a, b) => a.order - b.order);
-}
-
 let seriesCache: (SeriesMember & { series: string })[] | null = null;
 function allSeriesNotes(): (SeriesMember & { series: string })[] {
   if (seriesCache) return seriesCache;
