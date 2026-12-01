@@ -1,5 +1,5 @@
 diff --git a/scripts/desk-stage-scene.js b/scripts/desk-stage-scene.js
-index 065f2e4347efd68803fcc5f252285382a5e534eb..1f72bfe478919214d94cc3f9c062b9fbeb5fadc0 100644
+index 065f2e4347efd68803fcc5f252285382a5e534eb..23d0a015b0eecfc1be38a2ed43b4bcd23277cb2a 100644
 --- a/scripts/desk-stage-scene.js
 +++ b/scripts/desk-stage-scene.js
 @@ -767,7 +767,7 @@ export async function prepare(root, media, entry, _requested, onDispose) {
@@ -40,6 +40,58 @@ index 065f2e4347efd68803fcc5f252285382a5e534eb..1f72bfe478919214d94cc3f9c062b9fb
    }
    // the zoom's easing, cubic-bezier(0.62, 0.04, 0.2, 1), solved for x by bisection
    function ease(x) {
+@@ -891,10 +893,25 @@
+   const setView = (v) => root.setAttribute("data-view", v);
+   const view = () => root.getAttribute("data-view") || VIEW.flat;
+ 
++  // WebKit drops a nested scroll pane back to its top when the pane's ancestor stops being
++  // display: contents and becomes the stage's box: the page is laid out again inside a new
++  // containing block and the pane comes back at zero. Chrome and Firefox keep the offset. So the
++  // panes that are scrolled are read before the box is made and written back once it exists.
++  const scrolledPanes = () => {
++    const panes = [];
++    for (const el of [page, ...page.querySelectorAll("*")]) if (el.scrollTop || el.scrollLeft) panes.push([el, el.scrollTop, el.scrollLeft]);
++    return panes;
++  };
++  const restorePanes = (panes) => {
++    // scrollTo, not the scrollTop setter: WebKit drops a scrollTop written in the same frame the
++    // pane is laid out again, and keeps the one scrollTo asks for.
++    for (const [el, top, left] of panes) el.scrollTo({ top, left, behavior: "instant" });
++  };
++
+   async function zoomOut() {
+     if (busy || view() !== VIEW.flat || !media.matches) return false;
+     busy = true;
+-    const y = window.scrollY;
++    const y = window.scrollY, panes = scrolledPanes();
+     root.setAttribute("data-snap", "");           // land on the in view without animating
+     html.setAttribute("data-desk-stage-lock", "");
+     setView(VIEW.in);
+@@ -918,6 +935,7 @@
+     // browser style and lay out everything at once, so it comes after the planes have their first
+     // pose: set before it, every plane was styled twice, once bare and once posed.
+     page.scrollTop = y;
++    restorePanes(panes);
+     // The 160 ms is not only for the eye. Recorded in a visible window the room is whole however
+     // short this wait is, down to none. But below about 130 ms the planes are not all painted at
+     // their resting size before the camera goes to the screen, they are painted on the way instead,
+@@ -960,7 +978,7 @@
+   // Everything the scene added goes: the planes, the stylesheet, the listeners, the timers and the
+   // decoded paint. The page never moved in the tree, so there is nothing to put back.
+   function dispose() {
+-    const y = page.scrollTop;
++    const y = page.scrollTop, panes = scrolledPanes();
+     cancelAnimationFrame(travel);
+     listeners.abort();
+     watching.disconnect(); posed = false;
+@@ -974,6 +992,7 @@
+     html.removeAttribute("data-desk-stage-lock");
+     page.inert = false;
+     window.scrollTo(0, y);
++    restorePanes(panes);
+     css.remove();
+     onDispose();
+     root.dispatchEvent(new CustomEvent("grain:desk-stage", { bubbles: true, detail: { view: VIEW.flat } }));
 diff --git a/scripts/desk-stage.css b/scripts/desk-stage.css
 index cdae2bbc5d757e190f38fdc9341826c93f18d807..f922af282f348cd41513d8c58e5a7b36fe0e532f 100644
 --- a/scripts/desk-stage.css
