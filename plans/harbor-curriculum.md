@@ -1,6 +1,6 @@
 ---
 id: harbor-curriculum
-status: in-progress
+status: doing
 track: learning
 depends: [quest-map, quest-lessons]
 touches: [content/notes, content/quests/regions.json, content/lessons/harbor.script.md, docs/CONTENT-BACKLOG.md]
