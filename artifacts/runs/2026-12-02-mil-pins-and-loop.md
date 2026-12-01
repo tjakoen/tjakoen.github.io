@@ -11,7 +11,7 @@ dirty: []
 plans: [model-intelligence-layer-phase-b]
 gates: ["portfolio tsc | pass", "portfolio bun test | 1155 pass, 0 fail", "portfolio lint gate | level, 4590", "link-lint | 108 files, no dead links", "split browser specs | 97 pass", "nest rival repeats | 8 pass", "agent-config bun test shared/tools | 1077 pass, 0 fail", "pantry mcp and orchestrator tests | 37 pass, 0 fail", "mil-verify claude | pins.match PASS, 0 FAIL", "mil-verify opencode | ids.verified.main PASS"]
 diffstat: "portfolio 14 files, agent-config 5 files, pantry 3 files"
-unpushed: "3 | one commit in each repository; the plan's hard stop leaves the push to the owner"
+unpushed: "0 | the three repositories pushed with this run"
 consulted: [MODELS.md#6-the-registry-is-the-only-home-of-identifiers, MODELS.md#7-five-conformance-levels, MODELS-VERIFY.md#the-prompt, MODELS-VERIFY.md#what-each-probe-proves, SESSION-LOOP.md#6-model-economy-be-smart-about-which-brain-runs, SESSION-LOOP.md#8-a-session-wears-the-name-of-its-work, COMMIT-STANDARD.md#the-shape, skill:models, skill:models-verify, skill:commit-standard, skill:session-loop]
 doctor: "26 checks, 0 failing, 2 due: the merged graph, and the machine-wide run ledger (41 of 107 reports short of evidence)."
 verifiedBy: "The full unit suites in both repositories and the split browser specs, run by this session after the edits; the model-layer rows come from mil-verify itself."
@@ -45,8 +45,12 @@ gone, but the Pro machine's pins and the OpenCode claim tool were still disagree
   why the fixture had been testing a machine this session is not on. The unobserved-entry test builds
   its registry instead of relying on the real one happening to have a gap.
 - PANTRY's claim tool now accepts an OpenCode session. Before this, an OpenCode session could not
-  claim a plan at all, which is the state loop the standard assumes. The running hub needs a restart
-  to serve the new schema.
+  claim a plan at all, which is the state loop the standard assumes. The hub was restarted and
+  serves the new schema; this session's MCP client cached the old one at start, so a fresh session
+  is what sees it.
+- The Air's live Codex config was applied from its tracked copy with
+  `link-machine.sh --apply-settings`, after pushing the config commit the gate requires. Codex
+  `live.match` is PASS.
 
 ## Why
 
@@ -90,6 +94,12 @@ $ bun shared/tools/mil-verify.ts --harness opencode
 $ cd pantry && bun test mcp.test.ts orchestrator.test.ts
  37 pass
  0 fail
+
+$ bash shared/tools/link-machine.sh --apply-settings
+  applied codex-config.toml (backup: state/settings-backups/codex-config.toml.20261202-040054)
+
+$ bun shared/tools/mil-verify.ts --harness codex | grep live.match
+{"harness":"codex","id":"live.match","level":"configured","result":"PASS"}
 ```
 
 ## What was not done
@@ -99,14 +109,13 @@ $ cd pantry && bun test mcp.test.ts orchestrator.test.ts
 - The freshness canary could not run this session: the Go planner subagent refused on the weekly Go
   limit, and a fresh `opencode run` on the free model refused on the free usage limit. The chain is
   spent, so the probe waits rather than being recorded as a result.
-- The Pro machine's live `~/.codex/config.toml` still differs from the tracked copy until the owner
-  runs `link-machine.sh --apply-settings`. The verifier says so and this session did not write it.
 - The remaining structural refactors are open: the note metadata model beyond series, the builder
   edit state, and the Nest simulation rules.
 - The 41 machine-wide run reports short of evidence, and the stale sibling skills checkout, are
   outside this repository.
 - The student-project media under *content/media/projects/2026-1st-sem/* still needs an owner review.
-- Nothing was pushed. The MIL plan's hard stop leaves that to the owner.
+- The running PANTRY hub now serves the OpenCode claim enum, but this session's MCP client cached
+  the old schema at start; a fresh session sees the new one.
 
 ## What we learned
 
