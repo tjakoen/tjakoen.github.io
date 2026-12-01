@@ -7,7 +7,7 @@
       "dependencies": {
         "@tjakoen/batch": "^0.3.0",
         "@tjakoen/crumb": "^0.1.10",
-        "@tjakoen/grain": "^0.1.45",
+        "@tjakoen/grain": "^0.1.46",
         "@tjakoen/mill": "^0.4.3",
         "@tjakoen/proof": "^0.1.5",
         "highlight.js": "^11.12.0",
@@ -22,9 +22,6 @@
         "typescript": "^5.8.0",
       },
     },
-  },
-  "patchedDependencies": {
-    "@tjakoen/grain@0.1.45": "patches/@tjakoen%2Fgrain@0.1.45.patch",
   },
   "packages": {
     "@antfu/install-pkg": ["@antfu/install-pkg@1.1.0", "", { "dependencies": { "package-manager-detector": "^1.3.0", "tinyexec": "^1.0.1" } }, "sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ=="],
@@ -85,7 +82,7 @@
 
     "@tjakoen/crumb": ["@tjakoen/crumb@0.1.10", "", { "dependencies": { "@tjakoen/grain": "^0.1.8", "@tjakoen/mill": "^0.2.0" }, "bin": { "crumb": "cli.ts" } }, "sha512-Kx/5oOzc2tJL9iwQICvVL4I3i9rHO/qMFMl5zHhJs0i4D2ksylwbGBCLLP26SAnc4H9POoRzFm/8YKRyl2/KSg=="],
 
-    "@tjakoen/grain": ["@tjakoen/grain@0.1.45", "", {}, "sha512-BR1uwHmYyLjLYoDX+w7JRjEGBsUPh5V55xkyJ/fTUP+AvpIN74apNDwbe+ow8C9qABBThcGbOqRf12799dd0cw=="],
+    "@tjakoen/grain": ["@tjakoen/grain@0.1.46", "", {}, "sha512-H/5z0RKjF/zEhVDTzKAogeq18HcY2tw6EK7f/ExPKbCfzKKx5zHkGsOuuOdU/YLthOYB+5EQCBMMUe2UupqcHw=="],
 
     "@tjakoen/mill": ["@tjakoen/mill@0.4.3", "", { "dependencies": { "@tjakoen/grain": "^0.1.23" } }, "sha512-H9CGrYDTlJlmFche9H2MMnKYJPY4fzr6h9fFC0dHnIlafA7oHJ1lel/dtN8Ynvt9g8XYzqH7mOUifnVCNByz5A=="],
 

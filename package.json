@@ -1,7 +1,7 @@
 {
   "name": "tjakoen.github.io",
   "version": "0.1.0",
-  "description": "tjakoen.github.io — a custom BATCH + GRAIN site that uses MILL for its content.",
+  "description": "tjakoen.github.io \u2014 a custom BATCH + GRAIN site that uses MILL for its content.",
   "type": "module",
   "license": "Apache-2.0",
   "private": true,
@@ -10,7 +10,7 @@
   "dependencies": {
     "@tjakoen/batch": "^0.3.0",
     "@tjakoen/crumb": "^0.1.10",
-    "@tjakoen/grain": "^0.1.45",
+    "@tjakoen/grain": "^0.1.46",
     "@tjakoen/mill": "^0.4.3",
     "@tjakoen/proof": "^0.1.5",
     "highlight.js": "^11.12.0"
@@ -78,8 +78,5 @@
   "exports": {
     "./docs/*": "./docs/*",
     "./standards/*": "./standards/*"
-  },
-  "patchedDependencies": {
-    "@tjakoen/grain@0.1.45": "patches/@tjakoen%2Fgrain@0.1.45.patch"
   }
 }

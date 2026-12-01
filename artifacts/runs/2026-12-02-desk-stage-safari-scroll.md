@@ -4,14 +4,14 @@ date: 2026-12-02
 status: complete
 lane: direct
 branch: main
-scope: [patches/, tools/]
-scopeGrowth: none
-touched: [patches/@tjakoen%2Fgrain@0.1.45.patch, tools/desk-stage-patch.test.ts, artifacts/runs/2026-12-02-desk-stage-safari-scroll.md]
+scope: [patches/, tools/, grain:packages/grain]
+scopeGrowth: "none planned; the patch route was the first commit, and the owner's push-and-release ask moved the fix upstream into grain 0.1.46"
+touched: [patches/@tjakoen%2Fgrain@0.1.45.patch, tools/desk-stage-patch.test.ts, package.json, bun.lock, artifacts/runs/2026-12-02-desk-stage-safari-scroll.md, grain:packages/grain/scripts/desk-stage-scene.js, grain:packages/grain/scripts/desk-stage.css, grain:packages/grain/scripts/desk-stage.test.ts, grain:packages/grain/components/organisms/desk-stage/desk-stage.md, grain:packages/grain/package.json]
 dirty: []
 plans: []
-gates: ["portfolio tsc | pass", "portfolio bun test | 1181 pass, 0 fail, 2 skip", "desk-stage browser spec | 7 pass", "lint gate | level, 4590 of 4590", "WebKit repro | 1600 to 1600 to 1600, motion and reduced motion", "voice lint on the new test | 0 flags"]
-diffstat: "two files in the repository, and the installed grain scene they patch"
-unpushed: "2 commits ahead of origin, one of them not this run's | push left to the owner"
+gates: ["portfolio tsc | pass", "portfolio bun test | 1180 pass, 0 fail", "desk-stage browser spec | 7 pass", "lint gate | level, 4590 of 4590", "WebKit repro | 1600 to 1600 to 1600, motion and reduced motion", "grain tsc | clean across five packages", "grain bun test | 0 fail in every package", "grain desk-stage guard | 33 pass", "grain 0.1.46 publish workflow | success with provenance, tarball downloads"]
+diffstat: "grain two source files, one test and one doc; portfolio the dependency bump, the lockfile and the deleted patch"
+unpushed: "0 | both repositories pushed with this run"
 consulted: [COMMIT-STANDARD.md#the-shape, VOICE.md#sentence-mechanics-rhythm, VOICE.md#diction-reach-for-avoid-quick-pass-full-tell-list-below]
 doctor: "26 checks, 1 failing: the PANTRY hub is down. The repository's other uncommitted paths belong to earlier sessions and were left alone."
 verifiedBy: "The reported flow replayed in WebKit against this repository's own server, with motion on and with reduced motion, before and after the change; the Desk view browser spec in Chromium; the full unit suite."
@@ -29,10 +29,10 @@ stayed green through two days of Desk view work.
 - The restore uses `scrollTo`, not the `scrollTop` setter. WebKit keeps the scroll `scrollTo`
   asks for and drops the one the setter writes in the frame the pane is laid out again; that
   difference is the whole fix.
-- The change ships in the same bun patch that already carries the Desk view's Safari perspective
-  fix, so the package stays on 0.1.45 and the site keeps consuming grain rather than forking it.
-- `tools/desk-stage-patch.test.ts` fails if a grain bump drops the patch, because the bug it
-  fixes is invisible outside Safari and nothing else in the suite would say so.
+- The change went upstream into grain 0.1.46, together with the Safari perspective fix the
+  portfolio had been carrying in a bun patch, so the patch file is gone and the site consumes the
+  release. grain's own desk-stage test guards both fixes, because their bug is invisible outside
+  Safari and nothing else in either suite would say so.
 
 ## Why
 
@@ -63,7 +63,8 @@ scroll, which is every page on this site.
   no-op there by construction, because Firefox keeps the offset and the restore writes the value
   the pane already holds.
 - The browser spec is Chromium only, matching CI, so Safari is covered by the manual run above
-  and by the source guard, not by an automated test. A WebKit spec would fail CI, which installs
-  chromium alone.
-- The fix is not upstream in grain yet. When it lands there in a release, this hunk comes out of
-  the patch file and the guard test with it.
+  and by grain's source guard, not by an automated test. A WebKit spec would fail CI, which
+  installs chromium alone.
+- The release went out as grain 0.1.46 through the repository's trusted-publishing workflow. The
+  registry said the package was still processing at the time of writing, so the portfolio bump and
+  the deploy are the last step of this run.
