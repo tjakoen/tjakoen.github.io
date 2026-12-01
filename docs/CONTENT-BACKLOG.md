@@ -9,6 +9,15 @@
 > the repo is **public**. The events-platform exit is told **neutrally, no names, lessons-forward**.
 > Company name is **Career Team**. People name-drops = public professional info + LinkedIn only.
 
+## The Desk View note (published 2026-12-02)
+
+[close-the-window-find-a-room](../content/notes/close-the-window-find-a-room.md), **PUBLISHED**. The
+commit-history note of the Desk View: three days, three coding models and four renderers, ending in
+plain CSS 3D on a static site. Told from the git log and the chat transcripts. The social post leads
+with the journey for juniors and students: give the model a picture, keep the why in every handoff,
+question a model that sounds too sure something is impossible, and open the app yourself even when
+the tests are green.
+
 ## The Harbor on-ramp (drafted 2026-11-27 and 2026-11-28)
 
 Thirteen short notes that form the first island of the learning path, all **DRAFT**, in reading order:

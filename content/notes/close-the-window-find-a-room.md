@@ -4,10 +4,10 @@ audience: [build]
 level: intro
 subtitle: "On vacation I decided my portfolio needed a 3D room, on a static site, with no framework and no 3D engine. It took three days, three coding models, four renderers and eleven pictures. The fourth renderer was the one the first model told me could not work."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 layout: timeline
-date: 2026-12-01
+date: 2026-12-02
 readingTime: "~20 min"
 tags: [ai, web-platform, stack, design]
 summary: >
@@ -21,23 +21,25 @@ summary: >
   corrections. The lesson I paid for was that my own handoff prompt carried the wrong
   recommendation from one model to the next.
 social: |
-  Press the close button on my portfolio and the site does not close. The camera pulls back and the
-  whole site turns out to be on a monitor, on a desk, in a room with a sleeping cat.
+  I spent three days of my vacation seeing if my vanilla CSS portfolio could do 3D. (I really need
+  to get a hobby 😅)
 
-  It is a static site on GitHub Pages. No framework, no 3D engine, no WebGL. The room is 425 pieces
-  of plain CSS, and none of it loads until you click.
+  Version one looked like a floating rectangle. The ball only started rolling when I stopped
+  describing the room in chat, and asked Gemini Chat to paint a proper mockup based on the progress
+  I had so far.
 
-  The room was not designed in code. I settled it in a throwaway mockup, had Gemini paint that
-  mockup, and handed the painting to the build. The paint on every surface is cut out of it, face
-  by face, and hung on flat planes.
+  Then I made two mistakes. First, I believed the first model when it confidently told me CSS 3D
+  couldn't pull off a painted look. Second, I let it write the handoff prompt for the next model,
+  which kept the cat and the lamp but dropped the why.
 
-  It took three days and three coding models, and I spent most of that time wrestling them. One built
-  boxes. One built a sliding painting, then switched to WebGL when I complained. The third got
-  there, after a morning of corrections.
+  After switching models and two detours later, plain CSS 3D is what shipped, with zero frameworks
+  and zero bundle cost until you click.
 
-  The part I did not expect: the worst advice in the whole build came from my own handoff prompt.
+  If you're building with AI right now, give it a picture, put the why in every handoff, question a
+  model that sounds too sure something is impossible, and always open the app yourself. (even when
+  the tests are green).
 
-  #AI #WebDevelopment #CSS #BuildInPublic
+  #CSS #WebDev #Frontend #BuildInPublic #AIWorkflow
 socialImage: "/media/notes/close-the-window-find-a-room-social.png"
 socialImageAlt: "A square card filled by the Desk View in daylight: a painted room with a wooden desk, an office chair, a bookshelf with a sleeping gray cat, a framed drawing, a monitor showing the portfolio, a steaming mug, a lamp and a curtained window. The title Close the window and there is a room behind it is written across the wall above the desk, and a line along the bottom reads 425 planes of CSS, no WebGL, eleven pictures of design."
 ---
