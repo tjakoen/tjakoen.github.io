@@ -122,8 +122,8 @@ $ bun shared/tools/mil-verify.ts --harness opencode | grep -E 'goldfish.fresh|id
   untested; the canary above used the reviewer instead.
 - The remaining structural refactors are open: the note metadata model beyond series, the builder
   edit state, and the Nest simulation rules.
-- The 41 machine-wide run reports short of evidence, and the stale sibling skills checkout, are
-  outside this repository.
+- The 41 machine-wide run reports short of evidence are outside this repository. The sibling skills
+  checkout is no longer stale: it was republished from canon and pushed (commit a7a8b08).
 - The student-project media under *content/media/projects/2026-1st-sem/* still needs an owner review.
 - The running PANTRY hub now serves the OpenCode claim enum, but this session's MCP client cached
   the old schema at start; a fresh session sees the new one.
