@@ -52,6 +52,15 @@ sections 6 to 16. Section 17, the personal-assistant portability, gets a plan of
 The gap check that produced this plan said for every section of the brief whether it is built, partly
 built or missing, with the file that proves it. That check was a read, not a test run.
 
+## Progress, 2026-12-02
+
+- Claude and OpenCode `mil-verify` rows are green: pins match, the OpenCode main and light chains
+  are observed, the canary passed on a fresh reviewer child, and the OpenCode claim tool serves the
+  new schema.
+- Codex `live.match` passes after `link-machine.sh --apply-settings` on the Air. The five Codex
+  harness rows wait on a Codex session.
+- Full detail: `artifacts/runs/2026-12-02-mil-pins-and-loop.md` in the portfolio.
+
 ## Decisions made in planning (the owner can overturn any of them)
 
 - **M1. The supervisor is code, not an agent.** It is a deterministic `supervisor.ts` command that
