@@ -78,5 +78,8 @@
   "exports": {
     "./docs/*": "./docs/*",
     "./standards/*": "./standards/*"
+  },
+  "patchedDependencies": {
+    "@tjakoen/grain@0.1.45": "patches/@tjakoen%2Fgrain@0.1.45.patch"
   }
 }
