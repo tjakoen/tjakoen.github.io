@@ -20,11 +20,6 @@ Built with React, Express and Supabase.
 
 It shows you real numbers before you even sign in, which most login-walled apps never manage. And the problem is a real one: the small landlord with a notebook and a group chat.
 
-## Find it
-
-- Project: [github.com/Kian-James/Landlord-Rent-Tracking-App](https://github.com/Kian-James/Landlord-Rent-Tracking-App)
-- Live: [kian-james.github.io/Landlord-Rent-Tracking-App](https://kian-james.github.io/Landlord-Rent-Tracking-App/)
-- GitHub: [@Kian-James](https://github.com/Kian-James)
 
 ## Screenshots
 

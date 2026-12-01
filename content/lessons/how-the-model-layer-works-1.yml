@@ -2,7 +2,6 @@ id: how-the-model-layer-works-1
 note: how-the-model-layer-works
 title: "How the model layer works, part one"
 summary: "The technical half of the model layer story, part one: what the layer owns, how a registry turns a role into a tier, why a rule in a file needs a guard, how repository clearance works, and the order light work falls down."
-audio: /media/lessons/how-the-model-layer-works-1.m4a
 stops: 
   - title: "Four decisions, one file"
     note: how-the-model-layer-works
@@ -11,7 +10,7 @@ stops:
     runes: 
       - id: what-a-model-intelligence-layer-is
         section: what-a-model-intelligence-layer-is
-        quote: "it never stalls, it never overspends and it never leaks private code"
+        quote: "It tries the next eligible route when a model runs out."
       - id: the-registry-and-tiers-instead-of-models
         section: the-registry-and-tiers-instead-of-models
         quote: the registry says which model that tier is today

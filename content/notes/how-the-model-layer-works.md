@@ -26,7 +26,7 @@ Everything here comes from the setup I run every day. The flow diagrams zoom wit
 
 **A Model Intelligence Layer is the part of your setup that owns four decisions: which model plays which role, whether that choice was obeyed, what happens when the model is unavailable, and what the run cost and where the prompt went.** Everything else in this note is one of those four, built.
 
-**It is built to buy three things: it never stalls, it never overspends and it never leaks private code.** It never stalls because the [light chain](#the-light-chain-in-order) moves on when a model runs out. It never overspends because [the paid route needs my typed approval](#the-paid-route-needs-my-typed-approval) against a prepaid balance. It never leaks private code because [repository clearance](#repository-clearance-and-the-privacy-flag) and the [work lane](#work-is-a-different-lane-enforced-three-ways) keep anything not mine away from models that may keep it. None of that means the work runs on weak models: planning and review stay on the strong tier, Opus and Sol, or DeepSeek V4 Pro on Go when Codex is spent, and only light, bounded work goes down the chain. The proven parts, and the parts still waiting for a live event, are collected at the end.
+It tries the next eligible route when a model runs out. The [light chain](#the-light-chain-in-order) saves a checkpoint and stops if every route is spent. It never overspends because [the paid route needs my typed approval](#the-paid-route-needs-my-typed-approval) against a prepaid balance. It never leaks private code because [repository clearance](#repository-clearance-and-the-privacy-flag) and the [work lane](#work-is-a-different-lane-enforced-three-ways) keep anything not mine away from models that may keep it. None of that means the work runs on weak models: planning and review stay on the strong tier, Opus and Sol, or DeepSeek V4 Pro on Go when Codex is spent, and only light, bounded work goes down the chain. The proven parts, and the parts still waiting for a live event, are collected at the end.
 
 The whole layer comes down to six rules. Pick one to see it play, then jump to the section that explains it.
 
@@ -139,7 +139,7 @@ This is the part that fixed the running-out problem. It is the same ladder I alr
 <caption>How the router picks a model for light work. Planning and review never enter this chain; they stay on Opus and Sol.</caption>
 <thead><tr><th scope="col">Request</th><th scope="col">Free model</th><th scope="col">OpenCode Go</th><th scope="col">Luna</th><th scope="col">DeepSeek API</th><th scope="col">Outcome</th></tr></thead>
 <tbody>
-<tr><th scope="row">The free model is out</th><td>out for today</td><td>takes it</td><td></td><td></td><td>Never stalls</td></tr>
+<tr><th scope="row">The free model is out</th><td>out for today</td><td>takes it</td><td></td><td></td><td>Takes the next eligible route</td></tr>
 <tr><th scope="row">A private repository</th><td>skipped: keeps prompts</td><td>skipped: keeps prompts</td><td>takes it</td><td></td><td>Never leaks</td></tr>
 <tr><th scope="row">It needs the paid model</th><td></td><td></td><td></td><td>waits for my typed yes</td><td>Never overspends</td></tr>
 </tbody>

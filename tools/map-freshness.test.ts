@@ -172,7 +172,7 @@ test('derivedFile: the extension point compares bytes, both ways', () => {
   expect(index.check(dir)[0].state).toBe('skip');
 });
 
-test('format: a stale artifact names its subject and the fix; a check that throws is a skip', () => {
+test('format: a stale artifact names its subject and the fix; a check that throws is an error, not a skip', () => {
   const dir = repo();
   put(dir, 'standards/VOICE.md', VOICE);
   put(dir, '.claude/skills/voice/SKILL.md', synced('voice', 'old', BODY));
@@ -185,5 +185,8 @@ test('format: a stale artifact names its subject and the fix; a check that throw
   expect(lines[0]).toBe('freshness: WARNING skills: 1 of 1 behind their source: voice (stale)');
   expect(lines.some((line) => line.includes('fix: bun cli.ts skills sync'))).toBe(true);
   expect(lines).toContain('freshness: graph skipped, no graph built in this checkout');
-  expect(lines).toContain('freshness: broken skipped, check failed: boom');
+  expect(lines).toContain('freshness: ERROR broken: 1 check(s) failed, so freshness is unknown');
+  expect(lines).toContain('  broken: check failed: boom');
+  // Strict mode must fail on an unmeasured check: an error is not a clean bill of health.
+  expect(isStale(findings)).toBe(true);
 });

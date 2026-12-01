@@ -20,11 +20,6 @@ Built with React, Express and PostgreSQL.
 
 It was built for a real office on campus, with a real person who was retyping these by hand. That is the whole brief of this course in one project. The first load takes a minute while the free server wakes up; the page tells you so, which I appreciate.
 
-## Find it
-
-- Project: [github.com/Damudachi/LiturgyGen](https://github.com/Damudachi/LiturgyGen)
-- Live: [liturgygen.onrender.com](https://liturgygen.onrender.com)
-- GitHub: [@Damudachi](https://github.com/Damudachi)
 
 ## Screenshots
 

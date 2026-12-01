@@ -20,11 +20,6 @@ Built with React, Express and PostgreSQL.
 
 A dinosaur mascot for a budgeting app should not work. It does. And *ambagan* is the right word: it is built for how Filipino friend groups actually split a bill.
 
-## Find it
-
-- Project: [github.com/francoiseee/gastosaurus](https://github.com/francoiseee/gastosaurus)
-- Live: [gastosaurus-francoise.vercel.app](https://gastosaurus-francoise.vercel.app/)
-- GitHub: [@francoiseee](https://github.com/francoiseee)
 
 ## Screenshots
 

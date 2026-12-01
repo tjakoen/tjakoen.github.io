@@ -167,7 +167,10 @@ test.describe("the /calendar app (JS on)", () => {
 
   test("an empty month says so instead of looking broken", async ({ page }) => {
     const empty = page.locator(".cal__mon--empty").first();
-    if (await empty.count() === 0) test.skip(true, "every month in the fixtures holds something");
+    // The strip paints every month, and these fixtures do not fill all of them, so an empty cell is
+    // part of the fixture rather than a maybe. Requiring it means deleting the state fails the test
+    // instead of quietly skipping the assertion that describes it.
+    await expect(empty).toBeVisible();
     await empty.click();
     await expect(page.locator('[data-cal="month-note"]')).toContainText("Nothing this month");
     await expect(page.locator(".cal__event")).toHaveCount(0);
@@ -264,14 +267,15 @@ test.describe("the calendar photo lightbox (GRAIN image viewer)", () => {
   });
 
   test("a single-photo post opens the viewer with no gallery chrome", async ({ page }) => {
-    // a strip that holds exactly one photo (no second tile)
-    const single = page.locator(".feed-photos").filter({ has: page.locator(".feed-photo") })
-      .filter({ hasNot: page.locator(".feed-photo:nth-child(2)") }).first();
-    // Every event on the feed carries several photos today; the placeholder posts that used to
-    // supply the one-photo case were deleted. Skip loudly rather than assert against nothing, so
-    // this reads as "the content stopped providing the case" and not as a passing test.
-    test.skip(await single.count() === 0, "no single-photo post on the feed right now");
-    await single.locator(".feed-photo").first().click();
+    // No event on the feed carries exactly one photo today, and inventing a post to supply the case
+    // would put test content on the public calendar. The viewer reads its group from the DOM at click
+    // time, so trim a real group to one tile first: the markup and the script are the site's, only
+    // the count is fixed here.
+    const group = page.locator(".feed-photos").filter({ has: page.locator(".feed-photo") }).first();
+    await expect(group).toBeVisible();
+    await group.locator(".feed-photo").evaluateAll((tiles) => tiles.slice(1).forEach((tile) => tile.remove()));
+    await expect(group.locator(".feed-photo")).toHaveCount(1);
+    await group.locator(".feed-photo").first().click();
 
     const box = page.locator("dialog.lightbox");
     await expect(box).toBeVisible();

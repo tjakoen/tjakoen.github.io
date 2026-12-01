@@ -8,7 +8,8 @@
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-const W=1200,H=1200,PAPER="#E2E0D8",INK="#1C1B17",MUTED="#6E6C64",LINE="rgba(28,27,23,.18)",HOST="portfolio.tjakoen.com";
+import { CARD } from "./social-card-theme.ts";
+const W=1200,H=1200;const { paper: PAPER, ink: INK, muted: MUTED, line: LINE, host: HOST } = CARD;
 const TITLE="Plan on the Big Model, Type on the Small One";
 const frame=(inner:string)=>`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
 <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">

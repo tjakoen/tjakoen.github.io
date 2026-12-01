@@ -168,10 +168,7 @@ export function draftNoteSlugs(dir = join(import.meta.dir, "..", "content", "not
   const slugs = new Set<string>();
   for (const file of readdirSync(dir)) {
     if (!file.endsWith(".md")) continue;
-    // The whole frontmatter, however long: a share block with several images and their alt texts runs past
-    // any fixed cap, and a cap that cut it off read a DRAFT as published and sent its links to a dead /notes/.
-    const head = readFileSync(join(dir, file), "utf8").match(/^---\r?\n[\s\S]*?\r?\n---/);
-    const status = head?.[0].match(/^status:\s*"?([A-Za-z]+)"?\s*$/m)?.[1];
+    const status = parseFrontmatter(readFileSync(join(dir, file), "utf8")).data.status;
     if (!isPublishedStatus(status)) slugs.add(mdSlug(file));
   }
   draftSlugsCache = { dir, at: now, slugs };
@@ -243,7 +240,7 @@ function shellChrome(inject: string, injectHead = ""): PageChrome {
     // …and, below the body, the ready-to-post share block (opt-in via the entry's `social:` key). Notes
     // carry it too, because a note that started life as a social post keeps that post beside it.
     const shareBlock = kind === "entry" && (collection.prefix === "/calendar" || isNoteCollection(collection.prefix)) && frontmatter && slug
-      ? renderShareBlock(frontmatter.social, `${SITE.origin}${collection.prefix}/${slug}`, frontmatter.socialImage, frontmatter.socialImageAlt) : "";
+      ? renderShareBlock(frontmatter.social, `${SITE.origin}${collection.prefix}/${slug}`, frontmatter.socialImage, frontmatter.socialImageAlt, frontmatter.socialImageSize) : "";
     // A published note carries a Share button beside Rendered and Source. It opens a dialog holding
     // the note's canonical address and a copy button, and reuses the copy script the share block has.
     // A draft gets none: its own banner asks the reader not to pass it on.
@@ -273,6 +270,9 @@ function shellChrome(inject: string, injectHead = ""): PageChrome {
     // description, so a shared post unfurls with its own picture instead of the site card.
     const noteImg = isNoteCollection(collection.prefix) && frontmatter && typeof frontmatter.image === "string" && frontmatter.image.startsWith("/media/") ? frontmatter.image : "";
     const noteHead = noteImg ? `<meta name="x-og-image" content="${escapeHtml(noteImg)}">${frontmatter?.imageAlt ? `<meta name="x-og-image-alt" content="${escapeHtml(String(frontmatter.imageAlt))}">` : ""}` : "";
+    const subtitle = kind === "entry" && isNoteCollection(collection.prefix) && typeof frontmatter?.subtitle === "string"
+      ? frontmatter.subtitle.trim() : "";
+    const socialHead = subtitle ? `<meta name="x-social-description" content="${escapeHtml(subtitle)}">` : "";
     // THE EDITOR section (rail active + tab group): notes → its own; layer docs live under BREAD.
     const sectionName = isNoteCollection(collection.prefix) ? "notes" : "bread";
     const section = ` data-section="${sectionName}"`;
@@ -335,7 +335,7 @@ function shellChrome(inject: string, injectHead = ""): PageChrome {
     if (kind === "entry" && collection.prefix === "/standards")
       readable = readable.replace(/<header[\s\S]*?<\/header>/, "");
     return shellPage({
-      title, description, screen, section, inject, injectHead: `${injectHead}${badgeHead}${noteHead}${markdownHead}${articleHead}`,
+      title, description, screen, section, inject, injectHead: `${injectHead}${badgeHead}${noteHead}${socialHead}${markdownHead}${articleHead}`,
       board: `${draftFlag}${sourceToggle}${badgeCard}${photoGrid}${deck}${readable}${changelog}${credits}${seriesNav}${whereNext}${videoCard}${gallery}${shareBlock}${shareDialog}${copyScript}`,
     });
   };
@@ -880,7 +880,12 @@ export interface NoteFeedEntry {
 // in-place sort), which is what makes one shared array safe to hand out; keep it that way.
 let sortedNoteEntriesP: Promise<NoteFeedEntry[]> | null = null;
 function sortedNoteEntries(): Promise<NoteFeedEntry[]> {
-  return (sortedNoteEntriesP ??= computeSortedNoteEntries());
+  if (sortedNoteEntriesP) return sortedNoteEntriesP;
+  const pending = computeSortedNoteEntries().catch((error: unknown) => {
+    if (sortedNoteEntriesP === pending) sortedNoteEntriesP = null;
+    throw error;
+  });
+  return (sortedNoteEntriesP = pending);
 }
 async function computeSortedNoteEntries(): Promise<NoteFeedEntry[]> {
   const notes = collections[0]!;                     // the "/notes" collection above
@@ -1489,7 +1494,12 @@ export async function listNoteCalendarEvents(): Promise<CalendarEvent[]> {
  *  dropped (nothing to place on a calendar). */
 let eventCalendarEventsP: Promise<CalendarEvent[]> | null = null;
 export function listEventCalendarEvents(): Promise<CalendarEvent[]> {
-  return (eventCalendarEventsP ??= computeEventCalendarEvents());
+  if (eventCalendarEventsP) return eventCalendarEventsP;
+  const pending = computeEventCalendarEvents().catch((error: unknown) => {
+    if (eventCalendarEventsP === pending) eventCalendarEventsP = null;
+    throw error;
+  });
+  return (eventCalendarEventsP = pending);
 }
 async function computeEventCalendarEvents(): Promise<CalendarEvent[]> {
   const events = collections.find((c) => c.prefix === "/calendar");

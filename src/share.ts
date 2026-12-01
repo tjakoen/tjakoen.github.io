@@ -9,7 +9,7 @@ import { escapeHtml } from "@tjakoen/mill/core/engine.ts";
 // the page and the post it becomes cannot drift. Opt-in per event: no `social:` key, no block. A
 // <details> so it stays folded away from the reader (it is a tool, not part of the post), and so it
 // still works with no JS: open it, the text is selectable and the link is a real anchor.
-export function renderShareBlock(social: unknown, url: string, image?: unknown, imageAlt?: unknown): string {
+export function renderShareBlock(social: unknown, url: string, image?: unknown, imageAlt?: unknown, imageSizes?: unknown): string {
   if (typeof social !== "string" || !social.trim()) return "";
   // Unwrap the authoring line breaks: the source file is hard-wrapped at 110 columns like every
   // other file here, but a paste into LinkedIn must break only where a paragraph does. Blank lines
@@ -24,13 +24,16 @@ export function renderShareBlock(social: unknown, url: string, image?: unknown, 
   const list = (v: unknown) => (Array.isArray(v) ? v : [v]).filter((x): x is string => typeof x === "string" && !!x.trim()).map((x) => x.trim());
   const images = list(image);
   const alts = list(imageAlt);
+  const sizes = Array.isArray(imageSizes) ? imageSizes : [imageSizes];
   const many = images.length > 1;
   const imageBlock = images.map((src, i) => {
     const imageHref = escapeHtml(src);
     const alt = escapeHtml(alts[i] ?? (many ? `Social card ${i + 1} of ${images.length}` : "Social card"));
     const label = many ? `Download image ${i + 1} of ${images.length}` : "Download image";
+    const size = typeof sizes[i] === "string" ? /^([1-9]\d{0,4})x([1-9]\d{0,4})$/.exec(sizes[i]) : null;
+    const dimensions = size ? ` width="${size[1]}" height="${size[2]}"` : /\.gif$/i.test(src) ? "" : ' width="1200" height="1200"';
     return `<figure class="share-block__figure">
-    <img class="share-block__image" src="${imageHref}" alt="${alt}" width="1200" height="1200" loading="lazy">
+    <img class="share-block__image" src="${imageHref}" alt="${alt}"${dimensions} loading="lazy">
     <figcaption class="share-block__caption"><a class="share-block__download" href="${imageHref}" download>${label}</a></figcaption>
   </figure>`;
   }).join("\n  ");

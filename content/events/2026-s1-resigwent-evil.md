@@ -20,11 +20,6 @@ Built with React.
 
 The most cinematic interface I saw all semester. It is a fan project on someone else's art, credited as such, so it lives here as a look at the build, not the assets.
 
-## Find it
-
-- Project: [github.com/mielvitug/ResiGwent_evil](https://github.com/mielvitug/ResiGwent_evil)
-- Live: [resigwentevil.vercel.app](https://resigwentevil.vercel.app)
-- GitHub: [@mielvitug](https://github.com/mielvitug)
 
 ## Screenshots
 

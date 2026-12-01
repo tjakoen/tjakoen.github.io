@@ -20,11 +20,6 @@ Built with React, Express and PostgreSQL.
 
 It lives on its own domain, with product, design and operations docs to match. That is someone treating a final project as a product, not a submission.
 
-## Find it
-
-- Project: [github.com/EJhayGit/CartCheck](https://github.com/EJhayGit/CartCheck)
-- Live: [cartcheck.merzbuilds.dev](https://cartcheck.merzbuilds.dev)
-- GitHub: [@EJhayGit](https://github.com/EJhayGit)
 
 ## Screenshots
 

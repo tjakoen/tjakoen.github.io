@@ -2,7 +2,7 @@
  "id": "how-the-model-layer-works-1",
  "title": "How the model layer works, part one",
  "summary": "The technical half of the model layer story, part one: what the layer owns, how a registry turns a role into a tier, why a rule in a file needs a guard, how repository clearance works, and the order light work falls down.",
- "audio": "/media/lessons/how-the-model-layer-works-1.m4a",
+ "audio": "",
  "stops": [
   {
    "title": "Four decisions, one file",
@@ -17,8 +17,8 @@
     },
     {
      "section": "what-a-model-intelligence-layer-is",
-     "quote": "it never stalls, it never overspends and it never leaks private code",
-     "text": "It is built to buy three things. It never stalls, it never overspends, and it never leaks private code. It never stalls because a chain of fallback models moves on when one runs out. It never overspends because the paid route waits for an approval I type myself, against a prepaid balance. And it never leaks because each repository has to be cleared, and work has its own lane, so anything that isn't mine stays away from models that might keep it."
+     "quote": "It tries the next eligible route when a model runs out.",
+     "text": "When a model runs out, the layer tries the next eligible route. If all routes are spent, it saves a checkpoint and stops. It never overspends because the paid route waits for an approval I type myself, against a prepaid balance. And it never leaks because each repository has to be cleared, and work has its own lane, so anything that isn't mine stays away from models that might keep it."
     },
     {
      "section": "the-registry-and-tiers-instead-of-models",
@@ -35,7 +35,7 @@
     {
      "id": "what-a-model-intelligence-layer-is",
      "section": "what-a-model-intelligence-layer-is",
-     "quote": "it never stalls, it never overspends and it never leaks private code"
+     "quote": "It tries the next eligible route when a model runs out."
     },
     {
      "id": "the-registry-and-tiers-instead-of-models",

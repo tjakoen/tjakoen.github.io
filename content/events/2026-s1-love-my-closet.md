@@ -20,12 +20,6 @@ Built with Flutter and Dart.
 
 It has a brand. Not a color picked at the end, an actual identity, from the square to the onboarding line that asks whether *nothing to wear* is your daily problem. Most first Flutter apps look like the Flutter starter with the serial numbers filed off. This one looks like somebody meant it.
 
-## Find it
-
-- Project: [github.com/sofiademesa/love-my-closet](https://github.com/sofiademesa/love-my-closet)
-- Live: [sofiademesa.github.io/love-my-closet](https://sofiademesa.github.io/love-my-closet/)
-- GitHub: [@sofiademesa](https://github.com/sofiademesa)
-- LinkedIn: [profile](https://www.linkedin.com/in/sofiademesa/)
 
 ## Screenshots
 

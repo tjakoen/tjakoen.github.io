@@ -35,6 +35,9 @@ social: |
 
   The name came from Shivani Virdi's post on vectorless RAG. Thank you, @Shivani Virdi.
 
+  The tool-by-tool companion:
+  https://portfolio.tjakoen.com/notes/how-my-sessions-walk-the-tree/
+
   #RAG #AIAgents #ClaudeCode #AgenticAI
 socialImage:
   - "/media/notes/vectorless-rag-by-accident-social-1-finding.png"

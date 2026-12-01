@@ -52,18 +52,25 @@
   // (~350MB). So a wipe truly starts clean, model and all.
   async function wipeAll() {
     clearing = true;
+    const failures = [];
     document.cookie = "desk_session=; Path=/; SameSite=Lax; Max-Age=0";
-    try { if (window.localStorage) window.localStorage.clear(); } catch { /* private mode */ }
-    try { if (window.sessionStorage) window.sessionStorage.clear(); } catch { /* private mode */ }
+    try { window.localStorage?.clear(); } catch { failures.push("local storage"); }
+    try { window.sessionStorage?.clear(); } catch { failures.push("session storage"); }
     // WebLLM caches weights in the Cache API (grain webllm.ts); clearing every cache reclaims it.
-    try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } } catch { /* no CacheStorage */ }
+    try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } } catch { failures.push("browser caches"); }
     // Belt-and-suspenders: some MLC builds keep config/wasm in IndexedDB too.
     try {
       if (window.indexedDB && indexedDB.databases) {
         const dbs = await indexedDB.databases();
-        await Promise.all(dbs.map((d) => d && d.name ? new Promise((res) => { const r = indexedDB.deleteDatabase(d.name); r.onsuccess = r.onerror = r.onblocked = () => res(); }) : null));
+        const deleted = await Promise.all(dbs.filter((db) => db.name).map((db) => new Promise((resolve) => {
+          const request = indexedDB.deleteDatabase(db.name);
+          request.onsuccess = () => resolve(true);
+          request.onerror = request.onblocked = () => resolve(false);
+        })));
+        if (deleted.includes(false)) failures.push("browser databases");
       }
-    } catch { /* no IndexedDB.databases (Safari < 14) — the Cache API clear already freed the model */ }
+    } catch { failures.push("browser databases"); }
+    return failures;
   }
   // are-you-sure → wipe → reload. The question is asked in a native <dialog>, not window.confirm:
   // embedded browsers (an app's preview pane, some in-app webviews) suppress window.confirm, so it
@@ -96,7 +103,12 @@
   }
   async function clearEverything() {
     if (!(await askClear())) return false;
-    await wipeAll();
+    const failures = await wipeAll();
+    if (failures.length) {
+      clearing = false;
+      window.alert(`Reset was incomplete. Could not clear ${failures.join(", ")}. Close other tabs for this site and try again.`);
+      return false;
+    }
     location.reload();
     return true;
   }

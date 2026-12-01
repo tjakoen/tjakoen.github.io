@@ -33,7 +33,7 @@ import {
   readModelPlan, reconcileBuildPlan, termsOutsideBrief,
 } from "./block-composer.ts";
 import {
-  bylineFrom, exportJson, exportPage, exportTags, PREVIEW_HANDOVER_KEY,
+  bylineFrom, exportJson, exportPage, exportTags, PREVIEW_HANDOVER_KEY, PREVIEW_HANDOVER_TTL,
   type PreviewHandover,
   type Byline, type ExportBlock, type ExportFile,
 } from "./builder-export.ts";
@@ -407,10 +407,14 @@ function boot(): void {
   const confirmDraft = $<HTMLInputElement>("[data-draft-confirm]", draftReview ?? undefined);
   type Proposal = { command: BlockIntent; raw: string; model: GrainModel; manifestApi: GrainManifest; composition: PageComposition; ask: string; correction: BlockIntentCorrection | null; recovery: BlockIntentRecovery | null };
   type DraftProposal = { ask: string; composition: PageComposition; before: PageComposition; names: string[] };
-  type Applying = { expected: PageComposition; description: string; timer: ReturnType<typeof setTimeout> };
+  type Applying = { expected: PageComposition; description: string; timer?: ReturnType<typeof setTimeout> };
   let proposal: Proposal | null = null;
   let draftProposal: DraftProposal | null = null;
   let applying: Applying | null = null;
+  // An approved edit that did not show up before the timer is not declared dead: GRAIN can still
+  // apply it a moment later, and the page must own that change instead of having already told the
+  // visitor it failed. This holds the expectation after `applying` stops blocking new prompts.
+  let late: Applying | null = null;
   const say = (text: string, read: "command" | "refusal" | "thinking" | "reply" | "file"): void => {
     if (!saidLine) return;
     saidLine.textContent = text;
@@ -756,6 +760,7 @@ function boot(): void {
     }
 
     clearProposal();
+    late = null;
     say("Applying the approved edit through GRAIN…", "thinking");
     const applyingEdit: Applying = {
       expected,
@@ -763,7 +768,11 @@ function boot(): void {
       timer: setTimeout(() => {
         if (applying !== applyingEdit) return;
         applying = null;
-        say("GRAIN did not change the canvas. The edit was not applied.", "refusal");
+        applyingEdit.timer = undefined;
+        late = applyingEdit;
+        // The grace window is bounded: after it, an unrelated change must not be read as this edit.
+        setTimeout(() => { if (late === applyingEdit) late = null; }, 10_000);
+        say("GRAIN has not changed the canvas yet. If the approved edit lands late, the page will say so.", "refusal");
       }, 1800),
     };
     applying = applyingEdit;
@@ -1001,6 +1010,14 @@ function boot(): void {
         ? `Applied: ${description}.`
         : "The canvas changed, but it does not match the approved edit. Check the page and use Undo if needed.",
       applied ? "command" : "refusal");
+    } else if (late) {
+      const applied = sameShape(next, late.expected);
+      const description = late.description;
+      late = null;
+      say(applied
+        ? `Applied: ${description}. The change landed after the wait.`
+        : "The canvas changed after the approved edit timed out, but it does not match that edit. Check the page and use Undo if needed.",
+      applied ? "command" : "refusal");
     }
     // Recorded BEFORE the new shape is adopted, so what goes on the stack is the page as it stood
     // before the desk touched it, with every block's data still on it. This is the branch undo
@@ -1189,8 +1206,15 @@ function boot(): void {
       // a tab opened with noopener does not inherit session storage, so the preview came up showing
       // the prompt's page where the canvas held an edited one. The reader deletes this before it
       // renders and refuses it once it is stale.
-      try { localStorage.setItem(PREVIEW_HANDOVER_KEY, JSON.stringify(handover)); } catch { /* storage denied: the ask in the address still composes one */ }
-      window.open(`/grain/builder/preview?ask=${encodeURIComponent(pageAsk)}`, "_blank", "noopener");
+      const token = crypto.randomUUID();
+      const key = `${PREVIEW_HANDOVER_KEY}:${token}`;
+      try {
+        localStorage.setItem(key, JSON.stringify(handover));
+        window.setTimeout(() => {
+          try { localStorage.removeItem(key); } catch { /* storage became unavailable */ }
+        }, PREVIEW_HANDOVER_TTL);
+      } catch { /* storage denied: the ask in the address still composes one */ }
+      window.open(`/grain/builder/preview?ask=${encodeURIComponent(pageAsk)}#handover=${token}`, "_blank", "noopener");
       return;
     }
 

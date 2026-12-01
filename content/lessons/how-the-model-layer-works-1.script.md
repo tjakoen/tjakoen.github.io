@@ -12,9 +12,9 @@ highlight: what-a-model-intelligence-layer-is | owns four decisions: which model
 The other note is about why I built a Model Intelligence Layer. This one is about how it works, piece by piece, so you can build your own. A Model Intelligence Layer is the part of your setup that owns four decisions. Which model plays which role. Whether that choice was obeyed. What happens when the model is unavailable. And what the run cost, and where the prompt went. Everything else in this lesson is one of those four, built.
 
 **Beat 2**
-highlight: what-a-model-intelligence-layer-is | it never stalls, it never overspends and it never leaks private code
+highlight: what-a-model-intelligence-layer-is | It tries the next eligible route when a model runs out.
 
-It is built to buy three things. It never stalls, it never overspends, and it never leaks private code. It never stalls because a chain of fallback models moves on when one runs out. It never overspends because the paid route waits for an approval I type myself, against a prepaid balance. And it never leaks because each repository has to be cleared, and work has its own lane, so anything that isn't mine stays away from models that might keep it.
+When a model runs out, the layer tries the next eligible route. If all routes are spent, it saves a checkpoint and stops. It never overspends because the paid route waits for an approval I type myself, against a prepaid balance. And it never leaks because each repository has to be cleared, and work has its own lane, so anything that isn't mine stays away from models that might keep it.
 
 **Beat 3**
 highlight: the-registry-and-tiers-instead-of-models | the registry says which model that tier is today
@@ -31,7 +31,7 @@ A cost class says whether a call is free, part of a plan I pay for monthly, or m
 **Trial:** Open your own agent config and list every place a model name appears. Count how many files that is, and pick the one file you would make the only home for them.
 
 **Runes:**
-what-a-model-intelligence-layer-is | it never stalls, it never overspends and it never leaks private code
+what-a-model-intelligence-layer-is | It tries the next eligible route when a model runs out.
 the-registry-and-tiers-instead-of-models | the registry says which model that tier is today
 the-registry-and-tiers-instead-of-models | names a tier and never a model
 

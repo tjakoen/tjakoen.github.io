@@ -50,15 +50,20 @@ for (const scheme of ["light", "dark"] as const) for (let chunk = 0; chunk < CHU
     for (const route of routes) {
       await test.step(route, async () => {
         // One retry: a page script that navigates late can abort the next goto mid-flight.
-        await page.goto(route, { waitUntil: "load" }).catch(() => page.goto(route, { waitUntil: "load" }));
+        const response = await page.goto(route, { waitUntil: "load" }).catch(() => page.goto(route, { waitUntil: "load" }));
+        expect(response?.status(), `navigation response for ${route}`).toBe(200);
+        expect(new URL(page.url()).pathname.replace(/\/$/, "")).toBe(route.replace(/\/$/, ""));
         const { violations: raw } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
         for (const v of raw) if (v.id === "target-size") v.nodes = v.nodes.filter((n) => !scrolledUnder(n));
         const violations = raw.filter((v) => v.nodes.length);
-        for (const v of violations) {
+        const local = violations.map((v) => {
           const where = v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ");
-          failures.push(`${route} [${v.impact}] ${v.id}: ${v.nodes.length}x ${where}`);
-        }
-        appendFileSync(log, `${route} ok ${violations.length}\n` + failures.filter((f) => f.startsWith(`${route} [`)).map((f) => f + "\n").join(""));
+          return `${route} [${v.impact}] ${v.id}: ${v.nodes.length}x ${where}`;
+        });
+        failures.push(...local);
+        // Only this route's lines are written, and once: rescanning every failure so far made the
+        // loop quadratic as the list grew.
+        appendFileSync(log, `${route} ok ${violations.length}\n${local.map((f) => f + "\n").join("")}`);
       });
     }
     mkdirSync("test-results", { recursive: true });
@@ -77,7 +82,10 @@ for (const scheme of ["light", "dark"] as const) {
     await page.goto("/", { waitUntil: "load" });
     await page.getByRole("button", { name: "Open the Nest" }).click();
     await expect(page.locator("#nest-mock")).toBeVisible();
-    await page.waitForTimeout(2000);
+    // Wait for the colony itself rather than a fixed two seconds: an ant is the target this scan
+    // exists for, so its presence is the readiness signal. Two frames let its first walk land.
+    await expect.poll(() => page.locator(".nest-ant").count(), { timeout: 10_000 }).toBeGreaterThan(0);
+    await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
     const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
     for (const v of violations) if (v.id === "target-size") v.nodes = v.nodes.filter((n) => !movingAnt(n));
     const lines = violations

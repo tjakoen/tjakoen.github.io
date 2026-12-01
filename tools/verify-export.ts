@@ -25,7 +25,7 @@
 //   EXPORT_DIST=dist bun run verify-export.ts
 import { join, relative } from "node:path";
 import { readdir } from "node:fs/promises";
-import { extractRefs } from "@tjakoen/batch/export/rewrite.ts";
+import { extractRefs, scanModuleImports } from "@tjakoen/batch/export/rewrite.ts";
 import { checkDiagramCache } from "./diagram-cache-gate.ts";
 import { SITE } from "../src/seo.ts";
 
@@ -127,27 +127,19 @@ async function findJsModules(dir: string): Promise<string[]> {
 async function checkModuleImports(): Promise<string[]> {
   const failures: string[] = [];
   const modulesDir = join(DIST, "modules");
-  if (!(await readdir(modulesDir).then(() => true).catch(() => false))) return failures;  // no frozen modules → nothing to check
   const jsFiles = await findJsModules(modulesDir);
-  // relative specifiers only (start ./ or ../) from the three import shapes; bare/npm/http are ignored.
-  const patterns = [
-    /\bfrom\s*["'](\.\.?\/[^"']+)["']/g,               // static:  import x from "./y.js"
-    /\bimport\(\s*["'](\.\.?\/[^"']+)["']\s*\)/g,       // dynamic: import("./y.js")
-    /\bnew\s+URL\(\s*["'](\.\.?\/[^"']+)["']/g,         // URL:     new URL("../y.js", import.meta.url)
-  ];
+  if (!jsFiles.length) return ["No frozen JavaScript modules found in the export"];
+  const urlPattern = /\bnew\s+URL\(\s*["'](\.\.?\/[^"']+)["']/g;
   for (const file of jsFiles) {
     const src = await Bun.file(file).text();
     const modPath = "/" + relative(DIST, file);
-    const seen = new Set<string>();
-    for (const re of patterns) {
-      for (const m of src.matchAll(re)) {
-        const spec = m[1]!.split(/[?#]/)[0]!;            // strip query/hash
-        if (seen.has(spec)) continue;
-        seen.add(spec);
-        const resolved = join(file, "..", spec);          // relative to the module's own directory
-        if (!(await Bun.file(resolved).exists()))
-          failures.push(`${modPath}: import "${spec}" → ${relative(DIST, resolved)} does not exist (unfrozen module — add it to export.ts MODULE_ENTRIES)`);
-      }
+    const refs = new Set(scanModuleImports(src, modPath));
+    for (const [, spec] of src.matchAll(urlPattern)) {
+      if (spec) refs.add(new URL(spec, `http://export.local${modPath}`).pathname);
+    }
+    for (const ref of refs) {
+      if (!(await Bun.file(join(DIST, ref)).exists()))
+        failures.push(`${modPath}: ${ref} does not exist (unfrozen module — add it to export.ts MODULE_ENTRIES)`);
     }
   }
   return failures;

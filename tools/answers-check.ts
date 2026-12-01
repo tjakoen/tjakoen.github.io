@@ -33,7 +33,7 @@ type Record = {
 const args = Bun.argv.slice(2);
 const markdown = args.includes("--markdown");
 const daysFlag = args.indexOf("--days");
-const THRESHOLD_DAYS = daysFlag === -1 ? 7 : Number(args[daysFlag + 1] ?? 7);
+const THRESHOLD_DAYS = daysFlag === -1 ? 7 : Number(args[daysFlag + 1]);
 
 if (!Number.isFinite(THRESHOLD_DAYS) || THRESHOLD_DAYS < 0) {
   console.error("--days wants a non-negative number");
@@ -43,7 +43,11 @@ if (!Number.isFinite(THRESHOLD_DAYS) || THRESHOLD_DAYS < 0) {
 let raw: string;
 try {
   raw = await readFile(LOG, "utf8");
-} catch {
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+    console.error(`Could not read ${LOG}: ${error}`);
+    process.exit(2);
+  }
   // No log is not a failure. A repo that has never routed a decision through the channel has
   // nothing stale in it, and reporting that as red would teach whoever sees it to ignore this check.
   console.log(markdown ? "" : `no answer log at ${LOG}, nothing to check`);
@@ -55,7 +59,14 @@ for (const [i, line] of raw.split("\n").entries()) {
   const trimmed = line.trim();
   if (!trimmed) continue;
   try {
-    records.push(JSON.parse(trimmed) as Record);
+    const record = JSON.parse(trimmed) as Record | null;
+    if (!record || typeof record.at !== "string" || !Number.isFinite(Date.parse(record.at))
+      || (record.kind === "answer" ? typeof record.id !== "string" || !record.id
+        : record.kind !== "ack" || typeof record.for !== "string" || !record.for)) {
+      console.error(`${LOG}:${i + 1} is not a valid answer or acknowledgement`);
+      process.exit(2);
+    }
+    records.push(record);
   } catch {
     // A malformed line is itself worth failing on: this file is appended to by tooling, and a
     // half-written record means a writer crashed mid-append.

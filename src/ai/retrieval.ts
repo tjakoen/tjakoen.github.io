@@ -63,13 +63,25 @@ function idf(token: string, df: Record<string, number>, n: number): number {
   return Math.log((n + 1) / ((df[token] ?? 0) + 1)) + 1;
 }
 
+/** Term counts for a chunk, computed once per chunk rather than on every query. A corpus chunk is
+ *  immutable for the life of the page, so the counts are too, and a WeakMap lets a rebuilt corpus
+ *  drop its old entries without a sweep. */
+const countCache = new WeakMap<Chunk, Map<string, number>>();
+function countsOf(chunk: Chunk): Map<string, number> {
+  const cached = countCache.get(chunk);
+  if (cached) return cached;
+  const counts = new Map<string, number>();
+  for (const t of tokenize(chunk.text + " " + chunk.heading + " " + chunk.title))
+    counts.set(t, (counts.get(t) ?? 0) + 1);
+  countCache.set(chunk, counts);
+  return counts;
+}
+
 /** Score one chunk against a tokenized query: Σ over query terms of tf(term, chunk) · idf(term).
  *  tf is the raw count in the chunk (short chunks, so no length normalization needed). */
 export function score(queryTokens: string[], chunk: Chunk, df: Record<string, number>, n: number): number {
   if (queryTokens.length === 0) return 0;
-  const counts = new Map<string, number>();
-  for (const t of tokenize(chunk.text + " " + chunk.heading + " " + chunk.title))
-    counts.set(t, (counts.get(t) ?? 0) + 1);
+  const counts = countsOf(chunk);
   let total = 0;
   for (const q of new Set(queryTokens)) {
     const tf = counts.get(q) ?? 0;
@@ -86,15 +98,28 @@ const FLOOR = 1;
  *  the facts chunks instead of low-signal noise — the grounded-only persona then leans on bio/BREAD
  *  facts rather than an unrelated note. k defaults to 3 (fits the 2048-token window, see prompt.ts). */
 export function retrieve(query: string, knowledge: Knowledge, k = 3): Chunk[] {
+  if (k <= 0) return [];
   const q = tokenize(query);
   const { chunks, df, n } = knowledge;
-  const scored = chunks
-    .map((c) => ({ c, s: score(q, c, df, n) }))
-    .sort((a, b) => b.s - a.s);
-  const above = scored.filter((x) => x.s >= FLOOR).slice(0, k).map((x) => x.c);
-  if (above.length > 0) return above;
+  // Keep only the best k while scanning, rather than sorting the whole corpus for three entries. Two
+  // lists: the ones above the floor, and the best of all for the no-signal fallback.
+  type Scored = { c: Chunk; s: number };
+  const insert = (list: Scored[], entry: Scored): void => {
+    if (list.length === k && entry.s <= list[k - 1]!.s) return;
+    let at = list.findIndex((x) => entry.s > x.s);
+    if (at < 0) at = list.length;
+    list.splice(at, 0, entry);
+    if (list.length > k) list.length = k;
+  };
+  const above: Scored[] = [], best: Scored[] = [];
+  for (const c of chunks) {
+    const s = score(q, c, df, n);
+    insert(best, { c, s });
+    if (s >= FLOOR) insert(above, { c, s });
+  }
+  if (above.length > 0) return above.map((x) => x.c);
   // floor → facts: the query didn't land, so ground on the hand-authored blocks (or, if there are
   // none, the top-k by score so we never return an empty context).
   const facts = chunks.filter((c) => c.route === FACTS_ROUTE).slice(0, k);
-  return facts.length > 0 ? facts : scored.slice(0, k).map((x) => x.c);
+  return facts.length > 0 ? facts : best.map((x) => x.c);
 }

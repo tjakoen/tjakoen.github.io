@@ -20,11 +20,6 @@ Built with Flutter, Dart and Cloudflare Workers.
 
 It is big, and it is tested. A lot of student apps are wide and shallow; this one goes deep on the boring parts, like calendar import, that make a planner usable instead of decorative.
 
-## Find it
-
-- Project: [github.com/asm0git/momentum](https://github.com/asm0git/momentum)
-- Live: [momentum-canvas.aerith-catap.workers.dev](https://momentum-canvas.aerith-catap.workers.dev)
-- GitHub: [@asm0git](https://github.com/asm0git)
 
 ## Screenshots
 

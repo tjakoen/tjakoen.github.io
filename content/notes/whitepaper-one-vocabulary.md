@@ -627,6 +627,10 @@ is enough.
 - **Evaluation design** for the two interaction hypotheses (symmetry → control; grade-as-signal →
   legible provenance).
 
+## Changelog
+
+- 2026-07-17: Updated the implementation account to describe the move from a scripted stub to a live model.
+
 ## References
 
 - Amershi, S., Weld, D., Vorvoreanu, M., et al. (2019). *Guidelines for Human-AI Interaction.* CHI '19. https://dl.acm.org/doi/10.1145/3290605.3300233
@@ -652,7 +656,7 @@ is enough.
 - Licklider, J. C. R. (1960). *Man-Computer Symbiosis.* IRE Transactions on Human Factors in Electronics, HFE-1, 4–11. [Text](https://groups.csail.mit.edu/medg/people/psz/Licklider.html).
 - Lieberman, H. (1997). *Autonomous Interface Agents.* CHI '97, ACM. https://dl.acm.org/doi/10.1145/258549.258592
 - MCP Apps (2026). *Bringing Interactive UIs to MCP* (SEP-1865). [Announcement](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) · [Specification overview](https://modelcontextprotocol.io/extensions/apps/overview).
-- MCP-UI (2025). https://github.com/MCP-UI-Org/mcp-ui · https://mcpui.dev/guide/client/resource-renderer
+- MCP-UI (2025). https://github.com/MCP-UI-Org/mcp-ui · [Current AppRenderer documentation](https://mcpui.dev/guide/client/app-renderer).
 - Nielsen Norman Group. *Generative UI.* https://www.nngroup.com/articles/generative-ui/
 - Shneiderman, B. (2022). *Human-Centered AI.* Oxford University Press. (See also *Human-Centered AI: Three Fresh Ideas*, AIS THCI 12(3), 2020.) https://global.oup.com/academic/product/human-centered-ai-9780192845290
 - *Software as Content* (2026). arXiv:2603.21334. https://arxiv.org/abs/2603.21334 *(examined; the reading that it parallels our model was refuted, it is generative-runtime.)*

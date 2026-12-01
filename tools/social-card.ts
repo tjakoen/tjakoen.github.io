@@ -12,18 +12,13 @@
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { SITE } from "../src/seo.ts";
+import { CARD } from "./social-card-theme.ts";
 
 const OUT = join(import.meta.dir, "..", "content", "media", "notes");
 const FILE = "one-loop-three-harnesses-social.png";
 const W = 1200;
 const H = 1200;
-const HOST = new URL(SITE.origin).host;
-
-const PAPER = "#E2E0D8";
-const INK = "#1C1B17";
-const MUTED = "#6E6C64";
-const LINE = "rgba(28,27,23,.18)";
+const { paper: PAPER, ink: INK, muted: MUTED, line: LINE, host: HOST } = CARD;
 
 const CX = 600;
 const CY = 805;

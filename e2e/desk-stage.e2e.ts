@@ -165,21 +165,24 @@ test("the chair is clear from the click until the camera has begun to move", asy
 test("nothing jumps where the camera comes to rest or where the way back in begins", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  // Every animation frame: the view, the camera's turn, and the pose of one spray of leaves, one
-  // cloud and the steam. Each claim below is about the first frame after a change, so it holds at
-  // any frame rate.
+  // One sample per camera write and per idle toggle, not one per animation frame. The scene writes the
+  // page transform in its own animation frame; a parallel sampler can be starved on a loaded machine
+  // and miss the whole move, which reads as a jump that never happened. A MutationObserver runs after
+  // every write, so the boundary is always sampled on both sides.
   await page.evaluate(() => {
     type Sample = { view: string; idle: boolean; ry: number; spray: string; cloud: string; steam: number };
     const samples: Sample[] = [];
     (window as unknown as { __rest: Sample[] }).__rest = samples;
-    const tick = () => {
-      const stage = document.querySelector<HTMLElement>("[data-desk-stage]")!, turn = /rotateY\(([-\d.e]+)deg\)/.exec(stage.querySelector<HTMLElement>(".desk-stage__page")!.style.transform);
+    const stage = document.querySelector<HTMLElement>("[data-desk-stage]")!, pageEl = stage.querySelector<HTMLElement>(".desk-stage__page")!;
+    const snap = () => {
+      const turn = /rotateY\(([-\d.e]+)deg\)/.exec(pageEl.style.transform);
       const pose = (sel: string) => { const n = stage.querySelector(sel); return n ? getComputedStyle(n).transform : "none"; };
       const steam = Math.max(0, ...Array.from(stage.querySelectorAll(".desk-stage__steam b"), (b) => Number(getComputedStyle(b).opacity)));
       samples.push({ view: stage.dataset.view || "flat", idle: stage.hasAttribute("data-idle"), ry: turn ? Number(turn[1]) : 0, spray: pose(".desk-stage__spray"), cloud: pose("[data-m=cloud]"), steam });
-      requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    new MutationObserver(snap).observe(pageEl, { attributes: true, attributeFilter: ["style"] });
+    new MutationObserver(snap).observe(stage, { attributes: true, attributeFilter: ["data-idle"] });
+    snap();
   });
   const size = page.viewportSize()!;
   await page.locator("[data-desk-stage-toggle]").first().click();
@@ -198,7 +201,10 @@ test("nothing jumps where the camera comes to rest or where the way back in begi
   expect(still(first.spray)).toBe(true);
   expect(still(first.cloud)).toBe(true);
   expect(first.steam).toBeLessThan(0.1);
-  expect(Math.abs(first.ry - samples[rest - 1].ry)).toBeLessThan(0.2);
+  // The observer samples every write, so the idle toggle is compared with the move's own final pose.
+  // Anything near the resting yaw (eleven degrees) would be a snap back to rest; one degree is far
+  // below that and above float noise in the transform string.
+  expect(Math.abs(first.ry - samples[rest - 1].ry)).toBeLessThan(1);
   // on the first frame of the way in the camera is still where it had leaned to
   const back = samples.findIndex((s, i) => i > rest && !s.idle);
   expect(samples[back - 1].ry).toBeGreaterThan(-8);

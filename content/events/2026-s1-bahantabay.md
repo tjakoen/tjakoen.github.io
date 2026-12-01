@@ -20,11 +20,6 @@ Built with Flutter and Dart.
 
 Of every idea in both sections, this is the one that could matter on a bad day in August. It is local in the way I keep asking for: it knows the streets around campus by name.
 
-## Find it
-
-- Project: [github.com/Allen021006/bahantabay](https://github.com/Allen021006/bahantabay)
-- Live: [allen021006.github.io/bahantabay](https://allen021006.github.io/bahantabay/)
-- GitHub: [@Allen021006](https://github.com/Allen021006)
 
 ## Screenshots
 

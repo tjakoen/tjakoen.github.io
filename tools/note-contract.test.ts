@@ -12,6 +12,7 @@ import { test, expect } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { Glob } from "bun";
 import { join } from "node:path";
+import { parseFrontmatter } from "@tjakoen/mill/core/frontmatter.ts";
 
 const CUTOVER = "2026-09-01";
 const FLAGSHIP = "ten-times-zero.md";
@@ -19,31 +20,17 @@ const FLAGSHIP = "ten-times-zero.md";
 type Note = { file: string; status: string; date: string; social: boolean; images: string[]; alts: string[]; companion: boolean };
 
 function readNote(file: string): Note {
-  const fm = readFileSync(file, "utf8").match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
-  const one = (key: string) => fm.match(new RegExp(`^${key}:[ \\t]*(.*)$`, "m"))?.[1]?.trim() ?? null;
-  // A single card is a scalar; a note with several figures lists them under the same key.
-  const many = (key: string): string[] => {
-    const lines = fm.split("\n");
-    const at = lines.findIndex((line) => line.startsWith(`${key}:`));
-    if (at < 0) return [];
-    const inline = one(key)?.replace(/^["']|["']$/g, "").trim();
-    const out: string[] = inline ? [inline] : [];
-    for (const line of lines.slice(at + 1)) {
-      const item = line.match(/^\s+-\s+(.*)$/);
-      if (item) out.push(item[1].trim().replace(/^["']|["']$/g, ""));
-      else if (!/^\s/.test(line)) break;
-    }
-    return out.filter(Boolean);
-  };
+  const { data } = parseFrontmatter(readFileSync(file, "utf8"));
+  const strings = (value: unknown): string[] => (Array.isArray(value) ? value : value === undefined ? [] : [value])
+    .map((item) => typeof item === "string" ? item.trim() : "");
   return {
     file,
-    status: one("status")?.replace(/^["']|["']$/g, "") ?? "",
-    date: one("date")?.replace(/^["']|["']$/g, "") ?? "",
-    // `social: |` starts a block scalar, so the value is empty and the key is what matters.
-    social: /^social:/m.test(fm),
-    images: many("socialImage"),
-    alts: many("socialImageAlt"),
-    companion: /^companion:\s*true\s*$/m.test(fm),
+    status: String(data.status ?? ""),
+    date: String(data.date ?? ""),
+    social: typeof data.social === "string" && !!data.social.trim(),
+    images: strings(data.socialImage),
+    alts: strings(data.socialImageAlt),
+    companion: data.companion === "true",
   };
 }
 
@@ -62,9 +49,9 @@ test("every published note from the 2026-09-01 cutover carries a share block, a 
 test("a card is never declared without alt text, and every declared card exists on disk", () => {
   const problems = notes.flatMap((n) => {
     const out: string[] = [];
-    if (n.images.length !== n.alts.length) out.push(`${n.file}: ${n.images.length} card(s) and ${n.alts.length} alt text(s)`);
+    if (n.images.length !== n.alts.length || n.alts.some((alt) => !alt)) out.push(`${n.file}: ${n.images.length} card(s) and ${n.alts.length} alt text(s)`);
     for (const image of n.images) {
-      if (!existsSync(join("content", image.replace(/^\//, "")))) out.push(`${n.file}: ${image} is not on disk`);
+      if (!image.startsWith("/media/") || !existsSync(join("content", image.replace(/^\//, "")))) out.push(`${n.file}: ${image} is not on disk`);
     }
     return out;
   });
@@ -74,8 +61,10 @@ test("a card is never declared without alt text, and every declared card exists 
 test("every note declares the required frontmatter the standard lists", () => {
   const required = ["title", "subtitle", "author", "status", "type", "date", "readingTime", "tags", "summary"];
   const missing = notes.flatMap((n) => {
-    const fm = readFileSync(n.file, "utf8").match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
-    return required.filter((k) => !new RegExp(`^${k}:`, "m").test(fm)).map((k) => `${n.file}: no ${k}`);
+    const { data } = parseFrontmatter(readFileSync(n.file, "utf8"));
+    const problems = required.filter((key) => !Object.hasOwn(data, key)).map((key) => `${n.file}: no ${key}`);
+    if (data.status !== "DRAFT" && data.status !== "PUBLISHED") problems.push(`${n.file}: invalid status`);
+    return problems;
   });
   expect(missing).toEqual([]);
 });

@@ -144,7 +144,7 @@ ${mid(X0 + 27, 196, String(step), 17, INK, ";font-weight:bold")}
 ${left(X0 + 56, 198, a.say, 22, PAPER)}
 ${out.join("\n")}
 <rect x="${X0}" y="${by}" width="${BW}" height="80" rx="12" style="fill:${INK}"/>
-${mid(W / 2, by + 36, "Never stalls. Never overspends. Never leaks private code.", 25, PAPER)}
+${mid(W / 2, by + 36, "All routes spent? Save a checkpoint and stop.", 25, PAPER)}
 ${mid(W / 2, by + 63, "When a model runs out it moves on; real money needs my yes; private repositories stay on private models.", 15, "#B9B6AC", ";font-style:italic")}
 <line x1="${X0}" y1="${H - 62}" x2="${W - X0}" y2="${H - 62}" style="stroke:${LINE};stroke-width:1"/>
 ${left(X0, H - 34, "I Ran Out With Hours Left", 19)}

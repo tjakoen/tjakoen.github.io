@@ -53,7 +53,9 @@ function oxlintCounts(): Counts {
     throw new Error(`lint gate: oxlint output was not valid JSON — ${(e as Error).message}`);
   }
   const counts: Counts = {};
-  for (const d of parsed.diagnostics ?? []) {
+  if (!Array.isArray(parsed?.diagnostics)) throw new Error("lint gate: oxlint report is missing diagnostics");
+  for (const d of parsed.diagnostics) {
+    if (typeof d?.code !== "string" || !d.code) throw new Error("lint gate: oxlint diagnostic is missing its rule code");
     const key = `oxlint:${d.code}`;
     counts[key] = (counts[key] ?? 0) + 1;
   }
@@ -73,7 +75,6 @@ function voiceCounts(): Counts {
   // means the report was not the whole report, and a partial count must never read as level.
   if (res.error) throw new Error(`lint gate: failed to run voice-lint — ${res.error.message}`);
   const stdout = res.stdout ?? "";
-  if (stdout.includes("voice-lint: no files to check.")) return {};
   const summary = stdout.match(/voice-lint: (\d+) flag\(s\) across/);
   if (!summary) {
     throw new Error(`lint gate: voice-lint did not finish (exit ${res.status}) — ${(res.stderr ?? "").trim().slice(0, 300)}`);
@@ -103,7 +104,12 @@ function loadBaseline(): { generated: string; counts: Counts } | undefined {
   // missing would print "no baseline yet", exit clean, and switch the ratchet off without a word.
   if (!existsSync(baselinePath)) return undefined;
   try {
-    return JSON.parse(readFileSync(baselinePath, "utf8"));
+    const parsed = JSON.parse(readFileSync(baselinePath, "utf8"));
+    if (typeof parsed?.generated !== "string" || !parsed.counts || typeof parsed.counts !== "object"
+      || Array.isArray(parsed.counts) || Object.values(parsed.counts).some((count) => !Number.isSafeInteger(count) || Number(count) < 0)) {
+      throw new Error("expected a generated date and non-negative integer counts");
+    }
+    return parsed;
   } catch (e) {
     throw new Error(`lint gate: ${baselinePath} is not valid JSON — ${(e as Error).message}`, { cause: e });
   }
@@ -183,8 +189,7 @@ function report(): void {
   const current = currentCounts();
   const baseline = loadBaseline();
   if (!baseline) {
-    console.log("lint gate: no tools/lint-baseline.json yet. Run `bun run lint:baseline` to create one.");
-    return;
+    throw new Error("lint gate: no tools/lint-baseline.json yet. Run `bun run lint:baseline` to create one.");
   }
 
   const regressions = risingCounts(baseline.counts, current);

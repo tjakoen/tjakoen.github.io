@@ -1151,6 +1151,25 @@ test.describe("the model chooses the verb", () => {
     expect(await canvasIds(page)).toEqual(["b1", "b3", "b2", "b4"]);
   });
 
+  test("an approved edit that lands after the wait is reported as landed, not as a failure", async ({ page }) => {
+    await twoCardPage(page, true);
+    await waitForDesk(page);
+    await submitPrompt(page, "move the callout up");
+    await expect(page.locator(PROPOSAL_COPY)).toContainText("Move b3 up.");
+    // Hold the door's dispatch past the builder's 1.8 second wait, so the late-arrival path is the one
+    // under test rather than a timing accident.
+    await page.evaluate(() => {
+      const door = (window as unknown as { grain: { door: { submit: (...args: unknown[]) => void } } }).grain.door;
+      const real = door.submit.bind(door);
+      door.submit = (...args: unknown[]) => { setTimeout(() => real(...args), 4000); };
+    });
+    await page.locator(APPLY_PROPOSAL).click();
+    await expect(page.locator(SAID)).toContainText("has not changed the canvas yet", { timeout: 4_000 });
+    // and when it lands, the page says so instead of leaving the earlier warning standing
+    await expect(page.locator(SAID)).toHaveText("Applied: Move b3 up. The change landed after the wait.", { timeout: 6_000 });
+    expect(await canvasIds(page)).toEqual(["b1", "b3", "b2", "b4"]);
+  });
+
   test("a proposal is canceled when the canvas changes before approval", async ({ page }) => {
     await twoCardPage(page, true);
     await waitForDesk(page);

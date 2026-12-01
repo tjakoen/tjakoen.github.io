@@ -20,12 +20,6 @@ Built with React, Express and PostgreSQL.
 
 Every org on campus has this exact problem, and the README names it better than I could. It opens straight onto a live event board, and its write-up of how Claude Code helped and where it got things wrong is honest in a way I want every student to copy.
 
-## Find it
-
-- Project: [github.com/TrstnSnhn/Seatsaver](https://github.com/TrstnSnhn/Seatsaver)
-- Live: [trstnsnhn.github.io/Seatsaver](https://trstnsnhn.github.io/Seatsaver/)
-- GitHub: [@TrstnSnhn](https://github.com/TrstnSnhn)
-- LinkedIn: [profile](https://www.linkedin.com/in/tristansinohin/)
 
 ## Screenshots
 

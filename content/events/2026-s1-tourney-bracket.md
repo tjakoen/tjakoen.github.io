@@ -20,11 +20,6 @@ Built with Node, Express and PostgreSQL.
 
 Built for the author's own events first, which is the most reliable way to build something good. The free server sleeps, so give it a minute on the first visit.
 
-## Find it
-
-- Project: [github.com/g1000n/tourney-bracket](https://github.com/g1000n/tourney-bracket)
-- Live: [tourney-bracket.onrender.com](https://tourney-bracket.onrender.com)
-- GitHub: [@g1000n](https://github.com/g1000n)
 
 ## Screenshots
 

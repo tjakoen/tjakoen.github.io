@@ -23,7 +23,7 @@ you know where to edit.
 | **The AI door** | the interaction endpoints | [`src/routes/ai-routes.ts`](../src/routes/ai-routes.ts) |
 | **Static asset** | styles, scripts, fonts, images, vendor libs | mapped dirs (mostly up in `grain/packages/grain/`) |
 
-## Route → source map (every URL the server answers)
+## Route → source map (public entry points and their sources)
 
 **Pages** — hand-authored HTML, URL mirrors the file under [`view/pages/`](../view/pages/):
 
@@ -68,6 +68,7 @@ you know where to edit.
 | `/sitemap.xml`, `/robots.txt` | the pages tree + content routes |
 | `/llms.txt` | [`src/llms.ts`](../src/llms.ts) (the AI-facing index) |
 | `/search.json` | the sitemap + catalog (feeds ⌘K and the explorer tree) |
+| `/knowledge.json`, `/notes.json`, `/recent.json` | the desk corpus, note index and recent notes from `src/content.ts`, exposed by `src/server.ts` |
 
 **The AI door + client runtime** — [`src/routes/ai-routes.ts`](../src/routes/ai-routes.ts) and `batch/http/modules.ts`:
 

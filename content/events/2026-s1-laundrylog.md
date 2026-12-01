@@ -20,12 +20,6 @@ Built with React, Express and PostgreSQL.
 
 It understands the shop. Machines have capacities, loads get assigned, and payments come in pieces, all the unglamorous details a real owner would check first. These screenshots are from the project's own docs.
 
-## Find it
-
-- Project: [github.com/rnzcrt/LaundryLog](https://github.com/rnzcrt/LaundryLog)
-- Live: not deployed publicly yet
-- GitHub: [@rnzcrt](https://github.com/rnzcrt)
-- LinkedIn: [profile](https://www.linkedin.com/in/ranz-cuarto)
 
 ## Screenshots
 

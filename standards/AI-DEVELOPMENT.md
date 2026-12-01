@@ -123,8 +123,7 @@ premise. That's the whole value of a second reader.
   surprises.
 - **Commit/push only when asked.** Branch off main for anything non-trivial. Never add
   AI co-author trailers or attribution unless explicitly wanted.
-- **Conventional-ish commits.** `type: imperative summary`. Body only when the *why*
-  isn't obvious from the diff.
+- **Commit format.** Follow [COMMIT-STANDARD](COMMIT-STANDARD.md).
 - **Match the model to the work.** Use stronger reasoning for uncertain plans and judgment, a
   capable execution model for settled implementation, and the cheapest capable model for bounded
   location work. The routing, context budget and verification requirements for every harness,

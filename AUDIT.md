@@ -67,15 +67,15 @@ The notes are the most-read surface here, and NOTE-STANDARD is explicit, so each
 
 | ID | Command | Pass bar |
 |---|---|---|
-| N1 | `for f in content/notes/*.md; do for k in title subtitle author status type date readingTime tags summary; do grep -q "^$k:" "$f" \|\| echo "$f missing $k"; done; done` | no output |
-| N2 | `grep -rn '^status:' content/notes \| grep -vE 'DRAFT\|PUBLISHED'` | no output. A missing status publishes, so the field is required. |
+| N1–N2 | `bun test tools/note-contract.test.ts` | required keys in parsed frontmatter and exact DRAFT or PUBLISHED status |
 | N3 | `for f in $(grep -l '^status: PUBLISHED' content/notes/*.md); do tail -6 "$f" \| grep -q 'judgment is human' \|\| echo "NO FOOTER: $f"; done` | no output. `ten-times-zero.md` is the one exception and still carries the line. |
 | N4 | `for f in $(grep -l '^status: PUBLISHED' content/notes/*.md); do grep -q '^social:' "$f" \|\| echo "NO SOCIAL: $f"; done` | no output, except a note dated before 2026-09-01 (a snapshot, per NOTE-STANDARD), a technical companion whose main note's post already points to it, and `ten-times-zero.md`, the flagship, which is required either way. Name every exception in the report. |
 | N5 | `for f in content/notes/*.md; do grep -qE '<svg\|<img\|mermaid\|<!-- (diagram\|stack\|compare):\|data-live-figure' "$f" \|\| echo "NO FIGURE: $f"; done` | no output for a published note. A prose placeholder is a to-do, not a figure. |
+| N6a | `bun test tools/note-contract.test.ts` | every declared card has a nonempty alt at the corresponding position |
 | N6 | `for f in content/notes/*.md; do for img in $(sed -n '/^socialImage:/,/^[a-zA-Z]/p' "$f" \| grep -oE '/media/[^" ]+'); do p="content$img"; [ -f "$p" ] \|\| { echo "MISSING $p <- $f"; continue; }; d=$(sips -g pixelWidth -g pixelHeight "$p" \| awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w"x"h}'); case "$p" in *.gif) [ "${d%%x*}" = "1200" ] \|\| echo "GIF WIDTH NOT 1200 ($d): $p <- $f";; *) [ "$d" = "1200x1200" ] \|\| echo "NOT 1200x1200 ($d): $p <- $f";; esac; done; done` | no output. A PNG card is 1200×1200; an animated GIF must be 1200 wide; the alt text is required beside every card. |
 | N7 | `grep -rnE '\]\(https://portfolio\.tjakoen\.com/(notes\|drafts)/' content/notes` | no output. Sibling notes link as `slug.md`, never by absolute URL. |
 | N8 | `bun tools/voice-lint.ts content/notes/*.md` | `0 tell`. Warns are read in the report, not silently accepted. |
-| N9 | Read the lines N8 flags, plus `grep -rnE '$[0-9]' content/notes` | no salary figure, no exact ratio, no student name or email, company named "Career Team" exactly |
+| N9 | Read the lines N8 flags, plus `grep -rnE '\$[0-9]' content/notes` | no salary figure, no exact ratio, no student name or email, company named "Career Team" exactly |
 | N10 | `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' content/notes` | no output. A student's email in a public repo is a blocker, not a nit. |
 
 N4 and N5 are the two that fail silently: a note with no share block still renders, and so does a

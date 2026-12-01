@@ -8,7 +8,8 @@
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-const W=1200,H=1200,PAPER="#E2E0D8",INK="#1C1B17",MUTED="#6E6C64",LINE="rgba(28,27,23,.18)",HOST="portfolio.tjakoen.com";
+import { CARD } from "./social-card-theme.ts";
+const W=1200,H=1200;const { paper: PAPER, ink: INK, muted: MUTED, line: LINE, host: HOST } = CARD;
 const TITLE="Anthropic Built My Code Reviewer. Separately.";
 const ROOT=join(import.meta.dir,"..");
 const dots=Array.from({length:16},(_,i)=>{const x=150+(i%8)*120,y=i<8?520:640,on=i<11;

@@ -239,7 +239,6 @@ describe("makeDeskReasoner — control", () => {
 });
 
 describe("makeDeskReasoner — UI actions (the showcase: the desk drives the page)", () => {
-  const body = (ops: RenderOp[]) => ops.find((o) => o.op === "replace" && String(o.target).startsWith("chat-msg:"));
   const chipsOf = (ops: RenderOp[]) => ops.find((o) => o.op === "replace" && o.target === "suggest-chips");
 
   test("capabilities: text bubble + action chips, and NO model load", async () => {

@@ -983,7 +983,7 @@ Bun.serve({
     // What the address can and cannot carry is stated on the page rather than discovered: a prompt
     // fits in a query string and a whole edited composition does not, so opening this link directly
     // rebuilds from the prompt, and a page you edited after composing reaches the preview through
-    // the workbench's own button, which hands the composition over in session storage.
+    // the workbench's own button, which hands the rendered canvas over in local storage.
     "/grain/builder/preview": builderPreviewPage,
     "/grain/builder/preview/": builderPreviewPage,
     // /kickstart — the short, shareable twin of /standards/kickstart (the new-project prompt).

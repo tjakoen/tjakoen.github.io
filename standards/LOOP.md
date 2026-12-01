@@ -234,8 +234,8 @@ the task needs it. (The standard owns this shape; the P4 rollout applies it to `
 - **What this is** — one paragraph, so a cold agent knows where it landed.
 - **Commands** — how to build, test, run. The two or three that matter.
 - **The five non-negotiables** — the rules a change is held to, stated flat.
-- **"`bunx pantry` for the rest"** — the one pointer that mounts the depth (the board, the docs, the
-  plans, the decisions) on demand.
+- **"the pantry CLI for the rest"** — the one pointer that mounts the depth (the board, the docs, the
+  plans, the decisions) on demand. See the install note below before typing a command.
 
 **Everything else lives in the pantry-mounted dirs**, not the front door: `docs/`, `plans/`,
 `decisions/`, `artifacts/`. A cold read of `CLAUDE.md` should take under a minute; the depth is one command
@@ -604,7 +604,8 @@ Day one (an hour):
 > machine that has not cloned it, and the unscoped name on npm belongs to an unrelated package.
 > Install it from its repo, or do day one by hand and mark the doctor rows **not run** by name,
 > the way [`CONFORMANCE.md`](CONFORMANCE.md) does. A checklist step that cannot run is worth more
-> said out loud than left looking green.
+> said out loud than left looking green. Until then the commands here mean the mounted `pantry`
+> binary or bun cli.ts in its checkout, never `bunx`.
 - [ ] Wire the mechanical heartbeat: CI on push where the repo is on GitHub; doctor at session start
       everywhere.
 
@@ -617,7 +618,7 @@ First month (as the work happens, not as a project):
 - [ ] First artifact-heavy or owner-only decision → route it through the decision inbox, not chat.
 - [ ] `CLAUDE.md` grew past the front-door minimum → move the depth into a pantry-mounted dir.
 
-Steady state: the estate behaves identically. Any repo, `bunx pantry`, same surfaces, same loop, same
+Steady state: the estate behaves identically. Any repo, the same pantry CLI, same surfaces, same loop, same
 evidence trail. Doctor green estate-wide, no repo "doing its own thing." The proof of the loop is that you
 cannot tell the repos apart by how they are worked.
 

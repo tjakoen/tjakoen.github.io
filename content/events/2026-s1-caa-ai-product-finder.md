@@ -20,11 +20,6 @@ Built with React, Express and PostgreSQL.
 
 It was built for a real shop, and it uses AI as a feature for the customer, not only as a helper for the developer. The dark, techy look suits a car-parts catalog better than it has any right to.
 
-## Find it
-
-- Project: [github.com/Teywyl/caa-ai-product-finder](https://github.com/Teywyl/caa-ai-product-finder)
-- Live: [teywyl.github.io/caa-ai-product-finder](https://teywyl.github.io/caa-ai-product-finder/)
-- GitHub: [@Teywyl](https://github.com/Teywyl)
 
 ## Screenshots
 

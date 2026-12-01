@@ -20,11 +20,6 @@ Built with React, Express and PostgreSQL.
 
 The most playful branding in its section, and an AI-usage note that says plainly which parts Claude Code and Codex wrote and which parts are theirs. That is how you fly the flag.
 
-## Find it
-
-- Project: [github.com/ShawnUriel/Dishboxd](https://github.com/ShawnUriel/Dishboxd)
-- Live: [dishboxd.vercel.app](https://dishboxd.vercel.app)
-- GitHub: [@ShawnUriel](https://github.com/ShawnUriel)
 
 ## Screenshots
 

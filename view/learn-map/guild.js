@@ -9,7 +9,7 @@
    This is a classic script that loads after the map's own and the book's, so it reads their globals (QUESTS, REG, PROG, persist, refreshProgress,
    placeYou, renderPanel, draw). The book writes the progress and rune keys that XP is counted from. */
 (function () {
-  const GUILD_KEY = 'learn.guild.v1', PROG_KEY = 'learn.progress.v1', RUNE_KEY = 'learn.runes.v1';
+  const GUILD_KEY = 'learn.guild.v1', RUNE_KEY = 'learn.runes.v1', OBJECTIVE_KEY = 'learn.objectives.v1';
   const XP_TRIAL = 100, XP_RUNE = 25;
   const LEVELS = [{ n: 1, name: 'Newcomer', at: 0 }, { n: 2, name: 'Apprentice', at: 200 }, { n: 3, name: 'Journeyman', at: 600 }, { n: 4, name: 'Adept', at: 1200 }, { n: 5, name: 'Master', at: 2400 }];
   const HUES = ['#4e9a52', '#2f7d33', '#8a8a8a', '#b8442f', '#6b5ca5', '#d79a2b'];
@@ -66,20 +66,27 @@
   /* ---------- a save is a file or a code, and loading one is checked field by field ---------- */
   const b64 = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64 = (c) => new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0)));
-  function bundle() { const st = stateNow(); return { v: 1, name: G.name || '', seed: G.seed, since: G.since || '', evidence: G.evidence || '', progress: st.progress, runes: st.runes }; }
+  const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+  function bundle() { const st = stateNow(); return { v: 2, name: G.name || '', seed: G.seed, since: G.since || '', evidence: G.evidence || '', progress: st.progress, runes: st.runes, objectives: read(OBJECTIVE_KEY) }; }
   function parseBundle(text) {
     let o; try { o = JSON.parse(text); } catch { return null; }
-    if (!o || o.v !== 1 || typeof o.progress !== 'object' || typeof o.runes !== 'object') return null;
+    if (!o || ![1, 2].includes(o.v) || !isRecord(o.progress) || !isRecord(o.runes)
+      || (o.v === 2 && !isRecord(o.objectives))) return null;
     const progress = {}; QUESTS.forEach((q) => { const a = o.progress[q.id]; if (Array.isArray(a)) { const ok = [...new Set(a.filter((i) => Number.isInteger(i) && i >= 0 && i < q.stops.length))]; if (ok.length) progress[q.id] = ok.sort((x, y) => x - y); } });
     const runes = {}; Object.keys(o.runes).slice(0, 200).forEach((k) => { if (/^[a-z0-9-]{1,80}:[a-z0-9-]{1,80}$/.test(k)) runes[k] = 1; });
     const seed = /^[A-Z0-9]{3,12}$/.test(String(o.seed || '')) ? o.seed : randSeed(), since = /^\d{4}-\d{2}$/.test(String(o.since || '')) ? o.since : '';
-    return { v: 1, name: cleanName(o.name), seed, since, evidence: cleanUrl(o.evidence), progress, runes };
+    const objectives = o.v === 2 ? Object.fromEntries(Object.entries(o.objectives)
+      .filter(([key, beats]) => /^[a-z0-9-]+:\d+$/.test(key) && Array.isArray(beats))
+      .map(([key, beats]) => [key, [...new Set(beats.filter((i) => Number.isSafeInteger(i) && i >= 0))]])) : null;
+    return { v: o.v, name: cleanName(o.name), seed, since, evidence: cleanUrl(o.evidence), progress, runes, objectives };
   }
   const codeOf = (bd) => b64(JSON.stringify(bd));
   const bundleFromCode = (code) => { try { return parseBundle(unb64(String(code).trim())); } catch { return null; } };
   function applyBundle(bd) {
     QUESTS.forEach((q) => { PROG[q.id] = new Set(bd.progress[q.id] || []); });
-    persist(); write(RUNE_KEY, bd.runes); G = { name: bd.name, seed: bd.seed, since: bd.since, evidence: bd.evidence, lv: levelOf(xpOf(bd)).n }; write(GUILD_KEY, G);
+    persist(); write(RUNE_KEY, bd.runes);
+    if (bd.objectives !== null) write(OBJECTIVE_KEY, bd.objectives);
+    G = { name: bd.name, seed: bd.seed, since: bd.since, evidence: bd.evidence, lv: levelOf(xpOf(bd)).n }; write(GUILD_KEY, G);
     refreshProgress(); placeYou(); renderPanel(); draw(); refreshHud();
     /* a loaded save arrives already finished, so its badges are sealed rather than celebrated */
     const st = stateNow(); const fresh = {}; badgeRegions().forEach((r) => { if (regionDone(r.n, st)) fresh[r.n] = 1; }); seal = fresh; sealBadges(fresh);
@@ -158,14 +165,26 @@
   }
 
   /* ---------- dialogs ---------- */
-  let dlg = null, opener = null;
+  let dlg = null, opener = null, inerted = [];
+  const focusable = () => [...dlg.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter((n) => !n.hidden && n.getClientRects().length > 0);
   function openDialog(inner, label) {
     closeDialog(); opener = document.activeElement; dlg = h('div', 'gc'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', label);
     dlg.innerHTML = '<div class="gc__shade"></div><div class="gc__box"><button class="gc__x" aria-label="Close">×</button>' + inner + '</div>';
     dlg.querySelector('.gc__shade').addEventListener('click', closeDialog); dlg.querySelector('.gc__x').addEventListener('click', closeDialog);
-    document.body.append(dlg); dlg.querySelector('.gc__x').focus(); return dlg;
+    document.body.append(dlg);
+    // A modal has to hold focus and keep the map underneath out of reach. The map is the dialog's
+    // sibling, so inert on every other body child is the whole trap, and it is undone on close.
+    inerted = Array.from(document.body.children).filter((n) => n !== dlg).map((n) => { n.inert = true; return n; });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const items = focusable(); if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    dlg.querySelector('.gc__x').focus(); return dlg;
   }
-  function closeDialog() { if (!dlg) return; dlg.remove(); dlg = null; if (opener && opener.focus) opener.focus(); opener = null; }
+  function closeDialog() { if (!dlg) return; dlg.remove(); dlg = null; inerted.forEach((n) => { n.inert = false; }); inerted = []; if (opener && opener.focus) opener.focus(); opener = null; }
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && dlg) { e.stopPropagation(); closeDialog(); } }, true);
 
   const medalCanvas = (n, on) => { const c = h('canvas'); c.width = c.height = 64; drawMedal(c, HUES[(n - 1) % HUES.length], on); return c; };
@@ -186,7 +205,7 @@
     return stepCache.get(id);
   }
   async function stepsFor(r, bd) {
-    const covered = read("learn.objectives.v1");
+    const covered = bd.objectives;
     let total = 0, done = 0;
     for (const q of regionQuests(r.n)) {
       const pairs = q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]);
@@ -195,13 +214,17 @@
         const data = await lessonOf(lesson); if (!data) continue;
         const stop = data.stops?.[at]; if (!stop) continue;
         total += stop.beats.length;
-        done += Math.min(stop.beats.length, (covered[`${lesson}:${at}`] || []).length);
+        done += (covered[`${lesson}:${at}`] || []).filter((i) => i < stop.beats.length).length;
       }
     }
     return { total, done };
   }
   function fillSteps(node, r, bd) {
     if (!node) return;
+    if (bd.objectives === null) {
+      node.textContent = 'Step progress is unavailable for this older badge.';
+      return;
+    }
     stepsFor(r, bd).then(({ total, done }) => {
       if (!node.isConnected) return;
       node.textContent = total ? `${done} of ${total} steps read` : 'no steps recorded yet';
@@ -309,7 +332,7 @@
     });
     d.querySelector('[data-f=file]').addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return; if (f.size > 200000) { say('That file is too large to be a save.'); return; }
-      f.text().then((t) => { const bd = parseBundle(t); if (!bd) { say('That file did not load. It is not a save from this path.'); return; } applyBundle(bd); closeDialog(); openCard(); });
+      f.text().then((t) => { const bd = parseBundle(t); if (!bd) { say('That file did not load. It is not a save from this path.'); return; } applyBundle(bd); closeDialog(); openCard(); }, () => say('That file could not be read.'));
     });
   }
   hud.addEventListener('click', openCard);

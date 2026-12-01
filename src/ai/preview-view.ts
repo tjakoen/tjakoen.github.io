@@ -34,9 +34,11 @@ function boot(): void {
   // to avoid. The timestamp covers the other direction, a tab that wrote one and was closed before
   // the preview opened.
   try {
-    const handed = localStorage.getItem(PREVIEW_HANDOVER_KEY);
-    if (handed) {
-      localStorage.removeItem(PREVIEW_HANDOVER_KEY);
+    const token = /^#handover=([0-9a-f-]{36})$/.exec(location.hash)?.[1];
+    const key = token ? `${PREVIEW_HANDOVER_KEY}:${token}` : null;
+    const handed = key && localStorage.getItem(key);
+    if (key && handed) {
+      localStorage.removeItem(key);
       const parsed = JSON.parse(handed) as Partial<PreviewHandover>;
       const fresh = typeof parsed?.at === "number" && Date.now() - parsed.at < PREVIEW_HANDOVER_TTL;
       const cells = parsed?.cells;

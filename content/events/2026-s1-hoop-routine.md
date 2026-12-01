@@ -20,11 +20,6 @@ Built with React, Express and PostgreSQL.
 
 The design has a voice: big black type, one orange, nothing wasted. And the progress screens make you want to go shoot, which is the point of a training app.
 
-## Find it
-
-- Project: [github.com/Jaycenn/Hoop-Routine](https://github.com/Jaycenn/Hoop-Routine)
-- Live: [hooproutine.vercel.app](https://hooproutine.vercel.app/)
-- GitHub: [@Jaycenn](https://github.com/Jaycenn)
 
 ## Screenshots
 

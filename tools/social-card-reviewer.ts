@@ -8,7 +8,8 @@
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-const W=1200,H=1200,PAPER="#E2E0D8",INK="#1C1B17",MUTED="#6E6C64",LINE="rgba(28,27,23,.18)",HOST="portfolio.tjakoen.com";
+import { CARD } from "./social-card-theme.ts";
+const W=1200,H=1200;const { paper: PAPER, ink: INK, muted: MUTED, line: LINE, host: HOST } = CARD;
 const TITLE="Seven Hundred Commits to Teach a Reviewer It Was Wrong";
 const ROOT=join(import.meta.dir,"..");
 const shotB64=Buffer.from(await Bun.file(join(ROOT,"content","media","review-kit","board-in-claude.jpg")).arrayBuffer()).toString("base64");

@@ -17,7 +17,7 @@
       "title": "AI-DEVELOPMENT.md — how I build full stack with AI",
       "summary": "A portable playbook for building with an AI partner - the standards, the pitfalls, and how problems become solutions.",
       "when": "Read this BEFORE handing the typing to an AI on a real build task: a feature, a refactor, a bug hunt, a migration. It sets what the human owes the AI up front, the bar every change is held to before it counts as done, and the pitfalls that recur (the confident wrong answer, the silent scope creep, the doc that drifts away from the code). Don't skip because you have worked this way before - the pitfalls recur precisely because experience does not prevent them.",
-      "lines": 269,
+      "lines": 268,
       "lead": {
         "lines": [
           13,
@@ -69,10 +69,13 @@
           "anchor": "4-conventions-defaults-that-hold-across-projects",
           "lines": [
             99,
-            165
+            164
           ],
           "summary": "Keep dependencies close to the floor.",
           "refs": [
+            {
+              "to": "commit-standard"
+            },
             {
               "to": "session-loop",
               "anchor": "6-model-economy-be-smart-about-which-brain-runs"
@@ -84,8 +87,8 @@
               "heading": "Reusable prompt: index the codebase for the AI",
               "anchor": "reusable-prompt-index-the-codebase-for-the-ai",
               "lines": [
-                133,
-                165
+                132,
+                164
               ],
               "summary": "Paste into a fresh session in any repo to set up the knowledge-graph index (see the \"Index the codebase for the AI\" convention above).",
               "refs": []
@@ -97,8 +100,8 @@
           "heading": "5. Common pitfalls (and the guard for each)",
           "anchor": "5-common-pitfalls-and-the-guard-for-each",
           "lines": [
-            169,
-            181
+            168,
+            180
           ],
           "summary": "A table: Pitfall, What it looks like, Guard.",
           "refs": []
@@ -108,8 +111,8 @@
           "heading": "6. Problem → solution (the loop)",
           "anchor": "6-problem-solution-the-loop",
           "lines": [
-            185,
-            238
+            184,
+            237
           ],
           "summary": "Reproduce / locate first. Don't theorize into the void.",
           "refs": [
@@ -123,8 +126,8 @@
               "heading": "Before the build: review the plan with a goldfish",
               "anchor": "before-the-build-review-the-plan-with-a-goldfish",
               "lines": [
-                205,
-                238
+                204,
+                237
               ],
               "summary": "Fixing a bug starts from a reproduction.",
               "refs": [
@@ -140,8 +143,8 @@
           "heading": "7. Seeing the work",
           "anchor": "7-seeing-the-work",
           "lines": [
-            242,
-            249
+            241,
+            248
           ],
           "summary": "Show, don't tell. For anything visual or behavioral, produce the artifact — screenshot, running output, a rendered page — not a description of it.",
           "refs": []
@@ -151,14 +154,15 @@
           "heading": "8. Quick checklist (paste at the top of a session)",
           "anchor": "8-quick-checklist-paste-at-the-top-of-a-session",
           "lines": [
-            253,
-            269
+            252,
+            268
           ],
           "summary": "This is a living document. When how I work changes, update it — the same rule it asks of everything else.",
           "refs": []
         }
       ],
       "refsOut": [
+        "commit-standard",
         "decisions",
         "readme",
         "session-loop"
@@ -1079,8 +1083,10 @@
       ],
       "refsOut": [],
       "refsIn": [
+        "ai-development",
         "main-flow",
         "readme",
+        "session-loop",
         "which-skill"
       ]
     },
@@ -2559,7 +2565,7 @@
       "title": "LOOP.md — one AI workflow across every repo",
       "summary": "The system around the sessions - how every repo is worked the same way, the heartbeat that makes skipped chores visible, and the contract that keeps an unattended run honest.",
       "when": "Read this at session start before touching anything, and again BEFORE calling work done, committing, opening a PR, writing a handoff, or ending a session. Covers verify-by-second-pass, the run evidence a session owes, and uncommitted or unpushed work piling up across sessions. Don't skip because you wrote it and checked it yourself - that is one pass, not two - and don't rerun a failing gate hoping it is flaky.",
-      "lines": 698,
+      "lines": 699,
       "lead": {
         "lines": [
           14,
@@ -2712,7 +2718,7 @@
           "anchor": "6-adoption-checklist",
           "lines": [
             593,
-            622
+            623
           ],
           "summary": "Mirrors AI-REPO-STANDARD.md §12 — one floor up, for the loop rather than the repo.",
           "refs": [
@@ -2729,8 +2735,8 @@
           "heading": "7. Rationalizations (what talks a run out of the contract)",
           "anchor": "7-rationalizations-what-talks-a-run-out-of-the-contract",
           "lines": [
-            626,
-            644
+            627,
+            645
           ],
           "summary": "The contract in §4 is rarely rejected.",
           "refs": []
@@ -2740,8 +2746,8 @@
           "heading": "8. Red flags",
           "anchor": "8-red-flags",
           "lines": [
-            648,
-            665
+            649,
+            666
           ],
           "summary": "Uncommitted work spanning more than one session, in any repo.",
           "refs": []
@@ -2751,8 +2757,8 @@
           "heading": "9. Verification (before a session is called done)",
           "anchor": "9-verification-before-a-session-is-called-done",
           "lines": [
-            669,
-            698
+            670,
+            699
           ],
           "summary": "Short, mechanical, evidence-shaped, and meant to be machine-checkable: this list is the schema the run ledger is checked against, not a vibe pass.",
           "refs": []
@@ -3847,7 +3853,11 @@
             120
           ],
           "summary": "These fire on a trigger, not on being asked.",
-          "refs": []
+          "refs": [
+            {
+              "to": "commit-standard"
+            }
+          ]
         },
         {
           "level": 2,
@@ -3919,6 +3929,7 @@
       "refsOut": [
         "ai-development",
         "audit-standard",
+        "commit-standard",
         "decisions",
         "hooks",
         "loop",

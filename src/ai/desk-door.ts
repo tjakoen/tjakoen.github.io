@@ -23,6 +23,7 @@ import { CONTACT_FIELD_SURFACE, CONTACT_SUBJECT_SURFACE, draftSubject } from "./
 import { buildCatalog, stripSlash, joinPhrases, type NavDest } from "./catalog.ts";
 import type { Knowledge } from "./retrieval.ts";
 import { createKnowledgeCache } from "./knowledge-cache.ts";
+import { isDeskNotesJson, isKnowledgeJson } from "./artifact-shape.ts";
 import { browserSavedCopyEnv, hasSavedCopy, rememberSavedCopy } from "./model-saved.ts";
 import type { EngineProgress } from "@tjakoen/grain/ai/webllm.ts";
 // A2 guided tour — the fixed stop list + the cursor codec (tour.ts). The door owns every leg of the
@@ -134,7 +135,9 @@ const fetchArtifact = async (url: string): Promise<Response> => {
 // against this module's URL, which sits under <base>/modules/portfolio/ai/).
 const knowledgeCache = createKnowledgeCache(async () => {
   const response = await fetchArtifact(new URL("../../../knowledge.json", import.meta.url).href);
-  return response.json() as Promise<Knowledge>;
+  const body: unknown = await response.json();
+  if (!isKnowledgeJson(body)) throw new Error("knowledge.json did not hold the compiled corpus");
+  return body;
 });
 const loadKnowledge = knowledgeCache.load;
 // Whether this browser already holds the model. It starts false (the cautious answer: expect a download),
@@ -145,29 +148,46 @@ void hasSavedCopy(profile.id, browserSavedCopyEnv()).then((saved) => {
   if (saved && !savedCopy) { savedCopy = true; browse.refresh(); }
 });
 
-// Newest-first notes for "open the latest note" — the frozen /notes.json (base-path aware). Memoized.
+// Newest-first notes for "open the latest note" — the frozen /notes.json (base-path aware). Memoized,
+// but a failed load clears itself so the next turn retries instead of keeping an empty list forever.
 let notesP: Promise<DeskNote[]> | null = null;
-const listNotes = (): Promise<DeskNote[]> =>
-  (notesP ??= fetchArtifact(new URL("../../../notes.json", import.meta.url).href)
-    .then((r) => r.json() as Promise<DeskNote[]>)
-    .catch((e) => { console.error("desk: notes.json load failed, falling back to no notes", e); return []; }));
+const listNotes = (): Promise<DeskNote[]> => {
+  if (notesP) return notesP;
+  const p = fetchArtifact(new URL("../../../notes.json", import.meta.url).href)
+    .then((r) => r.json())
+    .then((body: unknown) => {
+      if (!isDeskNotesJson(body)) throw new Error("notes.json did not hold a list of notes");
+      return body;
+    })
+    .catch((e) => {
+      console.error("desk: notes.json load failed, falling back to no notes", e);
+      if (notesP === p) notesP = null;
+      return [] as DeskNote[];
+    });
+  notesP = p;
+  return p;
+};
 
 // The navigable-destination catalog (catalog.ts): the REAL sitemap enriched with titles from the
 // knowledge corpus + notes, so the desk navigates only to routes that exist and the set scales with
 // the site — no hardcoded alias table. Built once (memoized): parse /sitemap.xml for every route, then
 // label each by its known title (a note/doc) or a humanized slug. Base-path aware (module-relative).
 let catalogP: Promise<NavDest[]> | null = null;
-const loadCatalog = (): Promise<NavDest[]> =>
-  (catalogP ??= (async () => {
+const loadCatalog = (): Promise<NavDest[]> => {
+  if (catalogP) return catalogP;
+  const p = (async () => {
+    let degraded = false;
     const [xml, knowledge, notes] = await Promise.all([
       fetchArtifact(new URL("../../../sitemap.xml", import.meta.url).href)
         .then((r) => r.text())
-        .catch((e) => { console.error("desk: sitemap.xml load failed, navigation catalog will be empty", e); return ""; }),
-      loadKnowledge().catch((e) => { console.error("desk: knowledge.json load failed, catalog titles degraded", e); return null; }),
-      listNotes().catch(() => [] as DeskNote[]),
+        .catch((e) => { degraded = true; console.error("desk: sitemap.xml load failed, navigation catalog will be empty", e); return ""; }),
+      loadKnowledge().catch((e) => { degraded = true; console.error("desk: knowledge.json load failed, catalog titles degraded", e); return null; }),
+      listNotes().catch(() => { degraded = true; return [] as DeskNote[]; }),
     ]);
     const routes = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]
       .map((m) => { try { return new URL(m[1]!).pathname; } catch { return m[1]!; } });
+    if (!notesP) degraded = true;                 // the notes load failed and cleared its cache
+    if (!routes.length) degraded = true;
     const titleByRoute: Record<string, string> = {};
     const put = (route: string, title?: string): void => {
       const r = route.replace(/\/+$/, "") || "/";
@@ -175,8 +195,19 @@ const loadCatalog = (): Promise<NavDest[]> =>
     };
     for (const c of knowledge?.chunks ?? []) put(c.route, c.title);
     for (const n of notes) put(n.route, n.title);
-    return buildCatalog(routes, titleByRoute);
-  })());
+    const built = buildCatalog(routes, titleByRoute);
+    // A degraded build answers this turn, then throws itself away: the next turn asks again rather
+    // than keeping a catalog with no routes or no titles for the life of the page.
+    if (degraded) catalogP = null;
+    return built;
+  })();
+  const guarded = p.catch((e) => {
+    catalogP = null;
+    throw e;
+  });
+  catalogP = guarded;
+  return guarded;
+};
 
 // ---- the desk's UI-driving capabilities (the DOM/nav contact point) ----
 const pageText = (): string => doc()?.querySelector?.(".app-shell__main")?.textContent?.trim() ?? "";

@@ -20,11 +20,6 @@ Built with React, Express and PostgreSQL.
 
 It has the best one-line pitch in the cohort, and the app keeps the promise the pitch makes. Clean landing page, a square that reads like an ad, and a demo mode so you can try it without signing up.
 
-## Find it
-
-- Project: [github.com/EnzoProg-ctrl/JobStash](https://github.com/EnzoProg-ctrl/JobStash)
-- Live: [jobstash-ph.vercel.app](https://jobstash-ph.vercel.app)
-- GitHub: [@EnzoProg-ctrl](https://github.com/EnzoProg-ctrl)
 
 ## Screenshots
 

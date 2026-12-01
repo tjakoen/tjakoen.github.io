@@ -20,12 +20,6 @@ Built with Flutter, Dart and Supabase Auth.
 
 There is a full design system in the repo, color through accessibility to a handoff checklist, done in a loud neo-brutalist lime that I would not have dared. Then the app actually follows it. That second part is rarer than the first.
 
-## Find it
-
-- Project: [github.com/28BEANS/shelf](https://github.com/28BEANS/shelf)
-- Live: [28beans.github.io/shelf](https://28beans.github.io/shelf/)
-- GitHub: [@28BEANS](https://github.com/28BEANS)
-- LinkedIn: [profile](https://www.linkedin.com/in/vince-evangelista-b80b1632a)
 
 ## Screenshots
 

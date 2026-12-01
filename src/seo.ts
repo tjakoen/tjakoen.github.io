@@ -213,6 +213,7 @@ export function enrichHead(html: string, pathname: string, origin: string): stri
   const imageAlt = pageImgAlt || (pageImg ? (firstTitle(html) ?? SITE.ogImageAlt) : SITE.ogImageAlt);
   const titleEsc = firstTitle(html);                       // already attribute-safe
   const descEsc = metaDescription(html);
+  const socialDescEsc = html.match(/<meta name="x-social-description" content="([^"]+)"/i)?.[1] ?? descEsc;
   const titleAttr = titleEsc ?? escapeHtml(SITE.name);
   const titleText = titleEsc ? decode(titleEsc) : SITE.name;
   const descText = descEsc ? decode(descEsc) : null;
@@ -223,7 +224,7 @@ export function enrichHead(html: string, pathname: string, origin: string): stri
     `<meta property="og:type" content="${ogType}">`,
     `<meta property="og:site_name" content="${escapeHtml(SITE.name)}">`,
     `<meta property="og:title" content="${titleAttr}">`,
-    descEsc ? `<meta property="og:description" content="${descEsc}">` : "",
+    socialDescEsc ? `<meta property="og:description" content="${socialDescEsc}">` : "",
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${image}">`,
     `<meta property="og:image:width" content="${SITE.ogImageW}">`,
@@ -231,7 +232,7 @@ export function enrichHead(html: string, pathname: string, origin: string): stri
     `<meta property="og:image:alt" content="${imageAlt === SITE.ogImageAlt ? escapeHtml(SITE.ogImageAlt) : imageAlt}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${titleAttr}">`,
-    descEsc ? `<meta name="twitter:description" content="${descEsc}">` : "",
+    socialDescEsc ? `<meta name="twitter:description" content="${socialDescEsc}">` : "",
     `<meta name="twitter:image" content="${image}">`,
     jsonLd(origin, path, url, titleText, descText, html, image),
     analyticsBeacon(),

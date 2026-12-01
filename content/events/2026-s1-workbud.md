@@ -20,11 +20,6 @@ Built with React, Express and Supabase.
 
 Every one of their classmates is about to need this, which is the best kind of problem. The README is candid about how Claude, ChatGPT and Gemini were used and where they got it wrong. That is the sentence I wish more professionals would write.
 
-## Find it
-
-- Project: [github.com/JustinNeri/WorkBud](https://github.com/JustinNeri/WorkBud)
-- Live: [workbud-ph.vercel.app](https://workbud-ph.vercel.app)
-- GitHub: [@JustinNeri](https://github.com/JustinNeri)
 
 ## Screenshots
 

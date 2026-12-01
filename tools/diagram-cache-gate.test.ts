@@ -88,6 +88,15 @@ test("GREEN: the same fence passes once MILL's cache holds its SVG", async () =>
   });
 });
 
+test.each(["", "not an SVG"])("an unusable committed cache entry fails the gate (%j)", async (invalid) => {
+  await withFixture({ "fixture-note.md": NOTE }, async ({ cacheDir, run }) => {
+    await cachedRenderer(cacheDir, async () => "<svg data-fixture></svg>", TAG)("mermaid", FENCE_SOURCE);
+    const [entry] = await readdir(cacheDir);
+    await writeFile(join(cacheDir, entry!), invalid);
+    expect(await run()).toHaveLength(1);
+  });
+});
+
 test("a cache entry written under a different version tag does NOT satisfy the gate", async () => {
   await withFixture({ "fixture-note.md": NOTE }, async ({ cacheDir, run }) => {
     await cachedRenderer(cacheDir, async () => "<svg/>", "some-older-tag")("mermaid", FENCE_SOURCE);

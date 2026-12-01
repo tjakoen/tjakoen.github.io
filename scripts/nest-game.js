@@ -2362,8 +2362,8 @@ import {
           if (clear(box)) spots.push({ x, y });
         }
       }
-      const left = spots.filter((p) => p.x < home.base[0] - 220);
-      if (left.length) spots = left;
+      const away = spots.filter((p) => (p.x - home.base[0]) * side > 220);
+      if (away.length) spots = away;
     }
     if (!spots.length) return null;
     const nearest = Math.min(...spots.map((p) => Math.hypot(p.x - home.base[0], p.y - home.base[1])));
@@ -2386,7 +2386,9 @@ import {
       const [x, y] = local(r);
       const d = Math.hypot(x - hole[0], y - hole[1]);
       if (d > 620) continue;
-      const spread = avoid.length ? Math.min(...avoid.map((t) => Math.hypot(x - t.x, y - t.y))) : -d;
+      const tx = x + r.width / 2, ty = y + r.height;
+      if (avoid.some((t) => Math.round(tx) === Math.round(t.x) && Math.round(ty) === Math.round(t.y))) continue;
+      const spread = avoid.length ? Math.min(...avoid.map((t) => Math.hypot(tx - t.x, ty - t.y))) : -d;
       if (spread > bestD) { bestD = spread; best = { L, block: blockOf(n), x: x + r.width / 2, y: y + r.height, r }; }
     }
     return best;
@@ -2431,6 +2433,8 @@ import {
       pts.push([bx + nx * wobble, by + ny * wobble]);
     }
     pts = mergeRoute(pts, pick.block, rival.trails, false);
+    // Joining a trunk may drop points close to the crossing, but the scout still needs its target.
+    pts[pts.length - 1] = p3;
     const halo = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
     halo.setAttribute("points", pts[0].join(",")); halo.classList.add("halo", "rival", "scouting");
     const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");

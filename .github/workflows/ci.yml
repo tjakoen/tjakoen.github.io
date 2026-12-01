@@ -91,9 +91,9 @@ jobs:
             changed=$(git diff --name-only HEAD^ HEAD 2>/dev/null || echo "unknown")
             status_sha=$(git rev-parse --verify --quiet 'HEAD^2' || true)
           fi
-          served=$(printf '%s\n' "$changed" | grep -vE '^(docs/|plans/|\.claude/|[^/]+\.md$)' | grep -v '^$' || true)
+          served=$(printf '%s\n' "$changed" | grep -vE '^(docs/AUDIT[^/]*\.md$|\.claude/|[^/]+\.md$)' | grep -v '^$' || true)
           if [ -z "$served" ]; then
-            echo "Only docs, plans and root Markdown changed, so the browsers are skipped."
+            echo "Only audit reports, Claude configuration or root Markdown changed, so the browsers are skipped."
             echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           tree=$(git rev-parse 'HEAD^{tree}')

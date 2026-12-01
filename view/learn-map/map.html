@@ -29,28 +29,27 @@
 :root { --q-panel:var(--panel); --q-paper:var(--paper); --q-ink:var(--ink); --q-muted:var(--ink-muted); --q-line:color-mix(in srgb,var(--ink) 28%,transparent);
   --q-ground:var(--paper-2); --q-ground2:color-mix(in srgb,var(--ink) 9%,var(--paper-2)); --q-halo:var(--paper); --q-label:var(--ink);
   --q-accent:var(--color-accent); --q-accent-ink:var(--color-accent-contrast); }
-/* Art palette: quest-specific, decorative only, keyed on the colour scheme (never on the flavor). */
-:root { --q-water:#8cc4e0; --q-water2:#a6d6ea; --q-wave:#cfeaf5; --q-foam:#f3fbff; --q-sand:#f0dba5; --q-sand2:#e6cb8a;
-  --q-grass:#9ccc5f; --q-grass2:#8bbb4f; --q-forest:#4e9a52; --q-forest2:#3f8646; --q-rock:#a39a8c; --q-rock2:#948a7c; --q-rockd:#7e7566;
-  --q-field:#e8c65a; --q-field2:#d6b04a; --q-meadow:#b08fd0; --q-meadow2:#a07fc4; --q-snow:#f4f8ff; --q-snow2:#dde6f4;
-  --q-road:#fff6dc; --q-road-edge:#b99f6a; --q-main:#f5b83d; --q-main-edge:#a66a14; --q-fog:#d8cdb4; --q-fog2:#c9bd9f;
-  --q-outline:#3b2d1c; --q-pin:#e8503f; --q-pin-hi:#ff8a76; --q-you:#3b82f6; --q-trunk:#7a4a26;
-  --q-wall:#e9d9b8; --q-wall2:#cdb88f; --q-castle:#a483cf; --q-castle2:#8566b3; --q-roof:#d65a3e; --q-roof2:#b0432b; --q-flag:#e0463a;
-  --q-stone:#8a8f9c; --q-amber:#f5b83d; --q-glow:#f6c453; }
-@media (prefers-color-scheme: dark) { :root:not([data-color-scheme="light"]) { --q-water:#173347; --q-water2:#1f4560; --q-wave:#2d5f82; --q-foam:#4a86a8; --q-sand:#8c7a4c; --q-sand2:#7c6b40;
-  --q-grass:#4f7a2e; --q-grass2:#456d28; --q-forest:#2b5f38; --q-forest2:#234f2f; --q-rock:#5b5f6c; --q-rock2:#505460; --q-rockd:#444855;
-  --q-field:#a98a2e; --q-field2:#947628; --q-meadow:#6c4f9a; --q-meadow2:#5f448a; --q-snow:#cfd8ea; --q-snow2:#aeb9d0;
-  --q-road:#c9b98c; --q-road-edge:#4a3e26; --q-main:#f0b43c; --q-main-edge:#6e4410; --q-fog:#3a3426; --q-fog2:#2f2a1f;
-  --q-outline:#0f0c07; --q-pin:#e8503f; --q-pin-hi:#ff8a76; --q-you:#5b9bff; --q-trunk:#6a3f20;
-  --q-wall:#9a8a6a; --q-wall2:#7a6c52; --q-castle:#8f74c4; --q-castle2:#6f55a3; --q-roof:#c95a40; --q-roof2:#a0442e; --q-flag:#e0463a;
-  --q-stone:#6a7080; --q-amber:#f0b43c; --q-glow:#f0b43c; } }
-:root[data-color-scheme="dark"] { --q-water:#173347; --q-water2:#1f4560; --q-wave:#2d5f82; --q-foam:#4a86a8; --q-sand:#8c7a4c; --q-sand2:#7c6b40;
-  --q-grass:#4f7a2e; --q-grass2:#456d28; --q-forest:#2b5f38; --q-forest2:#234f2f; --q-rock:#5b5f6c; --q-rock2:#505460; --q-rockd:#444855;
-  --q-field:#a98a2e; --q-field2:#947628; --q-meadow:#6c4f9a; --q-meadow2:#5f448a; --q-snow:#cfd8ea; --q-snow2:#aeb9d0;
-  --q-road:#c9b98c; --q-road-edge:#4a3e26; --q-main:#f0b43c; --q-main-edge:#6e4410; --q-fog:#3a3426; --q-fog2:#2f2a1f;
-  --q-outline:#0f0c07; --q-pin:#e8503f; --q-pin-hi:#ff8a76; --q-you:#5b9bff; --q-trunk:#6a3f20;
-  --q-wall:#9a8a6a; --q-wall2:#7a6c52; --q-castle:#8f74c4; --q-castle2:#6f55a3; --q-roof:#c95a40; --q-roof2:#a0442e; --q-flag:#e0463a;
-  --q-stone:#6a7080; --q-amber:#f0b43c; --q-glow:#f0b43c; }
+/* Art palette: quest-specific, decorative only, keyed on the colour scheme (never on the flavor).
+   light-dark() keeps one declaration per colour and lets the scheme decide, so there is no second dark
+   copy to drift from the light one. The scheme is declared once, then overridden by the shell's pick. */
+:root { color-scheme:light dark;
+  --q-water:light-dark(#8cc4e0,#173347); --q-water2:light-dark(#a6d6ea,#1f4560); --q-wave:light-dark(#cfeaf5,#2d5f82); --q-foam:light-dark(#f3fbff,#4a86a8);
+  --q-sand:light-dark(#f0dba5,#8c7a4c); --q-sand2:light-dark(#e6cb8a,#7c6b40);
+  --q-grass:light-dark(#9ccc5f,#4f7a2e); --q-grass2:light-dark(#8bbb4f,#456d28); --q-forest:light-dark(#4e9a52,#2b5f38); --q-forest2:light-dark(#3f8646,#234f2f);
+  --q-rock:light-dark(#a39a8c,#5b5f6c); --q-rock2:light-dark(#948a7c,#505460); --q-rockd:light-dark(#7e7566,#444855);
+  --q-field:light-dark(#e8c65a,#a98a2e); --q-field2:light-dark(#d6b04a,#947628); --q-meadow:light-dark(#b08fd0,#6c4f9a); --q-meadow2:light-dark(#a07fc4,#5f448a);
+  --q-snow:light-dark(#f4f8ff,#cfd8ea); --q-snow2:light-dark(#dde6f4,#aeb9d0);
+  --q-road:light-dark(#fff6dc,#c9b98c); --q-road-edge:light-dark(#b99f6a,#4a3e26); --q-main:light-dark(#f5b83d,#f0b43c); --q-main-edge:light-dark(#a66a14,#6e4410);
+  --q-fog:light-dark(#d8cdb4,#3a3426); --q-fog2:light-dark(#c9bd9f,#2f2a1f);
+  --q-outline:light-dark(#3b2d1c,#0f0c07); --q-pin:light-dark(#e8503f,#e8503f); --q-pin-hi:light-dark(#ff8a76,#ff8a76); --q-you:light-dark(#3b82f6,#5b9bff); --q-trunk:light-dark(#7a4a26,#6a3f20);
+  --q-wall:light-dark(#e9d9b8,#9a8a6a); --q-wall2:light-dark(#cdb88f,#7a6c52); --q-castle:light-dark(#a483cf,#8f74c4); --q-castle2:light-dark(#8566b3,#6f55a3);
+  --q-roof:light-dark(#d65a3e,#c95a40); --q-roof2:light-dark(#b0432b,#a0442e); --q-flag:light-dark(#e0463a,#e0463a);
+  --q-stone:light-dark(#8a8f9c,#6a7080); --q-amber:light-dark(#f5b83d,#f0b43c); --q-glow:light-dark(#f6c453,#f0b43c);
+  /* Interactive pin slots: the marker's states, named here rather than typed as colours in the rules. */
+  --q-pin-active:light-dark(#c8382a,#c8382a); --q-pin-done:light-dark(#2f7d33,#2f7d33); --q-pin-locked:light-dark(#6b6b6b,#6b6b6b);
+  --q-pin-ext:light-dark(#2f7d5b,#2f7d5b); --q-pin-ink:light-dark(#fff,#fff); }
+:root[data-color-scheme="light"] { color-scheme:light; }
+:root[data-color-scheme="dark"] { color-scheme:dark; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--q-paper); color:var(--q-ink); font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
 header.top { display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:.8rem 1.2rem; border-bottom:2px solid var(--q-line); position:sticky; top:0; background:var(--q-paper); z-index:20; }
@@ -406,17 +405,17 @@ body { margin:0; background:var(--q-water); }
 #map, #fx { position:absolute; left:0; top:0; image-rendering:pixelated; } #fx { pointer-events:none; }
 #over { position:absolute; inset:0; pointer-events:none; overflow:hidden; contain:layout style; }
 
-.hit { position:absolute; width:var(--ps,30px); height:var(--ps,30px); margin:0; padding:0; box-sizing:border-box; border:2px solid var(--q-outline); border-radius:50%; background:#c8382a; color:#fff; font:700 calc(var(--ps,30px) * .43)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace; display:grid; place-items:center; box-shadow:2px 2px 0 var(--q-outline); cursor:pointer; pointer-events:auto; transform:translate(-50%,calc(-100% - 7px)); transition:transform .12s ease, opacity .3s ease; image-rendering:pixelated; }
+.hit { position:absolute; width:var(--ps,30px); height:var(--ps,30px); margin:0; padding:0; box-sizing:border-box; border:2px solid var(--q-outline); border-radius:50%; background:var(--q-pin-active); color:var(--q-pin-ink); font:700 calc(var(--ps,30px) * .43)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace; display:grid; place-items:center; box-shadow:2px 2px 0 var(--q-outline); cursor:pointer; pointer-events:auto; transform:translate(-50%,calc(-100% - 7px)); transition:transform .12s ease, opacity .3s ease; image-rendering:pixelated; }
 .hit::before { content:""; position:absolute; inset:calc((44px - var(--ps,30px)) / -2); } /* a 44px target around a 30px marker */
 .hit::after { content:""; position:absolute; left:50%; bottom:-8px; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--q-outline); border-bottom:0; }
 .hit:hover { transform:translate(-50%,calc(-100% - 7px)) scale(1.12); }
-.hit[data-state="done"] { background:#2f7d33; }
-.hit[data-state="locked"] { background:#6b6b6b; }
+.hit[data-state="done"] { background:var(--q-pin-done); }
+.hit[data-state="locked"] { background:var(--q-pin-locked); }
 .hit[data-off] { opacity:.28; }
 .lbl.off { opacity:.3; }
-.hit[data-state="ext"] { background:#2f7d5b; }
-.hit[data-state="stop"] { z-index:5; background:#f5b83d; color:#3b2d1c; width:calc(var(--ps,30px) * .87); height:calc(var(--ps,30px) * .87); }
-.hit[data-selected] { transform:translate(-50%,calc(-100% - 7px)) scale(1.25); z-index:2; box-shadow:0 0 0 3px #f5b83d, 2px 2px 0 3px var(--q-outline); }
+.hit[data-state="ext"] { background:var(--q-pin-ext); }
+.hit[data-state="stop"] { z-index:5; background:var(--q-amber); color:var(--q-outline); width:calc(var(--ps,30px) * .87); height:calc(var(--ps,30px) * .87); }
+.hit[data-selected] { transform:translate(-50%,calc(-100% - 7px)) scale(1.25); z-index:2; box-shadow:0 0 0 3px var(--q-amber), 2px 2px 0 3px var(--q-outline); }
 .hit.mark { pointer-events:none; }
 .hit[data-selected]:not([data-state="stop"]) { opacity:0; pointer-events:none; transform:translate(-50%,calc(-100% - 7px)) scale(.55); transition:opacity .28s ease, transform .28s ease; }
 .you { position:absolute; transform:translate(-50%,-100%); pointer-events:none; display:flex; flex-direction:column; align-items:center; z-index:3; }
@@ -919,7 +918,13 @@ html:not(.js), html:not(.js) body { height:auto; overflow:auto; background:var(-
 const WW=200, WH=160;
 const NAMES=['water','water2','wave','foam','sand','sand2','grass','grass2','forest','forest2','rock','rock2','rockd','field','field2','meadow','meadow2','snow','snow2','road','road-edge','main','main-edge','fog','fog2','outline','pin','pin-hi','you','trunk','wall','wall2','castle','castle2','roof','roof2','flag','amber','glow','ground','ground2','paper','ink','stone'];
 let P={};
-function loadPalette(){ const cs=getComputedStyle(document.documentElement); NAMES.forEach(n=>P[n.replace(/-(.)/g,(_,c)=>c.toUpperCase())]=cs.getPropertyValue('--q-'+n).trim()); }
+function loadPalette(){ const probe=document.createElement('span'); probe.style.display='none'; document.body.append(probe);
+  // A custom property's computed value keeps light-dark() as written, so reading --q-* directly would
+  // hand the canvas an invalid colour. Reading it through a real colour property makes the browser
+  // resolve the scheme, and the rgb() result is turned back into hex for the art code below.
+  const hex=(c)=>{ const m=/^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c); return m?'#'+[1,2,3].map(i=>Number(m[i]).toString(16).padStart(2,'0')).join(''):c; };
+  NAMES.forEach(n=>{ probe.style.color=''; probe.style.setProperty('color', 'var(' + ('--q-' + n) + ')'); P[n.replace(/-(.)/g,(_,c)=>c.toUpperCase())]=hex(getComputedStyle(probe).color.trim()); });
+  probe.remove(); }
 function shade(c,f){ if(!/^#[0-9a-f]{6}$/i.test(c)) return P.outline; const n=parseInt(c.slice(1),16); return '#'+[16,8,0].map(sh=>Math.round(((n>>sh)&255)*f).toString(16).padStart(2,'0')).join(''); }
 function hash2(x,y){ let h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263))>>>0; h=(h^(h>>>13))>>>0; h=Math.imul(h,1274126177)>>>0; return (h^(h>>>16))>>>0; }
 function vn(x,y,s){ const xi=Math.floor(x/s), yi=Math.floor(y/s), xf=x/s-xi, yf=y/s-yi, f=(a,b)=>hash2(a,b)/4294967296, sm=t=>t*t*(3-2*t);

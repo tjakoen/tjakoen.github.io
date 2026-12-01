@@ -20,11 +20,6 @@ Built with Flutter and Dart.
 
 The idea is small and the execution is calm, which is a harder combination than it sounds. The docs walk through the palette, the type scale and what changed in the design and why, which is the kind of paper trail I wish I kept myself.
 
-## Find it
-
-- Project: [github.com/Keonzane/Trivet](https://github.com/Keonzane/Trivet)
-- Live: [keonzane.github.io/Trivet](https://keonzane.github.io/Trivet/)
-- GitHub: [@Keonzane](https://github.com/Keonzane)
 
 ## Screenshots
 

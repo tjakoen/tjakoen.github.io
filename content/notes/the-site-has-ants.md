@@ -188,4 +188,8 @@ The honest position is that this is a finished small simulation. It is not a fin
 
 ---
 
+## Changelog
+
+- 2026-11-12: Added the live colony to show how the simulation behaves on the page.
+
 *The [judgment is human](ten-times-zero.md). The typing, by design, is not.*

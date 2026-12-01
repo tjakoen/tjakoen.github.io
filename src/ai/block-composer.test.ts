@@ -5,7 +5,7 @@
 // IS tested is the reading, and the cases are the answers the real Qwen2.5-0.5B has actually given
 // on this page rather than answers imagined for a test: prose wrapped around JSON, a fenced block,
 // an invented verb, and the repetition loop that never closes its own object.
-import { test, expect, describe } from "bun:test";
+import { test, expect, describe, spyOn } from "bun:test";
 import {
   blockPlanSchema, completeWithin, composeMessage, readModelPlan, MAX_PLANNED_BLOCKS,
   COMPLETION_TIMEOUT_MS, briefAnchors, briefAnchorsMissingFromDraft, groundBlockCopy,
@@ -557,7 +557,15 @@ describe("completeWithin bounds one answer", () => {
   });
 
   test("a desk that throws is a null rather than an unhandled rejection", async () => {
-    const desk = { complete: async () => { throw new Error("no adapter"); } };
-    expect(await completeWithin(desk, "x", 50)).toBe(null);
+    // The rejection is the case under test, so its console line is expected rather than news. Silence
+    // it here or the suite prints a stack that reads like a failure on every run.
+    const logged = spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const desk = { complete: async () => { throw new Error("no adapter"); } };
+      expect(await completeWithin(desk, "x", 50)).toBe(null);
+      expect(logged).toHaveBeenCalled();
+    } finally {
+      logged.mockRestore();
+    }
   });
 });

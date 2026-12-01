@@ -145,7 +145,13 @@ export async function checkDiagramCache(opts: DiagramCacheGateOptions = {}): Pro
         versionTag,
       );
 
-      await prepareDiagrams(raw, probe);
+      await prepareDiagrams(raw, async (lang, fenceSource) => {
+        const svg = await probe(lang, fenceSource);
+        if (svg === null) return null;
+        if (/^\s*<svg(?:\s|>)[\s\S]*<\/svg>\s*$/i.test(svg)) return svg;
+        misses.push({ lang, source: fenceSource });
+        return null;
+      });
 
       for (const fence of unlabelledFences(raw)) {
         const file = relative(REPO_ROOT, await fileForSlug(dir, slug));

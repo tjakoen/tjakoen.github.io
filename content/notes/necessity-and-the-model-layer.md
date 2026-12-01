@@ -40,17 +40,18 @@ social: |
   touches a private or work repo. Only Claude and Codex, directly through their own harnesses,
   are allowed there.
 
-  It never stalls, never overspends, and never leaks private code, swapping models behind the
-  scenes so I stay in the zone.
+  It switches to the next eligible model. If every route is spent, it saves a checkpoint and stops.
 
-  The why, with the full build linked inside:
+  The technical companion:
+  https://portfolio.tjakoen.com/notes/how-the-model-layer-works/
 
   #AIEngineering #DeveloperWorkflow #SoftwareEngineering #LLM #CodingAgents
 socialImage:
   - "/media/notes/model-layer-architecture.gif"
   - "/media/notes/model-layer-infographic.gif"
+socialImageSize: ["1200x1300", "1200x1110"]
 socialImageAlt:
-  - "An animated diagram of the whole stack, from me through the loop, the Model Intelligence Layer, the harnesses and the models by role, with Opus and Sol for planning and review, down to PANTRY. A numbered caption follows one light request: the registry gives it a tier, the free model is out for today, so OpenCode Go takes it, while private repositories stay on Claude and Codex and a paid call waits for my typed yes. PANTRY logs one row. The tagline reads: never stalls, never overspends, never leaks private code."
+  - "An animated diagram of the whole stack, from me through the loop, the Model Intelligence Layer, the harnesses and the models by role, with Opus and Sol for planning and review, down to PANTRY. A numbered caption follows one light request: the registry gives it a tier, the free model is out for today, so OpenCode Go takes it, while private repositories stay on Claude and Codex and a paid call waits for my typed yes. PANTRY logs one row. The caption says routing stops with a checkpoint when every route is spent."
   - "Six cards titled 6 rules behind how my agents pick a model, and who pays: tiers, not models; one free model, then Go; paid only on a typed yes; four at a time; recover, don't stall; and checked every session. One card at a time takes the heavy border and plays its small diagram, then holds. A banner reads: spend free and flat-rate first; real money only on a typed yes."
 ---
 
@@ -226,7 +227,7 @@ In plain words, here is how it behaves.
 <caption>How the router picks a model for light work. Planning and review never enter this chain; they stay on Opus and Sol.</caption>
 <thead><tr><th scope="col">Request</th><th scope="col">Free model</th><th scope="col">OpenCode Go</th><th scope="col">Luna</th><th scope="col">DeepSeek API</th><th scope="col">Outcome</th></tr></thead>
 <tbody>
-<tr><th scope="row">The free model is out</th><td>out for today</td><td>takes it</td><td></td><td></td><td>Never stalls</td></tr>
+<tr><th scope="row">The free model is out</th><td>out for today</td><td>takes it</td><td></td><td></td><td>Takes the next eligible route</td></tr>
 <tr><th scope="row">A private repository</th><td>skipped: keeps prompts</td><td>skipped: keeps prompts</td><td>takes it</td><td></td><td>Never leaks</td></tr>
 <tr><th scope="row">It needs the paid model</th><td></td><td></td><td></td><td>waits for my typed yes</td><td>Never overspends</td></tr>
 </tbody>
@@ -270,7 +271,7 @@ Three guards hold the line, and a mistake has to get past all three. A computer 
 
 ## What it changed
 
-**It never stalls, it never overspends, and it never leaks private code.** That is the whole pitch, and each part has a mechanism behind it rather than a promise: the fallback order, the typed approval against a prepaid balance, and the guards that keep anything not mine away from models that may keep it.
+The layer tries the next eligible route when one runs out. If all routes are spent, it saves a checkpoint and stops. Paid calls require typed approval against a prepaid balance, and repository guards keep private code off routes that may retain it.
 
 The first change is the one I wanted. So far, I have not run out in the middle of something. The free model and the small plan take the light work, so the strong plans last longer, and when one of them does empty, the next model is a lookup and not a decision.
 

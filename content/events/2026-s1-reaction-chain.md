@@ -20,11 +20,6 @@ Built with Flutter and Dart.
 
 You can play it from the link, right now, which is more than most finals can say. The README is also honest about what is not there yet (online play, bots, undo), and I will take an honest scope list over an optimistic one every time.
 
-## Find it
-
-- Project: [github.com/enetwarch/reaction-chain](https://github.com/enetwarch/reaction-chain)
-- Live: [enetwarch.github.io/reaction-chain](https://enetwarch.github.io/reaction-chain/)
-- GitHub: [@enetwarch](https://github.com/enetwarch)
 
 ## Screenshots
 

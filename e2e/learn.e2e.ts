@@ -465,9 +465,16 @@ test("the guild card saves a code, loads it back, and refuses a bad one", async 
   await page.goto("/learn");
   const frame = await frameOf(page);
   await resetGuild(frame);
-  await frame.evaluate(() => { PROG["start-here"].add(0); persist(); });
-  const code = await frame.evaluate(() => Guild.codeOf(Guild.bundle()));
-  await frame.evaluate(() => { PROG["start-here"].clear(); persist(); });
+  const code = await frame.evaluate(() => {
+    PROG["start-here"].add(0);
+    persist();
+    localStorage.setItem("learn.objectives.v1", JSON.stringify({ "start-here:0": [0, 1] }));
+    const saved = Guild.codeOf(Guild.bundle());
+    PROG["start-here"].clear();
+    persist();
+    localStorage.removeItem("learn.objectives.v1");
+    return saved;
+  });
   await frame.locator(".gh").click();
   await frame.locator('[data-f="code"]').fill("not a code");
   await frame.locator('[data-do="loadcode"]').click();
@@ -475,6 +482,7 @@ test("the guild card saves a code, loads it back, and refuses a bad one", async 
   await frame.locator('[data-f="code"]').fill(code);
   await frame.locator('[data-do="loadcode"]').click();
   expect(await frame.evaluate(() => localStorage.getItem("learn.progress.v1"))).toContain('"start-here":[0]');
+  expect(await frame.evaluate(() => localStorage.getItem("learn.objectives.v1"))).toBe('{"start-here:0":[0,1]}');
 });
 
 test("a badge link rebuilds the badge page from the code alone, with the evidence link and no claim of a credential", async ({ page }) => {
@@ -493,6 +501,7 @@ test("a badge link rebuilds the badge page from the code alone, with the evidenc
   await expect(badge).toContainText("Earned · Test Holder");
   await expect(badge.locator('a[href="https://example.com/roadmap"]')).toHaveAttribute("rel", /noopener/);
   await expect(badge).toContainText("not a signed credential");
+  await expect(badge.locator(".gc__steps")).toHaveText("Step progress is unavailable for this older badge.");
   // looking at someone else's badge never writes to this browser's own progress
   expect(await frame.evaluate(() => localStorage.getItem("learn.progress.v1"))).toBeNull();
 });
@@ -797,6 +806,24 @@ test("the badge page says what the badge means, and goes back to the guild card"
   await card.getByRole("button", { name: /Loop Forest badge/ }).click();
   await badge.getByRole("button", { name: "Close" }).click();
   await expect(card).toBeVisible();
+});
+
+test("the guild card holds focus inside itself and gives it back to the button that opened it", async ({ page }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator(".gh").click();
+  const card = frame.getByRole("dialog", { name: "Guild card" });
+  await expect(card).toBeVisible();
+  // Tab cannot walk out of the dialog: every stop it makes is inside the box.
+  const inside = () => frame.evaluate(() => Boolean(document.activeElement && document.activeElement.closest(".gc")));
+  for (let i = 0; i < 10; i++) { await page.keyboard.press("Tab"); expect(await inside()).toBe(true); }
+  // The map underneath is inert while the card is open, and usable again after Escape.
+  expect(await frame.evaluate(() => (document.querySelector("#stage") as HTMLElement).inert)).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(card).toBeHidden();
+  expect(await frame.evaluate(() => (document.querySelector("#stage") as HTMLElement).inert)).toBe(false);
+  expect(await frame.evaluate(() => document.activeElement?.classList.contains("gh"))).toBe(true);
 });
 
 test("a badge opened from a link has no back button, because no guild card was opened", async ({ page }) => {

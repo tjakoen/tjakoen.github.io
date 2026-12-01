@@ -2,7 +2,7 @@
  "id": "necessity-and-the-model-layer",
  "title": "I Ran Out With Hours Left",
  "summary": "I ran out of usage with four hours left, would not pay my way out, and built a layer that decides which model does which job. This lesson says what it decides, what I have and have not seen it do, and the one line I will not bend.",
- "audio": "/media/lessons/necessity-and-the-model-layer.m4a",
+ "audio": "",
  "stops": [
   {
    "title": "I ran out, and I would not pay my way out",
@@ -130,7 +130,7 @@
     {
      "section": "what-it-changed",
      "quote": "the next model is a lookup and not a decision",
-     "text": "It never stalls, it never overspends, and it never leaks private code. Each of those has a mechanism behind it rather than a promise. So far, I haven't run out in the middle of something. The free model and the small plan take the light work, so the strong plans last longer, and when one does empty, the next model is a lookup and not a decision. I ran out at the wrong moment, with four hours left on a clock I couldn't argue with. Now the next model is a lookup, and the lookup knows what it's allowed to touch."
+     "text": "When a model runs out, the layer tries the next eligible route. If all routes are spent, it saves a checkpoint and stops. So far, I haven't run out in the middle of something. The free model and the small plan take the light work, so the strong plans last longer, and when one does empty, the next model is a lookup and not a decision. I ran out at the wrong moment, with four hours left on a clock I couldn't argue with. Now the next model is a lookup, and the lookup knows what it's allowed to touch."
     }
    ],
    "runes": [

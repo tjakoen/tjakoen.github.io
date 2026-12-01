@@ -86,7 +86,7 @@ Then there's the rule I will not bend. On my work computer, only the company's C
 **Beat 4**
 highlight: what-it-changed | the next model is a lookup and not a decision
 
-It never stalls, it never overspends, and it never leaks private code. Each of those has a mechanism behind it rather than a promise. So far, I haven't run out in the middle of something. The free model and the small plan take the light work, so the strong plans last longer, and when one does empty, the next model is a lookup and not a decision. I ran out at the wrong moment, with four hours left on a clock I couldn't argue with. Now the next model is a lookup, and the lookup knows what it's allowed to touch.
+When a model runs out, the layer tries the next eligible route. If all routes are spent, it saves a checkpoint and stops. So far, I haven't run out in the middle of something. The free model and the small plan take the light work, so the strong plans last longer, and when one does empty, the next model is a lookup and not a decision. I ran out at the wrong moment, with four hours left on a clock I couldn't argue with. Now the next model is a lookup, and the lookup knows what it's allowed to touch.
 
 **Digest:** The layer is built and used daily, but several fallbacks are tested and not yet seen live. Work code never reaches a model that may keep prompts, and three guards enforce that. The gains so far are no mid-task stalls, lower effort settings and fewer apps, as experience rather than a measured comparison.
 

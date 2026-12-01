@@ -20,11 +20,6 @@ Built with Flutter and Dart.
 
 Nobody else in either section picked a problem this specific, and specific is the whole game. It is a hobby I know nothing about and I still understood every screen, which is the best thing I can say about a dashboard.
 
-## Find it
-
-- Project: [github.com/vvnrzn/Vivari](https://github.com/vvnrzn/Vivari)
-- Live: [vvnrzn.github.io/Vivari](https://vvnrzn.github.io/Vivari/)
-- GitHub: [@vvnrzn](https://github.com/vvnrzn)
 
 ## Screenshots
 

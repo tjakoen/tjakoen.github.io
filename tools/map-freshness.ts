@@ -24,7 +24,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-export type State = 'fresh' | 'stale' | 'missing' | 'skip';
+export type State = 'fresh' | 'stale' | 'missing' | 'skip' | 'error';
 
 export type Finding = {
   /** Which artifact this is about, as named in ARTIFACTS. */
@@ -291,13 +291,14 @@ export function checkAll(repo: string, artifacts: Artifact[] = ARTIFACTS): Findi
     try {
       return artifact.check(repo);
     } catch (error) {
-      return [{ artifact: artifact.name, subject: artifact.name, state: 'skip' as State, detail: `check failed: ${(error as Error).message}` }];
+      return [{ artifact: artifact.name, subject: artifact.name, state: 'error' as State, detail: `check failed: ${(error as Error).message}` }];
     }
   });
 }
 
 export function isStale(findings: Finding[]): boolean {
-  return findings.some((finding) => finding.state === 'stale' || finding.state === 'missing');
+  // An errored check is not a pass: strict mode has to fail when freshness could not be measured.
+  return findings.some((finding) => finding.state === 'stale' || finding.state === 'missing' || finding.state === 'error');
 }
 
 /** One line per artifact. A stale or missing one names its subjects and the fix. */
@@ -307,6 +308,7 @@ export function format(findings: Finding[], artifacts: Artifact[] = ARTIFACTS): 
     const mine = findings.filter((finding) => finding.artifact === artifact.name);
     if (!mine.length) continue;
     const bad = mine.filter((finding) => finding.state === 'stale' || finding.state === 'missing');
+    const errors = mine.filter((finding) => finding.state === 'error');
     const skipped = mine.filter((finding) => finding.state === 'skip');
     if (bad.length) {
       const names = bad.slice(0, 8).map((finding) => `${finding.subject} (${finding.state})`).join(', ');
@@ -314,9 +316,15 @@ export function format(findings: Finding[], artifacts: Artifact[] = ARTIFACTS): 
       lines.push(`freshness: WARNING ${artifact.name}: ${bad.length} of ${mine.length} behind their source: ${names}${more}`);
       for (const finding of bad.slice(0, 3)) lines.push(`  ${finding.subject}: ${finding.detail}`);
       lines.push(`  fix: ${artifact.fix}`);
-    } else if (skipped.length === mine.length) {
+    }
+    if (errors.length) {
+      lines.push(`freshness: ERROR ${artifact.name}: ${errors.length} check(s) failed, so freshness is unknown`);
+      for (const finding of errors) lines.push(`  ${finding.subject}: ${finding.detail}`);
+      lines.push(`  fix: ${artifact.fix}`);
+    }
+    if (!bad.length && !errors.length && skipped.length === mine.length) {
       lines.push(`freshness: ${artifact.name} skipped, ${skipped[0].detail}`);
-    } else {
+    } else if (!bad.length && !errors.length) {
       const detail = mine.length === 1 ? mine[0].detail : `${mine.length} match their source`;
       lines.push(`freshness: ${artifact.name} ok, ${detail}`);
     }

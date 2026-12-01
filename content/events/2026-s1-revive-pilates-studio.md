@@ -20,12 +20,6 @@ Built with React, Express and PostgreSQL.
 
 It looks like a real business site, photography and all, and it has the admin side that real businesses actually need. Most booking apps stop at the booking.
 
-## Find it
-
-- Project: [github.com/ciellamher/revive-pilates-studio](https://github.com/ciellamher/revive-pilates-studio)
-- Live: [revive-pilates-studio-6b8h.vercel.app](https://revive-pilates-studio-6b8h.vercel.app/)
-- GitHub: [@ciellamher](https://github.com/ciellamher)
-- LinkedIn: [profile](https://www.linkedin.com/in/graciellajimenez/)
 
 ## Screenshots
 

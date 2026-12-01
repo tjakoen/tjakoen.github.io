@@ -20,12 +20,6 @@ Built with React and Supabase.
 
 Friendly branding, a working layout planner, tests, and a status note in the README that says exactly what was verified and what was not. That last part is the one I would hire for.
 
-## Find it
-
-- Project: [github.com/Matt-CRL/roomy](https://github.com/Matt-CRL/roomy)
-- Live: [roomy-space.vercel.app](https://roomy-space.vercel.app/)
-- GitHub: [@Matt-CRL](https://github.com/Matt-CRL)
-- LinkedIn: [profile](https://www.linkedin.com/in/laramatt/)
 
 ## Screenshots
 

@@ -572,11 +572,20 @@
       return;
     }
     try {
-      const lesson = await (await fetch('lessons/' + encodeURIComponent(opts.lesson) + '.json')).json();
+      const response = await fetch('lessons/' + encodeURIComponent(opts.lesson) + '.json');
+      if (!response.ok) throw new Error('Lesson request failed');
+      const lesson = await response.json();
+      if (!Array.isArray(lesson?.stops) || !lesson.stops.length
+        || !lesson.stops.every((stop) => typeof stop?.note === 'string' && Array.isArray(stop.beats) && stop.beats.length)) {
+        throw new Error('Lesson has no usable stops');
+      }
       if (request !== navigation) return;
       S.lesson = lesson;
     } catch {
-      if (request === navigation) toast('This lesson could not be loaded.');
+      if (request === navigation) {
+        close();
+        toast('This lesson could not be loaded. Try opening it again.');
+      }
       return;
     }
     S.stop = Math.min(opts.stop || 0, S.lesson.stops.length - 1); S.beat = 0; ui.noteBody = null;
