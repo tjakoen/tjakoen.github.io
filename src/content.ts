@@ -35,7 +35,9 @@ import { renderBadgeEntry } from "./badge-page.ts";
 import { parsePhotos, type EventPhoto } from "./photos.ts";
 import { renderPhotoGrid, renderGallery, renderVideoCard } from "./event-media.ts";
 import { renderShareBlock, CONTENT_COPY_SCRIPT } from "./share.ts";
+import { noteEntryFrom, sortNoteEntries, type NoteFeedEntry } from "./note-feed.ts";
 import { NOTE_SERIES, readSeries, seriesMembersOf, type SeriesMember } from "./note-series.ts";
+export { noteEntryFrom, sortNoteEntries, type NoteFeedEntry } from "./note-feed.ts";
 
 export { NOTE_SERIES, readSeries, seriesMembersOf, type SeriesMember } from "./note-series.ts";
 // Re-exported so the renderers and parsers can move without every caller changing at once.
@@ -859,22 +861,6 @@ export const invalidatePortfolioKnowledge = (): void => portfolioKnowledge.inval
 // the real reading-minutes number parsed from `readingTime` (the "vote" glyph — a tooltip on the
 // card says so, it is never a popularity count), and `sections` is a real count of `## ` headings
 // in the note's own body (the feed's "N sections" link, standing in for a comment count).
-export interface NoteFeedEntry {
-  slug: string;
-  title: string;
-  date: string;
-  subtitle: string;
-  summary: string;
-  readingTime: string;
-  score: number;
-  tags: string[];
-  audience: string[];
-  level: string;
-  sections: number;
-  /** The series the note belongs to, and its place in it. Empty when it is a note on its own. */
-  series: string;
-  seriesOrder: number;
-}
 // Memoized. The note corpus is read and parsed from disk in here, and one page render asks for it
 // two or three times over (the Recent feed, the calendar merge, the sitemap allowlist). The files do
 // not change under a running server — the static export freezes them, and dev `--hot` reloads this
@@ -895,32 +881,9 @@ async function computeSortedNoteEntries(): Promise<NoteFeedEntry[]> {
   const entries: NoteFeedEntry[] = [];
   for (const slug of await notes.source.list()) {
     const raw = await notes.source.read(slug);
-    if (raw === null) continue;
-    const { data: fm, body } = parseFrontmatter(raw);
-    const readingTime = typeof fm.readingTime === "string" ? fm.readingTime : "";
-    const scoreMatch = readingTime.match(/\d+/);
-    const series = readSeries(fm);
-    entries.push({
-      slug,
-      title: typeof fm.title === "string" ? fm.title : slug,
-      date: typeof fm.date === "string" ? fm.date : "",
-      subtitle: typeof fm.subtitle === "string" ? fm.subtitle : "",
-      summary: typeof fm.summary === "string" ? fm.summary : "",
-      readingTime,
-      score: scoreMatch ? Number(scoreMatch[0]) : 0,
-      tags: Array.isArray(fm.tags) ? fm.tags : [],
-      // One reader group or several, written like tags: \`audience: [learn, build]\`.
-      audience: Array.isArray(fm.audience) ? fm.audience.map(String)
-        : typeof fm.audience === "string" ? [fm.audience] : [],
-      level: fm.level === "deep" ? "deep" : fm.level === "intro" ? "intro" : "",
-      sections: (body.match(/^## /gm) ?? []).length,
-      series: series?.id ?? "",
-      seriesOrder: series?.order ?? 0,
-    });
+    if (raw !== null) entries.push(noteEntryFrom(slug, raw));
   }
-  entries.sort((a, b) => a.date === b.date ? a.slug.localeCompare(b.slug)
-    : a.date === "" ? 1 : b.date === "" ? -1 : b.date.localeCompare(a.date));
-  return entries;
+  return sortNoteEntries(entries);
 }
 
 /** The /notes index, server-composed as a Reddit-style feed (Pass 1 — Notes: a route override,

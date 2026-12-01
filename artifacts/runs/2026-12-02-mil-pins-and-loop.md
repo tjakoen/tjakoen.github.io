@@ -4,13 +4,13 @@ date: 2026-12-02
 status: partial
 lane: gated
 branch: main
-scope: [e2e/, src/note-series.ts, src/content.ts, docs/AUDIT-2026-12-01.md, claude-config:machines/, claude-config:shared/model-roles.json, claude-config:shared/tools/mil-verify.ts, claude-config:shared/tools/mil-verify.test.ts, pantry:mcp.ts, pantry:orchestrator.ts]
+scope: [e2e/, src/note-series.ts, src/note-feed.ts, src/content.ts, docs/AUDIT-2026-12-01.md, claude-config:machines/, claude-config:shared/model-roles.json, claude-config:shared/tools/mil-verify.ts, claude-config:shared/tools/mil-verify.test.ts, pantry:mcp.ts, pantry:orchestrator.ts]
 scopeGrowth: "The audit's browser and series work was already open; the model-layer pins and the OpenCode claim gap were found while running the plan."
-touched: [e2e/terminal.e2e.ts, e2e/terminal-helpers.ts, e2e/nest-panel.e2e.ts, e2e/note-colonies.e2e.ts, e2e/nest-fixture.ts, e2e/nest-balance.e2e.ts, e2e/nest-behavior.e2e.ts, e2e/nest-gameplay.e2e.ts, e2e/nest-scenarios.e2e.ts, scripts/nest-game.js, src/note-series.ts, src/content.ts, docs/AUDIT-2026-12-01.md, claude-config:machines/tjakoens-macbook-pro/settings.json, claude-config:machines/tjakoens-macbook-pro/codex/config.toml, claude-config:shared/model-roles.json, claude-config:shared/tools/mil-verify.ts, claude-config:shared/tools/mil-verify.test.ts, pantry:mcp.ts, pantry:mcp.test.ts, pantry:orchestrator.ts]
+touched: [e2e/terminal.e2e.ts, e2e/terminal-helpers.ts, e2e/nest-panel.e2e.ts, e2e/note-colonies.e2e.ts, e2e/nest-fixture.ts, e2e/nest-balance.e2e.ts, e2e/nest-behavior.e2e.ts, e2e/nest-gameplay.e2e.ts, e2e/nest-scenarios.e2e.ts, scripts/nest-game.js, src/note-series.ts, src/note-feed.ts, src/note-feed.test.ts, src/note-feed.ts, src/content.ts, docs/AUDIT-2026-12-01.md, claude-config:machines/tjakoens-macbook-pro/settings.json, claude-config:machines/tjakoens-macbook-pro/codex/config.toml, claude-config:shared/model-roles.json, claude-config:shared/tools/mil-verify.ts, claude-config:shared/tools/mil-verify.test.ts, pantry:mcp.ts, pantry:mcp.test.ts, pantry:orchestrator.ts]
 dirty: []
 plans: [model-intelligence-layer-phase-b]
 gates: ["portfolio tsc | pass", "portfolio bun test | 1155 pass, 0 fail", "portfolio lint gate | level, 4590", "link-lint | 108 files, no dead links", "split browser specs | 97 pass", "nest rival repeats | 8 pass", "agent-config bun test shared/tools | 1077 pass, 0 fail", "pantry mcp and orchestrator tests | 37 pass, 0 fail", "mil-verify claude | pins.match PASS, 0 FAIL", "mil-verify opencode | ids.verified.main PASS"]
-diffstat: "portfolio 14 files, agent-config 5 files, pantry 3 files"
+diffstat: "portfolio 16 files, agent-config 5 files, pantry 3 files"
 unpushed: "0 | the three repositories pushed with this run"
 consulted: [MODELS.md#6-the-registry-is-the-only-home-of-identifiers, MODELS.md#7-five-conformance-levels, MODELS-VERIFY.md#the-prompt, MODELS-VERIFY.md#what-each-probe-proves, SESSION-LOOP.md#6-model-economy-be-smart-about-which-brain-runs, SESSION-LOOP.md#8-a-session-wears-the-name-of-its-work, COMMIT-STANDARD.md#the-shape, skill:models, skill:models-verify, skill:commit-standard, skill:session-loop]
 doctor: "26 checks, 0 failing, 2 due: the merged graph, and the machine-wide run ledger (41 of 107 reports short of evidence)."
@@ -33,6 +33,8 @@ gone, but the Pro machine's pins and the OpenCode claim tool were still disagree
   two trails one endpoint. The repeated run is 8 passes, and the split specs are 97 passes.
 - Note series parsing, the Harbor series declaration and the reading-order helper moved out of
   `src/content.ts` into `src/note-series.ts`, with the old exports kept as re-exports.
+- The feed entry and its order moved into `src/note-feed.ts` with their own tests, so content.ts
+  keeps the disk walk and the cache and nothing else decides what a note card shows.
 
 **The model layer and the loop.**
 
