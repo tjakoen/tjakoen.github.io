@@ -51,6 +51,9 @@ gone, but the Pro machine's pins and the OpenCode claim tool were still disagree
 - The Air's live Codex config was applied from its tracked copy with
   `link-machine.sh --apply-settings`, after pushing the config commit the gate requires. Codex
   `live.match` is PASS.
+- The freshness canary ran on a fresh reviewer child on the paid Sol model. It quoted no 16-hex
+  string, so OpenCode `goldfish.fresh` is PASS on a recorded receipt. The same run is the live child
+  success that marks `gpt-6.2-sol` verified.
 
 ## Why
 
@@ -100,15 +103,21 @@ $ bash shared/tools/link-machine.sh --apply-settings
 
 $ bun shared/tools/mil-verify.ts --harness codex | grep live.match
 {"harness":"codex","id":"live.match","level":"configured","result":"PASS"}
+
+$ bun shared/tools/mil-verify.ts --harness opencode | grep -E 'goldfish.fresh|ids.verified.gpt-6.2-sol'
+{"harness":"opencode","id":"ids.verified.gpt-6.2-sol","level":"configured","result":"PASS"}
+{"harness":"opencode","id":"goldfish.fresh","level":"assisted","result":"PASS","detail":"live receipt 2026-12-01T20:02:45.077Z: fresh reviewer child quoted no 16-hex string; the planted canary was absent"}
 ```
 
 ## What was not done
 
-- Codex's live model ids, the planner and goldfish runtime rows, and the Codex canary need a real
-  Codex run. OpenCode has no goldfish agent, so its freshness row stays assisted until the Mac run.
-- The freshness canary could not run this session: the Go planner subagent refused on the weekly Go
-  limit, and a fresh `opencode run` on the free model refused on the free usage limit. The chain is
-  spent, so the probe waits rather than being recorded as a result.
+- The Codex harness rows (strong, cheapest, planner, goldfish) still need a Codex session. Codex is
+  back, but this session is OpenCode on the DeepSeek API, and a second reviewer run for an
+  independent audit hit the ChatGPT usage limit.
+- The main session is on the DeepSeek API while the registry's preferred OpenCode route is Sol. The
+  policy moves back at the next delegation or session; `/recover` from this session is the switch.
+- The Go planner subagent refused on the weekly Go limit, so the planner row on OpenCode stays
+  untested; the canary above used the reviewer instead.
 - The remaining structural refactors are open: the note metadata model beyond series, the builder
   edit state, and the Nest simulation rules.
 - The 41 machine-wide run reports short of evidence, and the stale sibling skills checkout, are
