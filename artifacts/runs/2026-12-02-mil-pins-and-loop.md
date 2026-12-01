@@ -94,10 +94,13 @@ $ cd pantry && bun test mcp.test.ts orchestrator.test.ts
 
 ## What was not done
 
-- The Pro machine's live `~/.codex/config.toml` still differs from the tracked copy until the owner
-  runs `link-machine.sh --apply-settings`. The verifier says so and this session did not write it.
 - Codex's live model ids, the planner and goldfish runtime rows, and the Codex canary need a real
   Codex run. OpenCode has no goldfish agent, so its freshness row stays assisted until the Mac run.
+- The freshness canary could not run this session: the Go planner subagent refused on the weekly Go
+  limit, and a fresh `opencode run` on the free model refused on the free usage limit. The chain is
+  spent, so the probe waits rather than being recorded as a result.
+- The Pro machine's live `~/.codex/config.toml` still differs from the tracked copy until the owner
+  runs `link-machine.sh --apply-settings`. The verifier says so and this session did not write it.
 - The remaining structural refactors are open: the note metadata model beyond series, the builder
   edit state, and the Nest simulation rules.
 - The 41 machine-wide run reports short of evidence, and the stale sibling skills checkout, are
