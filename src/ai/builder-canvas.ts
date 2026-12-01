@@ -38,7 +38,12 @@ import {
   type Byline, type ExportBlock, type ExportFile,
 } from "./builder-export.ts";
 import { isCopyEditRequest, looksLikeAnEdit } from "./block-command.ts";
-import { blockEditManifest, blockEditSchema, blockIntentCorrection, blockIntentRecovery, blockMessage, blockTargetMismatch, inWords, isBlockEditQuestion, readModelMove, type BlockIntent, type BlockIntentCorrection, type BlockIntentRecovery } from "./block-reasoner.ts";
+import { blockEditManifest, blockEditSchema, blockIntentCorrection, blockIntentRecovery, blockMessage, blockTargetMismatch, inWords, isBlockEditQuestion, readModelMove } from "./block-reasoner.ts";
+import {
+  emptyEditState, sameShape, transition,
+  type DraftProposal, type EditEffect, type EditEvent, type EditProposal, type EditState,
+  type ReReadCommand,
+} from "./builder-edit-state.ts";
 
 // grain's model boundary and its live-DOM manifest, pulled by URL because the module server refuses
 // a bare import in the browser — the same shape desk-door.ts uses for the door, the kit and the chat
@@ -65,6 +70,9 @@ const loadGrain = (): Promise<[GrainModel, GrainManifest]> => {
   ]);
   return grainPair;
 };
+/** The grain pair an approved proposal carries back to this file to be re-read against the live
+ *  manifest. Opaque to `builder-edit-state.ts`, which only stores it. */
+type GrainHandles = { model: GrainModel; manifestApi: GrainManifest };
 import { viewOf, type BuilderView } from "./builder-page.ts";
 import {
   BLOCK_ID_ATTR, CANVAS_SURFACE, CELL_CLASS, LIBRARY_CLASS, REPEATS, SPAN_ATTR, SURFACE_ATTR,
@@ -232,28 +240,6 @@ function applyOp(comp: PageComposition, op: string, id: string): PageComposition
   return comp;
 }
 
-/** The composition the approved GRAIN operation should leave behind. This predicts the result for
- *  verification only; the live edit still travels through GRAIN's dispatcher. */
-function expectedAfterIntent(comp: PageComposition, command: BlockIntent): PageComposition | null {
-  const id = command.surface.replace(/^block:/, "");
-  if (command.action === "block.remove") return removeBlock(comp, id);
-  if (command.action === "block.span") {
-    return isSpan(command.payload.span) ? setSpan(comp, id, command.payload.span) : null;
-  }
-  const direction = command.payload.direction;
-  if (direction !== "up" && direction !== "down") return null;
-  const index = comp.blocks.findIndex((block) => block.id === id);
-  if (index < 0) return null;
-  return moveBlock(comp, id, direction === "up" ? index - 1 : index + 1);
-}
-
-function intentLabel(command: BlockIntent): string {
-  const id = command.surface.replace(/^block:/, "");
-  if (command.action === "block.remove") return `Drop ${id}`;
-  if (command.action === "block.span") return `Set ${id} to ${String(command.payload.span)} width`;
-  return `Move ${id} ${String(command.payload.direction)}`;
-}
-
 /** Read the composition back off the canvas.
  *
  *  THE REASON THIS EXISTS, and it is the whole of what wiring the AI to a block costs. The AI does
@@ -280,12 +266,6 @@ function readComposition(canvas: Element, known: PageComposition): PageCompositi
   }
   return { blocks, refusals: known.refusals };
 }
-
-/** Whether two compositions differ in anything the canvas can show. Cheap and total: ids in order,
- *  plus each span. Data cannot change under us, because no verb changes it. */
-const sameShape = (a: PageComposition, b: PageComposition): boolean =>
-  a.blocks.length === b.blocks.length &&
-  a.blocks.every((x, i) => x.id === b.blocks[i]!.id && x.span === b.blocks[i]!.span);
 
 // ---------------------------------------------------------------------------------------------
 // Boot
@@ -405,16 +385,12 @@ function boot(): void {
   const acceptDraft = $<HTMLButtonElement>("[data-draft-accept]", draftReview ?? undefined);
   const discardDraft = $<HTMLButtonElement>("[data-draft-discard]", draftReview ?? undefined);
   const confirmDraft = $<HTMLInputElement>("[data-draft-confirm]", draftReview ?? undefined);
-  type Proposal = { command: BlockIntent; raw: string; model: GrainModel; manifestApi: GrainManifest; composition: PageComposition; ask: string; correction: BlockIntentCorrection | null; recovery: BlockIntentRecovery | null };
-  type DraftProposal = { ask: string; composition: PageComposition; before: PageComposition; names: string[] };
-  type Applying = { expected: PageComposition; description: string; timer?: ReturnType<typeof setTimeout> };
-  let proposal: Proposal | null = null;
-  let draftProposal: DraftProposal | null = null;
-  let applying: Applying | null = null;
-  // An approved edit that did not show up before the timer is not declared dead: GRAIN can still
-  // apply it a moment later, and the page must own that change instead of having already told the
-  // visitor it failed. This holds the expectation after `applying` stops blocking new prompts.
-  let late: Applying | null = null;
+  // The four pending slots live in builder-edit-state.ts, with every decision that moves between
+  // them. The two timer handles stay here because a timer is an effect, not state the module reasons
+  // about: it is opened when the module asks and cleared when the module says so.
+  let edit: EditState<GrainHandles> = emptyEditState();
+  let applyingTimer: ReturnType<typeof setTimeout> | undefined;
+  let lateTimer: ReturnType<typeof setTimeout> | undefined;
   const say = (text: string, read: "command" | "refusal" | "thinking" | "reply" | "file"): void => {
     if (!saidLine) return;
     saidLine.textContent = text;
@@ -432,7 +408,6 @@ function boot(): void {
   };
 
   const clearDraftProposal = (): void => {
-    draftProposal = null;
     draftBlocks?.replaceChildren();
     if (confirmDraft) confirmDraft.checked = false;
     if (acceptDraft) acceptDraft.disabled = true;
@@ -440,10 +415,75 @@ function boot(): void {
   };
 
   const clearProposal = (): void => {
-    proposal = null;
     if (proposalCopy) proposalCopy.textContent = "";
     if (proposalPanel) proposalPanel.setAttribute("hidden", "");
     clearDraftProposal();
+  };
+
+  /** Perform what a transition asked for. This is the only bridge between the pure edit state and
+   *  the page: every DOM write, every timer and the door live here, and the module never sees one. */
+  const perform = (effects: EditEffect[]): void => {
+    for (const effect of effects) {
+      switch (effect.type) {
+        case "say": say(effect.text, effect.read); break;
+        case "proposal-shown":
+          if (proposalCopy) proposalCopy.textContent = effect.copy;
+          proposalPanel?.removeAttribute("hidden");
+          break;
+        case "proposal-cleared": clearProposal(); break;
+        case "draft-cleared": clearDraftProposal(); break;
+        case "applying-started": {
+          const token = edit.applying;
+          if (!token) break;
+          // Bounded, because this is the exact line the page used to hang on. The late window below
+          // is bounded too, so an unrelated change after it is never read as this edit.
+          applyingTimer = setTimeout(() => {
+            applyingTimer = undefined;
+            const next = transition(edit, { type: "apply-timed-out", token });
+            edit = next.state;
+            perform(next.effects);
+          }, effect.ms);
+          break;
+        }
+        case "applying-timer-cleared":
+          if (applyingTimer !== undefined) { clearTimeout(applyingTimer); applyingTimer = undefined; }
+          break;
+        case "late-started": {
+          const token = edit.late;
+          if (!token) break;
+          // A second edit can time out while the first window is still open. The old timer would
+          // no-op on its token, but there is no reason to keep it.
+          if (lateTimer !== undefined) clearTimeout(lateTimer);
+          lateTimer = setTimeout(() => {
+            lateTimer = undefined;
+            const next = transition(edit, { type: "late-expired", token });
+            edit = next.state;
+            perform(next.effects);
+          }, effect.ms);
+          break;
+        }
+        case "submit-edit": {
+          const door = grainDoor();
+          if (!door) break;
+          try {
+            door.submit(effect.command.action, effect.command.surface, effect.command.payload);
+          } catch (error) {
+            console.error("[builder] approved edit could not reach the door", error);
+            const next = transition(edit, { type: "apply-failed" });
+            edit = next.state;
+            perform(next.effects);
+          }
+          break;
+        }
+      }
+    }
+  };
+
+  /** Move the edit state and perform what it asked for. */
+  const dispatch = (event: EditEvent<GrainHandles>): void => {
+    const next = transition(edit, event);
+    edit = next.state;
+    perform(next.effects);
   };
 
   const describeDraft = (
@@ -612,7 +652,7 @@ function boot(): void {
    *
    *  What is NOT here is a fallback. If the model cannot run, this says so and stops. */
   async function runEdit(ask: string): Promise<void> {
-    clearProposal();
+    dispatch({ type: "clear-pending" });
     const compositionAtAsk = state;
     const desk = deskModel();
     if (document.body.dataset.deskMode === "browse") {
@@ -698,92 +738,52 @@ function boot(): void {
       return;
     }
 
-    proposal = { command, raw, model: grainModel, manifestApi: grainManifest, composition: compositionAtAsk, ask, correction, recovery };
-    const label = intentLabel(command);
-    proposalCopy.textContent = recovery
-      ? `The local model did not return a usable edit: ${recovery.modelReply.slice(0, 180)} Your request clearly states ${label} on ${recovery.requestedLabel} (${recovery.requestedId}). This proposal comes from your explicit request. Review it before applying.`
-      : correction
-      ? `The model proposed ${intentLabel(correction.proposed)} for ${correction.proposedLabel} (${correction.proposedId}). Your request clearly identifies ${intentLabel(command)} on ${correction.requestedLabel} (${correction.requestedId}). Review the corrected proposal before applying.`
-      : `Proposed edit: ${label}. Check the block ID and change before applying.`;
-    proposalPanel.removeAttribute("hidden");
-    say(recovery
-      ? `The local model did not return a usable edit. Review the explicit request-based proposal: ${label}.`
-      : correction
-      ? `The model proposed ${intentLabel(correction.proposed)}; your request identifies ${correction.requestedLabel} (${correction.requestedId}). Review the corrected edit: ${label}.`
-      : `Review this edit: ${label}.`, "thinking");
+    const proposal: EditProposal<GrainHandles> = {
+      command, raw,
+      handles: { model: grainModel, manifestApi: grainManifest },
+      composition: compositionAtAsk, ask, correction, recovery,
+    };
+    dispatch({ type: "edit-proposed", proposal });
   }
 
   cancelProposal?.addEventListener("click", () => {
-    if (!proposal) return;
-    clearProposal();
-    say("Canceled. The page did not change.", "reply");
+    if (!edit.proposal) return;
+    dispatch({ type: "proposal-canceled" });
   });
 
-  applyProposal?.addEventListener("click", () => {
-    const waiting = proposal;
-    if (!waiting) return;
-    if (state !== waiting.composition) {
-      clearProposal();
-      say("The page changed before you approved that edit. Nothing changed; ask again.", "refusal");
-      return;
-    }
-    const door = grainDoor();
-    if (!door || !door.online()) {
-      clearProposal();
-      say("The door is not up, so the approved edit could not reach GRAIN. Nothing changed.", "refusal");
-      return;
-    }
-    const manifest = waiting.manifestApi.domManifest(document);
-    const checked = readModelMove(waiting.raw, manifest, waiting.model);
+  /** Re-read the proposal's raw answer against the live manifest, which is the same validation the
+   *  proposal was shown through. The reducer compares this with what was approved, so an edit of a
+   *  page that is no longer there cannot be sent. */
+  const reReadProposal = (waiting: EditProposal<GrainHandles>, blocks: readonly Block[]): ReReadCommand => {
+    const manifest = waiting.handles.manifestApi.domManifest(document);
+    const checked = readModelMove(waiting.raw, manifest, waiting.handles.model);
     const checkedCorrection = checked.kind === "command"
-      ? blockIntentCorrection(waiting.ask, state.blocks, checked.command)
+      ? blockIntentCorrection(waiting.ask, blocks, checked.command)
       : null;
     const checkedRecovery = (checked.kind === "reply" || checked.kind === "refusal") && waiting.recovery
-      ? blockIntentRecovery(waiting.ask, state.blocks, checked.said)
+      ? blockIntentRecovery(waiting.ask, blocks, checked.said)
       : null;
-    const checkedCommand = checkedRecovery?.command ?? checkedCorrection?.command ??
-      (checked.kind === "command" ? checked.command : null);
-    if (!checkedCommand || Boolean(checkedRecovery) !== Boolean(waiting.recovery) || checkedCommand.action !== waiting.command.action ||
-        checkedCommand.surface !== waiting.command.surface ||
-        JSON.stringify(checkedCommand.payload) !== JSON.stringify(waiting.command.payload)) {
-      clearProposal();
-      say(checked.kind === "refusal" || checked.kind === "reply"
-        ? checked.said
-        : "The proposal no longer matches the current page. Nothing changed; ask again.", "refusal");
-      return;
-    }
-    const expected = expectedAfterIntent(state, checkedCommand);
-    if (!expected || sameShape(state, expected)) {
-      clearProposal();
-      say("That edit would leave the page as it is, so nothing changed.", "reply");
-      return;
-    }
+    const command = checkedRecovery?.command ?? checkedCorrection?.command
+      ?? (checked.kind === "command" ? checked.command : null);
+    if (command) return { kind: "command", command, recoveryPresent: Boolean(checkedRecovery) };
+    // TypeScript cannot see that a command-kind read always yields a command above, so the
+    // unreachable branch names it rather than casting.
+    if (checked.kind === "command") return { kind: "command", command: checked.command, recoveryPresent: false };
+    if (checked.kind === "refusal") return { kind: "refusal", said: checked.said };
+    return { kind: "reply", said: checked.said };
+  };
 
-    clearProposal();
-    late = null;
-    say("Applying the approved edit through GRAIN…", "thinking");
-    const applyingEdit: Applying = {
-      expected,
-      description: intentLabel(checkedCommand),
-      timer: setTimeout(() => {
-        if (applying !== applyingEdit) return;
-        applying = null;
-        applyingEdit.timer = undefined;
-        late = applyingEdit;
-        // The grace window is bounded: after it, an unrelated change must not be read as this edit.
-        setTimeout(() => { if (late === applyingEdit) late = null; }, 10_000);
-        say("GRAIN has not changed the canvas yet. If the approved edit lands late, the page will say so.", "refusal");
-      }, 1800),
-    };
-    applying = applyingEdit;
-    try {
-      door.submit(checkedCommand.action, checkedCommand.surface, checkedCommand.payload);
-    } catch (error) {
-      clearTimeout(applyingEdit.timer);
-      applying = null;
-      console.error("[builder] approved edit could not reach the door", error);
-      say("The approved edit could not reach GRAIN. The page did not change.", "refusal");
-    }
+  applyProposal?.addEventListener("click", () => {
+    const waiting = edit.proposal;
+    if (!waiting) return;
+    // The page, the door and the re-read are resolved here because each needs the live document or
+    // the model; the reducer owns which of them wins and what the visitor is told.
+    dispatch({
+      type: "apply-edit",
+      current: state,
+      doorUp: grainDoor()?.online() ?? false,
+      reRead: reReadProposal(waiting, state.blocks),
+    });
   });
 
   // A prompt is ROUTED before it is read, and the router runs on nothing.
@@ -885,25 +885,20 @@ function boot(): void {
       say("The desk found a page draft, but its review controls are missing. Nothing was added.", "refusal");
       return;
     }
-    draftProposal = { ask, composition: candidate, before: state, names: reconciled.names };
+    const draft: DraftProposal = { ask, composition: candidate, before: state, names: reconciled.names };
     describeDraft(
       candidate, state.blocks.length, ask, reconciled.names, copies, changedCopyFields, reconciled.droppedBlocks,
     );
     // The model's structure and text are proposed content. The canvas and its composition stay
     // unchanged until the visitor has read the draft and chooses to add it.
-    say(`The Builder prepared ${inWords(reconciled.names)} from the desk's plan. Review the blocks and wording before adding them.`, "thinking");
+    dispatch({ type: "draft-proposed", draft });
   }
 
   acceptDraft?.addEventListener("click", () => {
-    const waiting = draftProposal;
+    const waiting = edit.draft;
     if (!waiting) return;
     if (!confirmDraft?.checked) {
       say("Check the draft against your brief before adding it to the page.", "refusal");
-      return;
-    }
-    if (state !== waiting.before) {
-      clearDraftProposal();
-      say("The page changed before you accepted the draft. Nothing was added; build against the current page.", "refusal");
       return;
     }
     const before = state.blocks.length;
@@ -936,16 +931,19 @@ function boot(): void {
         return { ...block, data };
       }),
     };
-    clearDraftProposal();
+    // The reviewed copy has to be read off the textareas before the draft is cleared, so the
+    // composition is built first and the decision, including a page that moved, comes after.
+    const accepted = state === waiting.before;
+    dispatch({ type: "accept-draft", current: state });
+    if (!accepted) return;
     remember(state);
     landBuild(reviewedComposition, waiting.ask, before);
     say(`Added ${inWords(waiting.names)} after your review. Check generated claims before export.`, "command");
   });
 
   discardDraft?.addEventListener("click", () => {
-    if (!draftProposal) return;
-    clearDraftProposal();
-    say("Draft discarded. The page did not change.", "reply");
+    if (!edit.draft) return;
+    dispatch({ type: "draft-discarded" });
   });
 
   composer.addEventListener("submit", (e) => {
@@ -953,11 +951,11 @@ function boot(): void {
     const ask = box?.value.trim() ?? "";
     if (!ask) return;
     e.preventDefault();
-    if (applying) {
+    if (edit.applying) {
       say("The approved edit is still being applied. Wait for its result before sending another prompt.", "thinking");
       return;
     }
-    clearProposal();
+    dispatch({ type: "clear-pending" });
 
     if (looksLikeAnEdit(ask, state.blocks.length)) {
       if (isCopyEditRequest(ask)) {
@@ -993,32 +991,10 @@ function boot(): void {
   const watcher = new MutationObserver(() => {
     const next = readComposition(canvas, state);
     if (sameShape(state, next)) return;          // an attribute we do not read changed; nothing to do
-    if (draftProposal) {
-      clearDraftProposal();
-      say("The page changed while the draft was waiting. The draft was discarded; review the current page.", "refusal");
-    }
-    if (proposal) {
-      clearProposal();
-      say("The page changed while the edit was waiting for approval. Ask again against the current page.", "refusal");
-    }
-    if (applying) {
-      clearTimeout(applying.timer);
-      const applied = sameShape(next, applying.expected);
-      const description = applying.description;
-      applying = null;
-      say(applied
-        ? `Applied: ${description}.`
-        : "The canvas changed, but it does not match the approved edit. Check the page and use Undo if needed.",
-      applied ? "command" : "refusal");
-    } else if (late) {
-      const applied = sameShape(next, late.expected);
-      const description = late.description;
-      late = null;
-      say(applied
-        ? `Applied: ${description}. The change landed after the wait.`
-        : "The canvas changed after the approved edit timed out, but it does not match that edit. Check the page and use Undo if needed.",
-      applied ? "command" : "refusal");
-    }
+    // The reducer settles whichever slot the change belongs to: the draft, the proposal, the edit in
+    // flight, or its bounded late window. Each branch clears the slot it settles, so the page can
+    // never keep claiming a change it has already accounted for.
+    dispatch({ type: "canvas-changed", next });
     // Recorded BEFORE the new shape is adopted, so what goes on the stack is the page as it stood
     // before the desk touched it, with every block's data still on it. This is the branch undo
     // exists for: a press is a thing you meant, and this is a thing a model did.
@@ -1056,12 +1032,12 @@ function boot(): void {
    *  you compose after undoing, and neither is worth the surface on a page whose point is elsewhere.
    *  Nothing here pretends otherwise: the button disappears when the stack is empty. */
   undoButton?.addEventListener("click", () => {
-    if (applying) return;
+    if (edit.applying) return;
     const previous = undoStack.pop();
     showUndo();
     if (!previous) return;
-    const canceledProposal = proposal !== null || draftProposal !== null;
-    clearProposal();
+    const canceledProposal = edit.proposal !== null || edit.draft !== null;
+    dispatch({ type: "clear-pending" });
     state = previous;
     repaint(viewOf(state, pageAsk, null));
     say(canceledProposal ? "Put back. The pending suggestion was canceled." : "Put back.", "command");
@@ -1104,7 +1080,7 @@ function boot(): void {
     const id = button?.closest("[data-block]")?.getAttribute("data-block");
     const op = button?.getAttribute("data-op");
     if (!op || !id) return;
-    if (applying) return;
+    if (edit.applying) return;
     const next = applyOp(state, op, id);
     // A press that changes nothing repaints nothing: pressing the span a block already has, or the
     // up arrow on the first row, is a no-op rather than a flicker. It also records nothing, so undo
@@ -1116,8 +1092,8 @@ function boot(): void {
     // the code. Harmless while it only cost a repaint; not harmless once a no-op press could put a
     // step on the undo stack that undoes nothing a visitor can see.
     if (sameShape(state, next)) return;
-    const canceledProposal = proposal !== null || draftProposal !== null;
-    clearProposal();
+    const canceledProposal = edit.proposal !== null || edit.draft !== null;
+    dispatch({ type: "clear-pending" });
     remember(state);
     state = next;
     repaint(viewOf(state, pageAsk, null));
@@ -1246,11 +1222,11 @@ function boot(): void {
   // narrowing the guard at the top of boot() already did, so `composer` reads as possibly null
   // inside one and the reference below stops type-checking.
   const openFile = async (chosen: File): Promise<void> => {
-    if (applying) {
+    if (edit.applying) {
       say("The approved edit is still being applied. Wait for its result before opening a file.", "thinking");
       return;
     }
-    clearProposal();
+    dispatch({ type: "clear-pending" });
     let parsed: unknown;
     try {
       parsed = JSON.parse(await chosen.text());
