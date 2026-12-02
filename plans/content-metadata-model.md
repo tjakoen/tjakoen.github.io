@@ -1,6 +1,6 @@
 ---
 id: content-metadata-model
-status: todo
+status: done
 track: ai
 depends: []
 touches:
@@ -24,15 +24,15 @@ collection wiring in *src/content.ts*.
 Start by reading *docs/AUDIT-2026-12-01.md* (the Independent application review table and the
 Deferrals section) and the two modules already extracted, which set the shape.
 
-- [ ] Map the metadata code in *src/content.ts* with `tokensave_context` and list what moves and what
+- [x] Map the metadata code in *src/content.ts* with `tokensave_context` and list what moves and what
       stays, in the run report, before changing anything.
-- [ ] Write the failing unit tests for the model first, including the single-quoted draft status case
+- [x] Write the failing unit tests for the model first, including the single-quoted draft status case
       the audit named, so link rewriting and MILL routing are tested together.
-- [ ] Extract the model into *src/note-metadata.ts*; *src/content.ts* imports it and keeps routing.
-- [ ] Run `bun run check`, `bun test`, `bun tools/lint-gate.ts`, the diagram cache gate, and
+- [x] Extract the model into *src/note-metadata.ts*; *src/content.ts* imports it and keeps routing.
+- [x] Run `bun run check`, `bun test`, `bun tools/lint-gate.ts`, the diagram cache gate, and
       `PUBLIC_ORIGIN=https://portfolio.tjakoen.com bun run export && bun run verify:export`.
-- [ ] Run the browser suite on the note and notes-index routes: `bunx playwright test --ignore-snapshots`.
-- [ ] Write the run report under *artifacts/runs/* with the gate output verbatim and commit by
+- [x] Run the browser suite on the note and notes-index routes: `bunx playwright test --ignore-snapshots`.
+- [x] Write the run report under *artifacts/runs/* with the gate output verbatim and commit by
       pathspec. Do not push.
 
 Behaviour must not change: every URL, card and share block renders as before, which the export diff
