@@ -355,16 +355,25 @@ or code, and the badge page. The map's lesson card on a note is also not built.
 
 ## The voice
 
-Decided 2026-11-27 (author): there are no audio steps. No speech synthesis, no text-to-speech service and no tools/lesson-audio.ts.
-The transcript is the voice, and the book is the place where the author's own words are heard.
+Decided 2026-11-27 (author): there are no audio steps, and the transcript is the voice. Reversed 2026-12-03 (author): there is now audio,
+in two kinds, and the transcript stays beside it.
 
-Each stop runs as a sequence. The note highlight moves to the quote, the Guide's transcript types out, and the next line follows once
-its words have had time to read, then the next highlight moves. At the end of a stop the book offers the next one. The pace of a line
-comes from its word count and the speed button. The stepper (previous and next line, previous and next stop) and the fast control stay.
-The Captions toggle was removed, because the transcript is now the only voice and hiding it would leave nothing.
+The first kind is the author's own voice. The twelve lessons that make up the Harbor, 165 lines in all, are recorded by the author with
+tools/lesson-recorder.ts, cleaned by tools/lesson-clean.ts and kept in view/learn-map/audio. Those lines always stay the author's own voice.
 
-If the author records the stops later, the recording slots in under the same beats and cue idea, and nothing in the book has to change.
-That is a later choice and not part of this work.
+The second kind is an AI voice, made locally from those recordings with a free, openly licensed voice model, for the lessons that are not
+recorded. The author chose this on 2026-12-03 so the whole path can be heard without recording every line by hand. It is never passed off as
+the author. A line read by the AI voice is marked as synthetic in its take list, and the book names the reader on screen: the guide for those
+lessons is Meccha-Tjakoen, the new guide, drawn with a robot head, and a short label under the portrait says the voice is an AI voice trained
+on the author's recordings. Technical words are left as the model says them, because the reader knows this is an AI voice.
+
+Each stop runs as a sequence. The note highlight moves to the quote, the guide's transcript types out to the audio, and the next line follows
+when the recording ends, after a second of quiet. A line with no recording is timed from its words. The speed button, pause, the mute button
+and the stepper (previous and next line, previous and next stop) all work on either kind. The pace of a line comes from its recording, or from
+its word count when there is none.
+
+The recording is the clock, so a new voice slots in under the same beats and nothing else in the book has to change. A line the author
+records later replaces the AI voice for that line.
 
 ### A beat can light a figure
 
