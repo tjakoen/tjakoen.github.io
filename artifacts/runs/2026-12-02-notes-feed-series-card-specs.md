@@ -11,6 +11,7 @@ scope:
 touched:
   - e2e/notes-feed.e2e.ts
   - artifacts/runs/2026-12-02-notes-feed-series-card-specs.md
+consulted: none
 gates:
   - portfolio bun run check | tsc --noEmit, clean
   - portfolio bun test | 1202 pass, 0 fail
