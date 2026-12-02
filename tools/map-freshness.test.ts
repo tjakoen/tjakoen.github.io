@@ -18,6 +18,9 @@ import {
   skills,
   slugCandidates,
   splitFrontmatter,
+  whenInputHash,
+  whenLines,
+  type WhenInput,
 } from './map-freshness.ts';
 
 const dirs: string[] = [];
@@ -189,4 +192,48 @@ test('format: a stale artifact names its subject and the fix; a check that throw
   expect(lines).toContain('  broken: check failed: boom');
   // Strict mode must fail on an unmeasured check: an error is not a clean bill of health.
   expect(isStale(findings)).toBe(true);
+});
+
+// The when lines the second-reader pass has not covered: free to compute, so it can run at session start.
+const entry = (slug: string, heading = 'One'): WhenInput => ({ slug, when: 'Read this BEFORE testing.', summary: 'A fixture.', sections: [{ heading }] });
+
+function whenRepo(entries: WhenInput[], recorded?: Record<string, string>): string {
+  const dir = repo();
+  put(dir, 'standards/INDEX.json', JSON.stringify({ standards: entries }));
+  if (recorded) put(dir, 'docs/WHEN-CHECK-hashes.json', JSON.stringify(recorded));
+  return dir;
+}
+
+test('when lines: with no pass recorded there is nothing to compare, and it says so rather than warning', () => {
+  const found = whenLines.check(whenRepo([entry('a')]));
+  expect(found.map((f) => f.state)).toEqual(['skip']);
+  expect(isStale(found)).toBe(false);
+});
+
+test('when lines: a recorded hash that still matches is fresh, and a moved heading is due', () => {
+  const dir = whenRepo([entry('a'), entry('b', 'Renamed')], { a: whenInputHash(entry('a')), b: whenInputHash(entry('b', 'Old')) });
+  const found = whenLines.check(dir);
+  expect(found.map((f) => `${f.subject}:${f.state}`)).toEqual(['a:fresh', 'b:stale']);
+  expect(found[1]!.detail).toBe('changed since the last pass');
+});
+
+test('when lines: a standard no pass has ever covered is due, and one with no when line is not counted', () => {
+  const dir = whenRepo([entry('a'), entry('new'), { ...entry('index'), when: null }], { a: whenInputHash(entry('a')) });
+  const found = whenLines.check(dir);
+  expect(found.map((f) => `${f.subject}:${f.state}`)).toEqual(['a:fresh', 'new:stale']);
+  expect(found[1]!.detail).toBe('no pass has covered it');
+});
+
+test('when lines: the hash moves with the when line and the summary, not with whitespace', () => {
+  const base = whenInputHash(entry('a'));
+  expect(whenInputHash({ ...entry('a'), when: 'Read this  BEFORE\ntesting.' })).toBe(base);
+  expect(whenInputHash({ ...entry('a'), when: 'Read this BEFORE building.' })).not.toBe(base);
+  expect(whenInputHash({ ...entry('a'), summary: 'Another.' })).not.toBe(base);
+});
+
+test('when lines: a due standard is named in the session-start line with its fix', () => {
+  const dir = whenRepo([entry('a'), entry('b', 'Renamed')], { a: whenInputHash(entry('a')), b: 'old' });
+  const lines = format(checkAll(dir, [whenLines]), [whenLines]);
+  expect(lines[0]).toContain('WARNING when-lines: 1 of 2 behind their source: b (stale)');
+  expect(lines.join('\n')).toContain('bun tools/when-check.ts --run --only');
 });

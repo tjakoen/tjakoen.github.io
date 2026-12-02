@@ -92,6 +92,13 @@ reader after the headings of a standard change, after any pass that adds or rena
 before a release of the standards. A standard whose summary was rewritten is the likeliest to have a
 when line that no longer matches.
 
+The session-start freshness check says when a pass is due. It hashes exactly what the pass reads for
+each standard, the when line, the summary and the heading tree, and compares that with the hash
+recorded the last time a pass covered the standard. A standard whose hash moved, or that no pass has
+covered, is listed as due, with the command that runs the pass for just those. The check is free and
+advisory. The pass is not free, so a person starts it, and records what it covered with the record
+flag of the tool so the row clears.
+
 ## What this does not fix
 
 A when line can be accurate and still weak. If its phrasing does not match how the task is actually

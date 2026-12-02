@@ -3,7 +3,8 @@
 // The reader is injected, so none of these tests reaches a model or spends anything. Each one sits
 // beside its opposite case: a parser that accepted everything, or nothing, fails one of them.
 import { test, expect, describe } from "bun:test";
-import { buildPrompt, headingTree, isConfidential, parseScore, rank, renderReport, runPass, type Entry } from "./when-check.ts";
+import { buildPrompt, headingTree, isConfidential, parseScore, rank, recordHashes, renderReport, runPass, type Entry } from "./when-check.ts";
+import { whenInputHash } from "./map-freshness.ts";
 
 const entry = (slug: string, when: string | null = "Read this BEFORE testing."): Entry => ({
   slug, file: `standards/${slug.toUpperCase()}.md`, when, summary: "A fixture.",
@@ -93,5 +94,20 @@ describe("the report", () => {
     expect(md).toContain("The reply could not be read for: delta.");
     expect(md).toContain("| a | 0.61 | a / pipe |");
     expect(md).not.toContain("—");
+  });
+});
+
+describe("recording what a pass covered", () => {
+  test("it records the named standards, keeps the others as they were, and sorts by name", () => {
+    const next = recordHashes({ old: "keep", zed: "stale" }, [entry("zed"), entry("alpha"), entry("skip")], ["zed", "alpha"]);
+    expect(Object.keys(next)).toEqual(["alpha", "old", "zed"]);
+    expect(next.old).toBe("keep");
+    expect(next.zed).toBe(whenInputHash(entry("zed")));
+    expect(next.skip).toBeUndefined();
+  });
+
+  test("with no only list it records every standard that has a when line, and none that has not", () => {
+    const next = recordHashes({}, [entry("a"), entry("b", null)]);
+    expect(Object.keys(next)).toEqual(["a"]);
   });
 });

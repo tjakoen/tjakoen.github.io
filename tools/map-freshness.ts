@@ -283,8 +283,58 @@ export function derivedFile(spec: {
   };
 }
 
-/** Every derived artifact checked at session start. Add the standards index here when it lands. */
-export const ARTIFACTS: Artifact[] = [skills, graph];
+/** What the second-reader pass reads for one standard: its when line, summary and heading tree. */
+export type WhenInput = {
+  slug: string;
+  when: string | null;
+  summary: string;
+  sections: { heading: string; children?: { heading: string }[] }[];
+};
+
+/** A hash of exactly the text the pass is sent, so it moves when the pass would read something new. */
+export function whenInputHash(entry: WhenInput): string {
+  const headings = entry.sections.flatMap((section) => [section.heading, ...(section.children ?? []).map((child) => child.heading)]);
+  return sha(normalize([entry.when ?? '', entry.summary, ...headings].join('\n')));
+}
+
+export const WHEN_HASHES = 'docs/WHEN-CHECK-hashes.json';
+
+/**
+ * The when lines the second-reader pass has not covered since they last changed. Each standard's
+ * input hash is recorded when a pass covers it (tools/when-check.ts --record), and a standard whose
+ * hash has moved, or was never recorded, is due. Due is advisory: this costs nothing to compute, and
+ * running the pass costs money, so a person starts it. The index is the source because it is already
+ * held current by its own test.
+ */
+export const whenLines: Artifact = {
+  name: 'when-lines',
+  fix: 'bun tools/when-check.ts --run --only <slugs>, then bun tools/when-check.ts --record --only <slugs> (WHEN-CHECK)',
+  check(repo) {
+    const indexPath = join(repo, 'standards', 'INDEX.json');
+    if (!existsSync(indexPath)) {
+      return [{ artifact: 'when-lines', subject: 'standards', state: 'skip', detail: 'no standards/INDEX.json' }];
+    }
+    const entries = (JSON.parse(readFileSync(indexPath, 'utf8')) as { standards: WhenInput[] }).standards.filter((entry) => entry.when);
+    const hashesPath = join(repo, WHEN_HASHES);
+    if (!existsSync(hashesPath)) {
+      return [{ artifact: 'when-lines', subject: 'standards', state: 'skip', detail: 'no pass recorded yet, so nothing to compare' }];
+    }
+    const recorded = JSON.parse(readFileSync(hashesPath, 'utf8')) as Record<string, string>;
+    return entries.map((entry) => {
+      const seen = recorded[entry.slug];
+      const state: State = seen === whenInputHash(entry) ? 'fresh' : 'stale';
+      return {
+        artifact: 'when-lines',
+        subject: entry.slug,
+        state,
+        detail: state === 'fresh' ? 'covered by a pass since it last changed' : seen ? 'changed since the last pass' : 'no pass has covered it',
+      };
+    });
+  },
+};
+
+/** Every derived artifact checked at session start. */
+export const ARTIFACTS: Artifact[] = [skills, graph, whenLines];
 
 export function checkAll(repo: string, artifacts: Artifact[] = ARTIFACTS): Finding[] {
   return artifacts.flatMap((artifact) => {

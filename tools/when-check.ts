@@ -9,6 +9,8 @@
 //   bun tools/when-check.ts                 dry run: list what would be sent, print the first prompt
 //   bun tools/when-check.ts --run           send every standard, write docs/WHEN-CHECK-<date>.md
 //   bun tools/when-check.ts --run --only voice,loop    send only those slugs
+//   bun tools/when-check.ts --record [--only a,b]   record that a pass covered these, so the session-start
+//                                           row stops calling them due (use it after a pass run any other way)
 //   bun tools/when-check.ts --model <name>  the model the claude command should use (default haiku)
 //
 // The model is reached through the claude command in print mode, with no tools and no saved session,
@@ -17,6 +19,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { INDEX_PATH } from "./standards-index.ts";
+import { WHEN_HASHES, whenInputHash } from "./map-freshness.ts";
 
 const ROOT = join(import.meta.dir, "..");
 
@@ -126,6 +129,26 @@ export function runPass(entries: Entry[], fileText: (e: Entry) => string, read: 
   return { rows, skipped, unreadable };
 }
 
+/** Merge the current input hash of each named standard into the recorded set. Pure, so a test can see it. */
+export function recordHashes(existing: Record<string, string>, entries: Entry[], only?: string[]): Record<string, string> {
+  const next = { ...existing };
+  for (const e of entries) {
+    if (!e.when) continue;
+    if (only && !only.includes(e.slug)) continue;
+    next[e.slug] = whenInputHash(e);
+  }
+  return Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function record(entries: Entry[], only?: string[]) {
+  const path = join(ROOT, WHEN_HASHES);
+  let existing: Record<string, string> = {};
+  try { existing = JSON.parse(readFileSync(path, "utf8")); } catch { /* a first record starts empty */ }
+  const next = recordHashes(existing, entries, only);
+  writeFileSync(path, JSON.stringify(next, null, 2) + "\n");
+  console.log(`recorded ${Object.keys(next).length} hash(es) in ${WHEN_HASHES}`);
+}
+
 function main(argv: string[]) {
   const flag = (n: string) => argv.includes(n);
   const val = (n: string) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
@@ -133,6 +156,7 @@ function main(argv: string[]) {
   const only = val("--only")?.split(",").map((s) => s.trim()).filter(Boolean);
   const entries = (JSON.parse(readFileSync(INDEX_PATH, "utf8")) as { standards: Entry[] }).standards;
   const fileText = (e: Entry) => readFileSync(join(ROOT, e.file), "utf8");
+  if (flag("--record")) { record(entries, only); return; }
   const chosen = entries.filter((e) => e.when && (!only || only.includes(e.slug)));
 
   if (!flag("--run")) {
@@ -145,6 +169,7 @@ function main(argv: string[]) {
   const result = runPass(entries, fileText, claudeReader(model), only);
   const out = join(ROOT, "docs", `WHEN-CHECK-${date}.md`);
   writeFileSync(out, renderReport(date, model, result.rows, result.skipped, result.unreadable));
+  record(entries, result.rows.map((r) => r.slug));
   console.log(`wrote ${out}: ${result.rows.length} scored, ${result.skipped.length} skipped, ${result.unreadable.length} unreadable`);
 }
 
