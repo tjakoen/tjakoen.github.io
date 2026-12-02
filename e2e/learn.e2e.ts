@@ -646,6 +646,49 @@ test("the last stop of a quest offers the next quest, and it opens that quest", 
   await expect(arrow).toHaveAttribute("aria-label", "Next quest");
   await expect(arrow).toBeEnabled();
   await arrow.click();
+  // it asks before leaving the quest
+  const confirm = book.locator(".bk__confirm");
+  await expect(confirm).toBeVisible();
+  await expect(confirm.getByRole("heading", { name: "Go to the next quest?" })).toBeVisible();
+  await expect(confirm.locator(".bk__confirm-title")).toContainText("Teammate Who Never Asks Questions");
+  await confirm.getByRole("button", { name: "Go to the quest" }).click();
+  await expect(book.locator(".bk__note h3")).toContainText("Teammate Who Never Asks Questions");
+  expect(await frame.evaluate(() => sel.id)).toBe("ai-teammate-never-asks-questions");
+});
+
+test("changing quest asks first, and the stop picker lists the neighbouring quests", async ({ page }) => {
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  await expect(book.locator(".bk__note h3")).toBeVisible();
+  const picker = book.locator(".bk__stop-nav .route-picker");
+  await picker.locator("summary").click();
+  // the first quest of the path has nothing before it; the next quest is named
+  await expect(picker.getByRole("button", { name: /^◀ Previous quest/ })).toBeDisabled();
+  const next = picker.getByRole("button", { name: /^Next quest: .*Teammate Who Never Asks Questions/ });
+  await expect(next).toBeEnabled();
+  const confirm = book.locator(".bk__confirm");
+  // staying keeps the reader where they are
+  await next.click();
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole("button", { name: "Stay here" }).click();
+  await expect(confirm).toBeHidden();
+  await expect(book.locator(".bk__note h3")).toContainText("Six Months In");
+  expect(await frame.evaluate(() => sel.id)).toBe("start-here");
+  // Escape closes the question and not the book
+  await picker.locator("summary").click();
+  await next.click();
+  await expect(confirm).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(confirm).toBeHidden();
+  await expect(book).toBeVisible();
+  // and going ahead opens the next quest
+  await picker.locator("summary").click();
+  await next.click();
+  await confirm.getByRole("button", { name: "Go to the quest" }).click();
   await expect(book.locator(".bk__note h3")).toContainText("Teammate Who Never Asks Questions");
   expect(await frame.evaluate(() => sel.id)).toBe("ai-teammate-never-asks-questions");
 });

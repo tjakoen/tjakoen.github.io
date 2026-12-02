@@ -335,13 +335,14 @@
         <div class="bk__stop-nav" role="group" aria-label="Stop navigation"><button type="button" data-do="prevstop" aria-label="Previous stop">${panelNavIcon('prev')}</button><details class="route-picker"><summary title="Choose a stop"><span class="check" aria-hidden="true"></span><span class="label"></span></summary><div class="route-picker__popup"><div class="route-picker__list"></div></div></details><button type="button" data-do="nextstop" aria-label="Next stop">${panelNavIcon('next')}</button></div>
       </div>
       <div class="bk__toasts" role="region" aria-label="Rune notifications" aria-live="polite" hidden></div><div class="toast bk__toast" hidden></div></div>
-      <dialog class="bk__reward" aria-labelledby="bk-rune-heading"><div class="bk__reward-card"><canvas width="7" height="7" aria-hidden="true"></canvas><h3 id="bk-rune-heading">Rune earned</h3><strong></strong><div class="bk__reward-block"><span>What it means</span><p class="bk__reward-means"></p></div><div class="bk__reward-block"><span>From the note</span><blockquote></blockquote></div><p class="bk__reward-where"></p><small class="bk__reward-xp"></small><button type="button" autofocus>Continue</button></div></dialog>`;
+      <dialog class="bk__reward" aria-labelledby="bk-rune-heading"><div class="bk__reward-card"><canvas width="7" height="7" aria-hidden="true"></canvas><h3 id="bk-rune-heading">Rune earned</h3><strong></strong><div class="bk__reward-block"><span>What it means</span><p class="bk__reward-means"></p></div><div class="bk__reward-block"><span>From the note</span><blockquote></blockquote></div><p class="bk__reward-where"></p><small class="bk__reward-xp"></small><button type="button" autofocus>Continue</button></div></dialog><dialog class="bk__reward bk__confirm" aria-labelledby="bk-confirm-heading"><div class="bk__reward-card"><h3 id="bk-confirm-heading">Go to the next quest?</h3><p class="bk__confirm-title"></p><p class="bk__reward-where">Your progress here is saved.</p><div class="bk__finish-actions"><button type="button" class="primary" data-do="confirmgo">Go to the quest</button><button type="button" data-do="confirmstay">Stay here</button></div></div></dialog>`;
     document.body.append(root);
     ['note', 'guide'].forEach((k) => (ui[k] = root.querySelector('.bk__' + k)));
     ui.crumb = root.querySelector('.bk__crumb'); ui.alt = root.querySelector('.bk__alt'); ui.sheet = root.querySelector('.bk__sheet'); ui.ctl = root.querySelector('.bk__ctl'); ui.toast = root.querySelector('.bk__toast');
     ui.finish = root.querySelector('.bk__finish');
     ui.objectives = root.querySelector('.bk__objectives');
-    ui.reward = root.querySelector('.bk__reward');
+    ui.reward = root.querySelector('.bk__reward:not(.bk__confirm)');
+    ui.confirm = root.querySelector('.bk__confirm');
     ui.runeNotice = root.querySelector('.bk__toasts');
     ui.footer = root.querySelector('.bk__footer');
     /* The rune card floats above the control bar, so it has to know how tall that bar is: two rows on
@@ -349,6 +350,8 @@
     new ResizeObserver(() => root.style.setProperty('--bk-footer-h', `${ui.footer.getBoundingClientRect().height}px`)).observe(ui.footer);
     ui.stopPicker = root.querySelector('.bk__stop-nav .route-picker');
     ui.reward.addEventListener('click', dismissReward);
+    ui.confirm.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) answerQuest(b.dataset.do === 'confirmgo'); });
+    ui.confirm.addEventListener('close', () => { if (pendingQuest) { pendingQuest = null; if (confirmReturn?.isConnected) confirmReturn.focus(); confirmReturn = null; } });
     ui.reward.addEventListener('cancel', (e) => { e.preventDefault(); dismissReward(); });
     ui.fill = root.querySelector('.ribbonbar i'); ui.flag = root.querySelector('.ribbonbar u'); ui.dots = root.querySelector('.bk__dots'); ui.playBtn = root.querySelector('[data-do="play"]');
     root.querySelector('.bk__x').addEventListener('click', close); root.querySelector('.bk__shade').addEventListener('click', close);
@@ -376,7 +379,7 @@
     root.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       e.stopPropagation();
-      if (ui.reward.open) return;
+      if (ui.reward.open || ui.confirm.open) return;       // each closes itself on Escape
       if (ui.stopPicker.open) {
         e.preventDefault();
         ui.stopPicker.open = false;
@@ -400,12 +403,13 @@
     });
     const handleControls = (e) => { const b = e.target.closest('[data-do]'); if (!b || loading) return; const a = b.dataset.do;
       if (a === 'play') toggle(); else if (a === 'next') step(1); else if (a === 'prev') step(-1);
-      else if (a === 'nextstop' && b.dataset.quest) goNextQuest();
+      else if (a === 'nextstop' && b.dataset.quest) askQuest(b.dataset.quest, 'next', b);
+      else if (a === 'nextquest') askQuest(nextQuestId(), 'next', b);
+      else if (a === 'questnav') askQuest(b.dataset.quest, b.dataset.dir, ui.stopPicker.querySelector('summary'));
       else if (a === 'nextstop' || a === 'prevstop') {
         jumpToStop(questOf(S.stop).local + (a === 'nextstop' ? 1 : -1));
         if (b.disabled) ui.stopPicker.querySelector('summary').focus({preventScroll:true});
       }
-      else if (a === 'nextquest') goNextQuest();
       else if (a === 'pickstop') {
         jumpToStop(+b.dataset.stop);
         ui.stopPicker.open = false;
@@ -492,6 +496,10 @@
     ui.stopPicker.querySelector('.route-picker__list').innerHTML = stops.map((title, i) => {
       const completed = PROG[id].has(i);
       return `<div class="picker-row" ${i===local?'data-current':''}><button type="button" class="rowbtn" data-do="pickstop" data-stop="${i}" ${i===local?'aria-current="step"':''}><span class="n" data-done="${completed}" ${completed?'aria-label="Done"':''}>${i+1}</span><span>${esc(title)}</span></button><button type="button" class="tick" data-do="toggledone" data-stop="${i}" aria-pressed="${completed}" aria-label="${completed?'Mark stop not done':'Mark stop done'}: ${esc(title)}"></button></div>`;
+    }).join('') + ['previous', 'next'].map((dir) => {
+      const id = neighbourQuestId(dir === 'next' ? 1 : -1), quest = id && QUESTS.find((entry) => entry.id === id);
+      const text = dir === 'next' ? 'Next quest' : 'Previous quest';
+      return `<button type="button" class="picker-quest" data-do="questnav" data-dir="${dir}" data-quest="${id || ''}" ${quest ? `title="${esc(quest.title).replace(/"/g, '&quot;')}"` : 'disabled'}>${dir === 'next' ? '' : '\u25c0 '}${text}${quest ? `: ${esc(quest.title)}` : ''}${dir === 'next' ? ' \u25b6' : ''}</button>`;
     }).join('');
     ui.footer.querySelector('[data-do="prevstop"]').disabled = local === 0;
     // At a quest's last stop the same arrow carries on to the next quest, so no one has to go back to the map to continue the path.
@@ -513,12 +521,29 @@
     if (done) toast('+100 XP · Stop done');
   }
   /* The quests run in the order of the path on the map, so the next quest is the one after this in that order. */
-  function nextQuestId() {
+  function neighbourQuestId(step) {
     const ids = PATH.stages.flatMap((stage) => stage.quests), at = ids.indexOf(questOf(S.stop).id);
-    return at >= 0 ? ids[at + 1] || null : null;
+    return at >= 0 ? ids[at + step] || null : null;
   }
-  function goNextQuest() {
-    const id = nextQuestId(); if (!id) return;
+  const nextQuestId = () => neighbourQuestId(1);
+  /* Changing quest is asked about first: the arrow and the buttons sit where a thumb lands by accident, and the reader should see where they are going. */
+  let pendingQuest = null, confirmReturn = null;
+  function askQuest(id, direction, opener) {
+    const quest = QUESTS.find((entry) => entry.id === id); if (!quest || loading) return;
+    pendingQuest = id; confirmReturn = opener || document.activeElement;
+    ui.confirm.querySelector('h3').textContent = `Go to the ${direction} quest?`;
+    ui.confirm.querySelector('.bk__confirm-title').textContent = quest.title;
+    ui.stopPicker.open = false;
+    ui.confirm.showModal();
+    ui.confirm.querySelector('[data-do="confirmgo"]').focus();
+  }
+  function answerQuest(go) {
+    const id = pendingQuest, back = confirmReturn; pendingQuest = null; confirmReturn = null;
+    ui.confirm.close();
+    if (go && id) goQuest(id);
+    else if (back?.isConnected) back.focus();
+  }
+  function goQuest(id) {
     const reader = S.reader, page = root.dataset.page, expanded = root.classList.contains('bk--full');
     close(); selectQuest(id);
     openQuest(id, !reader, -1, panel.querySelector(reader ? '[data-act="note"]' : '[data-act="begin"]'));
@@ -979,7 +1004,7 @@
     if (!root || root.hidden) return;
     navigation++;
     diagramListeners?.abort();
-    ui.runeNotice.replaceChildren(); ui.runeNotice.hidden = true; if (ui.reward.open) ui.reward.close();
+    ui.runeNotice.replaceChildren(); ui.runeNotice.hidden = true; if (ui.reward.open) ui.reward.close(); if (ui.confirm?.open) ui.confirm.close();
     const at = S.lesson && !S.solo ? questOf(S.stop) : null;
     stopVoice(); stopWatching(); S.playing = false; clearMarks(); setFull(false); root.hidden = true; document.body.style.overflow = ''; persist();
     background.forEach((el) => { el.inert = false; });
