@@ -5,14 +5,15 @@ content directories that the public repository serves. It followed AUDIT.md sect
 added a privacy scan, because a public repository is where a leaked name or address does the most
 harm and no gate looks for one. The code-quality half was done the day before in
 [AUDIT-2026-12-01.md](AUDIT-2026-12-01.md) and is not repeated. The gate is green apart from one
-unit test that timed out once under load. The finding that matters is not in the gate: the
-repository publishes about 750 badge pages that name individual students.
+unit test that timed out once under load. The finding that mattered most is not in the gate: the
+repository publishes about 750 badge pages that name individual students. The owner confirmed
+those students consented, so it is downgraded to a missing record.
 
 ## Findings
 
 | Location | Severity | Dimension | Problem | Fix and status |
 |---|---|---|---|---|
-| *content/badges/* (1505 tracked files, for example *adet-2125-midterm--adrias.md:17*) | blocker until the owner decides | Input validation | Each learner badge page carries the student's full name, GitHub handle, the course and the pass threshold, and links app screenshots from their work. CLAUDE.md says no student data in the public repository. None of the 1505 files sets *showcaseOptOut: true*, so no one has opted out. The private course platform may hold consent, but nothing in the repository says so. | Open. Owner decision: confirm the consent basis in writing, or move the learner pages out of the public tree and keep only the badge classes. Nothing was changed. |
+| *content/badges/* (1505 tracked files, for example *adet-2125-midterm--adrias.md:17*) | minor, was blocker | Input validation | Each learner badge page carries the student's full name, GitHub handle, the course and the pass threshold, and links app screenshots from their work. CLAUDE.md says no student data in the public repository. None of the 1505 files sets *showcaseOptOut: true*, so no one has opted out. The private course platform may hold consent, but nothing in the repository says so. | Resolved by the owner on 2026-12-02: the students consented to publication. The consent itself is not recorded in the repository, so the row stays open as a minor: add a consent field to the manifest and a gate that fails on a page without it. |
 | *content/badges/adet-2125-midterm--adrias.ob.json:31* (about 750 files) | major | Input validation | The issuer block publishes the owner's personal Gmail address in every Open Badges file. | Open. Open Badges needs an issuer contact, so use a role address on the owned domain instead. |
 | *artifacts/runs/2026-11-27-lint-drift-learn-map.md:34* | minor | Readability | A run report states the personal address in prose. | Open. Remove the address from the sentence. |
 | *plans/decisions/answers.jsonl:43*, *plans/memory-dream-2026-11-21.md:8*, *tools/dream.test.ts:159*, 12 files under *artifacts/* | minor | Readability | Absolute home-directory paths expose the username and the local layout. | Open. Replace with repository-relative paths; the test fixture can use a neutral path. |
@@ -74,6 +75,7 @@ bun run diagrams:check          every diagram fence is named and has a committed
 
 ## Done means
 
-Nothing is fixed yet. The two privacy rows are owner decisions, and the rest are mechanical edits
-that wait for a go-ahead. Close the class when the decision lands: add a gate that fails when a
-file under *content/badges* names a recipient without a recorded consent field.
+Nothing is fixed yet. The owner confirmed student consent on 2026-12-02, which clears the blocker;
+the issuer address row is the remaining privacy decision, and the rest are mechanical edits that
+wait for a go-ahead. Close the class: add a gate that fails when a file under *content/badges*
+names a recipient without a recorded consent field.
