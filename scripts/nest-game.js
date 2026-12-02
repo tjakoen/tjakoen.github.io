@@ -32,6 +32,12 @@ import {
   storeCapacity,
   worshipReturnAt,
   worshipTarget as getWorshipTarget,
+  rivalCaps as sharedRivalCaps,
+  moundSide as rivalMoundSide,
+  chooseMoundSpot,
+  miniSiteSpots,
+  pickSpreadTarget,
+  pickBranchTarget,
 } from "./nest-simulation.js";
 
 (() => {
@@ -2322,98 +2328,35 @@ import {
     template.setAttribute("aria-hidden", "true");
     const terrain = miniTerrain();
     const hw = hr.width, hh = hr.height;
-    const side = home.base[0] < main.clientWidth / 2 ? 1 : -1;
-    let spots = [];
     const clear = (box) => miniFits(box, terrain.obstacles) && !terrain.gaps.some((r) => overlaps(box, r));
-    for (const radius of [460, 560, 660, 760]) {
-      for (let k = 0; k < 18; k++) {
-        const angle = (k / 18) * Math.PI * 2 + Math.random() * 0.2;
-        const x = home.base[0] + Math.cos(angle) * radius;
-        const y = home.base[1] + Math.sin(angle) * radius * 0.62;
-        if ((x - home.base[0]) * side < 260) continue;
-        if (Math.hypot(x - home.base[0], y - home.base[1]) < 430) continue;
-        if (Math.abs(y - home.base[1]) > 460) continue;
-        if (rival.lastBase && Math.hypot(x - rival.lastBase[0], y - rival.lastBase[1]) < 260) continue;
-        const box = [x - hw / 2 - 10, y - hh - 10, x + hw / 2 + 10, y + 10];
-        if (clear(box)) spots.push({ x, y });
-      }
-    }
-    // If no ring spot is open, search the rest of the page for the nearest clear full-size
-    // patch. This keeps the rival close enough to meet the main trails instead of leaving it
-    // stranded in a text block.
-    if (!spots.length) {
-      for (let y = 80; y < main.scrollHeight - 40; y += 46) {
-        for (let x = 100; x < main.clientWidth - 100; x += 46) {
-          if (Math.abs(y - home.base[1]) > 460) continue;
-        if (rival.lastBase && Math.hypot(x - rival.lastBase[0], y - rival.lastBase[1]) < 260) continue;
-          const box = [x - hw / 2 - 10, y - hh - 10, x + hw / 2 + 10, y + 10];
-          if (clear(box)) spots.push({ x, y });
-        }
-      }
-      const far = spots.filter((p) => Math.hypot(p.x - home.base[0], p.y - home.base[1]) > 360);
-      const opposite = far.filter((p) => (p.x - home.base[0]) * side > 260);
-      // The far side is the preference, not an invariant: on a page whose other side is full of text
-      // the rival still founds on the nearest open patch, because a colony that never appears is a
-      // worse read than one closer than intended.
-      if (opposite.length) spots = opposite;
-      else if (far.length) spots = far;
-    }
-    if (!spots.length) {
-      for (let y = 80; y < main.scrollHeight - 40; y += 54) {
-        for (let x = 100; x < main.clientWidth - 100; x += 54) {
-          const box = [x - hw / 2 - 10, y - hh - 10, x + hw / 2 + 10, y + 10];
-          if (clear(box)) spots.push({ x, y });
-        }
-      }
-      const away = spots.filter((p) => (p.x - home.base[0]) * side > 220);
-      if (away.length) spots = away;
-    }
-    if (!spots.length) return null;
-    const nearest = Math.min(...spots.map((p) => Math.hypot(p.x - home.base[0], p.y - home.base[1])));
-    const pool = spots.filter((p) => Math.hypot(p.x - home.base[0], p.y - home.base[1]) < nearest + 140);
-    const { x, y } = pool[Math.floor(Math.random() * pool.length)];
+    const pick = chooseMoundSpot({
+      home: home.base, side: rivalMoundSide(home.base[0], main.clientWidth), lastBase: rival.lastBase,
+      page: { width: main.clientWidth, height: main.scrollHeight }, size: { w: hw, h: hh }, clear,
+    });
+    if (!pick) return null;
+    const { x, y } = pick;
     template.style.left = `${x - hw / 2}px`;
     template.style.top = `${y - hh}px`;
     layer.append(template);
     return { el: template, base: [x, y], hole: [x, y - hh + 4], sealed: 0, cool: 0 };
   };
-  const rivalTarget = (exclude = new Set(), avoid = []) => {
-    const hole = rival.mound.hole;
-    let best = null, bestD = -Infinity;
+  // Letters the rival could walk to, as { ox, oy, x, y, L, block, r }: the letter's own corner and
+  // the foot of it where a trail would end.
+  const rivalCandidates = (skipBlock) => {
+    const found = [];
     for (const n of textNodes(main)) for (let i = 0; i < n.data.length; i++) {
       if (!/\S/.test(n.data[i])) continue;
       const L = letterOf(n, i);
-      if (L.state !== "free" || L.span || exclude.has(blockOf(n))) continue;
+      if (L.state !== "free" || L.span || skipBlock?.has(blockOf(n))) continue;
       const r = rectOf(n, i);
       if (!reachableChar(n, i, r)) continue;
       const [x, y] = local(r);
-      const d = Math.hypot(x - hole[0], y - hole[1]);
-      if (d > 620) continue;
-      const tx = x + r.width / 2, ty = y + r.height;
-      if (avoid.some((t) => Math.round(tx) === Math.round(t.x) && Math.round(ty) === Math.round(t.y))) continue;
-      const spread = avoid.length ? Math.min(...avoid.map((t) => Math.hypot(tx - t.x, ty - t.y))) : -d;
-      if (spread > bestD) { bestD = spread; best = { L, block: blockOf(n), x: x + r.width / 2, y: y + r.height, r }; }
+      found.push({ L, block: blockOf(n), ox: x, oy: y, x: x + r.width / 2, y: y + r.height, r });
     }
-    return best;
+    return found;
   };
-  const rivalBranchTarget = (avoid) => {
-    const hole = rival.mound.hole;
-    let best = null, bestD = -Infinity;
-    for (const n of textNodes(main)) for (let i = 0; i < n.data.length; i++) {
-      if (!/\S/.test(n.data[i])) continue;
-      const L = letterOf(n, i);
-      if (L.state !== "free" || L.span) continue;
-      const r = rectOf(n, i);
-      if (!reachableChar(n, i, r)) continue;
-      const [x, y] = local(r);
-      const tx = x + r.width / 2, ty = y + r.height;
-      if (Math.hypot(tx - hole[0], ty - hole[1]) > 620) continue;
-      const nearest = avoid.length ? Math.min(...avoid.map((p) => Math.hypot(tx - p.x, ty - p.y))) : Math.hypot(tx - hole[0], ty - hole[1]);
-      if (nearest < 55) continue;
-      if (nearest > bestD) { bestD = nearest; best = { L, block: blockOf(n), x: tx, y: ty, r }; }
-    }
-    return best || rivalTarget(new Set(), avoid);
-  };
+  const rivalTarget = (exclude = new Set(), avoid = []) => pickSpreadTarget(rivalCandidates(exclude), rival.mound.hole, avoid);
+  const rivalBranchTarget = (avoid) => pickBranchTarget(rivalCandidates(), rival.mound.hole, avoid) || rivalTarget(new Set(), avoid);
 
   const rivalTrail = (pick) => {
     const hole = rival.mound.hole;
@@ -3098,21 +3041,9 @@ import {
     log("the rival opens its first trail");
     blip(260, 0.1, "sawtooth", 0.025);
   };
-  const rivalCaps = () => {
-    // The rival is an opponent, not a mirror. It keeps a little over half the main colony, so the
-    // player's nest can win a straight fight, and a later rival starts from the colony in front of
-    // it rather than from a fixed number.
-    // Count the whole nest, including the guards and flyers on the mini hills. Those are extra
-    // ants the rival has to face, so sizing the rival from the worker count alone made it weak.
-    const crew = Math.max(6, mainAnts().length);
-    const tier = Math.max(1, rival.tier);
-    const share = 0.58 + Math.min(0.1, (tier - 1) * 0.025);
-    return {
-      ants: Math.max(3, Math.min(20, Math.round(crew * share))),
-      trails: Math.max(3, Math.min(5, Math.ceil(crew / 7) + tier - 1)),
-      minis: Math.max(1, Math.min(3, Math.floor(crew / 8) + tier - 1)),
-    };
-  };
+  // Count the whole nest, including the guards and flyers on the mini hills. Those are extra
+  // ants the rival has to face, so sizing the rival from the worker count alone made it weak.
+  const rivalCaps = () => sharedRivalCaps(mainAnts().length, rival.tier);
   const damageRivalMini = (m) => {
     if (!rival.active || !m.el) return;
     m.hp = damageMound(m.hp); m.el.classList.add("hit"); setTimeout(() => m.el?.classList.remove("hit"), 320);
@@ -3166,23 +3097,15 @@ import {
   const buildRivalMinis = () => {
     if (!rival.active || rival.founding || performance.now() < (rival.nextMiniAt || 0)) return;
     if (rival.ants.length < 3) return;
-    let remainingSites = Math.min(2, rivalCaps().minis - rival.minis.length - rival.sites.length);
+    const remainingSites = Math.min(2, rivalCaps().minis - rival.minis.length - rival.sites.length);
     if (remainingSites <= 0) return;
     rival.nextMiniAt = performance.now() + 12000;
     const terrain = miniTerrain();
     const occupied = rival.minis.map((mini) => mini.base).concat(rival.sites.map((site) => [site.x, site.y]));
-    for (const radius of [130, 170, 210]) {
-      for (let k = 0; k < 18; k++) {
-        const a = (k / 18) * Math.PI * 2;
-        const x = rival.mound.base[0] + Math.cos(a) * radius, y = rival.mound.base[1] + Math.sin(a) * radius * 0.6;
-        if (!miniFits(rivalMiniBox({ x, y }), terrain.obstacles)) continue;
-        if (Math.hypot(x - home.base[0], y - home.base[1]) < 180) continue;
-        if (occupied.some(([bx, by]) => Math.hypot(bx - x, by - y) < 90)) continue;
-        occupied.push([x, y]);
-        rival.sites.push({ x, y, progress: 0 });
-        if (--remainingSites === 0) return;
-      }
-    }
+    for (const { x, y } of miniSiteSpots({
+      moundBase: rival.mound.base, homeBase: home.base, occupied, count: remainingSites,
+      fits: (px, py) => miniFits(rivalMiniBox({ x: px, y: py }), terrain.obstacles),
+    })) rival.sites.push({ x, y, progress: 0 });
   };
   const stepRivalMini = (builder, dt) => {
     const site = builder.buildSite;

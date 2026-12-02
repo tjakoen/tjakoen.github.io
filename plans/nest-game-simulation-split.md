@@ -1,6 +1,6 @@
 ---
 id: nest-game-simulation-split
-status: todo
+status: done
 track: ai
 depends: []
 touches:
@@ -29,14 +29,14 @@ deterministic fixture pins it. If it is not, the code and its comment say so.
 Start by reading *docs/AUDIT-2026-12-01.md*, the two modules above, and
 *e2e/nest-scenarios.e2e.ts* with *e2e/nest-fixture.ts*.
 
-- [ ] Map the game file with `tokensave_context` and list which rules are pure, in the run report,
+- [x] Map the game file with `tokensave_context` and list which rules are pure, in the run report,
       before changing anything.
-- [ ] Write the failing unit tests for the pure rules first, including the separation fixture.
-- [ ] Move the pure rules into *scripts/nest-simulation.js*; the game keeps rendering, input and the
+- [x] Write the failing unit tests for the pure rules first, including the separation fixture.
+- [x] Move the pure rules into *scripts/nest-simulation.js*; the game keeps rendering, input and the
       loop.
-- [ ] Settle the separation decision and record it in the run report with its evidence.
-- [ ] Run `bun run check`, `bun test`, `bun tools/lint-gate.ts`, and the Nest browser specs:
+- [x] Settle the separation decision and record it in the run report with its evidence.
+- [x] Run `bun run check`, `bun test`, `bun tools/lint-gate.ts`, and the Nest browser specs:
       `bunx playwright test e2e/nest-scenarios.e2e.ts e2e/nest-behavior.e2e.ts e2e/nest-balance.e2e.ts e2e/nest-gameplay.e2e.ts e2e/nest-panel.e2e.ts`.
-- [ ] Repeat the scenarios spec three times under four workers; it flaked before the audit's fix.
-- [ ] Write the run report under *artifacts/runs/* with the gate output verbatim and commit by
+- [x] Repeat the scenarios spec three times under four workers; it flaked before the audit's fix.
+- [x] Write the run report under *artifacts/runs/* with the gate output verbatim and commit by
       pathspec. Do not push.
