@@ -72,7 +72,7 @@ The pass is written down as a tool, tools/when-check.ts. With no flag it sends n
 many standards it would send and prints the first prompt. With the run flag it sends each standard
 through the claude command in print mode, with no tools and no saved session, and writes the dated
 report described below. The tests for it use an injected reader, so they never reach a model. The first
-real pass has not been run, so the scores it would give are not yet a measurement of anything.
+pass ran on 2026-12-02, through subagents because the claude command was signed out, and its report is in the docs folder. It showed the limit of reading headings alone: a rule that lives in a table or in a prompt body scores low however true it is. A low score means the promise is hard to find from the headings, so read the file before editing the line.
 
 ## What is held back
 
