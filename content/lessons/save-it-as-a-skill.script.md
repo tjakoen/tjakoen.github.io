@@ -30,9 +30,6 @@ The rule is in one row of boxes. Type it by hand the first time, the second, the
 
 **Trial:** Name the prompts you have typed most in the last few notes.
 
-**Runes:**
-a-skill-is-a-prompt-youve-earned | I don't write a skill until I've typed the thing three times by hand.
-
 ## Stop 2: Let your agent write it
 
 **Beat 1**
@@ -90,4 +87,3 @@ And where I might be wrong. Three is my number, not a law. A pile of skills can 
 
 **Runes:**
 when-a-skill-earns-a-routine | It has to be repeated, boring, and
-when-a-skill-earns-a-routine | needs something that tells you when it didn

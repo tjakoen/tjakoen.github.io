@@ -22,7 +22,7 @@
     },
     {
      "section": "why-drawing-matters-more-now",
-     "quote": "You don't have to draw it.",
+     "quote": "A shared, documented understanding is the goal",
      "text": "And here's the good news. You don't have to draw it. The AI is very good at drawing. What matters isn't who held the pen. It's that you and the AI end up with the same picture, written down."
     },
     {
@@ -37,11 +37,6 @@
     }
    ],
    "runes": [
-    {
-     "id": "the-walk-you-skipped",
-     "section": "why-drawing-matters-more-now",
-     "quote": "A drawing is the walk you skipped."
-    },
     {
      "id": "shared-picture",
      "section": "why-drawing-matters-more-now",
@@ -90,13 +85,7 @@
      "text": "You won't need all six. Pick the one that answers the question you can't answer yet, and ask the AI to draw it. Every one has a good tutorial, linked in the note. I'm not teaching them. I'm telling you which one to ask for."
     }
    ],
-   "runes": [
-    {
-     "id": "one-question-each",
-     "section": "six-drawings-one-question-each",
-     "quote": "Reach for the one that answers the question"
-    }
-   ],
+   "runes": [],
    "trial": "Look at your portfolio brief and name which one of the six answers the question you cannot answer yet. For a portfolio, a use case diagram and a wireframe are plenty.",
    "digest": [
     "Use case, who does what. Data flow, where information goes. ERD, what it remembers.",
@@ -137,11 +126,6 @@
     }
    ],
    "runes": [
-    {
-     "id": "save-it",
-     "section": "let-the-ai-hold-the-pen",
-     "quote": "A common, written-down understanding"
-    },
     {
      "id": "make-it-ask",
      "section": "make-the-teammate-ask-questions",

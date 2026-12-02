@@ -35,22 +35,24 @@ That's not a problem with the AI. It's a problem with having nothing to point at
 in my own workflow was where the plan lives. I took it out of the conversation and put it in a markdown
 file in the project, and my sessions have been easier to pick up ever since.
 
+[PANTRY](/pantry) shows me those files beside the work. Underneath it is a plans folder the agent can
+read. Start with the folder and one plan before you decide whether you need a board.
+
 ## A plan is a list you can tick off
 
 A short file with three parts: the goal, from your brief. A list of small steps, in order. And under each
 step, what done looks like. This is an example, not a template.
 
-```text
-Goal: a one-page portfolio with an AI roadmap that shows what I've learned.
-Stack: plain HTML, CSS and JavaScript on GitHub Pages, because I know them and it's free.
-
-1. A home page with my name and one sentence, in my words.
-   Done: it loads at my GitHub Pages address.
-2. A roadmap section with one entry.
-   Done: the entry shows a date, a title, what I learned, and a link that opens.
-3. A badges section.
-   Done: it shows one badge I earned, with a link to where I earned it.
-```
+> Goal: a one-page portfolio with an AI roadmap that shows what I've learned.
+>
+> Stack: plain HTML, CSS and JavaScript on GitHub Pages, because I know them and it's free.
+>
+> 1. A home page with my name and one sentence, in my words.
+>    Done: it loads at my GitHub Pages address.
+> 2. A roadmap section with one entry.
+>    Done: the entry shows a date, a title, what I learned, and a link that opens.
+> 3. A badges section.
+>    Done: it shows one badge I earned, with a link to where I earned it.
 
 Nothing in it is code. It's your brief cut into pieces small enough to check with your own eyes. If you've
 ever been handed a ticket with acceptance criteria, it's the same thing.
@@ -66,9 +68,16 @@ written about them, and in my experience the AI is steadier on them too. For you
 plain HTML, CSS and JavaScript on GitHub Pages: free, and nothing to build. If you already know something
 else, use that.
 
-My advice hasn't changed: stick with what you're familiar with. Avoid agentic coding in a language or
+**My advice hasn't changed: stick with what you're familiar with.** Avoid agentic coding in a language or
 framework you have no experience with at all. The AI makes anything feel easy, but if you can't read what
 it wrote, you risk not knowing what you're building.
+
+```mermaid label="The stack checklist: explain why you chose it, read the code, and run or undo a change before you commit to it."
+flowchart LR
+  Why["Can I explain the choice?"] --> Read["Can I read a change?"]
+  Read --> Check["Can I run and undo it?"]
+  Check --> Plan["Put it in the plan"]
+```
 
 You can learn a new stack on a project, with the AI as your teacher, if you make it a learning project on
 purpose. Have it explain each file and say why this way and not another. Break something and fix it
@@ -77,6 +86,9 @@ vibe coding. Then I put the stack at the top of the plan, with the reason. If it
 to learn the basics first.
 
 ## Let the AI draft it, then you edit it
+
+This is the same division of work as [letting the AI hold the pen](draw-it-before-the-ai-builds-it.md#let-the-ai-hold-the-pen).
+It can lay out the steps quickly. You decide which ones belong and what would prove they worked.
 
 I don't write the plan from scratch. I give my AI the brief, the drawing and the stack and ask: "Don't
 write any code yet. Break this into small steps, each with what done looks like."
@@ -102,6 +114,10 @@ your sessions run dry before lunch, [Plan on the Big Model, Type on the Small On
 and [I Ran Out With Hours Left](necessity-and-the-model-layer.md) are how I stretched mine.
 
 ## One step at a time
+
+Early on, stop after each step and check it against the plan. As your loop gets better at catching the
+things you care about, you can let it take on more on its own. Give it more room after you have seen it
+meet your expectations on the small steps.
 
 Now I build, with the habit that makes the plan work: "Do step 1 only. Stop and show me when it's done."
 
@@ -161,6 +177,19 @@ I keep mine as markdown files in a plans folder, each with a status at the top. 
 sessions. I built them for myself and they work for me. You don't need either. You need one file you can
 read in ten seconds, and if you want a board later, build a small one of your own. The juniors on my team
 each did, and [Show Them the Board](show-them-the-board.md) is that story.
+
+```mermaid label="A repository with AGENTS.md pointing to plans/roadmap.md, beside the portfolio page it describes."
+flowchart TD
+  repo["Portfolio repository"] --> agents["AGENTS.md"]
+  repo --> plans["plans/"]
+  repo --> page["index.html"]
+  plans --> roadmap["roadmap.md"]
+  agents -. "Read before editing the roadmap" .-> roadmap
+```
+
+That pointer is the same idea from the drawing quest. In [the loop](loop-setup.md), the agent reads the
+plan before typing and checks it afterward. [Vectorless RAG](vectorless-rag-by-accident.md) is the name
+I use for following those pointers to only the context the work needs.
 
 ## Your turn
 

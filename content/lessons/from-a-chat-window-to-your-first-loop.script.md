@@ -26,7 +26,6 @@ The harness does not fix the forgetting. It gives you somewhere to put what shou
 **Trial:** Describe in one line what you paste into a chat window today that a harness could simply read from your project.
 
 **Runes:**
-intro | you're the courier between the chat and your files
 what-changes-when-its-in-your-project | the project becomes the memory
 
 ## Stop 2: Three small files and one check
@@ -56,7 +55,6 @@ That is the whole shape. It is boring on purpose, because a boring loop is one y
 **Trial:** Open a harness in your portfolio folder, ask it to write a front-door file from what it can see, then edit that file until it is true.
 
 **Runes:**
-three-small-files-and-one-check | One short file at the top of your project that the agent reads first.
 three-small-files-and-one-check | The loop itself is the order you use them in.
 
 ## Stop 3: Any harness, and when to add more
@@ -84,7 +82,3 @@ And where I might be wrong. A loop makes it easy to feel organized while buildin
 **Digest:** The same three files work in any harness, with a different name here and there. | If something does not work, work with the agent to make it work. | Resist installing more. A loop with five files you use beats one with twenty you do not.
 
 **Trial:** Run one full pass in your portfolio folder: read, build one step, check, write down what happened. Then list what you would add and leave it out.
-
-**Runes:**
-any-harness-works | Work with the agent to make it work.
-when-you-want-the-full-version | A loop with five files you use beats one with twenty you don't.

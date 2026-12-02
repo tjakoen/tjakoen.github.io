@@ -43,7 +43,6 @@ But even then it doesn't replace the pattern. It adds a layer on top. Plan on Fa
 **Trial:** Take one task on your list and try to write its subagent brief in a few lines: the files, the contract, the finish line. If you cannot, the design is not done yet.
 
 **Runes:**
-the-question-that-made-me-write-this | Every turn was paying top rate
 thinking-and-typing-are-different-jobs | Only hand off work that is already decided.
 the-biggest-model-is-not-the-default | It adds a layer on top of it.
 
@@ -77,11 +76,6 @@ The delegation nudge was written, tested and documented in August, and then neve
 
 **Trial:** Think of the last thing a session got wrong for you, and write the one line in your instruction file that would have prevented it.
 
-**Runes:**
-try-low-effort-before-you-assume-high | Would more thinking have fixed this
-where-the-split-is-actually-wired | A pin in a file is a request.
-where-the-split-is-actually-wired | check what actually ran, not what the config says should have.
-
 ## Stop 3: The floor underneath the split
 
 **Beat 1**
@@ -113,8 +107,3 @@ So write it down, and pass it on.
 **Digest:** The same split works in Codex, because the rules live in shared files. Put the intelligence in your files, not only in the model. The loop grows one repeated rule at a time.
 
 **Trial:** Write down three rules you keep repeating to the model, and put the first one into your instruction file today.
-
-**Runes:**
-the-same-pattern-in-codex | the stronger model plans and reviews, the cheaper one types.
-the-lesson | where the intelligence in a session should live.
-where-this-goes-next | The floor it stands on took me months.

@@ -42,9 +42,9 @@ invitation to make your own version. Where you disagree with me, good. Tell me w
 
 ## Who I am, in case we haven't met
 
-If you found this from a link, here's the short version. I'm Tjakoen. I'm an engineering manager at
+If you found this from a link, here's the short version. I'm Tjakoen. People call me TJ. I'm an engineering manager at
 Career Team, where I lead a group of engineers and product specialists, and I teach software engineering
-part-time at a university, a couple hundred students a term. Most of my nine years in software went into
+part-time at my alma mater, Holy Angel University, a couple hundred students a term. Most of my nine years in software went into
 growing engineers and shipping products from nothing, which in practice is a lot of reading other
 people's code and finding the problems politely. I'm also Filipino and Dutch, which explains nothing
 here, but people ask.
@@ -121,6 +121,12 @@ So I'd like you to see yourself as a builder. Think of an architect and a brickl
 The architect decides what the building is, where the weight goes and what would make it fall over.
 You can hand the bricklaying to an AI. You can't hand it the drawing, because it can't think for you.
 
+```mermaid label="The builder decides what to make, the AI does the typing, and the builder checks the result against the drawing."
+flowchart LR
+  Draw["You decide and draw"] --> Build["The AI types"] --> Check["You check and explain"]
+  Check --> Draw
+```
+
 There's a second line I care about. Plenty of people ship what they don't understand and can't fix. I call
 that blind vibe coding. I'm after the orchestrator, who decides what gets built, checks each step, and can
 explain and repair the result. [Ten Times Zero Is Still Zero](ten-times-zero.md) is where I claim the
@@ -131,9 +137,17 @@ I won't promise this makes you employable, or fast, or finished. It's a way of l
 ## What you'll find here
 
 The path starts at the Harbor, an island of its own, with short notes on the basics. After that you
-cross to the mainland, where the notes run from easy to deep. Each note is cut into short stops. Each
-stop is a short recording and ends with a small thing to try, about five minutes, which I call your turn.
-Do it, or do something different. Either way, that's where it sticks.
+cross to the mainland, where the notes run from easy to deep. Each note is cut into short stops. You can
+read them yourself or play the Guide alongside the note. Each stop has a small thing to try, and each
+quest ends with an optional step for the project. Do it, or try something different with the idea.
+Either way, that's where it sticks.
+
+<figure class="shot" aria-label="The Learn map, from the Harbor to the mainland quests">
+  <img class="shot__img" src="/media/notes/learn-map-light.png" loading="lazy"
+       style="content:light-dark(url('/media/notes/learn-map-light.png'),url('/media/notes/learn-map-dark.png'));width:100%;height:auto"
+       alt="The pixel-art Learn map with Harbor on its own island, numbered quests on the mainland, and the route in the guide panel.">
+  <figcaption>Start in the Harbor. The numbered stops carry you through the mainland.</figcaption>
+</figure>
 
 The path reads in two halves. The first is for students and builders, and the second is for people who
 lead teams or work at senior level. It's one map, so cross over whenever you like. The last Harbor note
@@ -151,12 +165,30 @@ don't yet know what it means. You'll learn by doing it.
 ## What you'll build along the way
 
 One small project runs through the Harbor: your portfolio. If you already have one, you'll add to it. If
-not, I'll give you a small starting skeleton, a single static page you can host free on GitHub Pages.
-[Link to the starter goes here once it exists.]
+not, start with a blank page and one heading, then add the roadmap as you go. A single static page is
+enough, and you can host it free on GitHub Pages.
 
 Its centerpiece is an AI roadmap page: one entry per lesson, in your own words, about what you learned
 working with AI. It's also a home for your certificates and badges, including the Claude Academy ones you've
-earned, and a badge can point at the evidence on your roadmap.
+earned. In Learn, a rune marks one idea worth keeping, such as the difference between laying bricks and
+deciding what to build. The runes you pick up tell the story of what you learned on the way to a region
+badge. You earn the badge by finishing the region's stops. I'm still learning too, and these are
+self-reported milestones. The work on your roadmap is what someone else can see for themselves.
+
+<figure aria-label="The builder rune and the Harbor badge">
+  <img src="/media/notes/learn-rune-builder.png" width="84" loading="lazy" alt="The pixel-art Builders, not coders rune">
+  <img src="/media/notes/learn-badge-harbor.png" width="84" loading="lazy" alt="The pixel-art Walks the Harbor badge">
+  <figcaption>A rune remembers one idea. The Harbor badge tells what you learned across the region.</figcaption>
+</figure>
+
+```mermaid label="The Harbor project: start with a portfolio, add a roadmap, record what you learned, and link to evidence."
+flowchart LR
+  Portfolio --> Roadmap --> Entry["What I learned"] --> Evidence["Work someone can open"]
+```
+
+Once your roadmap is online, use **Add evidence** on a quest's project card to open your guild card.
+Paste the public URL of the roadmap and save it. If the page is still on your machine, come back when
+there's a link someone else can open.
 
 The design and the words are yours. I won't design it or write it for you. I'll guide, you fill in the
 blanks, and later we'll get into design systems so it can look like you. Make it a timeline, a zine, a
@@ -184,6 +216,11 @@ Six months in, this moves absurdly fast, and that can be scary. It's also what m
 with an idea and an afternoon can build something real now. It might also help your job search: when
 someone asks in an interview how you work with AI, you can go deep. I can't promise that gets anyone
 hired. I can say it's the direction I see the industry going.
+
+```mermaid label="Six months of learning: from basic Claude prompts to working with AI daily and building the Learn path."
+flowchart TD
+  Before["Six months earlier: basic Claude prompts"] --> Daily["Daily practice: build, check, adjust"] --> Now["At the time of writing: built the Learn path"]
+```
 
 Keep your phone close. When an idea shows up, write it down, then hand it to your AI to plan. I'll show
 you how I do that later in the path.

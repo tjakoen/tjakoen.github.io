@@ -70,7 +70,7 @@ One thing before you cross. The free lessons at Claude Academy, academy dot clau
 **Beat 4**
 highlight: what-youll-build-along-the-way | your portfolio
 
-There's a project running through the Harbor. Your portfolio. Got one, add to it. Don't, I'll give you a small starting skeleton on GitHub Pages. Its centerpiece is an AI roadmap page, one entry per lesson, in your own words. It's also a home for your certificates and badges, including your Claude Academy ones. The design and the words are yours. Make it a timeline, a zine, a game. And because it's public, keep your keys and personal details out of it.
+There's a project running through the Harbor. Your portfolio. Got one, add to it. If you don't, start with a blank page and one heading. The centerpiece is an AI roadmap, with entries in your own words. Each quest offers an optional next step. When the roadmap is public, use Add evidence to link it from your guild card so someone can see what you learned.
 
 **Beat 5**
 highlight: build-your-own-dont-copy-mine | copy what's useful, change the rest
@@ -79,7 +79,7 @@ This is your permission slip. I tried every organizing app there is, and each on
 
 **Digest:** Start at the Harbor, then cross to the mainland. You build your own portfolio along the way. Progress is self-reported. What I do works for me, so copy what's useful, change the rest, and show me what you make.
 
-**Trial:** Do the Claude Academy basics if you haven't, then decide: add to a portfolio you have, or start from the skeleton.
+**Trial:** Do the Claude Academy basics if you have not, then choose where your AI roadmap will live. Write one thing you already use AI for and one you want to learn.
 
 **Runes:**
 build-your-own-dont-copy-mine | copy what's useful, change the rest
@@ -118,10 +118,9 @@ And here's why it matters. When the AI types, the scarce thing is no longer code
 
 **Digest:** An AI agent behaves like the group project teammate who says got it and asks nothing. It fills every gap with a guess. It can't think for you, so you keep the intent, and being lazy on purpose means doing the careful part once, up front.
 
-**Trial:** Ask your AI for something vague, like "a portfolio site," and list every choice it made that you didn't.
+**Trial:** Ask your AI for something vague, like a portfolio site, and list every choice it made that you did not.
 
 **Runes:**
-it-says-yes-to-everything | Each of those was a choice
 it-cant-think-for-you | the scarce thing stops being code and becomes intent
 
 ## Stop 4: Brief it, and stay the orchestrator
@@ -157,5 +156,3 @@ Your turn. Brief your portfolio, or ask for it with no brief and list the guesse
 
 **Runes:**
 say-what-done-looks-like | What done looks like.
-orchestrate-it-dont-just-vibe-it | could I explain this, and could I fix it if the AI weren't here
-it-forgets-everything | A human teammate remembers yesterday.

@@ -26,7 +26,7 @@ stops:
   - id: build-your-own
     section: build-your-own-dont-copy-mine
     quote: copy what's useful, change the rest
-  trial: Do the Claude Academy basics if you have not, then decide whether to add to a portfolio you have or start from the skeleton.
+  trial: Do the Claude Academy basics if you have not, then choose where your AI roadmap will live. Write one thing you already use AI for and one you want to learn.
   digest:
   - Start at the Harbor, then cross to the mainland. You build your own portfolio along the way.
   - Progress is self-reported, so the only person you can fool is you.
@@ -36,9 +36,6 @@ stops:
   from: intro
   to: it-cant-think-for-you
   runes:
-  - id: it-says-yes
-    section: it-says-yes-to-everything
-    quote: Each of those was a choice
   - id: you-keep-the-intent
     section: it-cant-think-for-you
     quote: the scarce thing stops being code and becomes intent
@@ -55,12 +52,6 @@ stops:
   - id: say-what-done-looks-like
     section: say-what-done-looks-like
     quote: What done looks like.
-  - id: explain-and-fix
-    section: orchestrate-it-dont-just-vibe-it
-    quote: could I explain this, and could I fix it if the AI weren't here
-  - id: it-forgets
-    section: it-forgets-everything
-    quote: A human teammate remembers yesterday.
   trial: Write the three-part brief for your portfolio, or its roadmap section, give it to your AI, and compare what you get with what you wrote.
   digest:
   - A brief has three parts. The goal, what done looks like, and what not to touch.

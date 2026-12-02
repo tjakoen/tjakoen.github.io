@@ -32,8 +32,6 @@ You have to be the right person before you try the thing. I paid the tuition so 
 
 **Runes:**
 ai-is-a-multiplier-not-an-addend | And ten times zero is still zero.
-ai-is-a-multiplier-not-an-addend | become worth multiplying first
-i-was-the-zero-for-years | You have to be the right person before you try the thing.
 
 ## Stop 2: A decade of rehearsal
 
@@ -61,10 +59,6 @@ When I read what they produce, I ask the same questions I ask of a junior's pull
 
 **Trial:** Write down one role you have already held, a job, a club, a group project, and list two moves from it that you could reuse when directing an AI.
 
-**Runes:**
-so-were-clear-whos-talking | the typing was never the valuable part
-a-decade-of-rehearsal-billed-as-management | if you can't explain it, you didn't build it.
-
 ## Stop 3: The receipts
 
 **Beat 1**
@@ -90,10 +84,6 @@ Each one is a thing that already works, and that is what makes the next one chea
 **Digest:** More than half of what I have written in this repo is words, not code. Writing down intent is the method. Speed is safe because the rails went up first.
 
 **Trial:** Open a project of yours and roughly count how many files are writing (notes, a readme, docs) against code. Write down the split and one thing you wish you had written down.
-
-**Runes:**
-the-one-number-that-matters | the scarce resource stops being code
-now-the-vibe-part-because-i-do-go-fast | I built the rails before I opened the throttle
 
 ## Stop 4: The playbook
 
@@ -123,8 +113,6 @@ Everything above is a habit, and habits are exactly what a tired person skips at
 
 **Runes:**
 the-part-that-actually-makes-it-professional | Professional vibe coding is structured delegation.
-the-part-that-actually-makes-it-professional | A rule you have to remember is a wish.
-the-part-that-actually-makes-it-professional | I stopped prompting harder and started leaving better notes.
 
 ## Stop 5: The mistakes are a measurement
 
@@ -154,7 +142,6 @@ An amateur and I could type the exact same request into the exact same model and
 
 **Runes:**
 the-best-trick-of-all-the-ais-mistakes-are-a-measurement | So the mistakes stopped being bugs and started being data.
-the-tell-is-the-ratio | That surrounding structure is the profession.
 
 ## Stop 6: Run it, and where to start
 
@@ -181,8 +168,3 @@ Professional. It just means I keep the receipts. Get so good at the fundamentals
 **Digest:** Run the AI, do not work for it. Start with a project you know, a brief file and cheap gates. Use AI to buy reps, not just output.
 
 **Trial:** Write the first three lines of a brief file for a project you know: what it is, how it is built, and one thing not to touch.
-
-**Runes:**
-dont-work-for-the-ai-run-it | accept nothing you couldn't defend with the tab closed
-where-to-start-if-youre-early | Every correction you give twice becomes a line in that file
-the-point | I don't prompt and pray. I prompt and prove.

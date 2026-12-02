@@ -9,15 +9,9 @@ stops:
     from: intro
     to: the-floor-is-the-variable-and-it-is-measurable
     runes: 
-      - id: the-part-everybody-skips
-        section: the-part-everybody-skips
-        quote: making a codebase legible to a machine that has never met you
       - id: the-floor-is-the-variable-and-it-is-measurable
         section: the-floor-is-the-variable-and-it-is-measurable
         quote: the thing that decides which side you land on the substrate gap
-      - id: the-floor-is-the-variable-and-it-is-measurable-2
-        section: the-floor-is-the-variable-and-it-is-measurable
-        quote: which tells you not to instrument this with a survey
     trial: "Pick one repository you know and write two sentences, one on what an AI tool can already do there and one on what the codebase could not absorb."
     digest: 
       - "AI amplifies what an organization already is, and the Faros numbers show gains smaller than the costs."
@@ -27,16 +21,6 @@ stops:
     note: build-the-floor
     from: the-roadmap
     to: the-roadmap
-    runes: 
-      - id: the-roadmap
-        section: the-roadmap
-        quote: a skill is written once and then promoted
-      - id: the-roadmap-2
-        section: the-roadmap
-        quote: It is not impressive and it is the entire foundation
-      - id: the-roadmap-2-2
-        section: the-roadmap
-        quote: Stage four remains a proposal.
     trial: "Place your team on the five stages, then write the one thing you would need in place to honestly start the next one."
     digest: 
       - "Five stages over about eighteen months, and the order matters more than the dates."
@@ -50,12 +34,6 @@ stops:
       - id: the-floor-has-a-shape-and-it-is-worth-naming
         section: the-floor-has-a-shape-and-it-is-worth-naming
         quote: "The always-on file is a router, not an encyclopedia"
-      - id: the-floor-has-a-shape-and-it-is-worth-naming-2
-        section: the-floor-has-a-shape-and-it-is-worth-naming
-        quote: A skill is cheap to have and expensive to ignore.
-      - id: the-floor-has-a-shape-and-it-is-worth-naming-2-2
-        section: the-floor-has-a-shape-and-it-is-worth-naming
-        quote: closed when the class is gone
     trial: "Open the context file of a repository you use and count its lines, then mark anything in it that belongs in a path-scoped rule instead."
     digest: 
       - "The floor is three layers of files: what the agent knows, what it can do, and what it can reach and what stops it."
@@ -65,16 +43,6 @@ stops:
     note: build-the-floor
     from: stage-zero-instrument-and-make-one-repository-legible
     to: stage-zero-instrument-and-make-one-repository-legible
-    runes: 
-      - id: stage-zero-instrument-and-make-one-repository-legible
-        section: stage-zero-instrument-and-make-one-repository-legible
-        quote: individual-level metrics never feed a performance review
-      - id: stage-zero-instrument-and-make-one-repository-legible-2
-        section: stage-zero-instrument-and-make-one-repository-legible
-        quote: "Long context files make it worse, not better"
-      - id: stage-zero-instrument-and-make-one-repository-legible-2-2
-        section: stage-zero-instrument-and-make-one-repository-legible
-        quote: Environment parity is the boring one that decides everything
     trial: "Check whether you could run one query today that separates agent-authored changes from human-authored ones, and if not, write down the marker you would add."
     digest: 
       - "Measure change failure rate split by agent and human, which needs a marker on every agent change from day one."
@@ -84,16 +52,6 @@ stops:
     note: build-the-floor
     from: stage-one-extract-the-skills
     to: stage-one-extract-the-skills
-    runes: 
-      - id: stage-one-extract-the-skills
-        section: stage-one-extract-the-skills
-        quote: supervise work before the one that produces work
-      - id: stage-one-extract-the-skills-2
-        section: stage-one-extract-the-skills
-        quote: "Write them by extraction, not invention"
-      - id: stage-one-extract-the-skills-2-2
-        section: stage-one-extract-the-skills
-        quote: I know what that folder looks like. I have one.
     trial: "Pick one task a senior on your team does well, and write the first five steps of it as they actually do it, then ask them to correct you."
     digest: 
       - "A skill is a senior's judgement written down and improved by pull request, extracted from people who do the work."

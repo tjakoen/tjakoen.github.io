@@ -31,23 +31,7 @@
      "text": "What I am about to describe is the earlier version of my loop. The principles still hold. One instruction file, one plan, one report, one session check, one human gate. So I did not invent a workflow. I stole the shape the field already agreed on, and made every one of my repos run it."
     }
    ],
-   "runes": [
-    {
-     "id": "the-week-i-couldnt-explain-my-own-work",
-     "section": "the-week-i-couldnt-explain-my-own-work",
-     "quote": "It all worked. The tests were green."
-    },
-    {
-     "id": "first-an-honest-look-at-what-i-was-doing-wrong",
-     "section": "first-an-honest-look-at-what-i-was-doing-wrong",
-     "quote": "The embarrassing part is that I had built the trap myself"
-    },
-    {
-     "id": "so-i-stopped-building-features-and-read",
-     "section": "so-i-stopped-building-features-and-read",
-     "quote": "I stole the shape the field already agreed on"
-    }
-   ],
+   "runes": [],
    "trial": "Pick two of your repos. Write down, for each, where its current plan lives. If the answers differ, you have found the first thing to fix.",
    "digest": [
     "Output went up while my understanding stayed flat, and that is debt.",
@@ -87,16 +71,6 @@
      "id": "the-first-thing-i-fixed-was-where-the-plan-lives",
      "section": "the-first-thing-i-fixed-was-where-the-plan-lives",
      "quote": "The board writes nothing. It is a window, not a database."
-    },
-    {
-     "id": "the-first-thing-i-fixed-was-where-the-plan-lives-2",
-     "section": "the-first-thing-i-fixed-was-where-the-plan-lives",
-     "quote": "The output has provenance. The intent has none."
-    },
-    {
-     "id": "one-heartbeat-and-it-fires-while-im-already-working",
-     "section": "one-heartbeat-and-it-fires-while-im-already-working",
-     "quote": "The fix is not discipline, because discipline is exactly the thing"
     }
    ],
    "trial": "Write one plan for something you are doing this week as a markdown file with an id, a status and a checklist. Update its status once when you finish a step.",
@@ -138,16 +112,6 @@
      "id": "the-contract-that-keeps-an-unattended-run-honest",
      "section": "the-contract-that-keeps-an-unattended-run-honest",
      "quote": "None of it is exotic."
-    },
-    {
-     "id": "what-i-am-honest-about",
-     "section": "what-i-am-honest-about",
-     "quote": "This is one person's estate, not a study."
-    },
-    {
-     "id": "where-that-leaves-me",
-     "section": "where-that-leaves-me",
-     "quote": "It was to stop shipping things I could not explain."
     }
    ],
    "trial": "Before your next AI run, write down the files it may touch and two lines it may not cross. Afterwards, check the run against that list.",
@@ -184,23 +148,7 @@
      "text": "One way in. Every request goes through a single endpoint, and a single component is allowed to change anything. One door, one writer. That sounds like a bottleneck, and it is. That is the feature. Every action went past one checkpoint, wearing a name, tagged with who sent it, so the AI's activity narrates itself for free. When the AI writes text, the text comes out slightly grainy, because the font has grades for it. A button it touched gets a dashed edge. A field it filled gets a dashed border. And the grain stays, until a human takes it over and settles it clean."
     }
    ],
-   "runes": [
-    {
-     "id": "intro",
-     "section": "intro",
-     "quote": "Nobody has ever learned anything from my finished repo."
-    },
-    {
-     "id": "most-ai-is-a-recording",
-     "section": "most-ai-is-a-recording",
-     "quote": "both of them put the work offstage."
-    },
-    {
-     "id": "so-i-built-the-boring-version",
-     "section": "so-i-built-the-boring-version",
-     "quote": "One door, one writer."
-    }
-   ],
+   "runes": [],
    "trial": "Open any AI tool you use and ask it to change one thing for you. Afterwards, write down what you could actually see it do, apart from its own summary.",
    "digest": [
     "Most AI works offstage, as a sidebar or as a cursor imitating a person.",
@@ -236,16 +184,6 @@
     }
    ],
    "runes": [
-    {
-     "id": "what-i-have-not-earned",
-     "section": "what-i-have-not-earned",
-     "quote": "Writing the design costs nothing."
-    },
-    {
-     "id": "what-i-have-not-earned-2",
-     "section": "what-i-have-not-earned",
-     "quote": "And I am not first."
-    },
     {
      "id": "watch-its-hands",
      "section": "watch-its-hands",

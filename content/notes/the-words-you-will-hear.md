@@ -92,6 +92,10 @@ were new, and tell me where it shows up in my project." It's very good at that.
 
 ## Your turn
 
+Use your own roadmap as the example. The model answered, the harness gave it tools to read and
+edit files, and the pointer in AGENTS.md or CLAUDE.md helped it find the plan. If you can name what
+each part did, you have a way to work out which part to change when something goes wrong.
+
 Pick the three words from this list you'd have the most trouble explaining to a friend. Ask your AI to explain
 each one using your portfolio as the example, then write your own one-line version in your roadmap, in your
 words. If your line disagrees with mine, good. Tell me which one I got wrong.

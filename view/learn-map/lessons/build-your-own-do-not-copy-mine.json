@@ -28,11 +28,6 @@
    ],
    "runes": [
     {
-     "id": "works-for-me",
-     "section": "intro",
-     "quote": "what I do works for me"
-    },
-    {
      "id": "no-two",
      "section": "why-copying-mine-goes-wrong",
      "quote": "no two look alike"
@@ -69,11 +64,6 @@
    ],
    "runes": [
     {
-     "id": "built-the-kit",
-     "section": "what-you-should-have-by-now",
-     "quote": "you've built the whole kit once"
-    },
-    {
      "id": "break-it",
      "section": "now-change-it",
      "quote": "Take one thing from this path and break it on purpose."
@@ -108,18 +98,7 @@
      "text": "And where I might be wrong. I have worked this way for about six months, so some of what I call fundamentals may look quaint in a year. If you find that out before I do, I would like to hear it."
     }
    ],
-   "runes": [
-    {
-     "id": "first-half",
-     "section": "the-road-splits-here",
-     "quote": "The first half is for students and builders."
-    },
-    {
-     "id": "second-half",
-     "section": "the-road-splits-here",
-     "quote": "The second half is written for people who lead teams or work at senior level."
-    }
-   ],
+   "runes": [],
    "trial": "Decide which half you are walking next, and say why. Then do the change-it step and send me the link.",
    "digest": [
     "The first half is for students and builders: Loop Forest and Model Mines.",

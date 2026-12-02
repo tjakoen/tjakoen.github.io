@@ -50,12 +50,25 @@ Lazy doesn't mean skipping the careful part. It means doing it once, up front, s
 two in the morning. I built the rails before I opened the throttle. That's the shape of this whole path: a
 little effort early, so the machine can do the rest.
 
+In [Ten Times Zero](ten-times-zero.md) I use a racetrack for the same idea. The agent can drive fast.
+You still decide where the track goes, where the guardrails belong, and what counts as crossing the line.
+
 ## It says yes to everything
 
 Ask a chat assistant for something vague and it doesn't push back. It picks an interpretation and
 runs. Say you ask for "a portfolio site." You get a hero banner, a color scheme, a bio in the voice of a
 stranger, and a list of projects you never built, all delivered with total confidence. Each of those was
 a choice, and none of them was yours.
+
+```mermaid label="Two responses to a vague brief. A teammate says got it and fills the gaps with familiar choices. An agent says absolutely and fills the gaps with plausible choices. In both cases you find the assumptions at handoff."
+flowchart TD
+  Brief["A vague brief"] --> Teammate["Teammate: Got it"]
+  Brief --> Agent["AI agent: Absolutely"]
+  Teammate --> Familiar["Fills gaps with familiar choices"]
+  Agent --> Plausible["Fills gaps with plausible choices"]
+  Familiar --> Handoff["You find the assumptions at handoff"]
+  Plausible --> Handoff
+```
 
 A coding agent does the same thing with more reach: it can edit files, add packages and reorganize
 things you didn't mention. It isn't being sneaky. It filled every gap with a guess, because nobody told it
@@ -107,15 +120,17 @@ where the gaps were.
 
 ## It can't think for you
 
-Working with an AI is a lot like mentoring. I run a team and I teach students, and I found I already knew
+Working with an AI is a lot like mentoring. I run a team and I teach students, so I realized I already knew
 how to do this. An AI agent is like a capable junior developer, or a student rushing through an activity
 just to finish: fast, willing, and in need of direction. They don't know what you're building or why, what
 you'd consider finished, or which parts of the project are fragile. They know what you told them. I wrote
 the longer version in [Ten Times Zero](ten-times-zero.md#a-decade-of-rehearsal-billed-as-management).
+Its “Four titles, one skill set” diagram shows the same moves across teaching, managing, leading,
+and directing an AI: give direction, verify the result, then correct the reasoning.
 
 When the AI does the typing, the scarce thing stops being code and becomes intent. It can't know what you
 meant, what the rules are or what done looks like unless you wrote it down. So I do, and in my own repos
-the documentation is the work and the code is the cheap part. The thing you can't hand over is the
+**the documentation is the work and the code is the cheap part.** The thing you can't hand over is the
 thinking about what to build. If you don't control that narrative, the AI writes one, and it's usually a
 generic one. It works, and it could belong to anyone.
 
@@ -135,10 +150,12 @@ spent an hour.
 **What not to touch.** The files, packages or behavior that must stay exactly as they are. This one feels
 optional until the first time an agent helpfully rewrites something that worked.
 
-Here's an example, not a template. For a portfolio: a one-page site with a section that lists what I've
-learned about working with AI. Done is the page loads at my own address, the bio is in my words, and the
-roadmap shows one entry with a link to evidence. Don't write my bio, don't invent projects or skills, and
-don't add trackers or packages I didn't ask for.
+Here's an example, not a template.
+
+> For a portfolio: a one-page site with a section that lists what I've learned about working with AI.
+> Done is the page loads at my own address, the bio is in my words, and the roadmap shows one entry
+> with a link to evidence. Don't write my bio, don't invent projects or skills, and don't add trackers
+> or packages I didn't ask for.
 
 Nothing in a brief is code. It's the thinking, written down, and it's the part you can do at any level.
 A first-year with a clear brief will often get a better result than an expert with a vague one.
@@ -178,6 +195,12 @@ A first-year with a clear brief will often get a better result than an expert wi
 *The brief is three lines. The middle one is the one worth stopping over.*
 
 ## Orchestrate it, don't just vibe it
+
+```mermaid label="The drift risk: as unreviewed changes pile up, the plan and your understanding can fall behind. Reviewing small changes keeps both closer to the work."
+flowchart LR
+  A["Shared brief"] --> B["Changes pile up"] --> C["Understanding falls behind"] --> D["Drift is harder to spot"]
+  A --> E["Review one small change"] --> F["Correct the change or update the plan"]
+```
 
 There was a week I looked at what had shipped across my repositories and couldn't explain half of it. It
 all worked and the tests were green, but I could feel a gap opening between the code that existed and the

@@ -30,10 +30,6 @@ That note carries a correction. Three weeks after I published it, I found the do
 
 **Trial:** Write down where the state of your current project lives right now: the plan, the branch, the next step. If it only lives in your head or one chat, note that.
 
-**Runes:**
-the-day-one-of-them-ran-out | What I am buying is usage, not access.
-the-loop-was-the-thing-i-had-not-written-down | A loop that is remembered is not a loop.
-
 ## Stop 2: The model is a route
 
 **Beat 1**
@@ -61,9 +57,7 @@ I pick an owner model per project. The owner is the one I reach for first, not a
 **Trial:** Write a three-line handoff for something you're working on: what the work is, where it stops, and which branch it's on. Could another model pick it up from that alone?
 
 **Runes:**
-what-the-loop-actually-is | A plans folder is enough; it is just what I use.
 three-harnesses-one-standard | The rules did not change.
-the-model-is-a-routing-decision | The model switch is not a crisis. It is a Tuesday.
 
 ## Stop 3: The line I do not cross
 
@@ -90,11 +84,6 @@ The plans will change, and so will the models. The loop is the part I keep: the 
 **Digest:** One loop carries five threads because it holds the state. Work and personal stay split by machine and account. The checklist proves the loop loaded, never that the work is good.
 
 **Trial:** List the places your AI tools can see data. For each, write one line saying what must never go there.
-
-**Runes:**
-the-line-i-do-not-cross | The separation is the machine and the account, not the room.
-what-i-have-not-solved | It cannot prove the work is good.
-the-part-i-keep | I am loyal to the loop that lets me switch.
 
 ## Stop 4: One run in a hundred and sixty-five
 
@@ -123,8 +112,6 @@ Those hundred and sixty-five sessions weren't declining a check. They were being
 **Trial:** Pick one hook or script you rely on. Run it by hand from a folder other than the one you built it in, and read what it says.
 
 **Runes:**
-one-run-in-a-hundred-and-sixty-five-sessions | Not one in ten. One.
-the-story-i-told-myself-and-it-was-a-good-one | which is a warning sign I did not read at the time
 then-i-ran-it-myself-from-the-wrong-folder | It could not find its own program.
 
 ## Stop 5: A path with two dots in it
@@ -152,8 +139,3 @@ I pointed it at the client project, and for the first time in a hundred and sixt
 **Digest:** A measurement says what did not happen, never why. The behavior story was comfortable, and the cause was a relative path. A rollout is not a result until it is measured again.
 
 **Trial:** Take one number you have quoted about your own work. Write down the date it was true, and the one command that would confirm or kill your reading of it.
-
-**Runes:**
-why-the-wrong-answer-was-so-comfortable | There is only a path with two dots in it.
-what-i-still-cannot-reproduce-including-one-i-got-wrong-twice | Measuring the loop is loop work.
-what-it-says-now | that is a rollout and not a result

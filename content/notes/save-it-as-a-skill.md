@@ -145,6 +145,10 @@ Sessions](the-check-that-never-ran.md).
 
 ## Your turn
 
+The review you ran in Quest 6 is a good candidate if you've already done it a few times. Give the
+skill the same inputs each time: the roadmap plan, the diff, and the test result. Ask it to report
+one of three things: the work meets the plan, the work missed the plan, or you need to revisit the plan.
+
 Pick the prompt you've typed most, or the roadmap entry one. Ask your agent to turn it into a skill, edit it,
 save it in your project, and use it to add your next entry. Then write down one chore that's boring and
 checkable, such as checking that the links on your roadmap still open. Don't build the routine yet. Just

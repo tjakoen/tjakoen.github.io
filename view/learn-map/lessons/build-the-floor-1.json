@@ -33,19 +33,9 @@
    ],
    "runes": [
     {
-     "id": "the-part-everybody-skips",
-     "section": "the-part-everybody-skips",
-     "quote": "making a codebase legible to a machine that has never met you"
-    },
-    {
      "id": "the-floor-is-the-variable-and-it-is-measurable",
      "section": "the-floor-is-the-variable-and-it-is-measurable",
      "quote": "the thing that decides which side you land on the substrate gap"
-    },
-    {
-     "id": "the-floor-is-the-variable-and-it-is-measurable-2",
-     "section": "the-floor-is-the-variable-and-it-is-measurable",
-     "quote": "which tells you not to instrument this with a survey"
     }
    ],
    "trial": "Pick one repository you know and write two sentences, one on what an AI tool can already do there and one on what the codebase could not absorb.",
@@ -82,23 +72,7 @@
      "text": "First, instrument, and that includes a disclosure marker. Every agent-authored change gets marked, with a label, a branch prefix, a bot author or a commit trailer, whatever your forge supports. That marker is the join key for every comparison worth making later, and it can't be backfilled. At the end of that you have a baseline nobody disputes, one repo an agent can work in, and two skills in real use. It is not impressive, and it is the entire foundation."
     }
    ],
-   "runes": [
-    {
-     "id": "the-roadmap",
-     "section": "the-roadmap",
-     "quote": "a skill is written once and then promoted"
-    },
-    {
-     "id": "the-roadmap-2",
-     "section": "the-roadmap",
-     "quote": "It is not impressive and it is the entire foundation"
-    },
-    {
-     "id": "the-roadmap-2-2",
-     "section": "the-roadmap",
-     "quote": "Stage four remains a proposal."
-    }
-   ],
+   "runes": [],
    "trial": "Place your team on the five stages, then write the one thing you would need in place to honestly start the next one.",
    "digest": [
     "Five stages over about eighteen months, and the order matters more than the dates.",
@@ -138,16 +112,6 @@
      "id": "the-floor-has-a-shape-and-it-is-worth-naming",
      "section": "the-floor-has-a-shape-and-it-is-worth-naming",
      "quote": "The always-on file is a router, not an encyclopedia"
-    },
-    {
-     "id": "the-floor-has-a-shape-and-it-is-worth-naming-2",
-     "section": "the-floor-has-a-shape-and-it-is-worth-naming",
-     "quote": "A skill is cheap to have and expensive to ignore."
-    },
-    {
-     "id": "the-floor-has-a-shape-and-it-is-worth-naming-2-2",
-     "section": "the-floor-has-a-shape-and-it-is-worth-naming",
-     "quote": "closed when the class is gone"
     }
    ],
    "trial": "Open the context file of a repository you use and count its lines, then mark anything in it that belongs in a path-scoped rule instead.",
@@ -184,23 +148,7 @@
      "text": "Environment parity is the boring one that decides everything. Commit the tool configuration. A fresh CI container and a new engineer's laptop should inherit the same setup, because the moment the agent's environment differs from the human's, you're debugging two systems. If I could put one legibility number on a dashboard, it'd be this. What percentage of your repositories could a new senior work in on day one, from what is written down? Stage zero is done when the baseline is published and nobody disputes it, every agent change is marked in a way you can query, and one repository is legible enough for that new senior."
     }
    ],
-   "runes": [
-    {
-     "id": "stage-zero-instrument-and-make-one-repository-legible",
-     "section": "stage-zero-instrument-and-make-one-repository-legible",
-     "quote": "individual-level metrics never feed a performance review"
-    },
-    {
-     "id": "stage-zero-instrument-and-make-one-repository-legible-2",
-     "section": "stage-zero-instrument-and-make-one-repository-legible",
-     "quote": "Long context files make it worse, not better"
-    },
-    {
-     "id": "stage-zero-instrument-and-make-one-repository-legible-2-2",
-     "section": "stage-zero-instrument-and-make-one-repository-legible",
-     "quote": "Environment parity is the boring one that decides everything"
-    }
-   ],
+   "runes": [],
    "trial": "Check whether you could run one query today that separates agent-authored changes from human-authored ones, and if not, write down the marker you would add.",
    "digest": [
     "Measure change failure rate split by agent and human, which needs a marker on every agent change from day one.",
@@ -235,23 +183,7 @@
      "text": "Anthropic's engineering team got to the same shape from the other direction. Building a harness for long-running agents, they split it into a planner, a generator and an evaluator. Their reason for the evaluator is blunt. Get those four good enough that you'd defend their output in a code review, and the coder becomes an ordinary engineering problem. Build the coder first, and you've bought a very fast way to generate work nobody has time to check."
     }
    ],
-   "runes": [
-    {
-     "id": "stage-one-extract-the-skills",
-     "section": "stage-one-extract-the-skills",
-     "quote": "supervise work before the one that produces work"
-    },
-    {
-     "id": "stage-one-extract-the-skills-2",
-     "section": "stage-one-extract-the-skills",
-     "quote": "Write them by extraction, not invention"
-    },
-    {
-     "id": "stage-one-extract-the-skills-2-2",
-     "section": "stage-one-extract-the-skills",
-     "quote": "I know what that folder looks like. I have one."
-    }
-   ],
+   "runes": [],
    "trial": "Pick one task a senior on your team does well, and write the first five steps of it as they actually do it, then ask them to correct you.",
    "digest": [
     "A skill is a senior's judgement written down and improved by pull request, extracted from people who do the work.",

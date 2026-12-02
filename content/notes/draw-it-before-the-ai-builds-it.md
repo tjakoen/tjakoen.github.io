@@ -9,7 +9,7 @@ type: note
 series: harbor
 seriesOrder: 3
 date: 2026-11-27
-readingTime: "~6 min"
+readingTime: "~8 min"
 tags: [ai, workflow, teaching, design]
 summary: >
   Before the AI builds anything, get a drawing you both agree on. You don't have to draw it: the AI is
@@ -165,10 +165,41 @@ someone and watch their face. A prototype is a mockup you can click through.
 [ProductPlan](https://www.productplan.com/learn/wireframes-vs-mockups-vs-prototypes) explain how the three
 differ, and admit people use the words loosely.
 
+<figure aria-label="A wireframe and a mockup for the same roadmap entry">
+  <svg viewBox="0 0 440 180" width="100%" role="img" aria-label="On the left, three gray placeholders show the order of the title, entry, and evidence link. On the right, the same layout has real content, type, spacing and an accent link.">
+    <g style="fill:var(--color-fg, var(--q-ink));font:14px Georgia,serif">
+      <text x="12" y="22">Wireframe</text>
+      <text x="234" y="22">Mockup</text>
+    </g>
+    <g fill="none" style="stroke:var(--color-muted,var(--q-muted))">
+      <rect x="12" y="35" width="194" height="124" rx="4"/>
+      <rect x="234" y="35" width="194" height="124" rx="4"/>
+    </g>
+    <g style="fill:var(--color-muted,var(--q-muted));opacity:.45">
+      <rect x="25" y="49" width="103" height="14" rx="2"/>
+      <rect x="25" y="77" width="168" height="45" rx="2"/>
+      <rect x="25" y="135" width="62" height="10" rx="2"/>
+    </g>
+    <g style="fill:var(--color-fg,var(--q-ink));font-family:Georgia,serif">
+      <text x="247" y="64" font-size="19">My AI roadmap</text>
+      <text x="247" y="93" font-size="13">I drew the page first</text>
+      <text x="247" y="113" font-size="11">Nov 27 · Design</text>
+      <text x="247" y="143" font-size="12" text-decoration="underline">See the first drawing</text>
+    </g>
+  </svg>
+  <figcaption>Same content order. The wireframe decides what goes where; the mockup decides how it looks.</figcaption>
+</figure>
+
 **Design system: what are the reusable parts, and what are the rules?** The buttons, inputs and colors,
 named once and used everywhere, so the thousandth screen looks like the first. I built one, GRAIN. The idea underneath it is Brad Frost's
 [atomic design](https://atomicdesign.bradfrost.com): small parts that combine into bigger ones. The
 next note, [Small Parts, Big Screens](small-parts-big-screens.md), shows it in plain words.
+
+```mermaid label="A first look at atomic design: a label, field, and button make the search form that sits in the page header."
+flowchart TD
+  Parts["Atoms: label, field, button"] --> Form["Molecule: search form"]
+  Form --> Header["Organism: page header"]
+```
 
 You won't need all six. For your portfolio, a use case diagram and a wireframe are plenty, and an ERD is
 nice once the roadmap grows. Reach for the one that answers the question you can't currently answer, and
@@ -183,6 +214,30 @@ HTML page of gray boxes you can open in a browser. For an ERD, ask for the table
 you'd rather sketch on paper, go ahead and send a photo, since it can read it. Either way, the AI draws and
 you decide.
 
+Here is the same request two ways: “Draw the roadmap page for my portfolio.” With only that sentence,
+the AI could decide that a visitor needs filters and a login. Give it a sketch showing a title, one
+column of entries, and a link on each entry, and it can work from those decisions. That is an
+illustration of the difference, not a record of two model runs.
+
+```mermaid label="The same prompt with and without a sketch: without a reference the agent picks the layout; with one it can follow and question the layout you drew."
+flowchart TD
+  Prompt["Draw the roadmap page for my portfolio"] --> Guess["No sketch: filters, login, dashboard"]
+  Prompt --> Sketch["With a sketch: title, entries, evidence links"]
+  Sketch --> Compare["Read the drawing together before building"]
+```
+
+I ran into this on the room in [Close the Window, Find a Room](/drafts/close-the-window-find-a-room).
+There was a lot of back and forth. The reference pictures finally gave us something specific to
+compare the result with: where the furniture sat, what the chair looked like, and how the room felt.
+
+<figure class="shot" aria-label="The early room and the later reference image">
+  <img class="shot__img" src="/media/desk-view/first-night.webp" loading="lazy" alt="The early desk room, a simple box with straight walls and basic furniture.">
+  <img class="shot__img" src="/media/desk-view/reference-day.jpg" loading="lazy" alt="The painted reference showing where the chair, drawers, bookshelf, and window belong.">
+  <figcaption>The early room and the reference I used to steer later tries. These came from different points in the build.</figcaption>
+</figure>
+
+**The drawing works when you and the AI can point to the same picture and agree on what it says.**
+
 Then read it, and correct it. That's the job. "No, a visitor can't add entries, only I can." "There's no
 admin, remove it." Corrections are cheap because nothing's been built yet, and each one is a gap between
 what you meant and what it assumed. If you can't tell whether a box is right, ask it to explain that box.
@@ -193,12 +248,40 @@ The AI forgets everything between sessions, so a drawing in the chat disappears.
 is a plan every future session reads, and you read, and anyone who joins reads. A common, written-down
 understanding is what stops "that's not what I meant."
 
+Put a pointer in the instruction file your harness already reads, such as AGENTS.md or CLAUDE.md:
+
+> Before changing the roadmap, read the brief and drawings in plans/roadmap/. If the change and the drawings disagree, flag the difference before you build.
+
+That's a small version of [the loop](loop-setup.md) and [vectorless RAG](vectorless-rag-by-accident.md):
+the agent follows a pointer to the relevant files instead of relying on a conversation it no longer has.
+
+Here is the source for one small Mermaid drawing. The arrow describes the relationship; the
+viewer reads this text and draws it.
+
+```text
+flowchart LR
+  Visitor --> Roadmap
+```
+
+```mermaid label="A visitor opens the roadmap, drawn from the two lines of Mermaid above."
+flowchart LR
+  Visitor --> Roadmap
+```
+
 ## Make the teammate ask questions
 
 Your AI never asks questions on its own, but you can make it. Once you have a drawing, ask: "Here's the
 diagram. What's missing? What would a user need that I haven't shown? Ask me five questions before you
 build anything." That turns a teammate who guesses into one who checks. You're borrowing its patience for
 the dull questions you'd skip.
+
+Ask it to name the assumptions it made first. Then have it ask about the decisions that would change
+the drawing: who can edit, what happens when a link is missing, and what the visitor should see first.
+Answer those questions and revise the drawing together.
+
+If the build starts drifting, ask the AI to read the brief and drawing again and show you where they
+disagree with the work. Decide whether to correct the build or update the plan. Once you have used that
+check a few times, [save it as a skill](save-it-as-a-skill.md) so a fresh session can run the same audit.
 
 ## Your turn
 

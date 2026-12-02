@@ -30,11 +30,6 @@ And because one writer arbitrates every change, the person has no shortcut eithe
 
 **Trial:** Pick one AI tool you use that acts on a page or an app. Write down, in two sentences, whether it imitates your clicks or calls actions the app defines, and how it tells you what it did.
 
-**Runes:**
-abstract | the AI has no affordance a person lacks
-1-introduction | A crowded road is evidence of a real destination.
-1-introduction | the operator holds no direct-write shortcut either
-
 ## Stop 2: One door, one writer
 
 **Beat 1**
@@ -63,8 +58,6 @@ Fifth, the action log. Because every action is a named verb, the AI's activity c
 
 **Runes:**
 2-the-approach-in-brief | it cannot drift from the UI because
-2-the-approach-in-brief | provenance is permanent, not a loading state
-2-the-approach-in-brief | A stream of pixel-clicks cannot be narrated meaningfully
 
 ## Stop 3: Who already holds which piece
 
@@ -92,11 +85,6 @@ There is an academic paper called Terminal Is All You Need that argues the termi
 
 **Trial:** Draw the three columns from this stop on paper: shared vocabulary, one door, AI signal. Place two AI tools you know in it and mark which columns each fills.
 
-**Runes:**
-3-related-work-and-positioning | an agent's completed work is visually indistinguishable from a human's
-3-related-work-and-positioning | It is the concept; ours is the contract.
-3-related-work-and-positioning | so the bare concept of in-surface disclosure is not ours either
-
 ## Stop 4: A synthesis and an existence proof
 
 **Beat 1**
@@ -123,11 +111,6 @@ The benefits are hypotheses. There are three. Using the AI through the same voca
 
 **Trial:** Write one of the three hypotheses as a test you could run with two friends in ten minutes: what they do, and what you would measure.
 
-**Runes:**
-4-contribution | We do not claim a new capability
-4-contribution | a position converged upon from independent directions is a real position
-5-evaluation | we state them as hypotheses, not results
-
 ## Stop 5: What I have not earned yet
 
 **Beat 1**
@@ -152,9 +135,7 @@ And one I caught the hard way. A source I had lined up on provenance was withdra
 
 **Digest:** The door, registry and grade are built and tested, and the live model covers a narrow slice. The claim is dated, scoped and not proven to help anyone yet. Retracted sources get checked before they go in.
 
-**Trial:** Take any claim you have published or posted about a tool you built. Write one honest limit next to it, with a date on it.
+**Trial:** Take one claim about a tool you built. Put the action, evidence, and result next to each other, then date one limit the evidence does not resolve.
 
 **Runes:**
 6-limitations-and-threats | Positioning must be dated, not absolute.
-7-conclusion | That is the contribution, and it is enough.
-8-open-questions-next-research-pass | Re-vet every provenance-HCI source for retraction before it goes in.

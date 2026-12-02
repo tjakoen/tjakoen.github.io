@@ -85,7 +85,7 @@
     {
      "section": "what-youll-build-along-the-way",
      "quote": "your portfolio",
-     "text": "There's a project running through the Harbor. Your portfolio. Got one, add to it. Don't, I'll give you a small starting skeleton on GitHub Pages. Its centerpiece is an AI roadmap page, one entry per lesson, in your own words. It's also a home for your certificates and badges, including your Claude Academy ones. The design and the words are yours. Make it a timeline, a zine, a game. And because it's public, keep your keys and personal details out of it."
+     "text": "There's a project running through the Harbor. Your portfolio. Got one, add to it. If you don't, start with a blank page and one heading. The centerpiece is an AI roadmap, with entries in your own words. Each quest offers an optional next step. When the roadmap is public, use Add evidence to link it from your guild card so someone can see what you learned."
     },
     {
      "section": "build-your-own-dont-copy-mine",
@@ -100,7 +100,7 @@
      "quote": "copy what's useful, change the rest"
     }
    ],
-   "trial": "Do the Claude Academy basics if you have not, then decide whether to add to a portfolio you have or start from the skeleton.",
+   "trial": "Do the Claude Academy basics if you have not, then choose where your AI roadmap will live. Write one thing you already use AI for and one you want to learn.",
    "digest": [
     "Start at the Harbor, then cross to the mainland. You build your own portfolio along the way.",
     "Progress is self-reported, so the only person you can fool is you.",
@@ -145,11 +145,6 @@
     }
    ],
    "runes": [
-    {
-     "id": "it-says-yes",
-     "section": "it-says-yes-to-everything",
-     "quote": "Each of those was a choice"
-    },
     {
      "id": "you-keep-the-intent",
      "section": "it-cant-think-for-you",
@@ -200,16 +195,6 @@
      "id": "say-what-done-looks-like",
      "section": "say-what-done-looks-like",
      "quote": "What done looks like."
-    },
-    {
-     "id": "explain-and-fix",
-     "section": "orchestrate-it-dont-just-vibe-it",
-     "quote": "could I explain this, and could I fix it if the AI weren't here"
-    },
-    {
-     "id": "it-forgets",
-     "section": "it-forgets-everything",
-     "quote": "A human teammate remembers yesterday."
     }
    ],
    "trial": "Write the three-part brief for your portfolio, or its roadmap section, give it to your AI, and compare what you get with what you wrote.",

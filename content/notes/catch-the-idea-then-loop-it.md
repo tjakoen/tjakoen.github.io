@@ -84,6 +84,10 @@ A text file is plenty to begin with, and I'd rather you start with the file.
 
 ## Your turn
 
+If you thought of a new feature while checking the roadmap, put it in the inbox with one line
+about why a reader would need it. The plan for the current step can stay put. When you take the
+idea out of the inbox, ask what evidence would make it worth building.
+
 For one day, write every idea down in one line, wherever you catch it. Don't judge them. The next evening,
 pick the one that surprised you most and ask your AI to interview you into a three-part brief. Read it,
 change one line, and save it next to your plan. You don't have to build it. Or keep the inbox going for a

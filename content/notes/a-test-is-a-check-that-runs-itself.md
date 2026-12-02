@@ -9,7 +9,7 @@ type: note
 series: harbor
 seriesOrder: 7
 date: 2026-11-27
-readingTime: "~3 min"
+readingTime: "~4 min"
 tags: [ai, workflow, teaching]
 summary: >
   A test is the check you already do by hand, written down so a machine runs it. This note introduces unit
@@ -110,6 +110,10 @@ to see a new test fail before it passes, because a test that has never failed mi
 anything.
 
 ## Your turn
+
+Use the check you wrote in Quest 5 and ran by hand in Quest 6. If your done line says a roadmap
+entry opens its evidence, try a known fixture: one entry and a link you control. Break the link
+on purpose and watch the check fail. A passing check you haven't seen fail could be testing nothing.
 
 Ask your AI to add a test for one done line in your portfolio plan, to show it failing first and then
 passing, and to explain what it proves. If your portfolio is a single static page, a unit test on its small

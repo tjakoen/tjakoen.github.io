@@ -20,13 +20,6 @@ stops:
   note: plan-it-then-build-from-the-plan
   from: talk-about-the-stack-first
   to: talk-about-the-stack-first
-  runes:
-  - id: stack-familiar
-    section: talk-about-the-stack-first
-    quote: stick with what you're familiar with
-  - id: no-blind-stack
-    section: talk-about-the-stack-first
-    quote: you risk not knowing what you're building
   trial: 'Describe your portfolio to your AI and ask what stack it would pick and why. Choose one you already know, and write it at the top of your plan. Then ask yourself: could I explain this and fix it if the AI weren''t here tomorrow?'
   digest:
   - Talk through the stack with your AI before the plan has steps.
@@ -36,10 +29,6 @@ stops:
   note: plan-it-then-build-from-the-plan
   from: let-the-ai-draft-it-then-you-edit-it
   to: one-step-at-a-time
-  runes:
-  - id: one-step-at-a-time
-    section: one-step-at-a-time
-    quote: Do step 1 only. Stop and show me when it's done.
   trial: Ask your AI for a plan for your portfolio with no code yet. Split one step, cut one, then tell it to do step 1 only and stop.
   digest:
   - Have the AI draft the plan, using the planning mode and goals your harness already has, and edit it yourself.

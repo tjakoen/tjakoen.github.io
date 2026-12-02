@@ -9,9 +9,6 @@ stops:
   from: intro
   to: why-copying-mine-goes-wrong
   runes:
-  - id: works-for-me
-    section: intro
-    quote: what I do works for me
   - id: no-two
     section: why-copying-mine-goes-wrong
     quote: no two look alike
@@ -25,9 +22,6 @@ stops:
   from: what-you-should-have-by-now
   to: now-change-it
   runes:
-  - id: built-the-kit
-    section: what-you-should-have-by-now
-    quote: you've built the whole kit once
   - id: break-it
     section: now-change-it
     quote: Take one thing from this path and break it on purpose.
@@ -40,13 +34,6 @@ stops:
   note: build-your-own-do-not-copy-mine
   from: the-road-splits-here
   to: your-turn
-  runes:
-  - id: first-half
-    section: the-road-splits-here
-    quote: The first half is for students and builders.
-  - id: second-half
-    section: the-road-splits-here
-    quote: The second half is written for people who lead teams or work at senior level.
   trial: Decide which half you are walking next, and say why. Then do the change-it step and send me the link.
   digest:
   - "The first half is for students and builders: Loop Forest and Model Mines."

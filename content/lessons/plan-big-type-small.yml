@@ -9,9 +9,6 @@ stops:
     from: the-question-that-made-me-write-this
     to: the-biggest-model-is-not-the-default
     runes: 
-      - id: the-question-that-made-me-write-this
-        section: the-question-that-made-me-write-this
-        quote: Every turn was paying top rate
       - id: thinking-and-typing-are-different-jobs
         section: thinking-and-typing-are-different-jobs
         quote: Only hand off work that is already decided.
@@ -27,16 +24,6 @@ stops:
     note: plan-big-type-small
     from: try-low-effort-before-you-assume-high
     to: where-the-split-is-actually-wired
-    runes: 
-      - id: try-low-effort-before-you-assume-high
-        section: try-low-effort-before-you-assume-high
-        quote: Would more thinking have fixed this
-      - id: where-the-split-is-actually-wired
-        section: where-the-split-is-actually-wired
-        quote: A pin in a file is a request.
-      - id: where-the-split-is-actually-wired-2
-        section: where-the-split-is-actually-wired
-        quote: "check what actually ran, not what the config says should have."
     trial: "Think of the last thing a session got wrong for you, and write the one line in your instruction file that would have prevented it."
     digest: 
       - Low effort works when the repo already holds the context.
@@ -46,16 +33,6 @@ stops:
     note: plan-big-type-small
     from: the-same-pattern-in-codex
     to: where-this-goes-next
-    runes: 
-      - id: the-same-pattern-in-codex
-        section: the-same-pattern-in-codex
-        quote: "the stronger model plans and reviews, the cheaper one types."
-      - id: the-lesson
-        section: the-lesson
-        quote: where the intelligence in a session should live.
-      - id: where-this-goes-next
-        section: where-this-goes-next
-        quote: The floor it stands on took me months.
     trial: "Write down three rules you keep repeating to the model, and put the first one into your instruction file today."
     digest: 
       - "The same split works in Codex, because the rules live in shared files."

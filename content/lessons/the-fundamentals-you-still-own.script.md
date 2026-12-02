@@ -25,10 +25,6 @@ Google publishes a short list of what a reviewer looks for. It was written for p
 
 **Trial:** After your next small change, ask your AI to explain the diff line by line, then find one line it glossed over and ask about that one.
 
-**Runes:**
-intro | my job is to say yes, no, or not like that
-reading-a-diff | Look hardest at what was deleted
-
 ## Stop 2: Undo, and code a stranger can read
 
 **Beat 1**
@@ -49,10 +45,6 @@ The next reader of your code is a stranger. It might be a teammate, or the AI in
 **Digest:** Git is an undo button that goes back days. | Commit small, one per plan step, with a message that says what it did. | Write code a stranger can follow, because the next session is a stranger.
 
 **Trial:** Commit before the next step of your plan. When a step goes wrong, throw it away and ask again with a better brief.
-
-**Runes:**
-git-so-every-step-can-be-undone | If your last commit is clean, a bad session costs you nothing.
-code-a-stranger-can-follow | A new session never remembers why you did a thing
 
 ## Stop 3: Tests, and what you still own
 

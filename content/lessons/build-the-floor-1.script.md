@@ -31,9 +31,7 @@ Veracode's 2026 report puts unguided AI-generated code at a fifty-six percent se
 **Trial:** Pick one repository you know and write two sentences, one on what an AI tool can already do there and one on what the codebase could not absorb.
 
 **Runes:**
-the-part-everybody-skips | making a codebase legible to a machine that has never met you
 the-floor-is-the-variable-and-it-is-measurable | the thing that decides which side you land on the substrate gap
-the-floor-is-the-variable-and-it-is-measurable | which tells you not to instrument this with a survey
 
 ## Stop 2: Five stages, one artifact
 
@@ -60,11 +58,6 @@ First, instrument, and that includes a disclosure marker. Every agent-authored c
 **Digest:** Five stages over about eighteen months, and the order matters more than the dates. A skill is written once and promoted from manual to triggered to unattended, so there is never a second system. Only one skill has walked the first three stages in my own work, and stage four is still a proposal.
 
 **Trial:** Place your team on the five stages, then write the one thing you would need in place to honestly start the next one.
-
-**Runes:**
-the-roadmap | a skill is written once and then promoted
-the-roadmap | It is not impressive and it is the entire foundation
-the-roadmap | Stage four remains a proposal.
 
 ## Stop 3: What the floor actually is
 
@@ -94,8 +87,6 @@ Last, the edge that makes it compound. Every bug gets a root cause, and the root
 
 **Runes:**
 the-floor-has-a-shape-and-it-is-worth-naming | The always-on file is a router, not an encyclopedia
-the-floor-has-a-shape-and-it-is-worth-naming | A skill is cheap to have and expensive to ignore.
-the-floor-has-a-shape-and-it-is-worth-naming | closed when the class is gone
 
 ## Stop 4: Stage zero, know where you are
 
@@ -123,11 +114,6 @@ Environment parity is the boring one that decides everything. Commit the tool co
 
 **Trial:** Check whether you could run one query today that separates agent-authored changes from human-authored ones, and if not, write down the marker you would add.
 
-**Runes:**
-stage-zero-instrument-and-make-one-repository-legible | individual-level metrics never feed a performance review
-stage-zero-instrument-and-make-one-repository-legible | Long context files make it worse, not better
-stage-zero-instrument-and-make-one-repository-legible | Environment parity is the boring one that decides everything
-
 ## Stop 5: Stage one, supervision before output
 
 **Beat 1**
@@ -153,8 +139,3 @@ Anthropic's engineering team got to the same shape from the other direction. Bui
 **Digest:** A skill is a senior's judgement written down and improved by pull request, extracted from people who do the work. Build plan, review, docs and QA before the coder, because those four are what supervise it. Give the catalog an owner or it rots.
 
 **Trial:** Pick one task a senior on your team does well, and write the first five steps of it as they actually do it, then ask them to correct you.
-
-**Runes:**
-stage-one-extract-the-skills | supervise work before the one that produces work
-stage-one-extract-the-skills | Write them by extraction, not invention
-stage-one-extract-the-skills | I know what that folder looks like. I have one.

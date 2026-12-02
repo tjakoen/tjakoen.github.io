@@ -88,6 +88,7 @@
     if (bd.objectives !== null) write(OBJECTIVE_KEY, bd.objectives);
     G = { name: bd.name, seed: bd.seed, since: bd.since, evidence: bd.evidence, lv: levelOf(xpOf(bd)).n }; write(GUILD_KEY, G);
     refreshProgress(); placeYou(); renderPanel(); draw(); refreshHud();
+    window.Book?.refreshSavedProgress();
     /* a loaded save arrives already finished, so its badges are sealed rather than celebrated */
     const st = stateNow(); const fresh = {}; badgeRegions().forEach((r) => { if (regionDone(r.n, st)) fresh[r.n] = 1; }); seal = fresh; sealBadges(fresh);
   }
@@ -100,7 +101,7 @@
 .gh .gh__t { display:grid; gap:3px; min-width:84px; padding-bottom:4px; text-align:left; } .gh .xpbar { height:8px; }
 .gh .gh__lv { white-space:nowrap; }
 .xpbar { height:12px; border:2px solid var(--q-ink); background:var(--q-paper); } .xpbar i { display:block; height:100%; width:0; background:repeating-linear-gradient(90deg,var(--q-accent) 0 6px,color-mix(in srgb,var(--q-accent) 65%,var(--q-panel)) 6px 8px); }
-.gc { position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:12px; } .gc[hidden] { display:none; }
+.gc { position:fixed; inset:0; z-index:110; display:grid; place-items:center; padding:12px; } .gc[hidden] { display:none; }
 .gc__shade { position:absolute; inset:0; background:rgba(20,12,6,.62); }
 .gc__box { position:relative; width:min(560px,100%); max-height:92vh; overflow:auto; background:var(--q-paper); color:var(--q-ink); border:3px solid var(--q-ink); box-shadow:6px 6px 0 rgba(0,0,0,.4); padding:1rem; display:grid; gap:.8rem; font:.82rem/1.5 Georgia,serif; }
 .gc__box h3 { margin:0; font-size:1.15rem; } .gc__box small { color:var(--q-muted); font:.68rem ui-monospace,monospace; }
@@ -167,14 +168,14 @@
   /* ---------- dialogs ---------- */
   let dlg = null, opener = null, inerted = [];
   const focusable = () => [...dlg.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter((n) => !n.hidden && n.getClientRects().length > 0);
-  function openDialog(inner, label) {
-    closeDialog(); opener = document.activeElement; dlg = h('div', 'gc'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', label);
+  function openDialog(inner, label, trigger = document.activeElement) {
+    closeDialog(); opener = trigger; dlg = h('div', 'gc'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', label);
     dlg.innerHTML = '<div class="gc__shade"></div><div class="gc__box"><button class="gc__x" aria-label="Close">×</button>' + inner + '</div>';
     dlg.querySelector('.gc__shade').addEventListener('click', closeDialog); dlg.querySelector('.gc__x').addEventListener('click', closeDialog);
     document.body.append(dlg);
     // A modal has to hold focus and keep the map underneath out of reach. The map is the dialog's
     // sibling, so inert on every other body child is the whole trap, and it is undone on close.
-    inerted = Array.from(document.body.children).filter((n) => n !== dlg).map((n) => { n.inert = true; return n; });
+    inerted = Array.from(document.body.children).filter((n) => n !== dlg && !n.inert).map((n) => { n.inert = true; return n; });
     dlg.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab') return;
       const items = focusable(); if (!items.length) return;
@@ -287,7 +288,8 @@
     }
   }
 
-  function openBadge(r, bd, foreign, back = false) {
+  function openBadge(r, bd, foreign, backTo = null) {
+    const back = backTo !== null;
     const d = openDialog(badgeBody(bd, r, foreign, back), 'Badge: Walks the ' + r.name);
     drawMedal(d.querySelector('.gc__badge canvas'), HUES[(r.n - 1) % HUES.length], regionDone(r.n, { progress: bd.progress, runes: bd.runes }));
     fillSteps(d.querySelector('.gc__steps'), r, bd);
@@ -295,7 +297,7 @@
     if (!back) return;
     /* opened from the guild card, so the close button and Escape return to the card rather than
        dropping the reader out to the map */
-    const toCard = () => { removeEventListener('keydown', onEsc, true); openCard(); };
+    const toCard = () => { removeEventListener('keydown', onEsc, true); openCard(backTo); };
     const onEsc = (e) => { if (e.key === 'Escape') toCard(); };
     addEventListener('keydown', onEsc, true);
     d.querySelector('[data-do=back]').addEventListener('click', toCard);
@@ -307,7 +309,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => window.prompt('Copy this', text)); else window.prompt('Copy this', text);
   }
 
-  function openCard() {
+  function openCard(trigger = document.activeElement) {
     const { xp, lv } = refreshHud(), nx = nextOf(lv), st = stateNow(), pct = nx ? Math.round((xp - lv.at) / (nx.at - lv.at) * 100) : 100;
     const d = openDialog(`<div class="gc__head"><canvas width="24" height="24" aria-hidden="true"></canvas><div style="display:grid;gap:.15rem"><h3>${esc(G.name || 'Unnamed adventurer')}</h3><div>${esc(lv.name)} · Lv ${lv.n}</div><small>${G.since ? 'Member since ' + esc(G.since) + ' · ' : ''}seed ${esc(G.seed)}</small></div></div>
       <div><small>Experience</small><div class="xpbar" role="img" aria-label="${pct} percent of the way to the next level"><i style="width:${pct}%"></i></div><strong>${xp} XP${nx ? ' · ' + (nx.at - xp) + ' to ' + esc(nx.name) : ' · top level'}</strong></div>
@@ -316,26 +318,26 @@
       <label>Link to your roadmap page (the evidence)<span class="gc__row"><input type="url" data-f="evidence" value="${esc(G.evidence || '')}" placeholder="https://you.github.io/roadmap" aria-label="Roadmap page link"><button data-do="evidence">Save link</button></span></label>
       <div class="gc__row"><button class="primary" data-do="savefile">Save file</button><button data-do="savecode">Copy save code</button><button data-do="loadfile">Load file</button><input type="file" accept="application/json,.json" hidden data-f="file"></div>
       <label>Load a save code<span class="gc__row"><input type="text" data-f="code" placeholder="Paste a save code" aria-label="Save code"><button data-do="loadcode">Load</button></span></label>
-      <div class="gc__note" data-msg role="status" aria-live="polite">Progress is saved in this browser. The file or code moves it to another device. It is self-reported and not a signed credential.</div>`, 'Guild card');
+      <div class="gc__note" data-msg role="status" aria-live="polite">Progress is saved in this browser. The file or code moves it to another device. It is self-reported and not a signed credential.</div>`, 'Guild card', trigger);
     drawHero(d.querySelector('.gc__head canvas'), G.name || G.seed);
     const row = d.querySelector('.gc__badges'), msg = d.querySelector('[data-msg]'), say = (t) => { msg.textContent = t; };
-    badgeRegions().forEach((r) => { const on = regionDone(r.n, st), b = h('button', on ? '' : 'off'); b.type = 'button'; b.append(medalCanvas(r.n, on)); b.append(h('span', '', esc(r.name))); b.setAttribute('aria-label', r.name + ' badge, ' + (on ? 'earned' : 'not earned yet')); b.addEventListener('click', () => openBadge(r, bundle(), false, true)); row.append(b); });
+    badgeRegions().forEach((r) => { const on = regionDone(r.n, st), b = h('button', on ? '' : 'off'); b.type = 'button'; b.append(medalCanvas(r.n, on)); b.append(h('span', '', esc(r.name))); b.setAttribute('aria-label', r.name + ' badge, ' + (on ? 'earned' : 'not earned yet')); b.addEventListener('click', () => openBadge(r, bundle(), false, trigger)); row.append(b); });
     const slug = () => (G.name || G.seed).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'adventurer';
     d.addEventListener('click', (e) => {
       const a = e.target.closest('[data-do]')?.dataset.do; if (!a) return;
-      if (a === 'name') { G.name = cleanName(d.querySelector('[data-f=name]').value); write(GUILD_KEY, G); refreshHud(); closeDialog(); openCard(); }
+      if (a === 'name') { G.name = cleanName(d.querySelector('[data-f=name]').value); write(GUILD_KEY, G); refreshHud(); closeDialog(); openCard(trigger); }
       else if (a === 'evidence') { const raw = d.querySelector('[data-f=evidence]').value.trim(), u = cleanUrl(raw); if (raw && !u) { say('That is not a web address. Use one that starts with https://.'); return; } G.evidence = u; write(GUILD_KEY, G); say(u ? 'Evidence link saved.' : 'Evidence link cleared.'); }
       else if (a === 'savefile') { download('grain-quest-' + slug() + '.json', JSON.stringify(bundle(), null, 2)); say('Save file downloaded.'); }
       else if (a === 'savecode') copy(codeOf(bundle()), e.target, 'Code copied');
       else if (a === 'loadfile') d.querySelector('[data-f=file]').click();
-      else if (a === 'loadcode') { const bd = bundleFromCode(d.querySelector('[data-f=code]').value); if (!bd) { say('That code did not load. Check that you pasted all of it.'); return; } applyBundle(bd); closeDialog(); openCard(); }
+      else if (a === 'loadcode') { const bd = bundleFromCode(d.querySelector('[data-f=code]').value); if (!bd) { say('That code did not load. Check that you pasted all of it.'); return; } applyBundle(bd); closeDialog(); openCard(trigger); }
     });
     d.querySelector('[data-f=file]').addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return; if (f.size > 200000) { say('That file is too large to be a save.'); return; }
-      f.text().then((t) => { const bd = parseBundle(t); if (!bd) { say('That file did not load. It is not a save from this path.'); return; } applyBundle(bd); closeDialog(); openCard(); }, () => say('That file could not be read.'));
+      f.text().then((t) => { const bd = parseBundle(t); if (!bd) { say('That file did not load. It is not a save from this path.'); return; } applyBundle(bd); closeDialog(); openCard(trigger); }, () => say('That file could not be read.'));
     });
   }
-  hud.addEventListener('click', openCard);
+  hud.addEventListener('click', () => openCard(hud));
 
   /* a badge link: #badge=<region>.<code> shows that holder's badge page from the code alone, and never touches this browser's own progress */
   function applyHash() {

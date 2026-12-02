@@ -8,10 +8,6 @@ stops:
   note: save-it-as-a-skill
   from: intro
   to: a-skill-is-a-prompt-youve-earned
-  runes:
-  - id: three-times
-    section: a-skill-is-a-prompt-youve-earned
-    quote: I don't write a skill until I've typed the thing three times by hand.
   trial: Name the prompts you have typed most in the last few notes.
   digest:
   - A skill is a saved prompt.
@@ -38,9 +34,6 @@ stops:
   - id: routine-test
     section: when-a-skill-earns-a-routine
     quote: It has to be repeated, boring, and
-  - id: routine-ran
-    section: when-a-skill-earns-a-routine
-    quote: needs something that tells you when it didn
   trial: Write down one chore that is boring and checkable, such as checking that the links on your roadmap still open. Do not build the routine yet.
   digest:
   - A routine runs a skill on a schedule.

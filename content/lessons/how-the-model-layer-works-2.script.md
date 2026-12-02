@@ -32,8 +32,6 @@ And the goldfish gate checks the review, not the reviewer. The names come from G
 
 **Runes:**
 the-paid-route-needs-my-typed-approval | Only I can give an approval, and only on a terminal.
-the-paid-route-needs-my-typed-approval | What holds the money is simple on purpose.
-spawning-context-recovery-and-the-goldfish-gate | The supervisor is code, not an agent.
 
 ## Stop 2: The work lane, and the record
 
@@ -60,11 +58,6 @@ Now the record. A layer that can't report is a layer you can't tune. Four rules 
 **Digest:** Work machines and work repositories use only company Claude and Codex, behind three guards whose constants live in code. Every session and subagent writes one usage line, and free use is kept apart from paid.
 
 **Trial:** Write down what your setup does today if it can't tell whether a machine is a work machine. If the answer is that it allows everything, write the one rule that would make it fail closed.
-
-**Runes:**
-work-is-a-different-lane-enforced-three-ways | so a mistake has to get past all three
-work-is-a-different-lane-enforced-three-ways | An unidentified machine is the wrong place to guess
-what-gets-recorded-and-why-free-and-paid-sit-apart | A layer that cannot report is a layer you cannot tune.
 
 ## Stop 3: Grade the check, then build your own
 
@@ -94,8 +87,6 @@ Then a route check. One script that answers which model takes this task, from th
 
 **Runes:**
 five-levels-and-what-a-pass-is-allowed-to-claim | A file saying the guard exists is not a guard that works.
-build-your-own | You do not need my code.
-build-your-own | Ask once, store the answer, and never default to yes.
 
 ## Stop 4: What I publish, what I keep, and what is still open
 
@@ -122,8 +113,3 @@ I built this to stop running out, and the part I use most turned out to be the r
 **Digest:** The standards are public and the wiring stays private, because it names my machines and my employer. Much of the layer is audited but not yet met in real use, and it proves routing, not quality.
 
 **Trial:** Write two short lists for your own setup, what you could publish and what must stay private. Put one reason next to each private item.
-
-**Runes:**
-what-is-public-and-what-is-private | a contract you cannot read cannot be adopted
-what-is-proven-and-what-is-still-being-proven | Audit is not the same as use, so this is the line.
-the-turn | the part I use most turned out to be the record

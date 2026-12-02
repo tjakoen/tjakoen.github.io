@@ -9,9 +9,6 @@ stops:
   from: intro
   to: what-changes-when-its-in-your-project
   runes:
-  - id: courier
-    section: intro
-    quote: you're the courier between the chat and your files
   - id: project-memory
     section: what-changes-when-its-in-your-project
     quote: the project becomes the memory
@@ -25,9 +22,6 @@ stops:
   from: three-small-files-and-one-check
   to: three-small-files-and-one-check
   runes:
-  - id: front-door
-    section: three-small-files-and-one-check
-    quote: One short file at the top of your project that the agent reads first.
   - id: loop-order
     section: three-small-files-and-one-check
     quote: The loop itself is the order you use them in.
@@ -40,13 +34,6 @@ stops:
   note: from-a-chat-window-to-your-first-loop
   from: any-harness-works
   to: your-turn
-  runes:
-  - id: make-it-work
-    section: any-harness-works
-    quote: Work with the agent to make it work.
-  - id: five-files
-    section: when-you-want-the-full-version
-    quote: A loop with five files you use beats one with twenty you don't.
   trial: "Run one full pass in your portfolio folder: read, build one step, check, write down what happened. Then list what you would add and leave it out."
   digest:
   - The same three files work in any harness, with a different name here and there.

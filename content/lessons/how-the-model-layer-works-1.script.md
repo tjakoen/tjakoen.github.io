@@ -31,9 +31,7 @@ A cost class says whether a call is free, part of a plan I pay for monthly, or m
 **Trial:** Open your own agent config and list every place a model name appears. Count how many files that is, and pick the one file you would make the only home for them.
 
 **Runes:**
-what-a-model-intelligence-layer-is | It tries the next eligible route when a model runs out.
 the-registry-and-tiers-instead-of-models | the registry says which model that tier is today
-the-registry-and-tiers-instead-of-models | names a tier and never a model
 
 ## Stop 2: The guard, and why I never switch models mid-session
 
@@ -60,10 +58,6 @@ What happens when a piece of work genuinely needs a stronger model? I don't swit
 **Digest:** A guard stops any main session on the wrong model before it does work, and offers a restart. Hard work goes to a strong subagent instead of switching the main model, so the cache survives.
 
 **Trial:** Think of the last time you switched models halfway through a long session. Write down which single piece of that work actually needed the stronger model, and how you would have handed just that piece off.
-
-**Runes:**
-the-guard-that-restarts-a-session-on-the-wrong-model | A rule that lives in a document is a suggestion.
-hard-work-is-delegated-never-switched-to | Nothing in the light chain is ever allowed to take them.
 
 ## Stop 3: Who gets to see the code
 
@@ -93,8 +87,6 @@ The answer gets stored under the lower-cased absolute path of the repository's t
 
 **Runes:**
 repository-clearance-and-the-privacy-flag | A flag is not a decision
-repository-clearance-and-the-privacy-flag | Nothing is cleared by default
-repository-clearance-and-the-privacy-flag | Not clever, and exactly as clever as it needs to be.
 
 ## Stop 4: The light chain, in order
 
@@ -121,8 +113,3 @@ A rate limit or quota error puts that model on a cooldown, sixty minutes by defa
 **Digest:** Light work walks one free model, then the Go plan, then Codex, and takes the first one not skipped. Picks are sticky, failures cool or bench a model, and a failed child gets exactly one retry.
 
 **Trial:** Write your own light chain in order, cheapest first, as three or four lines. Next to each one, write the single condition that should make the layer skip it.
-
-**Runes:**
-the-light-chain-in-order | the reason is the plan, not the model
-the-light-chain-in-order | A pick is sticky.
-the-light-chain-in-order | One retry, on purpose.

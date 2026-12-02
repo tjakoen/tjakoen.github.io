@@ -26,7 +26,6 @@ When I showed my team what I was doing, I did not hand them a template. Most of 
 **Trial:** Pick one file or habit from this path you were tempted to copy, and write down why it fits you, or does not.
 
 **Runes:**
-intro | what I do works for me
 why-copying-mine-goes-wrong | no two look alike
 
 ## Stop 2: What you hold, and changing it
@@ -51,7 +50,6 @@ Before you leave the island, take one thing from this path and break it on purpo
 **Trial:** Change one thing from this path until it cannot be mistaken for mine, and write one line in your roadmap about why.
 
 **Runes:**
-what-you-should-have-by-now | you've built the whole kit once
 now-change-it | Take one thing from this path and break it on purpose.
 
 ## Stop 3: The road splits here
@@ -74,7 +72,3 @@ And where I might be wrong. I have worked this way for about six months, so some
 **Digest:** The first half is for students and builders: Loop Forest and Model Mines. | The second half is for people who lead teams or work at senior level: Guild Hall, GRAIN Keep and the Summit. | You do not need permission to skip ahead. The map is a suggestion.
 
 **Trial:** Decide which half you are walking next, and say why. Then do the change-it step and send me the link.
-
-**Runes:**
-the-road-splits-here | The first half is for students and builders.
-the-road-splits-here | The second half is written for people who lead teams or work at senior level.

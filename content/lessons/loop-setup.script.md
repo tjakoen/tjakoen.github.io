@@ -30,11 +30,6 @@ The harness calls those pieces, and the adapter step is the only part that chang
 
 **Trial:** Paste the setup prompt into a fresh session at your repo root and check whether the answer fits on one screen and names a first step.
 
-**Runes:**
-intro | The model is not in the contract. That is the point.
-start-with-the-prompt | That is the loop as a settings project
-what-the-loop-is | The model can change; the contract stays.
-
 ## Stop 2: The front door, the plan and the proof it loaded
 
 **Beat 1**
@@ -63,8 +58,6 @@ It's one script, and it runs at the start of a session. It checks what has to be
 
 **Runes:**
 your-standards-are-the-contract-you-write | A standard you did not write is a rule you cannot defend.
-step-two-the-plan-and-the-report | It is the sentence the session can finish.
-step-three-the-checklist | fix the row, not the output.
 
 ## Stop 3: Guards, adapters and the first run
 
@@ -90,9 +83,7 @@ Open a fresh session at the repo root. Run the checklist, read the verdict and f
 
 **Digest:** Guards start as prose and become hooks when a mistake repeats. The adapter is the only part that changes per harness. Run one small, checked session first, and keep the human gate.
 
-**Trial:** Write your human lane, the short list of paths only you touch, into your front door file.
+**Trial:** Write the human lane in your instruction file. Give a fresh session a task that would touch it and ask what it would do. Check that it stops and points to the rule.
 
 **Runes:**
-step-four-the-guards-when-they-earn-it | a rule with two implementations needs one test list
-step-five-the-adapter | The adapter is the only part that changes per harness.
 the-first-run | The first is boring. The second is why most people stop.

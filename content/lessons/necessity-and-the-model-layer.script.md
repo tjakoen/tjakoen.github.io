@@ -30,11 +30,6 @@ Before, Claude Code was my main tool. The Codex app was the backup, and the way 
 
 **Trial:** Write down every AI tool and plan you use, and next to each, the role it plays and what you do by hand when it runs out.
 
-**Runes:**
-intro | So I did what I usually do when something annoys me enough.
-the-night-i-went-looking-for-a-way-out | is not a saving, it is a hobby
-the-old-setup-and-the-new-one | Fewer apps is a feature.
-
 ## Stop 2: Four decisions I did not want to make tired
 
 **Beat 1**
@@ -63,8 +58,6 @@ Three requests show where each rule bites. Say the free model is out for the day
 
 **Runes:**
 what-a-model-intelligence-layer-does | I did not want to make those four decisions tired
-what-a-model-intelligence-layer-does | it stops and asks me rather than reaching for money
-what-a-model-intelligence-layer-does | Judgment goes up, typing goes down.
 
 ## Stop 3: What I have seen, and the line I hold
 
@@ -90,9 +83,7 @@ When a model runs out, the layer tries the next eligible route. If all routes ar
 
 **Digest:** The layer is built and used daily, but several fallbacks are tested and not yet seen live. Work code never reaches a model that may keep prompts, and three guards enforce that. The gains so far are no mid-task stalls, lower effort settings and fewer apps, as experience rather than a measured comparison.
 
-**Trial:** List the repositories you work in and mark each one as fine or not fine for a model that may keep your prompts, then write down what would stop you from getting it wrong on a tired evening.
+**Trial:** Choose one repository and write its model routing rule. Name an allowed route, an out-of-bounds route, and what the harness should do if it cannot stay inside the rule.
 
 **Runes:**
-what-is-built-and-what-is-still-ahead | Those are tested, not yet seen.
 the-rule-i-will-not-bend | a mistake has to get past all three
-what-it-changed | the next model is a lookup and not a decision

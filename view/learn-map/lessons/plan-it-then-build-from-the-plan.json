@@ -71,18 +71,7 @@
      "text": "Then I put the stack at the top of the plan, with the reason. If it's new to me, I add a step to learn the basics first."
     }
    ],
-   "runes": [
-    {
-     "id": "stack-familiar",
-     "section": "talk-about-the-stack-first",
-     "quote": "stick with what you're familiar with"
-    },
-    {
-     "id": "no-blind-stack",
-     "section": "talk-about-the-stack-first",
-     "quote": "you risk not knowing what you're building"
-    }
-   ],
+   "runes": [],
    "trial": "Describe your portfolio to your AI and ask what stack it would pick and why. Choose one you already know, and write it at the top of your plan. Then ask yourself: could I explain this and fix it if the AI weren't here tomorrow?",
    "digest": [
     "Talk through the stack with your AI before the plan has steps.",
@@ -122,13 +111,7 @@
      "text": "This is the loop that makes the plan work. The plan sits in a file. You ask for step one only, and the agent stops. You check that one step against its one done line, and tick it off in the file. Then you say now step two. If a step is wrong, you catch it while the mistake is still small."
     }
    ],
-   "runes": [
-    {
-     "id": "one-step-at-a-time",
-     "section": "one-step-at-a-time",
-     "quote": "Do step 1 only. Stop and show me when it's done."
-    }
-   ],
+   "runes": [],
    "trial": "Ask your AI for a plan for your portfolio with no code yet. Split one step, cut one, then tell it to do step 1 only and stop.",
    "digest": [
     "Have the AI draft the plan, using the planning mode and goals your harness already has, and edit it yourself.",

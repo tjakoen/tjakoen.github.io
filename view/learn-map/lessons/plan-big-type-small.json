@@ -33,11 +33,6 @@
    ],
    "runes": [
     {
-     "id": "the-question-that-made-me-write-this",
-     "section": "the-question-that-made-me-write-this",
-     "quote": "Every turn was paying top rate"
-    },
-    {
      "id": "thinking-and-typing-are-different-jobs",
      "section": "thinking-and-typing-are-different-jobs",
      "quote": "Only hand off work that is already decided."
@@ -82,23 +77,7 @@
      "text": "The delegation nudge was written, tested and documented in August, and then never switched on. For three months it sat there explaining at length why it mattered, to nobody. The receipt didn't exist until this week, so before that I was taking my own setup on faith, which is exactly what I'm telling you not to do. Both are fixed now. Check what actually ran, not what the config says should have."
     }
    ],
-   "runes": [
-    {
-     "id": "try-low-effort-before-you-assume-high",
-     "section": "try-low-effort-before-you-assume-high",
-     "quote": "Would more thinking have fixed this"
-    },
-    {
-     "id": "where-the-split-is-actually-wired",
-     "section": "where-the-split-is-actually-wired",
-     "quote": "A pin in a file is a request."
-    },
-    {
-     "id": "where-the-split-is-actually-wired-2",
-     "section": "where-the-split-is-actually-wired",
-     "quote": "check what actually ran, not what the config says should have."
-    }
-   ],
+   "runes": [],
    "trial": "Think of the last thing a session got wrong for you, and write the one line in your instruction file that would have prevented it.",
    "digest": [
     "Low effort works when the repo already holds the context.",
@@ -133,23 +112,7 @@
      "text": "Every model you use today will be retired. The loop you build around them stays, and it gets better every time you teach it something.\n\nSo write it down, and pass it on."
     }
    ],
-   "runes": [
-    {
-     "id": "the-same-pattern-in-codex",
-     "section": "the-same-pattern-in-codex",
-     "quote": "the stronger model plans and reviews, the cheaper one types."
-    },
-    {
-     "id": "the-lesson",
-     "section": "the-lesson",
-     "quote": "where the intelligence in a session should live."
-    },
-    {
-     "id": "where-this-goes-next",
-     "section": "where-this-goes-next",
-     "quote": "The floor it stands on took me months."
-    }
-   ],
+   "runes": [],
    "trial": "Write down three rules you keep repeating to the model, and put the first one into your instruction file today.",
    "digest": [
     "The same split works in Codex, because the rules live in shared files.",

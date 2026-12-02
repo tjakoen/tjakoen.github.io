@@ -27,8 +27,6 @@ That is the set of Claude skills that reviews my team's pull requests and posts 
 
 **Runes:**
 i-was-building-the-wrong-thing-carefully | I was thinking like a developer, not like an AI orchestrator.
-i-was-building-the-wrong-thing-carefully | I was spending the machine on the work
-the-review-kit-now-with-a-window | It never approves or merges; approval stays mine.
 
 ## Stop 2: Four tries at one view
 
@@ -56,11 +54,6 @@ The numbers are a diagnostic, not a grade, and they are read over a quarter rath
 
 **Trial:** Write down the three questions you actually ask in a one-on-one. For each, name the one number that would help you ask it better.
 
-**Runes:**
-crew-watch-attempt-number-four | DevLake measured the pipeline. My questions were about the people in it.
-crew-watch-attempt-number-four | The app did not ship. The thinking inside it did.
-crew-watch-attempt-number-four | The expensive work was never the code.
-
 ## Stop 3: The demo is the policy
 
 **Beat 1**
@@ -86,11 +79,6 @@ Two weeks and three tools is a good story, not a trend. I do not know yet whethe
 **Digest:** I lead with demos, not mandates. Three people built their own tools without being asked, and one of them made my reviews better. The rule stays the same: own what you ship.
 
 **Trial:** Pick one thing you built that helps you. Book ten minutes to show it to one colleague, rough edges included.
-
-**Runes:**
-my-whole-ai-policy-is-a-demo | Nobody gets inspired by a mandate.
-the-rule-that-comes-with-the-tokens | It is not allowed to think for you.
-what-i-have-not-earned-yet | Two weeks and three tools is a good story, not a trend.
 
 ## Stop 4: Move bugs left
 
@@ -118,11 +106,6 @@ The checker does not decide anything. It puts the decision in front of the perso
 
 **Trial:** Take one open ticket and its plan or spec. Spend five minutes listing anything in the ticket the plan does not already decide.
 
-**Runes:**
-matts-rule | Move bugs as far to the left in the process as possible.
-how-the-epic-checker-works | The checker does not decide anything.
-who-built-it | Same tool, opposite direction, and both of them right.
-
 ## Stop 5: What came back, and what the board says
 
 **Beat 1**
@@ -147,9 +130,7 @@ It is a few weeks old. I do not know yet whether it still gets opened in three m
 
 **Digest:** Helping on a teammate's tool made my own reviewer smarter. Three lessons carry over: keep score, split by topic, and treat a miss as a test. The early counts are real, but they do not yet say whether a flag was right.
 
-**Trial:** Look at the last five flags or review comments your team left. Mark each as fixed, answered, closed without change, or ignored.
+**Trial:** Look at five review comments and label their outcomes. Sketch the board row that would show each outcome and the evidence behind it. Mark anything the outcomes alone cannot tell you.
 
 **Runes:**
-what-came-back-to-me | I did not plan that, and I like it a lot.
 what-the-board-says-so-far | These numbers do not say whether a flag was right.
-what-i-have-not-earned-yet | It is a few weeks old.

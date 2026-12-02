@@ -30,11 +30,6 @@ It made me want to trust my AI, and to trust it for reasons I could show rather 
 
 **Trial:** Name one AI tool whose output you still check line by line. Write one sentence answering why not, and one thing that would have to be true for you to stop checking.
 
-**Runes:**
-intro | it keeps a log of every time it was wrong
-early-aug-why-not | My name goes on the approval
-early-aug-why-not | make it into something I could trust
-
 ## Stop 2: A reviewer I had to babysit, and the day it started keeping score
 
 **Beat 1**
@@ -62,9 +57,7 @@ By then it wasn't a reviewer I ran by hand any more. It was already largely auto
 **Trial:** Take the last five review comments you left or received. Mark each one fixed, answered, closed without a change, or ignored, and see which topic scores worst.
 
 **Runes:**
-aug-14-it-started-as-a-reviewer-i-had-to-babysit | annoying from day one
 aug-18-then-it-had-to-keep-score | A reviewer does not get better by being prompted harder.
-sep-17-the-talk-was-the-old-version | the sidebar itself was the board
 
 ## Stop 3: Other people, a second engine, and a bill
 
@@ -91,11 +84,6 @@ A reviewer that runs every night costs something, and I wanted model choices mad
 **Digest:** The kit became installable by teammates, learned to build on their reviews, and hands work to Codex as my Claude use climbs. Model choices are trials judged on results.
 
 **Trial:** Pick one model choice in your own setup that you made on taste. Write the one result that would tell you whether a cheaper model could do it.
-
-**Runes:**
-sep-28-then-other-people-wanted-it | the first release a teammate can set up, use and repair alone
-oct-8-then-it-needed-a-second-engine | on the bad week I want a list and a button
-oct-13-then-it-had-to-earn-its-keep | on results, not on taste
 
 ## Stop 4: Receipts, a map, and choosing what to look at
 
@@ -125,8 +113,6 @@ The same day, risk intake arrived. A pull request from outside my boards gets qu
 
 **Runes:**
 oct-14-then-it-had-to-prove-its-repairs-held | A replayed one is a receipt.
-oct-18-then-it-got-a-map-of-the-code | hard blocks, not good intentions
-oct-26-then-it-had-to-decide-what-deserved-a-look | so the queue does not drown
 
 ## Stop 5: The one it let through, and how it works now
 
@@ -154,11 +140,6 @@ The learning half is the part that earns the trust. Every comment is scored by w
 
 **Trial:** Write down the last miss your own review process let through. Write the one rule that would have caught it, and which pull request you would replay it on.
 
-**Runes:**
-oct-30-then-it-let-one-through | The reviewer had read that migration and said nothing.
-oct-30-then-it-let-one-through | what happens after the miss
-nov-9-how-it-works-now | A PASS from the kit means it has nothing left to say
-
 ## Stop 6: What the team felt, what I got back, and what I haven't shown
 
 **Beat 1**
@@ -183,9 +164,7 @@ I have not shown that the kit makes the codebase better. I've shown that its fin
 
 **Digest:** The worst-case wait for a first review fell from most of a day to about three hours, as a before and after, not an experiment. The hours I got back went to my team, and better code is still unproven.
 
-**Trial:** Pull the open and first-review times for your team's last twenty pull requests. Work out how long the slowest one in four waited, and write it down as your baseline.
+**Trial:** Pick one past review miss. Save its smallest useful example, record when a reviewer first flagged it, and see whether your current check flags it before that point.
 
 **Runes:**
 what-the-team-felt-and-what-i-got-back | It is a before and after, not an experiment.
-what-the-team-felt-and-what-i-got-back | gave back the part only I can do
-what-i-have-not-shown | I have not shown that the kit makes the codebase better.

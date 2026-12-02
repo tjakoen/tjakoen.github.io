@@ -33,16 +33,6 @@
    ],
    "runes": [
     {
-     "id": "stage-two-get-them-used-and-score-what-happens",
-     "section": "stage-two-get-them-used-and-score-what-happens",
-     "quote": "A skill nobody runs is a document"
-    },
-    {
-     "id": "stage-two-get-them-used-and-score-what-happens-2",
-     "section": "stage-two-get-them-used-and-score-what-happens",
-     "quote": "a skill that is not good enough yet"
-    },
-    {
      "id": "stage-three-the-same-skills-fired-by-triggers",
      "section": "stage-three-the-same-skills-fired-by-triggers",
      "quote": "A lifecycle hook is enforcement"
@@ -82,23 +72,7 @@
      "text": "When one of these gets expensive, the instinct is to swap the whole thing onto a cheaper model. That's the wrong unit of decision. In the systems I've actually measured, most of the bill sits in parallel fan-out, the several independent analysis passes over one change, while the instruction text is a rounding error. Swapping the model changes your price per token. It doesn't touch the fan-out, and it risks the precision that justified building the thing. Get a quality baseline first, because a cost change you can't measure is a change you can't evaluate. Then push work into plain code, because every candidate a script can rule out before the fan-out is fan-out you never pay for."
     }
    ],
-   "runes": [
-    {
-     "id": "stage-four-the-loop",
-     "section": "stage-four-the-loop",
-     "quote": "Two boxes cost model tokens."
-    },
-    {
-     "id": "stage-four-the-loop-2",
-     "section": "stage-four-the-loop",
-     "quote": "A kill switch that stops every loop, tested before you need it"
-    },
-    {
-     "id": "stage-four-the-loop-2-2",
-     "section": "stage-four-the-loop",
-     "quote": "That is the wrong unit of decision"
-    }
-   ],
+   "runes": [],
    "trial": "Take one workflow you would like to automate and mark each step as needing judgement or not, then count how many really need a model.",
    "digest": [
     "Nothing runs unattended without visibility, verifiability, legibility and containment.",
@@ -133,23 +107,7 @@
      "text": "Deterministic tools extract the structure, and prose comes after. Documentation about how a system is built should come from tools that read the code and the commit history, with prose explaining what the tools found, never deciding what is true. A structural claim the tools missed and the prose covered for is a bug nobody can find, because the document reads as though it was checked. Build the generic thing, and treat your own version as a configuration of it. If an internal tool might one day be shared or reused, separate the engine from the configuration as a directory boundary from the first commit."
     }
    ],
-   "runes": [
-    {
-     "id": "six-ways-these-systems-fail-without-telling-you",
-     "section": "six-ways-these-systems-fail-without-telling-you",
-     "quote": "A silent pass is not a pass"
-    },
-    {
-     "id": "six-ways-these-systems-fail-without-telling-you-2",
-     "section": "six-ways-these-systems-fail-without-telling-you",
-     "quote": "Every number accurate, every sentence built on them false"
-    },
-    {
-     "id": "six-ways-these-systems-fail-without-telling-you-2-2",
-     "section": "six-ways-these-systems-fail-without-telling-you",
-     "quote": "I was careful."
-    }
-   ],
+   "runes": [],
    "trial": "Pick one automated check you rely on and find out how you would know if it had stopped running.",
    "digest": [
     "Six failures that all look like a good week: silent checks, unverified foundations, measurements read as facts, impossible rules, documented features that do not exist, and drifting docs.",
@@ -189,16 +147,6 @@
      "id": "your-scaffolding-has-an-expiry-date",
      "section": "your-scaffolding-has-an-expiry-date",
      "quote": "The scaffolding was real, it was load-bearing"
-    },
-    {
-     "id": "where-to-start-concretely",
-     "section": "where-to-start-concretely",
-     "quote": "If you can only do one thing this week, do the marker"
-    },
-    {
-     "id": "what-i-would-want-to-build",
-     "section": "what-i-would-want-to-build",
-     "quote": "I would rather be the one who builds the floor"
     }
    ],
    "trial": "Write the exact label, branch prefix or trailer your team would use to mark agent-authored changes, and the one query that would list them.",

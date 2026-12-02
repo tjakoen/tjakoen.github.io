@@ -9,9 +9,6 @@ stops:
   from: intro
   to: why-drawing-matters-more-now
   runes:
-  - id: the-walk-you-skipped
-    section: why-drawing-matters-more-now
-    quote: A drawing is the walk you skipped.
   - id: shared-picture
     section: why-drawing-matters-more-now
     quote: A shared, documented understanding is the goal
@@ -22,10 +19,6 @@ stops:
   note: draw-it-before-the-ai-builds-it
   from: six-drawings-one-question-each
   to: six-drawings-one-question-each
-  runes:
-  - id: one-question-each
-    section: six-drawings-one-question-each
-    quote: Reach for the one that answers the question
   trial: Look at your portfolio brief and name which one of the six answers the question you cannot answer yet. For a portfolio, a use case diagram and a wireframe are plenty.
   digest:
   - Use case, who does what. Data flow, where information goes. ERD, what it remembers.
@@ -36,9 +29,6 @@ stops:
   from: let-the-ai-hold-the-pen
   to: your-turn
   runes:
-  - id: save-it
-    section: let-the-ai-hold-the-pen
-    quote: A common, written-down understanding
   - id: make-it-ask
     section: make-the-teammate-ask-questions
     quote: Ask me five questions before you build anything.

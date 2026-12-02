@@ -59,12 +59,22 @@ button does nothing. Put them together and you get something that searches. That
 taking on its own properties.
 
 ```mermaid label="Atomic design in five levels: atoms combine into molecules, molecules into organisms, organisms into templates, and templates with real content become pages."
-flowchart LR
+flowchart TD
   atom["Atoms<br/>label, input, button"] --> molecule["Molecules<br/>search form"]
   molecule --> organism["Organisms<br/>site header"]
   organism --> template["Templates<br/>page layout, gray boxes"]
   template --> page["Pages<br/>layout plus real content"]
 ```
+
+<details><summary>1. Start with the atoms</summary>
+  <p>A label, a field, and a button each do one thing. The same button can go in other forms.</p>
+</details>
+<details><summary>2. Make the molecule</summary>
+  <p>The label, field, and button work together as one search form. Try the real search in <a href="/catalog">the GRAIN catalog</a>, then open a specimen and try its controls.</p>
+</details>
+<details><summary>3. Put it on a page</summary>
+  <p>Put the form beside the logo and navigation to make a header. The layout gives the header a place. The finished page puts it above real content.</p>
+</details>
 
 ## Why this helps when an AI does the typing
 
@@ -75,12 +85,19 @@ AI to build the thing once.
 
 Two more habits fall out of it. When something looks wrong everywhere, you fix the atom and every molecule
 and organism built from it is fixed too. And when you ask for a change, you can say which level it lives on:
-a new color is an atom, a new field in a form is a molecule, a new section is an organism. A request that
+a new color belongs in the tokens, a new field in a form changes the molecule, and a new section may
+be an organism. A request that
 names the level is hard to misread.
+
+For now, tell the AI which part to use. The goal is to put that rule where the AI can find it the next
+time without you repeating it. In [Quest 3](draw-it-before-the-ai-builds-it.md), that was a pointer to a
+drawing. Here it points to the design rules and the reusable components. The
+[loop](loop-setup.md) can then check whether the work reused those parts, and
+[vectorless RAG](vectorless-rag-by-accident.md) explains how the pointer gets it to the right file.
 
 ## What it looks like in my own system
 
-GRAIN is the design system I built for this site, and it's built in the shape of Frost's words. The
+[GRAIN](/grain) is the design system behind everything you see in this portfolio, and it's built in the shape of Frost's words. The
 [origin story](origin-story.md) tells how I got there. The sorting is real: its components live in folders
 called atoms, molecules and organisms, and each one lives in exactly one of them.
 
@@ -94,6 +111,10 @@ about who wrote the text. A molecule, like a message bubble, is the one that mar
 AI, and everything inside it follows. The atoms stay simple, the molecules carry the meaning, and the
 organisms just arrange them. If you ever want to see it on a page, [the catalog](/catalog) shows the parts, and [the design system doc](/grain/docs/design-system) says how they connect.
 
+Try a [button atom](/catalog#button), an [input atom](/catalog#input), and a [card molecule](/catalog#card)
+in the catalog. Open each specimen and change a setting. Look at what changes in the preview and what
+stays the same.
+
 ## You don't need a design system yet
 
 I'm not telling you to build one. For your portfolio it would be a lot of ceremony around a single page. What
@@ -101,7 +122,20 @@ I'm telling you to do is borrow the question. When you sketch the roadmap page, 
 a title, a link), what the molecule is (one roadmap entry), and what the organism is (the list of entries). Then
 tell your AI that, and tell it to make the entry once and use it for every row.
 
-If you want to go further later, there's a free way in. Frost's book is short, and his chapter on the five
+Start with design tokens: give your text and accent colors, fonts, and spacing a few shared names.
+One name for the space inside a card means the next card can use it too. Change the value once and both
+cards follow.
+
+```mermaid label="Colors, fonts, and spacing are shared tokens. The button and roadmap card read the same values."
+flowchart LR
+  Color["Colors"] --> Tokens["Shared tokens"]
+  Type["Fonts"] --> Tokens
+  Space["Spacing"] --> Tokens
+  Tokens --> Button["Button"]
+  Tokens --> Card["Roadmap card"]
+```
+
+If you want to go further later, there's a free way in. [Frost's book](https://atomicdesign.bradfrost.com/chapter-2/) is short, and his chapter on the five
 levels is the one to read first. When you make a design system of your own, make it yours: your names, your
 folders, your rules. I'd rather you borrowed the idea than my files.
 

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/styles/variables.css">
+<link rel="stylesheet" href="/learn-map/diagram.css">
 <title>Learn AI with me: the map</title>
 <meta name="robots" content="noindex, nofollow">
 <script>
@@ -54,8 +56,8 @@
 body { margin:0; background:var(--q-paper); color:var(--q-ink); font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
 header.top { display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:.8rem 1.2rem; border-bottom:2px solid var(--q-line); position:sticky; top:0; background:var(--q-paper); z-index:20; }
 h1 { font-size:1rem; margin:0; letter-spacing:.04em; }
-button { font:inherit; color:var(--q-ink); background:var(--q-panel); border:2px solid var(--q-ink); padding:.25rem .7rem; cursor:pointer; box-shadow:3px 3px 0 var(--q-ink); }
-button:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--q-ink); }
+button:where(:not(.diagram button)) { font:inherit; color:var(--q-ink); background:var(--q-panel); border:2px solid var(--q-ink); padding:.25rem .7rem; cursor:pointer; box-shadow:3px 3px 0 var(--q-ink); }
+button:where(:not(.diagram button)):active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--q-ink); }
 main { max-width:1140px; margin:0 auto; padding:1.2rem; display:grid; grid-template-columns:minmax(0,1fr); gap:2.4rem; }
 main > section { min-width:0; }
 header.top { flex-wrap:wrap; }
@@ -217,7 +219,7 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 /* a draft note on the map is marked, never hidden */
 .draftmark { font-size:.66rem; letter-spacing:.05em; text-transform:uppercase; color:inherit; border:1px solid currentColor; padding:0 .25rem; }
 /* the quest book: a modal over the map, drawn as an open book (book.js). Left page: the note. Right page: the Guide. */
-.bk { --bk-scale:1; position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:2.5vh 2.5vw; }
+.bk { --bk-scale:1; --bk-footer-h:66px; position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:2.5vh 2.5vw; }
 .bk[hidden] { display:none; }
 .bk__shade { position:absolute; inset:0; background:rgba(24,18,12,.58); }
 /* the modal IS the book: the leather cover, the spine and the two leaves are the dialog. The title plate runs across the cover. */
@@ -233,6 +235,43 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk__tools button:disabled { opacity:.6; cursor:default; }
 .bk--full { padding:0; }
 .bk--full .bk__sheet { width:100%; height:100dvh; box-shadow:none; }
+.bk__footer:not([hidden]) { position:relative; z-index:5; grid-area:4 / 2; display:flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:.3rem; padding:.35rem .8rem .4rem; border-top:1px solid var(--q-line); background:var(--q-paper); }
+.bk__footer .bk__transport { margin-inline-end:auto; }
+.bk__transport, .bk__stop-nav { display:flex; align-items:center; gap:.25rem; min-width:0; }
+.bk__footer button { font:.68rem/1.2 ui-monospace,monospace; padding:.15rem .4rem; border:2px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); cursor:pointer; }
+.bk__footer button.primary, .bk__footer button[aria-pressed="true"] { background:var(--q-accent); color:var(--q-accent-ink); }
+.bk__stop-nav > button { width:26px; display:grid; place-items:center; padding-inline:0; }
+.bk__stop-nav > button:disabled { opacity:.35; box-shadow:none; cursor:default; }
+.bk__stop-nav svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.bk__stop-nav .route-picker summary { box-sizing:border-box; width:19ch; white-space:nowrap; min-height:0; padding:.15rem .4rem; font:.68rem/1.2 ui-monospace,monospace; box-shadow:3px 3px 0 var(--q-ink); }
+.picker-row { display:flex; align-items:center; gap:.45rem; padding:.35rem .5rem; border:2px solid var(--q-ink); background:var(--q-paper); box-shadow:2px 2px 0 var(--q-ink); }
+.picker-row[data-current] { border-color:var(--q-accent); }
+.picker-row .rowbtn { flex:1 1 auto; width:auto; padding:0; margin:0; border:0; box-shadow:none; background:none; }
+.check { display:inline-grid; place-items:center; flex:none; width:1rem; height:1rem; border:2px solid var(--q-line); background:color-mix(in srgb,var(--q-ink) 12%,var(--q-paper)); color:#fff; font-size:.8rem; line-height:1; }
+.check::after { content:"\2713"; opacity:0; }
+.route-picker[data-done="true"] summary .check { background:var(--q-pin-done); border-color:var(--q-pin-done); }
+.route-picker[data-done="true"] summary .check::after { opacity:1; }
+.picker-row .tick { flex:none; align-self:center; width:1.35rem; height:1.35rem; display:grid; place-items:center; padding:0; border:2px solid var(--q-ink); background:var(--q-paper); cursor:pointer; box-shadow:2px 2px 0 var(--q-ink); font-size:.9rem; line-height:1; }
+.picker-row .tick::after { content:"\2713"; color:transparent; }
+.picker-row .tick[aria-pressed="true"] { background:var(--q-pin-done); border-color:var(--q-pin-done); }
+.picker-row .tick[aria-pressed="true"]::after { color:#fff; }
+.picker-row .n[data-done="true"] { background:var(--q-pin-done); color:#fff; }
+.bk__stop-nav .route-picker__list { display:grid; gap:.3rem; }
+.bk__stop-nav .rowbtn { text-align:left; }
+.bk__toasts { position:absolute; right:1rem; bottom:calc(var(--bk-footer-h) + 1rem); z-index:6; display:grid; gap:.45rem; width:min(20rem,calc(100vw - 2rem)); }
+.bk__toasts[hidden] { display:none; }
+.rune-toast { display:flex; align-items:stretch; background:var(--q-paper); color:var(--q-ink); border:2px solid var(--q-ink); box-shadow:4px 4px 0 var(--q-ink); }
+.rune-toast__open { flex:1 1 auto; display:flex; align-items:center; gap:.55rem; min-width:0; padding:.45rem .55rem; background:none; border:0; color:inherit; text-align:left; cursor:pointer; font:.72rem/1.25 ui-monospace,monospace; }
+.rune-toast__open canvas { width:28px; height:28px; flex:none; image-rendering:pixelated; }
+.rune-toast__text { display:grid; gap:.1rem; min-width:0; }
+.rune-toast__text b { font:.6rem/1.2 ui-monospace,monospace; letter-spacing:.09em; text-transform:uppercase; color:var(--q-accent); }
+.rune-toast__text span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rune-toast__x { flex:none; width:2.1rem; background:none; border:0; border-left:1px solid var(--q-line); color:var(--q-muted); font-size:1rem; line-height:1; cursor:pointer; }
+.rune-toast__x:hover { color:var(--q-ink); }
+.bk__portfolio-task { margin:1.25rem 0; padding:1rem; border:2px solid var(--q-accent); background:var(--q-paper); }
+.bk__portfolio-task h4, .bk__portfolio-task h5 { margin:.35rem 0; }
+.bk__portfolio-task ol { list-style:none; padding:0; }
+.bk__portfolio-task button { min-height:44px; }
 .bk__crumb { align-self:center; padding:0 .8rem .35rem 0;  font:700 .68rem ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase; color:#f1e3c8; min-width:0; }
 /* page tabs: they stand in the brown bar over the right page; the open tab is the page's own colour and flares out into it */
 .bk .tb.bk__tabs { grid-area:2 / 2; display:flex; gap:6px; padding:0 12px 0 10px; align-items:flex-end; position:relative; z-index:3; }
@@ -243,23 +282,27 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk .tb span[data-on]::before { left:-10px; background:radial-gradient(circle at 0 0, transparent 6px, var(--q-ink) 6px 8px, var(--q-paper) 8px); }
 .bk .tb span[data-on]::after { right:-10px; background:radial-gradient(circle at 100% 0, transparent 6px, var(--q-ink) 6px 8px, var(--q-paper) 8px); }
 .bk .tb span:first-child[data-on]::before, .bk .tb span:last-child[data-on]::after { display:none; }
-.bk__tabs span:focus-visible, .bk button:focus-visible { outline:2px dashed var(--q-accent); outline-offset:2px; }
+.bk__tabs span:focus-visible, .bk button:not(.diagram button):focus-visible { outline:2px dashed var(--q-accent); outline-offset:2px; }
 .bk__pg { display:none; gap:.25rem; } .bk__pg button { padding:.05rem .5rem; font:.72rem ui-monospace,monospace; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); }
 .bk .leaf { min-height:0; overflow:hidden; position:relative; z-index:1; display:flex; flex-direction:column; padding:0; gap:0; }
-.bk__leafnote { grid-area:2 / 1 / 4 / 2; border-radius:2px 0 0 2px; } .bk__leafguide { grid-area:3 / 2; border-radius:0 2px 2px 0; }
+.bk__leafnote { grid-area:2 / 1 / 5 / 2; border-radius:2px 0 0 2px; } .bk__leafguide { grid-area:3 / 2; border-radius:0 2px 2px 0; }
 .bk__note { flex:1 1 auto; min-height:0; overflow:auto; font:calc(1rem * var(--bk-scale, 1))/1.68 Georgia,serif; padding:.9rem 1.1rem .9rem 2.6rem; }
 .bk__guide, .bk__alt { flex:1 1 auto; min-height:0; overflow:auto; font:calc(1rem * var(--bk-scale, 1))/1.5 Georgia,serif; padding:.8rem; display:grid; gap:.7rem; align-content:start; overflow-wrap:anywhere; }
 .bk__guide[hidden], .bk__alt[hidden], .bk__ctl[hidden] { display:none; }
 .bk__lead { font-weight:inherit; }
 .bk--bionic .bk__lead { font-weight:bolder; }
 .bk__text h3 { font-size:1.35em; line-height:1.2; margin:.1rem 0 .9rem; font-family:Georgia,serif; color:var(--q-ink); }
+.bk__text .diagram { --type-font:var(--font-smooth); font:calc(.9375rem * var(--bk-scale))/1.55 var(--font-smooth); }
 .bk__text h2 { font:700 1.05em/1.3 Georgia,serif; margin:1.4rem 0 .5rem; }
 .bk__text p { margin:0 0 .85rem; }
 .bk__text ul, .bk__text ol { margin:0 0 .85rem; padding-left:1.2rem; } .bk__text li { margin:.15rem 0; }
 .bk__text blockquote { margin:0 0 .85rem; padding:.1rem .8rem; border-left:3px solid var(--q-accent); color:var(--q-muted); }
 .bk__text pre { overflow:auto; padding:.6rem; border:2px solid var(--q-line); background:var(--q-paper); font-size:.85em; line-height:1.45; }
 .bk__text code { font-size:.86em; } .bk__text a { color:var(--q-roof); }
-.bk__text svg, .bk__text img, .bk__text figure { max-width:100%; height:auto; } .bk__text hr { border:0; border-top:2px solid var(--q-line); margin:1.2rem 0; }
+.bk__text :is(svg:not(.diagram__svg), img, figure:not(.diagram)) { max-width:100%; height:auto; } .bk__text hr { border:0; border-top:2px solid var(--q-line); margin:1.2rem 0; }
+/* GRAIN styles its own diagram: the book only gives it the tokens the component reads and one
+   behaviour change, so a vertical swipe scrolls the note instead of panning the drawing. */
+.bk__text .diagram__svg { touch-action:pan-y pinch-zoom; }
 .bk__text mark.hl { color:inherit; }
 .bk--bionic .bk__text mark.hl { outline:none; font-weight:400; background:color-mix(in srgb,var(--q-accent) 28%,transparent); }
 .bk__text .hl-fig { display:block; outline:3px solid var(--q-accent); outline-offset:4px; border-radius:0; box-shadow:0 0 0 8px color-mix(in srgb,var(--q-accent) 22%,transparent); }
@@ -287,16 +330,8 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk__alt small, .bk__trial label { font-size:.85em; }
 /* the controls are pinned to the foot of the right page, like a ribbon marker */
 .bk__ctl { flex:0 0 auto; display:grid; gap:.4rem; padding:.5rem .8rem .55rem; border-top:3px double var(--q-line); background:var(--q-paper); }
-.bk__ctl button { font:.68rem/1.2 ui-monospace,monospace; padding:.15rem .4rem; border:2px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); cursor:pointer; }
-.bk__ctl button.is-next { font-weight:700; outline:2px solid var(--q-ink); outline-offset:2px; animation:nextnudge 1.2s steps(2) infinite; }
-@keyframes nextnudge { 50% { box-shadow:3px 3px 0 var(--q-ink); } }
-@media (prefers-reduced-motion: reduce) { .bk__ctl button.is-next { animation:none; } }
-.bk__ctl button.primary, .bk__ctl button[aria-pressed="true"] { background:var(--q-accent); color:var(--q-accent-ink); }
-.bk__ctl .row { display:flex; justify-content:flex-start; align-items:center; flex-wrap:wrap; gap:.3rem .4rem; }
-.bk__ctl .row > div { display:flex; gap:.25rem; align-items:center; }
-.bk__transport { flex:0 1 auto; }
-.bk__transport > button { flex:0 0 auto; }
-.bk__time { margin-left:auto; color:var(--q-muted); font-size:.66rem; white-space:nowrap; padding-left:.4rem; }
+.bk__finish-actions button { font:.68rem/1.2 ui-monospace,monospace; padding:.2rem .45rem; border:2px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); cursor:pointer; }
+.bk__finish-actions button.primary { background:var(--q-accent); color:var(--q-accent-ink); }
 .bk__prog { display:flex; align-items:center; gap:.6rem; } .bk__prog .ribbonbar { flex:1 1 auto; }
 .bk__finish { padding-bottom:.45rem; border-bottom:1px solid var(--q-line); font:calc(.88rem * var(--bk-scale, 1))/1.4 Georgia,serif; }
 .bk__finish p { margin:0; }
@@ -323,8 +358,18 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk__dots { display:inline-flex; gap:.35rem; }
 .bk__toast { position:absolute; right:1.4rem; bottom:5.6rem; z-index:4; }
 .bk--solo .bk__sheet { grid-template-columns:1fr; } .bk--solo .bk__leafguide, .bk--solo .bk__pg, .bk--solo .bk__tabs { display:none !important; }
+.bk--solo .bk__footer:not([hidden]) { grid-column:1; }
+.bk--solo .bk__leafnote { grid-row-end:4; }
+.bk--solo .bk__transport { display:none; }
 .bk--solo .bk__sheet::before { display:none; } .bk--solo .bk__note { padding-left:1.4rem; }
 @media (max-width:860px) { .bk { padding:0; } .bk__sheet { height:100dvh; width:100%; border-width:0; box-shadow:none; grid-template-columns:1fr; padding-bottom:10px; }
+  .bk .bk__footer:not([hidden]) { grid-column:1; flex-wrap:wrap; }
+  .bk .bk__footer .bk__transport { margin-inline-end:0; }
+  .bk .bk__leafnote { grid-row-end:4; }
+  .bk[data-page="note"] .bk__transport { display:none; }
+  .bk .bk__footer .bk__transport { border-right:0; padding-right:0; }
+  .bk__transport button, .bk__stop-nav > button, .bk__stop-nav .route-picker summary { min-height:44px; }
+  .bk__stop-nav > button { width:44px; }
   .bk__pg { display:flex; grid-column:1 / -1; } .bk__ctl button, .bk__pg button, .bk .tb span, .bk__tools button { min-height:44px; } .bk__tools button { width:44px; } .bk__bar { grid-template-columns:minmax(0,1fr); } .bk__tools, .bk .tb.bk__tabs, .bk__leafguide { grid-column:1; } .bk__tools { justify-content:flex-start; } .bk[data-page="note"] .bk__tabs { display:none; } .bk__crumb { padding-bottom:.3rem; } .bk__sheet::before { display:none; }
   .bk[data-page="note"] .bk__leafguide { display:none; } .bk[data-page="guide"] .bk__leafnote { display:none; } .bk--solo .bk__leafnote { display:flex !important; } }
 @media (prefers-reduced-motion: reduce) { .bk * { transition:none !important; animation:none !important; } }
@@ -447,7 +492,8 @@ body { margin:0; background:var(--q-water); }
 .searchbar .qgo svg { width:18px; height:18px; image-rendering:pixelated; }
 .searchbar .qgo:hover, .searchbar .qgo:focus-visible { background:var(--q-accent); color:var(--q-accent-ink); }
 .searchbar .qgo:hover svg path:last-child, .searchbar .qgo:focus-visible svg path:last-child { fill:var(--q-accent-ink); }
-.panelcard { background:var(--q-panel); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); overflow:auto; align-self:start; max-height:100%; }
+.panelcard { display:flex; flex-direction:column; background:var(--q-panel); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); overflow:auto; min-height:0; }
+.panelcard > * { flex-shrink:0; }
 .panelcard[hidden] { display:none; }
 .pnav { position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:.6rem; padding:.45rem .6rem; background:var(--q-panel); border-bottom:3px solid var(--q-ink); }
 .pnav .back { display:inline-flex; align-items:center; gap:.35rem; flex:none; padding:.3rem .65rem .3rem .45rem; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); font:inherit; font-weight:700; font-size:.8rem; line-height:1.1; cursor:pointer; box-shadow:2px 2px 0 var(--q-ink); max-width:60%; }
@@ -485,14 +531,24 @@ body { margin:0; background:var(--q-water); }
 .stopline[data-sel] { background:var(--q-accent); color:var(--q-accent-ink); }
 .stopline[data-sel] .sn { background:var(--q-accent-ink); color:var(--q-accent); }
 .quest-brief .stopbox__h { align-items:center; }
-.quest-actions { display:flex; align-items:stretch; gap:.45rem; }
+.quest-actions { display:flex; align-items:stretch; flex-wrap:wrap; gap:.45rem; padding:.4rem .6rem; border-top:2px solid var(--q-ink); background:var(--q-panel); }
 .quest-actions button, .quest-brief .stopbox__h button { min-height:34px; padding:.25rem .7rem; }
 .quest-actions button { min-width:0; padding-inline:.35rem; font-size:.72rem; }
-.pfoot { position:sticky; bottom:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.45rem .6rem; background:var(--q-panel); border-top:3px solid var(--q-ink); }
+.pfoot { position:sticky; bottom:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-top:auto; padding:.45rem .6rem; background:var(--q-panel); border-top:3px solid var(--q-ink); }
 .pfoot--start { justify-content:flex-end; flex-wrap:wrap; }
-.pcount { color:var(--q-muted); font-size:.72rem; }
-.pfoot .steps { display:flex; gap:.3rem; margin-left:auto; }
+.pfoot--route { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
+.route-picker { min-width:0; }
+.route-picker summary { list-style:none; min-height:30px; display:flex; align-items:center; justify-content:center; gap:.3rem; text-align:center; border:2px solid var(--q-ink); background:var(--q-paper); cursor:pointer; font-size:.76rem; }
+.route-picker summary::-webkit-details-marker { display:none; }
+.route-picker summary:hover, .route-picker summary:focus-visible { outline:2px solid var(--q-accent); outline-offset:2px; }
+.route-picker__popup { position:absolute; inset-inline:.6rem; bottom:calc(100% + 2px); border:2px solid var(--q-ink); background:var(--q-panel); box-shadow:2px 2px 0 var(--q-ink); }
+.route-picker:not([open]) > .route-picker__popup { display:none; }
+.route-picker__stages { display:flex; justify-content:space-between; align-items:center; gap:.35rem; padding:.45rem .6rem; border-bottom:1px solid var(--q-line); font-size:.76rem; }
+.route-picker__list { max-height:35dvh; overflow:auto; padding:.6rem; }
+.route-picker__list h4 { margin:.4rem 0; font-size:.76rem; }
+.route-picker__list [aria-current="step"] { border-color:var(--q-accent); }
 .pfoot .step { width:34px; height:30px; display:grid; place-items:center; padding:0; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; }
+@media (pointer:coarse) { .pfoot--route .step { width:44px; height:44px; } .route-picker summary { min-height:44px; } }
 .pfoot .step:hover:not([disabled]) { background:var(--q-accent); color:var(--q-accent-ink); }
 .pfoot .step[disabled] { opacity:.35; cursor:default; box-shadow:none; }
 .pfoot .step:focus-visible { outline:3px solid var(--q-accent); outline-offset:2px; }
@@ -554,7 +610,7 @@ body { margin:0; background:var(--q-water); }
   .panelcard { display:none; }
   .quest-actions button, .quest-brief .stopbox__h button { min-height:44px; }
   .pfoot--start button { min-height:44px; }
-  body[data-pm] .panelcard { display:block; position:fixed; left:0; right:0; bottom:0; top:max(56px,11vh); max-height:none; align-self:auto; border-width:3px 0 0; border-radius:14px 14px 0 0; box-shadow:0 -6px 0 rgba(0,0,0,.25); overflow:auto; z-index:8; padding-top:0; }
+  body[data-pm] .panelcard { display:flex; position:fixed; left:0; right:0; bottom:0; top:max(56px,11vh); max-height:none; align-self:auto; border-width:3px 0 0; border-radius:14px 14px 0 0; box-shadow:0 -6px 0 rgba(0,0,0,.25); overflow:auto; z-index:8; padding-top:0; }
   body[data-pm] .pscrim { display:block; position:fixed; inset:0; background:rgba(20,12,6,.5); z-index:4; }
   body[data-pm] .pclose { display:block; position:fixed; right:10px; top:calc(max(56px,11vh) + 8px); z-index:9; width:40px; height:40px; font:700 1.3rem ui-monospace,monospace; border:3px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; }
   body[data-pm] :is(.chipsbar,.ctl,.topright,.mnav) { visibility:hidden; }
@@ -581,7 +637,7 @@ html:not(.js), html:not(.js) body { height:auto; overflow:auto; background:var(-
 <p>This is the guided path, in the order to read it: the stages, the quests in each and the stops in each quest. The interactive map needs JavaScript.</p>
 <ol>
 <li><h2>Stage 1</h2>
-<p>13 quests, about 66 min of reading. Start with <a href="https://academy.claude.com">Claude Academy</a>, outside this site.</p>
+<p>13 quests, about 69 min of reading. Start with <a href="https://academy.claude.com">Claude Academy</a>, outside this site.</p>
 <ol>
 <li><h3>I'm Six Months In, Not an Expert, and I Built This Whole Path With AI</h3>
 <p>Intro · 7 min · 2 stops</p>
@@ -596,7 +652,7 @@ html:not(.js), html:not(.js) body { height:auto; overflow:auto; background:var(-
 <li>Brief it, and stay the orchestrator</li>
 </ol></li>
 <li><h3>Have the AI Draw It Before It Builds It</h3>
-<p>Intro · 6 min · 3 stops</p>
+<p>Intro · 8 min · 3 stops</p>
 <ol>
 <li>The sentence that costs the most</li>
 <li>Six drawings, one question each</li>
@@ -625,7 +681,7 @@ html:not(.js), html:not(.js) body { height:auto; overflow:auto; background:var(-
 <li>Write down what it keeps missing</li>
 </ol></li>
 <li><h3>A Test Is a Check That Runs Itself</h3>
-<p>Intro · 3 min · 3 stops</p>
+<p>Intro · 4 min · 3 stops</p>
 <ol>
 <li>The seatbelt</li>
 <li>Two kinds, by name</li>
@@ -852,11 +908,11 @@ html:not(.js), html:not(.js) body { height:auto; overflow:auto; background:var(-
 "quests":[
 {"id":"start-here","region":1,"title":"I'm Six Months In, Not an Expert, and I Built This Whole Path With AI","short":"Start here","level":"intro","aud":["learn"],"min":7,"pos":[0,0],"stops":["Before you set off","How the path works"],"learn":["Who I am, in case we haven't met","Why I started over","Who this is for"],"draft":true,"lesson":"harbor","li":[0,1]},
 {"id":"ai-teammate-never-asks-questions","region":1,"title":"Your AI Is the Teammate Who Never Asks Questions","short":"The teammate","level":"intro","aud":["learn"],"min":7,"pos":[0,0],"stops":["The teammate who never asks questions","Brief it, and stay the orchestrator"],"learn":["I'm terrible at multitasking, and I'm lazy on purpose","It says yes to everything","It can't think for you"],"draft":true,"lesson":"harbor","li":[2,3]},
-{"id":"draw-it-before-the-ai-builds-it","region":1,"title":"Have the AI Draw It Before It Builds It","short":"Draw it","level":"intro","aud":["learn"],"min":6,"pos":[0,0],"stops":["The sentence that costs the most","Six drawings, one question each","Let the AI hold the pen"],"learn":["Why drawing matters more now","Six drawings, one question each","Let the AI hold the pen"],"draft":true,"lesson":"draw-it-before-the-ai-builds-it","li":[0,1,2]},
+{"id":"draw-it-before-the-ai-builds-it","region":1,"title":"Have the AI Draw It Before It Builds It","short":"Draw it","level":"intro","aud":["learn"],"min":8,"pos":[0,0],"stops":["The sentence that costs the most","Six drawings, one question each","Let the AI hold the pen"],"learn":["Why drawing matters more now","Six drawings, one question each","Let the AI hold the pen"],"draft":true,"lesson":"draw-it-before-the-ai-builds-it","li":[0,1,2]},
 {"id":"small-parts-big-screens","region":1,"title":"Small Parts, Big Screens: Atomic Design in Plain Words","short":"Small parts","level":"intro","aud":["learn"],"min":6,"pos":[0,0],"stops":["Five words from a chemistry class","Why it helps an AI do the typing","Borrow the question, not my files"],"learn":["The chemistry class","Why this helps when an AI does the typing","What it looks like in my own system"],"draft":true,"lesson":"small-parts-big-screens","li":[0,1,2]},
 {"id":"plan-it-then-build-from-the-plan","region":1,"title":"Plan It, Then Build From the Plan","short":"Plan it","level":"intro","aud":["learn"],"min":6,"pos":[0,0],"stops":["A list you can tick off","Talk about the stack first","Draft it, edit it, one step at a time","Keep it where it survives"],"learn":["A plan is a list you can tick off","Talk about the stack first","Let the AI draft it, then you edit it"],"draft":true,"lesson":"plan-it-then-build-from-the-plan","li":[0,1,2,3]},
 {"id":"make-it-check-its-own-work","region":1,"title":"The AI Says It's Done. Make It Prove It.","short":"Check it","level":"intro","aud":["learn"],"min":4,"pos":[0,0],"stops":["Done is a claim","Run it, then ask fresh eyes","Write down what it keeps missing"],"learn":["Done is a claim, not a result","Make it show you the evidence","Run it yourself"],"draft":true,"lesson":"make-it-check-its-own-work","li":[0,1,2]},
-{"id":"a-test-is-a-check-that-runs-itself","region":1,"title":"A Test Is a Check That Runs Itself","short":"Tests","level":"intro","aud":["learn"],"min":3,"pos":[0,0],"stops":["The seatbelt","Two kinds, by name","Make the AI write them"],"learn":["It's the check you already do","Two kinds worth knowing by name","Make the AI write them as it builds"],"draft":true,"lesson":"a-test-is-a-check-that-runs-itself","li":[0,1,2]},
+{"id":"a-test-is-a-check-that-runs-itself","region":1,"title":"A Test Is a Check That Runs Itself","short":"Tests","level":"intro","aud":["learn"],"min":4,"pos":[0,0],"stops":["The seatbelt","Two kinds, by name","Make the AI write them"],"learn":["It's the check you already do","Two kinds worth knowing by name","Make the AI write them as it builds"],"draft":true,"lesson":"a-test-is-a-check-that-runs-itself","li":[0,1,2]},
 {"id":"the-fundamentals-you-still-own","region":1,"title":"The Fundamentals You Still Own","short":"Fundamentals","level":"intro","aud":["learn"],"min":6,"pos":[0,0],"stops":["Your job turns into reading","Undo, and code a stranger can read","Tests, and what you still own"],"learn":["Reading a diff","Git, so every step can be undone","Code a stranger can follow"],"draft":true,"lesson":"the-fundamentals-you-still-own","li":[0,1,2]},
 {"id":"save-it-as-a-skill","region":1,"title":"The Third Time You Type It, Save It","short":"Skills","level":"intro","aud":["learn"],"min":5,"pos":[0,0],"stops":["A prompt you have earned","Let your agent write it","When a skill earns a routine"],"learn":["A skill is a prompt you've earned","Let your agent write it, then you edit it","Keep judgment manual"],"draft":true,"lesson":"save-it-as-a-skill","li":[0,1,2]},
 {"id":"the-words-you-will-hear","region":1,"title":"The Words You Will Hear","short":"The words","level":"intro","aud":["learn"],"min":4,"pos":[0,0],"stops":["What answers you","What lets it work on your project","When a word is missing"],"learn":["The bottom layer: what answers you","The middle layer: what lets it work on your project","The top layer: what you set up around it"],"draft":true,"lesson":"the-words-you-will-hear","li":[0,1,2]},
@@ -1499,11 +1555,43 @@ function seq(){ if(sel.t==='region') return {kind:'regions',n:REG.length,i:sel.i
   if(sel.t==='quest'){ const o=ORDER(), i=o.findIndex(x=>x.id===sel.id); return {kind:'quests',n:o.length,i,go:j=>selectQuest(o[j].id)}; }
   if(sel.t==='stop'){ const qq=QUESTS.find(x=>x.id===sel.id), n=Math.min(qq.stops.length,9); return {kind:'stops',n,i:sel.i,go:j=>selectStop(sel.id,j)}; } return null; }
 /* Panel controls, lower right: first, previous, next, last, at the level you are on (regions, quests or stops). */
-function footer(){ if(q.trim()) return ''; const sq=seq();
-  if(!sq) return '<div class="pfoot pfoot--start" role="group" aria-label="Start the learning path"><button class="primary" data-act="start">&#9654; Start at the Harbor</button><button data-act="cont">Continue</button></div>';
-  const ic={first:'M7 6v12M17 6l-6 6 6 6',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',last:'M17 6v12M7 6l6 6-6 6'}, lab={first:'First',prev:'Previous',next:'Next',last:'Last'}, atS=sq.i<=0, atE=sq.i>=sq.n-1;
-  const btn=k=>{ const dis=(k==='first'||k==='prev')?atS:atE; return `<button class="step" data-nav="${k}" ${dis?'disabled':''} aria-label="${lab[k]} ${sq.kind.slice(0,-1)}" title="${lab[k]} ${sq.kind.slice(0,-1)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[k]}"/></svg></button>`; };
-  return `<div class="pfoot" role="group" aria-label="Move between ${sq.kind}"><span class="pcount">${sq.i+1} of ${sq.n} ${sq.kind}</span><span class="steps">${btn('first')}${btn('prev')}${btn('next')}${btn('last')}</span></div>`; }
+const panelNavIcons={prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6'};
+const panelNavIcon=key=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${panelNavIcons[key]}"/></svg>`;
+const pickerArrow=(icon,label,attribute,id)=>`<button type="button" class="step" ${id!=null?`${attribute}="${id}"`:'disabled'} aria-label="${label}" title="${label}">${panelNavIcon(icon)}</button>`;
+function footer(){
+  if(q.trim()) return '';
+  if(sel.t==='none') return '<div class="pfoot pfoot--start" role="group" aria-label="Start the learning path"><button class="primary" data-act="start">&#9654; Start at the Harbor</button><button data-act="cont">Continue</button></div>';
+  return sel.t==='region'?regionFooter():routeFooter();
+}
+function regionFooter(){
+  const index=sel.id-1, region=REG[index];
+  const previous=pickerArrow('prev','Previous region','data-r',REG[index-1]?.n);
+  const next=pickerArrow('next','Next region','data-r',REG[index+1]?.n);
+  const regions=REG.map(entry=>`<button type="button" class="rowbtn" data-r="${entry.n}" ${entry===region?'aria-current="step"':''}><span class="n">${entry.n}</span><span>${entry.name}</span></button>`).join('');
+  return `<div class="pfoot pfoot--route" role="group" aria-label="Region navigation">${previous}<details class="route-picker"><summary title="Choose a region">${region.name} · ${index+1} of ${REG.length}</summary><div class="route-picker__popup"><div class="route-picker__list">${regions}</div></div></details>${next}</div>`;
+}
+function routeFooter(){
+  const quests=ORDER(), position=quests.findIndex(quest=>quest.id===sel.id), quest=quests[position];
+  const previous=pickerArrow('prev','Previous quest','data-route-quest',quests[position-1]?.id);
+  const next=pickerArrow('next','Next quest','data-route-quest',quests[position+1]?.id);
+  const stages=PATH.stages.map(stage=>`<section data-picker-section="${stage.n}"><h4>Stage ${stage.n} · ${REG[stage.n-1].name}</h4>${stage.quests.map(id=>{
+    const entry=quests.find(item=>item.id===id);
+    return `<button type="button" class="rowbtn" data-route-quest="${id}" ${id===quest.id?'aria-current="step"':''}><span class="n">${entry.order}</span><span>${entry.title}</span></button>`;
+  }).join('')}</section>`).join('');
+  return `<div class="pfoot pfoot--route" role="group" aria-label="Quest and stage navigation">${previous}<details class="route-picker" data-picker-stage="${quest.stage}"><summary title="Choose a quest">Stage ${quest.stage} · Quest ${position+1} of ${quests.length}</summary><div class="route-picker__popup"><div class="route-picker__stages" role="group" aria-label="Browse stages"><button type="button" class="step" data-picker-step="-1" aria-label="Previous stage" title="Previous stage">${panelNavIcon('prev')}</button><strong aria-live="polite"></strong><button type="button" class="step" data-picker-step="1" aria-label="Next stage" title="Next stage">${panelNavIcon('next')}</button></div><div class="route-picker__list">${stages}</div></div></details>${next}</div>`;
+}
+function showPickerStage(picker, offset=0){
+  const index=PATH.stages.findIndex(stage=>stage.n===+picker.dataset.pickerStage)+offset;
+  const stage=PATH.stages[index];
+  if(!stage) return;
+  picker.dataset.pickerStage=stage.n;
+  const controls=picker.querySelector('.route-picker__stages');
+  controls.querySelector('strong').textContent=`Stage ${stage.n} · ${REG[stage.n-1].name}`;
+  controls.querySelector('[data-picker-step="-1"]').disabled=index===0;
+  controls.querySelector('[data-picker-step="1"]').disabled=index===PATH.stages.length-1;
+  const list=picker.querySelector('.route-picker__list'), section=list.querySelector(`[data-picker-section="${stage.n}"]`);
+  list.scrollTop+=section.getBoundingClientRect().top-list.getBoundingClientRect().top;
+}
 const pnav=(label,attr,crumb,st)=>`<nav class="pnav" aria-label="Place navigation"><button class="back" ${attr}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>${label}</span></button><span class="crumb">${crumb}</span></nav>`;
 function neighbours(){ if(sel.t==='region'){ const a=REG[sel.id-2], b=REG[sel.id]; return {kind:'region',prev:a&&{t:a.name,a:`data-r="${a.n}"`},next:b&&{t:b.name,a:`data-r="${b.n}"`}}; }
   if(sel.t==='quest'){ const o=ORDER(), i=o.findIndex(x=>x.id===sel.id), a=o[i-1], b=o[i+1]; return {kind:'quest',prev:a&&{t:a.short,a:`data-q="${a.id}"`},next:b&&{t:b.short,a:`data-q="${b.id}"`}}; }
@@ -1542,15 +1630,22 @@ function renderPanel(){
     h=(sel.t==='stop'?pnav(qq.short,`data-q="${qq.id}"`,`${qq.short} › Stop ${sel.i+1}`,neighbours()):pnav(r.name,`data-r="${r.n}"`,`${r.name} › ${qq.short}`,neighbours()))+sceneHead(r.scene,40,'quest-scene')+`<div class="pc-body quest-brief"><span class="ribbon">Stage ${qq.stage} · Quest ${qq.order} of ${QUESTS.length}${qq.draft?' · Draft':''}</span><h3>${qq.title}</h3>
       <p class="quest-meta">Lv ${qq.lv} · +${qq.xp.toLocaleString()} XP · ~${qq.min} min</p>
       <div class="quest-topics"><strong>It covers</strong><ul>${qq.learn.map(l=>`<li>${l}</li>`).join('')}</ul></div>
-      <div class="stopbox"><div class="stopbox__h"><strong>${qq.stops.length} stops</strong>${primary}</div>${qq.stops.map((st,j)=>`<div class="stopline" data-s="${j}" ${sel.t==='stop'&&sel.i===j?'data-sel':''} ${PROG[qq.id].has(j)?'data-done':''}><span class="sn">${PROG[qq.id].has(j)?'\u2713':j+1}</span><span>${st}</span>${(qq.id===YOUQ.id&&j===YOUQ.i)?'<b class="here">You are here</b>':''}</div>`).join('')}</div>
-      ${readOnly||markStop?`<div class="quest-actions" role="group" aria-label="More quest actions">${readOnly}${markStop}</div>`:''}</div>`; }
+      <div class="stopbox"><div class="stopbox__h"><strong>${qq.stops.length} stops</strong>${primary}</div>${qq.stops.map((st,j)=>`<div class="stopline" data-s="${j}" ${sel.t==='stop'&&sel.i===j?'data-sel':''} ${PROG[qq.id].has(j)?'data-done':''}><span class="sn">${PROG[qq.id].has(j)?'\u2713':j+1}</span><span>${st}</span>${(qq.id===YOUQ.id&&j===YOUQ.i)?'<b class="here">You are here</b>':''}</div>`).join('')}
+      ${readOnly||markStop?`<div class="quest-actions" role="group" aria-label="More quest actions">${readOnly}${markStop}</div>`:''}</div></div>`; }
   panel.innerHTML=h+footer(); panel.querySelectorAll('canvas.scene').forEach(c=>scene(c,c.dataset.kind)); syncPhone();
   if(nextPanelKey!==panelKey){ panel.scrollTop=0; panelKey=nextPanelKey; }
 }
-panel.addEventListener('click',e=>{ const b=e.target.closest('[data-q],[data-r],[data-act],[data-s],[data-nav]'); if(!b) return; e.preventDefault();
-  if(b.dataset.nav){ const sq=seq(); if(!sq||b.disabled) return; const j={first:0,prev:sq.i-1,next:sq.i+1,last:sq.n-1}[b.dataset.nav]; if(j>=0&&j<sq.n&&j!==sq.i) sq.go(j); return; }
-  if(b.dataset.q){ q=''; document.getElementById('q').value=''; selectQuest(b.dataset.q); }
-  else if(b.dataset.r) selectRegion(+b.dataset.r);
+panel.addEventListener('keydown',e=>{
+  const picker=panel.querySelector('.route-picker[open]');
+  if(e.key==='Escape'&&picker){ e.preventDefault(); e.stopPropagation(); picker.open=false; picker.querySelector('summary').focus(); }
+});
+panel.addEventListener('toggle',e=>{ if(e.target.matches('.route-picker[data-picker-stage][open]')) showPickerStage(e.target); },true);
+document.addEventListener('click',e=>{ const picker=document.querySelector('.route-picker[open]'); if(picker&&!picker.contains(e.target)) picker.open=false; },true);
+panel.addEventListener('click',e=>{ const b=e.target.closest('[data-q],[data-r],[data-act],[data-s],[data-route-quest],[data-picker-step]'); if(!b) return; e.preventDefault();
+  if(b.dataset.pickerStep){ showPickerStage(b.closest('.route-picker'),+b.dataset.pickerStep); return; }
+  if(b.dataset.routeQuest){ selectQuest(b.dataset.routeQuest); panel.querySelector('[data-act="begin"],[data-act="note"]')?.focus(); }
+  else if(b.dataset.q){ q=''; document.getElementById('q').value=''; selectQuest(b.dataset.q); }
+  else if(b.dataset.r){ selectRegion(+b.dataset.r); if(b.closest('.pfoot')) panel.querySelector('.route-picker summary')?.focus({preventScroll:true}); }
   else if(b.dataset.s!==undefined) selectStop(sel.id,+b.dataset.s);
   else if(b.dataset.act==='home') home();
   else if(b.dataset.act==='clear'){ q=''; document.getElementById('q').value=''; renderPanel(); }
@@ -1563,10 +1658,10 @@ panel.addEventListener('click',e=>{ const b=e.target.closest('[data-q],[data-r],
 /* Where a quest opens. The note is fetched from its own page and shown in the book. A note that is still a draft lives at /drafts/<slug>, which sends
    the reader on to /notes/<slug> once it publishes, so a link to it never has to change by hand. */
 const noteHref=qq=>(qq.draft?'/drafts/':'/notes/')+qq.id;
-function openQuest(id,lesson,stop,opener){ const qq=QUESTS.find(x=>x.id===id);
-  if(lesson&&qq.lesson){ let j=stop>=0?stop:0; if(stop<0) while(j<qq.stops.length-1&&PROG[qq.id].has(j)) j++; /* a note whose lesson is cut in two parts names each stop's lesson and place in ls */ const at=qq.ls?qq.ls[j]:[qq.lesson,qq.li[j]]; Book.open({lesson:at[0],stop:at[1],opener}); return; }
+function openQuest(id,lesson,stop,opener,task){ const qq=QUESTS.find(x=>x.id===id);
+  if(qq.lesson){ let j=stop>=0?stop:0; if(stop<0) while(j<qq.stops.length-1&&PROG[qq.id].has(j)) j++; /* a note whose lesson is cut in two parts names each stop's lesson and place in ls */ const at=qq.ls?qq.ls[j]:[qq.lesson,qq.li[j]]; Book.open({lesson:at[0],stop:at[1],reader:!lesson,opener,task}); return; }
   if(lesson) toast('This note has no lesson yet. Opening the note.');
-  Book.open({quest:id,solo:true,opener}); }
+  Book.open({quest:id,solo:true,opener,task}); }
 /* The book (book.js) calls this when it closes, so the map shows the stops the reader finished. */
 function onBookClosed(rest, at){ if(motion&&!raf) raf=requestAnimationFrame(fxLoop);  QUESTS.forEach(q=>{ const saved=loadSaved()[q.id]||[]; PROG[q.id]=new Set(saved.filter(i=>i<q.stops.length)); }); refreshProgress(); placeYou(); if(at&&QUESTS.some(q=>q.id===at.id)) selectStop(at.id, at.local); else renderPanel(); draw(); if(rest) toast('Progress saved. Rest well.'); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2400); }
@@ -1656,6 +1751,7 @@ addEventListener('hashchange',applyHash);
 window.qmReady=reskin().then(()=>{ resize(); if(LV[0]===1&&!location.hash){ V.z=1; V.cx=100; V.cy=80; clampV(); draw(); } setMotion(motion); applyHash(); });
 
 </script>
+<script src="quest-tasks.js"></script>
 <script src="book.js"></script>
 <script src="guild.js"></script>
 </body>

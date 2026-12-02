@@ -31,7 +31,6 @@ The five levels run from atoms to pages. Frost is clear that this is a way of th
 **Trial:** Name the atoms in one page you use every day, such as a button, a field and a link.
 
 **Runes:**
-intro | By the fortieth you have forty buttons
 the-chemistry-class | A label, an input and a button become a search form
 
 ## Stop 2: Why it helps an AI do the typing
@@ -62,7 +61,6 @@ There is a rule in there that shows why the levels matter. The atom that sets th
 
 **Runes:**
 why-this-helps-when-an-ai-does-the-typing | Use the existing button atom
-what-it-looks-like-in-my-own-system | each one lives in exactly one of them
 
 ## Stop 3: Borrow the question, not my files
 
@@ -83,8 +81,4 @@ And where I might be wrong. People argue about whether something is a molecule o
 
 **Digest:** You do not need a design system yet. Borrow the question. | Ask what the atoms, the molecule and the organism of your page are. | The five levels are a blurry way of talking. Drop them the day they stop helping.
 
-**Trial:** Ask your AI to label your roadmap wireframe in the five levels, fix one thing you disagree with, then have it build one roadmap entry as a single reusable piece.
-
-**Runes:**
-you-dont-need-a-design-system-yet | ask what the atoms are
-your-turn | The five levels are a way of talking, and a blurry one.
+**Trial:** Pick a color, font, and spacing token for your roadmap. Ask the AI to use them on one reusable entry and show you where a second entry would get the same values.

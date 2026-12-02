@@ -25,10 +25,6 @@ The fix is one inbox you can reach from anywhere, and one line per idea. What it
 
 **Trial:** For one day, write every idea down in one line, wherever you catch it, without judging any of them.
 
-**Runes:**
-intro | Most of them vanish.
-catch-it-in-one-line | A catch that takes longer than ten seconds won't get done on the bus.
-
 ## Stop 2: A catch is not a brief
 
 **Beat 1**
@@ -74,7 +70,3 @@ And where I might be wrong. A tidy capture habit can turn into procrastination, 
 **Digest:** An inbox that only grows is a guilt pile. | Most of your ideas should never get built, so let them die cheaply. | Try one active project at a time. When you are tempted by a second, add a line instead.
 
 **Trial:** Keep the inbox going for a week, then delete the ideas that already look smaller, and tell me which one you were glad to delete.
-
-**Runes:**
-most-ideas-should-stay-in-the-inbox | most of your ideas should never get built
-most-ideas-should-stay-in-the-inbox | one active project at a time

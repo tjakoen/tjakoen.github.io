@@ -111,6 +111,10 @@ weren't here tomorrow? The four fundamentals are how you keep saying yes.
 
 ## Your turn
 
+Go back to the check from the last quest and read the diff that added it. Point to the line that
+would fail if the evidence link were missing. If you can't find it, that is a better next task
+than adding another feature.
+
 Ask your AI to make one small change to your portfolio, then do the whole routine by hand. Commit first. Read
 the diff yourself before you read the AI's explanation. Run the tests. Then write one line in your roadmap about
 the first thing you caught that you'd have missed a month ago. Or pick the fundamental you feel weakest at

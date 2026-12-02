@@ -59,10 +59,6 @@ Then I put the stack at the top of the plan, with the reason. If it's new to me,
 
 **Trial:** Describe your portfolio to your AI and ask what stack it would pick and why. Choose one you already know, and write it at the top of your plan. Then ask yourself: could I explain this and fix it if the AI weren't here tomorrow?
 
-**Runes:**
-talk-about-the-stack-first | stick with what you're familiar with
-talk-about-the-stack-first | you risk not knowing what you're building
-
 ## Stop 3: Draft it, edit it, one step at a time
 
 **Beat 1**
@@ -93,9 +89,6 @@ This is the loop that makes the plan work. The plan sits in a file. You ask for 
 **Digest:** Have the AI draft the plan, using the planning mode and goals your harness already has, and edit it yourself. | Build one step at a time and check each against its done line.
 
 **Trial:** Ask your AI for a plan for your portfolio with no code yet. Split one step, cut one, then tell it to do step 1 only and stop.
-
-**Runes:**
-one-step-at-a-time | Do step 1 only. Stop and show me when it's done.
 
 ## Stop 4: Keep it where it survives
 

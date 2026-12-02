@@ -31,23 +31,7 @@
      "text": "Before, Claude Code was my main tool. The Codex app was the backup, and the way I ran a second project in parallel. And DeepSeek Harness, which I call DSH, was the last fallback for when both plans were out. Fewer apps is a feature. So the new shape has fewer programs, and one decision-maker where I used to be. I'm calling that decision-maker a Model Intelligence Layer. It is the part of my setup that decides which model does which job, and what happens when one runs out."
     }
    ],
-   "runes": [
-    {
-     "id": "intro",
-     "section": "intro",
-     "quote": "So I did what I usually do when something annoys me enough."
-    },
-    {
-     "id": "the-night-i-went-looking-for-a-way-out",
-     "section": "the-night-i-went-looking-for-a-way-out",
-     "quote": "is not a saving, it is a hobby"
-    },
-    {
-     "id": "the-old-setup-and-the-new-one",
-     "section": "the-old-setup-and-the-new-one",
-     "quote": "Fewer apps is a feature."
-    }
-   ],
+   "runes": [],
    "trial": "Write down every AI tool and plan you use, and next to each, the role it plays and what you do by hand when it runs out.",
    "digest": [
     "I ran out of Claude and Codex mid-task and refused to buy the next tier.",
@@ -87,16 +71,6 @@
      "id": "what-a-model-intelligence-layer-does",
      "section": "what-a-model-intelligence-layer-does",
      "quote": "I did not want to make those four decisions tired"
-    },
-    {
-     "id": "what-a-model-intelligence-layer-does-2",
-     "section": "what-a-model-intelligence-layer-does",
-     "quote": "it stops and asks me rather than reaching for money"
-    },
-    {
-     "id": "what-a-model-intelligence-layer-does-2-2",
-     "section": "what-a-model-intelligence-layer-does",
-     "quote": "Judgment goes up, typing goes down."
     }
    ],
    "trial": "Take one task you did today and sort its pieces into judgment and typing, then name the cheapest model you would trust with each typing piece.",
@@ -135,22 +109,12 @@
    ],
    "runes": [
     {
-     "id": "what-is-built-and-what-is-still-ahead",
-     "section": "what-is-built-and-what-is-still-ahead",
-     "quote": "Those are tested, not yet seen."
-    },
-    {
      "id": "the-rule-i-will-not-bend",
      "section": "the-rule-i-will-not-bend",
      "quote": "a mistake has to get past all three"
-    },
-    {
-     "id": "what-it-changed",
-     "section": "what-it-changed",
-     "quote": "the next model is a lookup and not a decision"
     }
    ],
-   "trial": "List the repositories you work in and mark each one as fine or not fine for a model that may keep your prompts, then write down what would stop you from getting it wrong on a tired evening.",
+   "trial": "Choose one repository and write its model routing rule. Name an allowed route, an out-of-bounds route, and what the harness should do if it cannot stay inside the rule.",
    "digest": [
     "The layer is built and used daily, but several fallbacks are tested and not yet seen live.",
     "Work code never reaches a model that may keep prompts, and three guards enforce that.",

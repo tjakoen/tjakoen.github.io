@@ -25,6 +25,7 @@ export type Lesson = { id: string; title: string; summary: string; audio: string
 /** The id MILL stamps on a heading, from MILL's own slug function so a heading with a dot or a dash in it cannot drift. */
 export const slugOf = (heading: string) => slugifyHeading(heading);
 const squash = (s: string) => s.split(/\s+/).filter(Boolean).join(" ");
+const quoteKey = (s: string) => squash(s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'));
 
 /** The sections of a note by id, as plain text with the whitespace squashed. The text before the first heading is "intro". */
 export function sectionsOf(markdown: string): Record<string, string> {
@@ -103,7 +104,12 @@ export function problemsOf(lesson: Lesson, readNote: (slug: string) => string | 
         else if (hits.length > 1) out.push(`${lesson.id} stop ${i + 1}: the figure "${b.figure.slice(0, 40)}" names ${hits.length} figures in ${b.section}; make the name longer`);
       } else if (!sec[b.section]!.includes(squash(b.quote ?? ""))) out.push(`${lesson.id} stop ${i + 1}: the quote "${(b.quote ?? "").slice(0, 40)}" is not in ${b.section}`);
     }
-    for (const r of st.runes) if (!(r.section in sec) || !sec[r.section]!.includes(squash(r.quote))) out.push(`${lesson.id} stop ${i + 1}: rune ${r.id} quote is not in ${r.section}`);
+    for (const r of st.runes) {
+      if (!(r.section in sec) || !sec[r.section]!.includes(squash(r.quote))) out.push(`${lesson.id} stop ${i + 1}: rune ${r.id} quote is not in ${r.section}`);
+      else if (!st.beats.some((beat) => beat.section === r.section && beat.quote && quoteKey(beat.quote).includes(quoteKey(r.quote).slice(0, 24)))) {
+        out.push(`${lesson.id} stop ${i + 1}: no beat awards rune ${r.id}`);
+      }
+    }
   });
   return out;
 }

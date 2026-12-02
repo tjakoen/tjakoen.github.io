@@ -87,6 +87,3 @@ Your turn is the whole thing. Evidence, run it yourself, fresh session, write do
 **Digest:** When you catch the same miss twice, write it in the file your sessions read. | Do the checks by hand first, so you learn which ones are worth automating. | You are still accountable for what ships.
 
 **Trial:** Ask for evidence, run it yourself, review it in a fresh session, and write down anything the review found that the first session missed. Then add your first roadmap entry, in your own words.
-
-**Runes:**
-your-turn | You're still the person accountable for what ships

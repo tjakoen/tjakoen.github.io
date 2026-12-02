@@ -20,10 +20,6 @@ stops:
   note: a-test-is-a-check-that-runs-itself
   from: two-kinds-worth-knowing-by-name
   to: two-kinds-worth-knowing-by-name
-  runes:
-  - id: two-kinds
-    section: two-kinds-worth-knowing-by-name
-    quote: it checks one small piece on its own
   trial: Ask your agent what the usual way to test your stack is, and how to run the tests.
   digest:
   - A unit test checks one small piece, an end-to-end test drives the whole app like a user.
@@ -33,9 +29,6 @@ stops:
   from: make-the-ai-write-them-as-it-builds
   to: your-turn
   runes:
-  - id: ai-writes-the-tests
-    section: make-the-ai-write-them-as-it-builds
-    quote: the AI writes the tests as it builds
   - id: tests-are-memory
     section: make-the-ai-write-them-as-it-builds
     quote: The tests are a memory that runs.

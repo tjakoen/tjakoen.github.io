@@ -50,8 +50,11 @@ it done?" has no answer. With them, it has three.
 
 ## Make it show you the evidence
 
-I don't ask "is it done?" I ask: "Go through the plan, step by step. For each done line, show me the
-evidence that it's true."
+The [done lines you wrote in Quest 5](plan-it-then-build-from-the-plan.md) give you something to check
+before the AI has written anything. The more specific they are, the less room there is for two people
+to mean different things by “done.”
+
+> Go through the plan, step by step. For each done line, show me the evidence that it's true.
 
 Evidence is something you can see: command output, a screenshot, a test that failed before and passes now.
 If it says "the form works," ask what it ran to know that. A claim without evidence goes back in the pile.
@@ -65,10 +68,11 @@ encourage you to build while you're learning.
 
 ## Then ask a fresh pair of eyes
 
-I open a brand new session and give it the brief, the plan and the changes, and ask: "Review this work.
-Find what's wrong or missing."
+I open a brand new session and give it the brief, the plan and the changes, and ask:
 
-The second pass has to come from something that didn't write the code. A session that just wrote
+> Review this work. Find what's wrong or missing.
+
+**The second pass has to come from something that didn't write the code.** A session that just wrote
 something already believes it and will defend it convincingly, and a cold one won't. It's the same reason
 you don't mark your own exam. In my experience that holds up, though it's my experience and not a
 measurement, so test it on something small. The same idea sits behind the AI code reviewer I built for my
@@ -118,6 +122,12 @@ Wrong](the-reviewer-that-learned-to-be-wrong.md). For now, a new chat is all you
 Sooner or later you catch the same miss twice: an empty list it never handles, a debugging line it leaves
 in. I don't just fix it. I write it down in the file where the brief lives, as a line the next session will
 read.
+
+```mermaid label="The review loop: agree on a check, run it, ask for a fresh review, and write down repeat misses so the next session checks for them."
+flowchart LR
+  Plan["Agree on the check"] --> Run["Run it"] --> Review["Ask for fresh eyes"] --> Record["Record repeat misses"]
+  Record --> Plan
+```
 
 That list becomes your checklist, and it's the start of making this your own. My loop runs checks like
 these automatically, and [Set Up the Loop With One Prompt](loop-setup.md) covers that. [PANTRY](/pantry)

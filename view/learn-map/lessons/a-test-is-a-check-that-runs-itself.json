@@ -61,13 +61,7 @@
      "text": "Here is how the two kinds fit. Many unit tests at the base, because each checks one small piece and runs in a blink. A few end-to-end tests on top, because they drive the whole app the way a user would, and they're slower. The Practical Test Pyramid article linked in the note tells the longer version if you want it."
     }
    ],
-   "runes": [
-    {
-     "id": "two-kinds",
-     "section": "two-kinds-worth-knowing-by-name",
-     "quote": "it checks one small piece on its own"
-    }
-   ],
+   "runes": [],
    "trial": "Ask your agent what the usual way to test your stack is, and how to run the tests.",
    "digest": [
     "A unit test checks one small piece, an end-to-end test drives the whole app like a user.",
@@ -102,11 +96,6 @@
     }
    ],
    "runes": [
-    {
-     "id": "ai-writes-the-tests",
-     "section": "make-the-ai-write-them-as-it-builds",
-     "quote": "the AI writes the tests as it builds"
-    },
     {
      "id": "tests-are-memory",
      "section": "make-the-ai-write-them-as-it-builds",

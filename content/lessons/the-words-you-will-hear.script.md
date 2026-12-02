@@ -26,7 +26,6 @@ Context is everything the model can see right now. It has a size limit, and when
 **Trial:** Pick the word from this stop you would find hardest to explain to a friend, and write your own one-line version.
 
 **Runes:**
-intro | that's my fault and not yours
 the-bottom-layer-what-answers-you | Everything the model can see right now
 
 ## Stop 2: What lets it work on your project
@@ -57,7 +56,6 @@ Here is how they stack. You give a prompt to an agent. The agent is a model insi
 
 **Runes:**
 the-middle-layer-what-lets-it-work-on-your-project | The model thinks, and the harness is the hands.
-the-top-layer-what-you-set-up-around-it | It's the contract you write for your own project
 
 ## Stop 3: When a word is missing
 
@@ -79,7 +77,3 @@ And where I might be wrong. These are one person's definitions from daily use, a
 **Digest:** There is a longer glossary, and some entries are specific to my setup. | When a word is missing, ask your agent to explain it as if you were new. | These are one person's definitions. Believe your tool when it disagrees.
 
 **Trial:** Pick the three words you would find hardest to explain, ask your AI to explain each using your portfolio as the example, then write your own one-line version in your roadmap.
-
-**Runes:**
-where-the-longer-list-lives | Explain this term as if I were new
-your-turn | Treat the list as a map for getting started, and expect to redraw it.

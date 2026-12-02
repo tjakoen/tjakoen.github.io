@@ -49,9 +49,6 @@ Here is how the two kinds fit. Many unit tests at the base, because each checks 
 
 **Trial:** Ask your agent what the usual way to test your stack is, and how to run the tests.
 
-**Runes:**
-two-kinds-worth-knowing-by-name | it checks one small piece on its own
-
 ## Stop 3: Make the AI write them
 
 **Beat 1**
@@ -79,5 +76,4 @@ And where I might be wrong. Tests can be weak, and they cost time to keep. For a
 **Trial:** Ask your AI to add a test for one done line in your plan, show it failing first, then passing, and explain what it proves.
 
 **Runes:**
-make-the-ai-write-them-as-it-builds | the AI writes the tests as it builds
 make-the-ai-write-them-as-it-builds | The tests are a memory that runs.

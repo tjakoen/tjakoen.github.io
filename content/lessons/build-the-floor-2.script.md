@@ -31,8 +31,6 @@ My own standards require a git worktree per run. I wrote that rule twice, in two
 **Trial:** Pick one rule your team has written down, and check whether anything actually enforces it or whether it only asks.
 
 **Runes:**
-stage-two-get-them-used-and-score-what-happens | A skill nobody runs is a document
-stage-two-get-them-used-and-score-what-happens | a skill that is not good enough yet
 stage-three-the-same-skills-fired-by-triggers | A lifecycle hook is enforcement
 
 ## Stop 2: The loop, and which parts are allowed to cost tokens
@@ -61,11 +59,6 @@ When one of these gets expensive, the instinct is to swap the whole thing onto a
 
 **Trial:** Take one workflow you would like to automate and mark each step as needing judgement or not, then count how many really need a model.
 
-**Runes:**
-stage-four-the-loop | Two boxes cost model tokens.
-stage-four-the-loop | A kill switch that stops every loop, tested before you need it
-stage-four-the-loop | That is the wrong unit of decision
-
 ## Stop 3: Six ways it fails quietly
 
 **Beat 1**
@@ -91,11 +84,6 @@ Deterministic tools extract the structure, and prose comes after. Documentation 
 **Digest:** Six failures that all look like a good week: silent checks, unverified foundations, measurements read as facts, impossible rules, documented features that do not exist, and drifting docs. Every check must report what ran and what was skipped. Let tools establish the structure and let prose explain it.
 
 **Trial:** Pick one automated check you rely on and find out how you would know if it had stopped running.
-
-**Runes:**
-six-ways-these-systems-fail-without-telling-you | A silent pass is not a pass
-six-ways-these-systems-fail-without-telling-you | Every number accurate, every sentence built on them false
-six-ways-these-systems-fail-without-telling-you | I was careful.
 
 ## Stop 4: Scaffolding expires, the floor does not
 
@@ -125,5 +113,3 @@ The interesting problems all turned out to be in the plumbing, not the prompting
 
 **Runes:**
 your-scaffolding-has-an-expiry-date | The scaffolding was real, it was load-bearing
-where-to-start-concretely | If you can only do one thing this week, do the marker
-what-i-would-want-to-build | I would rather be the one who builds the floor

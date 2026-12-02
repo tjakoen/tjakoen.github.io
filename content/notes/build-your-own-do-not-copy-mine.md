@@ -99,6 +99,11 @@ Either way, you don't need my permission to skip ahead. The map is a suggestion,
 
 ## Your turn
 
+Open your public roadmap from another browser or a private window. Read it as someone meeting
+you for the first time: can you follow one entry from what you tried to what you learned and what
+you can show? If so, add that public URL to your guild card. If it is still a draft, leave the
+link blank and keep working on it.
+
 Do the change-it step. Pick one thing from the list above and rebuild it your own way. Add a line to your
 roadmap saying what you changed and why, then send me the link. Or don't send it, and keep it for yourself.
 Just don't leave it as a copy of mine.

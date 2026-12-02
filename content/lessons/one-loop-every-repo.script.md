@@ -30,11 +30,6 @@ What I am about to describe is the earlier version of my loop. The principles st
 
 **Trial:** Pick two of your repos. Write down, for each, where its current plan lives. If the answers differ, you have found the first thing to fix.
 
-**Runes:**
-the-week-i-couldnt-explain-my-own-work | It all worked. The tests were green.
-first-an-honest-look-at-what-i-was-doing-wrong | The embarrassing part is that I had built the trap myself
-so-i-stopped-building-features-and-read | I stole the shape the field already agreed on
-
 ## Stop 2: A plan in a file, and a heartbeat at the desk
 
 **Beat 1**
@@ -63,8 +58,6 @@ Then the loop goes like this. The doctor surfaces what is due. A session drafts 
 
 **Runes:**
 the-first-thing-i-fixed-was-where-the-plan-lives | The board writes nothing. It is a window, not a database.
-the-first-thing-i-fixed-was-where-the-plan-lives | The output has provenance. The intent has none.
-one-heartbeat-and-it-fires-while-im-already-working | The fix is not discipline, because discipline is exactly the thing
 
 ## Stop 3: The contract, and the correction
 
@@ -94,8 +87,6 @@ The point of all this was never to ship more. It was to stop shipping things I c
 
 **Runes:**
 the-contract-that-keeps-an-unattended-run-honest | None of it is exotic.
-what-i-am-honest-about | This is one person's estate, not a study.
-where-that-leaves-me | It was to stop shipping things I could not explain.
 
 ## Stop 4: Watch its hands
 
@@ -122,11 +113,6 @@ One way in. Every request goes through a single endpoint, and a single component
 **Digest:** Most AI works offstage, as a sidebar or as a cursor imitating a person. I built the boring version instead. Same buttons, one door, and the AI leaves its handwriting on everything it touches.
 
 **Trial:** Open any AI tool you use and ask it to change one thing for you. Afterwards, write down what you could actually see it do, apart from its own summary.
-
-**Runes:**
-intro | Nobody has ever learned anything from my finished repo.
-most-ai-is-a-recording | both of them put the work offstage.
-so-i-built-the-boring-version | One door, one writer.
 
 ## Stop 5: What I have not earned
 
@@ -155,6 +141,4 @@ None of this makes the AI smarter. That was never the goal, and I am fairly conv
 **Trial:** Pick one claim you make about a tool you built. Sort it into either shown, with a test or a receipt, or hoped for, and say which out loud.
 
 **Runes:**
-what-i-have-not-earned | Writing the design costs nothing.
-what-i-have-not-earned | And I am not first.
 watch-its-hands | None of this makes the AI smarter.

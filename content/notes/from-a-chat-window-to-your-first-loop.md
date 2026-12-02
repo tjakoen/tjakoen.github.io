@@ -97,6 +97,10 @@ Until then, resist the urge to install more. A loop with five files you use beat
 
 ## Your turn
 
+Try this with the roadmap you have been building. In a fresh session, ask the AI to find the
+plan and tell you where it found it before it changes anything. If it can't, fix the pointer first.
+That little lookup is the idea behind [vectorless RAG](vectorless-rag-by-accident.md).
+
 Open a harness in your portfolio folder. Ask it to write a front-door file from what it can see, then edit that
 file until it's true. Make sure the plan file and your one check are mentioned in it. Then run one full pass:
 read, build one step, check, write down what happened. Or take a different project and set up your own

@@ -26,18 +26,7 @@
      "text": "The fix is one inbox you can reach from anywhere, and one line per idea. What it is, and the problem it solves if you know. Do not design it. A catch that takes longer than ten seconds will not get done on the bus."
     }
    ],
-   "runes": [
-    {
-     "id": "vanish",
-     "section": "intro",
-     "quote": "Most of them vanish."
-    },
-    {
-     "id": "ten-seconds",
-     "section": "catch-it-in-one-line",
-     "quote": "A catch that takes longer than ten seconds won't get done on the bus."
-    }
-   ],
+   "runes": [],
    "trial": "For one day, write every idea down in one line, wherever you catch it, without judging any of them.",
    "digest": [
     "Cheap building means more ideas than evenings, and most vanish.",
@@ -108,18 +97,7 @@
      "text": "And where I might be wrong. A tidy capture habit can turn into procrastination, a beautiful inbox and nothing shipped. And some ideas are better chased the minute they show up. Find the number of projects that does not leave you feeling behind."
     }
    ],
-   "runes": [
-    {
-     "id": "never-built",
-     "section": "most-ideas-should-stay-in-the-inbox",
-     "quote": "most of your ideas should never get built"
-    },
-    {
-     "id": "one-project",
-     "section": "most-ideas-should-stay-in-the-inbox",
-     "quote": "one active project at a time"
-    }
-   ],
+   "runes": [],
    "trial": "Keep the inbox going for a week, then delete the ideas that already look smaller, and tell me which one you were glad to delete.",
    "digest": [
     "An inbox that only grows is a guilt pile.",

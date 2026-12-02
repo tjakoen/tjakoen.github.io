@@ -28,11 +28,6 @@
    ],
    "runes": [
     {
-     "id": "not-your-fault",
-     "section": "intro",
-     "quote": "that's my fault and not yours"
-    },
-    {
      "id": "context",
      "section": "the-bottom-layer-what-answers-you",
      "quote": "Everything the model can see right now"
@@ -77,11 +72,6 @@
      "id": "harness",
      "section": "the-middle-layer-what-lets-it-work-on-your-project",
      "quote": "The model thinks, and the harness is the hands."
-    },
-    {
-     "id": "standard",
-     "section": "the-top-layer-what-you-set-up-around-it",
-     "quote": "It's the contract you write for your own project"
     }
    ],
    "trial": "Ask your AI to name which harness and which model you are talking to right now, and where your project keeps its plan.",
@@ -113,18 +103,7 @@
      "text": "And where I might be wrong. These are one person's definitions from daily use, and the field renames things every few months. Treat the list as a map for getting started, and expect to redraw it."
     }
    ],
-   "runes": [
-    {
-     "id": "ask-the-agent",
-     "section": "where-the-longer-list-lives",
-     "quote": "Explain this term as if I were new"
-    },
-    {
-     "id": "redraw",
-     "section": "your-turn",
-     "quote": "Treat the list as a map for getting started, and expect to redraw it."
-    }
-   ],
+   "runes": [],
    "trial": "Pick the three words you would find hardest to explain, ask your AI to explain each using your portfolio as the example, then write your own one-line version in your roadmap.",
    "digest": [
     "There is a longer glossary, and some entries are specific to my setup.",
