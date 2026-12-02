@@ -378,11 +378,11 @@ const servePage = makePageServer(bunRuntime, config.pagesDir, renderAppPage, PAG
 // those files stay noindex: the page is the entry, the iframe's files are not pages.
 const serveUnlisted = makePageServer(bunRuntime, join(config.pagesDir, "..", "unlisted"), renderAppPage, PAGE_ASSETS, PAGE_HEAD);
 const LEARN_MAP_DIR = join(config.pagesDir, "..", "learn-map");
-const LEARN_MIME: Record<string, string> = { ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
+const LEARN_MIME: Record<string, string> = { ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".webm": "audio/webm" };
 // GRAIN's diagram component ships its own stylesheet, and the Questbook shows the same figures the notes
 // do. Serving it from the package keeps one copy: a figure that works on its page works in the book.
 const DIAGRAM_CSS = fileURLToPath(import.meta.resolve("@tjakoen/grain/components/organisms/diagram/diagram.css"));
-async function serveLearnMap(pathname: string): Promise<Response> {
+async function serveLearnMap(pathname: string, req: Request): Promise<Response> {
   const rel = decodeURIComponent(pathname.slice("/learn-map/".length));
   if (rel === "diagram.css") {
     return new Response(Bun.file(DIAGRAM_CSS), { headers: { "Content-Type": "text/css; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-cache" } });
@@ -392,7 +392,16 @@ async function serveLearnMap(pathname: string): Promise<Response> {
   if (!mime || !file.startsWith(LEARN_MAP_DIR + sep)) return new Response("Not found", { status: 404 });
   const f = Bun.file(file);
   if (!(await f.exists())) return new Response("Not found", { status: 404 });
-  return new Response(f, { headers: { "Content-Type": mime, "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-cache" } });
+  const headers = { "Content-Type": mime, "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-cache", "Accept-Ranges": "bytes" };
+  // A recording is played from the middle after a pause or a speed change, so audio answers byte-range requests.
+  const range = mime.startsWith("audio/") ? /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "") : null;
+  if (range && (range[1] || range[2])) {
+    const end = range[2] ? Math.min(Number(range[2]), f.size - 1) : f.size - 1;
+    const start = range[1] ? Number(range[1]) : f.size - Number(range[2]);
+    if (start > end || start >= f.size) return new Response(null, { status: 416, headers: { ...headers, "Content-Range": `bytes */${f.size}` } });
+    return new Response(f.slice(start, end + 1), { status: 206, headers: { ...headers, "Content-Range": `bytes ${start}-${end}/${f.size}`, "Content-Length": String(end - start + 1) } });
+  }
+  return new Response(f, { headers });
 }
 // Give every page's main content region a catalog hover-root so grain's usage→specimen bridge
 // (grain/scripts/catalog-peek.js) works SITE-WIDE, not only on /grain: with the Catalog pane open,
@@ -1113,7 +1122,7 @@ Bun.serve({
       const learn = await serveUnlisted("/learn");
       if (learn.status === 200) return finalizePage(req, learn);
     }
-    if (p.startsWith("/learn-map/")) return serveLearnMap(p);
+    if (p.startsWith("/learn-map/")) return serveLearnMap(p, req);
     // --- the unlisted drafts: /drafts and /drafts/<slug>, for notes whose status is DRAFT ---
     const fromDrafts = await serveDrafts(p);
     if (fromDrafts) return finalizePage(req, fromDrafts);

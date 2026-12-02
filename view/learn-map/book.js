@@ -3,8 +3,10 @@
    the Guide, a pixel wizard standing for the author, with the spoken transcript as dialogue. While a line plays, the phrase it is about lights up
    on the left page, and a rune glows in the margin when a concept is taught.
 
-   There is no audio. The transcript is the voice: each line is timed from its words, the phrase it is about lights up on the left page, and
-   the next line follows (plans/harbor-curriculum.md, "The voice").
+   The transcript is the voice. Where the author has recorded a line (view/learn-map/audio/<lesson>/takes.json, written by
+   tools/lesson-recorder.ts) the recording is the clock: the text types out to the playback position, pause and speed act on the
+   audio, and the next line follows when it ends. A line with no recording is timed from its words instead. In both cases the phrase
+   it is about lights up on the left page (plans/harbor-curriculum.md, "The voice").
 
    This is a classic script that loads after the map's own, so it reads the map's globals (QUESTS, PROG, REG, P, spr, persist, noteHref). Progress is the
    reader's own, kept in this browser, and the lesson book writes the same save the map reads. */
@@ -158,8 +160,24 @@
   /* ---------- the pace: the transcript is the voice, so each line is timed from its words ---------- */
   let token = 0, timer = 0, typer = 0, lineStart = 0;
   const beatMs = (text) => Math.max(2200, text.split(/\s+/).length * 380) / S.speed;
+  const voice = new Audio(); voice.preload = 'auto'; voice.preservesPitch = true;
+  let clipLoaded = '';
+  const clipKey = () => `${S.stop}-${S.beat}`;
+  const clipOf = () => S.takes?.[clipKey()];
+  const clipLive = () => !!clipOf() && clipLoaded === clipKey();
   function speak(ms, done) { const mine = ++token; clearTimeout(timer); timer = setTimeout(() => { if (mine === token) done(); }, ms); }
-  function stopVoice() { token++; clearTimeout(timer); clearInterval(typer); }
+  function pauseVoice() { token++; clearTimeout(timer); clearInterval(typer); voice.pause(); }
+  function stopVoice() { pauseVoice(); clipLoaded = ''; }
+  /* Play this line's recording. A recording that will not load or play falls back to the timed voice for that line. */
+  function playClip(clip) {
+    const key = clipKey(), mine = ++token;
+    if (clipLoaded !== key) { voice.src = `audio/${encodeURIComponent(S.lesson.id)}/${clip.file}`; voice.currentTime = 0; clipLoaded = key; }
+    voice.playbackRate = S.speed;
+    const fail = () => { if (mine !== token) return; delete S.takes[key]; clipLoaded = ''; if (S.playing) say(); };
+    voice.onended = () => { if (mine === token && S.playing) advanceBeat(); };
+    voice.onerror = fail;
+    voice.play().catch(fail);
+  }
 
   /* ---------- the book ---------- */
   const S = { ended: false, lesson: null, stop: 0, beat: 0, playing: false, speed: 1, tab: 'book', solo: false, reader: false };
@@ -308,7 +326,8 @@
         const progress = S.playing ? Math.min(1, (performance.now() - lineStart) / beatMs(beatOf().text)) : 0;
         const speeds = [1, 1.25, 1.5, 2, 0.75];
         S.speed = speeds[(speeds.indexOf(S.speed) + 1) % speeds.length]; updateSpeed();
-        if (S.playing) say(progress);
+        if (clipLive()) voice.playbackRate = S.speed;
+        else if (S.playing) say(progress);
       } };
     ui.ctl.addEventListener('click', handleControls);
     ui.footer.addEventListener('click', handleControls);
@@ -505,7 +524,9 @@
   function toast(msg) { ui.toast.textContent = msg; ui.toast.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => (ui.toast.hidden = true), 2600); }
 
   function say(progress = 0) {
-    const b = beatOf(), ms = beatMs(b.text);
+    const b = beatOf(), clip = clipOf();
+    if (clip) { playClip(clip); typeOut(b.text, clip.ms / S.speed); return; }
+    const ms = beatMs(b.text);
     lineStart = performance.now() - ms * progress;
     typeOut(b.text, ms);
     speak(ms * (1 - progress), () => { if (S.playing) advanceBeat(); });
@@ -515,7 +536,8 @@
     if (reduced() || !S.playing) { el.innerHTML = readingText(text); return; }
     const chars = Array.from(text), duration = ms * 0.75;
     function render() {
-      const count = Math.min(chars.length, Math.floor((performance.now() - lineStart) / duration * chars.length));
+      const spoken = clipLive() ? voice.currentTime / (voice.duration || clipOf().ms / 1000) / 0.92 : (performance.now() - lineStart) / duration;
+      const count = Math.min(chars.length, Math.floor(spoken * chars.length));
       el.innerHTML = readingText(chars.slice(0, count).join(''));
       if (count === chars.length) clearInterval(typer);
     }
@@ -731,7 +753,7 @@
   function resetEnd() { S.ended = false; ui.playBtn.classList.add('primary'); ui.finish.hidden = true; }
   function toggle() {
     if (S.ended) { resetEnd(); S.beat = 0; showBeat(); return; }
-    if (S.playing) { S.playing = false; stopVoice(); ui.playBtn.textContent = '▶'; ui.playBtn.setAttribute('aria-label', 'Play'); typeOut(beatOf().text, 0); return; }
+    if (S.playing) { S.playing = false; pauseVoice(); ui.playBtn.textContent = '▶'; ui.playBtn.setAttribute('aria-label', 'Play'); typeOut(beatOf().text, 0); return; }
     S.playing = true; ui.playBtn.textContent = '❚❚'; ui.playBtn.setAttribute('aria-label', 'Pause'); say();
   }
 
@@ -782,6 +804,8 @@
         || !lesson.stops.every((stop) => typeof stop?.note === 'string' && Array.isArray(stop.beats) && stop.beats.length)) {
         throw new Error('Lesson has no usable stops');
       }
+      if (request !== navigation) return;
+      S.takes = await fetch('audio/' + encodeURIComponent(opts.lesson) + '/takes.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
       if (request !== navigation) return;
       S.lesson = lesson;
     } catch {
