@@ -9,7 +9,7 @@
 // The cache is filled the way tools/diagram-warm.ts fills it, through MILL's own cachedRenderer,
 // rather than by writing a filename this test computed. Deriving the key twice from the same helper
 // the gate uses would prove only that the helper agrees with itself.
-import { test, expect } from "bun:test";
+import { test, expect, spyOn } from "bun:test";
 import { mkdtemp, rm, writeFile, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -57,6 +57,21 @@ async function withFixture(
   } finally {
     await rm(contentDir, { recursive: true, force: true });
     await rm(cacheDir, { recursive: true, force: true });
+  }
+}
+
+/**
+ * Run a fixture that MILL is meant to refuse, collecting MILL's own warning instead of letting it
+ * print into the test report. The warning is part of the contract the gate relies on, so the callers
+ * assert it was raised rather than only hiding it.
+ */
+async function withMillWarnings<T>(fn: () => Promise<T>): Promise<{ result: T; warnings: string[] }> {
+  const spy = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const result = await fn();
+    return { result, warnings: spy.mock.calls.map((c) => c.join(" ")) };
+  } finally {
+    spy.mockRestore();
   }
 }
 
@@ -175,7 +190,8 @@ ${FENCE_SOURCE}
 \`\`\`
 `;
   await withFixture({ "a.md": unlabelled }, async ({ run, cacheDir }) => {
-    const failures = await run();
+    const { result: failures, warnings } = await withMillWarnings(run);
+    expect(warnings.some((w) => w.includes("has no accessible name"))).toBe(true);
 
     expect(failures.length).toBe(1);
     const [f] = failures as [string];
@@ -200,7 +216,9 @@ ${FENCE_SOURCE}
 \`\`\`
 `;
   await withFixture({ "a.md": captioned }, async ({ run }) => {
-    const [f] = (await run()) as [string];
+    const { result, warnings } = await withMillWarnings(run);
+    expect(warnings.some((w) => w.includes("ignoring unknown diagram fence key(s): caption"))).toBe(true);
+    const [f] = result as [string];
     expect(f).toContain("The fence spells caption");
     expect(f).toContain("the accessible name is spelled label");
   });
