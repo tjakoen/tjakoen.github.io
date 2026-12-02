@@ -109,7 +109,7 @@ export function checkScript(file: string): string[] {
   return errors;
 }
 
-const yamlOf = (l: Lesson) => [
+export const yamlOf = (l: Lesson) => [
   `id: ${l.id}`, `note: ${l.notes[0]!.note}`, "title: ", "summary: ", `audio: /media/lessons/${l.id}.m4a`, "stops:",
   ...l.notes.flatMap((p) => p.stops.map((s) => [`  - title: ""`, `    note: ${p.note}`, `    from: ${s.from}`, `    to: ${s.to}`, `    words: ${s.words}`, ...(s.reference ? ["    reference: true"] : []), "    runes: []", `    trial: ""`, "    digest: []"].join("\n"))),
 ].join("\n") + "\n";

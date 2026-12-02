@@ -69,13 +69,12 @@ export function unreadBeats(script: string): string[] {
   });
 }
 
-export function loadLesson(id: string): Lesson | null {
-  const ymlFile = join(LESSONS_DIR, `${id}.yml`), scriptFile = join(LESSONS_DIR, `${id}.script.md`);
-  if (!existsSync(ymlFile) || !existsSync(scriptFile)) return null;
-  const y = Bun.YAML.parse(readFileSync(ymlFile, "utf8")) as Record<string, any>;
-  const beats = beatsOf(readFileSync(scriptFile, "utf8"));
+/** A lesson from the text of its two files, or null while its script has no beats yet (a scaffold is not a lesson). */
+export function buildLesson(id: string, ymlText: string, scriptText: string): Lesson | null {
+  const y = Bun.YAML.parse(ymlText) as Record<string, any>;
+  const beats = beatsOf(scriptText);
   if (!beats.some((b) => b.length)) return null;
-  const unread = unreadBeats(readFileSync(scriptFile, "utf8"));
+  const unread = unreadBeats(scriptText);
   if (unread.length) throw new Error(`${id}.script.md: ${unread.join("; ")}`);
   const stops: Stop[] = (y.stops as any[]).map((s, i) => ({
     title: String(s.title ?? ""), note: String(s.note ?? y.note ?? ""), from: String(s.from ?? ""), to: String(s.to ?? ""),
@@ -83,6 +82,12 @@ export function loadLesson(id: string): Lesson | null {
     trial: String(s.trial ?? ""), digest: (s.digest ?? []).map(String),
   }));
   return { id, title: String(y.title ?? id), summary: String(y.summary ?? ""), audio: String(y.audio ?? ""), ...(y.external ? { external: String(y.external) } : {}), stops };
+}
+
+export function loadLesson(id: string): Lesson | null {
+  const ymlFile = join(LESSONS_DIR, `${id}.yml`), scriptFile = join(LESSONS_DIR, `${id}.script.md`);
+  if (!existsSync(ymlFile) || !existsSync(scriptFile)) return null;
+  return buildLesson(id, readFileSync(ymlFile, "utf8"), readFileSync(scriptFile, "utf8"));
 }
 
 /** Every complaint about a lesson: missing note, missing section, quote gone. Empty means the lesson plays. */
@@ -115,7 +120,7 @@ export function problemsOf(lesson: Lesson, readNote: (slug: string) => string | 
 }
 
 export const lessonIds = () => readdirSync(LESSONS_DIR).filter((f) => f.endsWith(".yml")).map((f) => f.slice(0, -4)).filter((id) => loadLesson(id));
-const serialize = (l: Lesson) => JSON.stringify(l, null, 1) + "\n";
+export const serializeLesson = (l: Lesson) => JSON.stringify(l, null, 1) + "\n";
 
 if (import.meta.main) {
   const cmd = process.argv[2] ?? "verify";
@@ -124,10 +129,10 @@ if (import.meta.main) {
   if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
   if (cmd === "write") {
     mkdirSync(OUT_DIR, { recursive: true });
-    for (const id of ids) writeFileSync(join(OUT_DIR, `${id}.json`), serialize(loadLesson(id)!));
+    for (const id of ids) writeFileSync(join(OUT_DIR, `${id}.json`), serializeLesson(loadLesson(id)!));
     console.log(`wrote ${ids.length} lessons to view/learn-map/lessons`);
   } else if (cmd === "verify") {
-    const stale = ids.filter((id) => { try { return readFileSync(join(OUT_DIR, `${id}.json`), "utf8") !== serialize(loadLesson(id)!); } catch { return true; } });
+    const stale = ids.filter((id) => { try { return readFileSync(join(OUT_DIR, `${id}.json`), "utf8") !== serializeLesson(loadLesson(id)!); } catch { return true; } });
     if (stale.length) { console.error(`stale lesson files: ${stale.join(", ")}. Run bun tools/lesson-data.ts write`); process.exit(1); }
     console.log(`${ids.length} lessons are current and every beat finds its quote`);
   } else { console.error("usage: bun tools/lesson-data.ts write | verify"); process.exit(2); }

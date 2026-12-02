@@ -142,7 +142,7 @@ export function renderMap(html: string, quests: Quest[], regions: Region[]): str
   return out.slice(0, ra) + "\n" + renderPathRoute(path, regions, readMapQuests(out)) + "\n" + out.slice(rb);
 }
 
-const serialize = (quests: Quest[]) => JSON.stringify({ generated: "bun tools/quests.ts write", quests }, null, 2) + "\n";
+export const serialize = (quests: Quest[]) => JSON.stringify({ generated: "bun tools/quests.ts write", quests }, null, 2) + "\n";
 
 if (import.meta.main) {
   const [cmd = "check", arg] = process.argv.slice(2);
