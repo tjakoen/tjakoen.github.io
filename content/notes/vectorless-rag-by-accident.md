@@ -7,9 +7,12 @@ author: "Tjakoen Stolk"
 status: PUBLISHED
 type: note
 date: 2026-11-26
+updated: 2026-12-02
+changelog:
+  - "2026-12-02 | Added a section on who checks the table of contents, after a reader asked how I notice a pointer that has gone stale. It names the one pointer I write by hand, the checks I added for it, and the second-reader pass I have written down and not yet run."
 readingTime: "~10 min"
 tags: [ai, rag, retrieval, standards, tooling]
-people: [shivani-virdi]
+people: [shivani-virdi, stanimir-tenev]
 sources: [book-vectorless-rag-post]
 summary: >
   I build with an AI loop that starts blank every session, so it needs a way to find the one file that
@@ -456,6 +459,12 @@ not benchmarked it against a vector index on my own files.
 
 That flat pile is where similarity would earn its place. I have not built that half, and I am labelling it a guess.
 
+## Who checks the table of contents
+
+After I posted this, [Stanimir Tenev](/people#stanimir-tenev) asked the question the note had skipped: when my table of contents points at the wrong file, how do I notice? Most of the map cannot drift, because the index and the skills are rebuilt from the standards and hashed against their source. One pointer I write by hand can, and it is the line at the top of each standard that tells a session when to open it. Nothing held that line to its file.
+
+His own setup has the same split. His task board is rebuilt from the folders every time, and the one hand-written line per task is checked by a second model that reads it against the logbook and ranks the ones that disagree. So I did two things. The tests now fail when a when line does not open the way every line does, names a standard that is gone, or cites a section number that no longer exists. And [WHEN-CHECK](/standards/when-check) writes down the second-reader pass. I have not run that pass yet. Until I do, the tests show that the pointers resolve, and nothing shows that the lines are still true.
+
 ## The name was the only part missing
 
 I would still describe all of this as "I keep good docs," and I would still be telling the truth. Good
@@ -474,6 +483,7 @@ What the claims above rest on, and what I did and did not check.
 - The [AGENTS.md](https://agents.md) convention. The symlinks are checked in this repo, the standards folder, PANTRY and GRAIN, and in the global links for Claude, Codex and OpenCode.
 - PageIndex, the Cherny interview and Anthropic's contextual retrieval are cited in the [companion](how-my-sessions-walk-the-tree.md), with what I checked.
 - [Shivani Virdi](/people#shivani-virdi), [a LinkedIn post](https://www.linkedin.com/posts/shivanivirdi_everyone-thinks-rag-chunking-embeddings-share-7527002415418732544-54j2/), November 2026. It is where I met the name "vectorless RAG", and why I went looking. I read the post, and the primary sources are what the claims rest on.
+- [Stanimir Tenev](/people#stanimir-tenev), [a comment thread under the LinkedIn version of this note](https://www.linkedin.com/feed/update/urn:li:ugcPost:7532073613102063616/), December 2026. His description of his task board and his second-model check comes from his comments. I have not run his tool.
 - The loop, effort and resume-card claims are my own experience of running it, and they are not measured. The counts and character figures are from my own repository on 2026-11-26.
 
 ---
