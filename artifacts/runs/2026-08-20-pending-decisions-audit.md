@@ -8,11 +8,11 @@ skills:
   - loop-standard
   - voice
 scope:
-  - ~/Local/claude-config/machines/tjakoens-macbook-air/projects/-Users-tjakoenstolk-Local-Development-bread-repos-tjakoen-github-io/memory/
+  - ~/Local/claude-config/machines/tjakoens-macbook-air/projects/-Users-example-Local-Development-bread-repos-tjakoen-github-io/memory/
   - artifacts/runs/
 touched:
-  - ~/Local/claude-config/machines/tjakoens-macbook-air/projects/-Users-tjakoenstolk-Local-Development-bread-repos-tjakoen-github-io/memory/pending-owner-decisions.md
-  - ~/Local/claude-config/machines/tjakoens-macbook-air/projects/-Users-tjakoenstolk-Local-Development-bread-repos-tjakoen-github-io/memory/MEMORY.md
+  - ~/Local/claude-config/machines/tjakoens-macbook-air/projects/-Users-example-Local-Development-bread-repos-tjakoen-github-io/memory/pending-owner-decisions.md
+  - ~/Local/claude-config/machines/tjakoens-macbook-air/projects/-Users-example-Local-Development-bread-repos-tjakoen-github-io/memory/MEMORY.md
   - artifacts/runs/2026-08-20-pending-decisions-audit.md
 diffstat: 2 files changed in claude-config, 172 insertions, 86 deletions; 1 file added here
 unpushed: 1 | not this run's, and this run committed nothing. The portfolio was already 1 ahead from another session tonight; the memory edits sit uncommitted because the envelope authorized no push

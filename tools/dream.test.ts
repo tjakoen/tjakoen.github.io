@@ -156,10 +156,10 @@ describe("the run dir never lands in the repository", () => {
 describe("project slugs", () => {
   // Both were read off the real directories rather than invented, because a wrong slug means an
   // empty sessions lane that looks like a project with no history.
-  const cwd = "/Users/tjakoenstolk/Local/Development/bread-repos/tjakoen.github.io";
+  const cwd = "/Users/example/Local/Development/bread-repos/tjakoen.github.io";
 
   test("dsh keeps the dots and pads with two dashes", () => {
-    expect(dshSlug(cwd)).toBe("--Users-tjakoenstolk-Local-Development-bread-repos-tjakoen.github.io--");
+    expect(dshSlug(cwd)).toBe("--Users-example-Local-Development-bread-repos-tjakoen.github.io--");
   });
 
   test("the tool's root is this repository whatever directory it is run from", () => {
@@ -226,8 +226,8 @@ describe("dreamLimits", () => {
 describe("the memory store path", () => {
   test("follows the harness slug rule, dots turned to dashes", () => {
     expect(
-      memoryIndexPath("/Users/tjakoenstolk/Local/Development/bread-repos/tjakoen.github.io"),
-    ).toEndWith("/.claude/projects/-Users-tjakoenstolk-Local-Development-bread-repos-tjakoen-github-io/memory/MEMORY.md");
+      memoryIndexPath("/Users/example/Local/Development/bread-repos/tjakoen.github.io"),
+    ).toEndWith("/.claude/projects/-Users-example-Local-Development-bread-repos-tjakoen-github-io/memory/MEMORY.md");
   });
 });
 

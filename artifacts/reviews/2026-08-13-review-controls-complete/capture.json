@@ -13,7 +13,7 @@
   "motion": "css-disabled",
   "driver": {
     "package": "playwright",
-    "path": "/Users/tjakoenstolk/Local/Development/bread-repos/tjakoen.github.io/node_modules/playwright/index.mjs",
+    "path": "/Users/example/Local/Development/bread-repos/tjakoen.github.io/node_modules/playwright/index.mjs",
     "version": "1.62.0"
   },
   "steps": [

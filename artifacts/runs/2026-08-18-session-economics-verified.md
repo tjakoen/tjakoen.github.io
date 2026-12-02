@@ -81,8 +81,8 @@ the size out of its field, the numeric comparison fails, and the failure is swal
 that keeps malformed input quiet.
 
 ```
-cwd "/Users/tjakoenstolk/My Repos/x"   silent
-cwd "/Users/tjakoenstolk/MyRepos/x"    speaks: cat returned 12,000 characters
+cwd "/Users/example/My Repos/x"   silent
+cwd "/Users/example/MyRepos/x"    speaks: cat returned 12,000 characters
 ```
 
 Identical payloads otherwise. No repository in this estate has a space in its path today, which is

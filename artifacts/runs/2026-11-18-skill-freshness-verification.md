@@ -153,8 +153,8 @@ Step 7, the row and the sizes behind it:
 ```
 
 ```
-10561 /Users/tjakoenstolk/.claude/CLAUDE.md
-     964 /Users/tjakoenstolk/Local/agent-config/shared/RTK.md
+10561 /Users/example/.claude/CLAUDE.md
+     964 /Users/example/Local/agent-config/shared/RTK.md
     9153 CLAUDE.md
    20678 total
 ```

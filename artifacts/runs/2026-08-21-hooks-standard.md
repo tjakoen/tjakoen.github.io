@@ -45,7 +45,7 @@ of two, and that the second arrived a week later.
 It also proved the guard's self-protection by running the rule rather than reading it:
 
 ```
-printf '/Users/tjakoenstolk/.claude/settings.json' | grep -qE '(^|/)\.claude/settings(\.local)?\.json$'  → MATCH
+printf '/Users/example/.claude/settings.json' | grep -qE '(^|/)\.claude/settings(\.local)?\.json$'  → MATCH
 ```
 
 And it surfaced a fragility neither script states outright: `human-lane.sh` reads the approval file

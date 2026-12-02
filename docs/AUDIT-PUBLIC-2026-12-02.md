@@ -13,14 +13,13 @@ those students consented, so it is downgraded to a missing record.
 
 | Location | Severity | Dimension | Problem | Fix and status |
 |---|---|---|---|---|
-| *content/badges/* (1505 tracked files, for example *adet-2125-midterm--adrias.md:17*) | minor, was blocker | Input validation | Each learner badge page carries the student's full name, GitHub handle, the course and the pass threshold, and links app screenshots from their work. CLAUDE.md says no student data in the public repository. None of the 1505 files sets *showcaseOptOut: true*, so no one has opted out. The private course platform may hold consent, but nothing in the repository says so. | Resolved by the owner on 2026-12-02: the students consented to publication. The consent itself is not recorded in the repository, so the row stays open as a minor: add a consent field to the manifest and a gate that fails on a page without it. |
-| *content/badges/adet-2125-midterm--adrias.ob.json:31* (about 750 files) | major | Input validation | The issuer block publishes the owner's personal Gmail address in every Open Badges file. | Open. Open Badges needs an issuer contact, so use a role address on the owned domain instead. |
-| *artifacts/runs/2026-11-27-lint-drift-learn-map.md:34* | minor | Readability | A run report states the personal address in prose. | Open. Remove the address from the sentence. |
-| *plans/decisions/answers.jsonl:43*, *plans/memory-dream-2026-11-21.md:8*, *tools/dream.test.ts:159*, 12 files under *artifacts/* | minor | Readability | Absolute home-directory paths expose the username and the local layout. | Open. Replace with repository-relative paths; the test fixture can use a neutral path. |
-| *content/notes/how-my-sessions-walk-the-tree.md*, *content/notes/how-the-model-layer-works.md* | major | Readability | Both are PUBLISHED, dated after 2026-09-01 (2026-11-26 and 2026-11-23), and have no *social:* block. N4 says such a note needs a share block. A note without one still renders, so nothing catches it. | Open. Write the share blocks. The other eleven notes without one predate the cutoff and are accepted snapshots. |
-| *content/badges/* (737 files) | minor | Readability | Badge ids and image links still use the old *tjakoen.github.io* host, against the rule to print *portfolio.tjakoen.com*. | Deferred. The ids are baked into issued badges, so rewriting them risks breaking hosted verification. Decide with the privacy call above. |
-| *content/notes/what-a-number-is-for.md* | minor | Readability | A DRAFT with no figure. N5 requires one before it publishes. | Open, and it blocks publication only. |
-| *content/notes/whitepaper-one-vocabulary.md:213-223, 382*, *content/notes/feels-like-an-app.md:21*, *content/notes/ten-times-zero.md:564* | minor | Readability | Eleven voice-lint warnings: emoji in published prose and a word that came free with the model. Zero tells. | Open. The emoji may be deliberate in a vocabulary table; read the lines and either keep them with a reason or cut them. |
+| *content/badges/* (1505 tracked files) | none | Input validation | Learner pages name students. The owner confirmed on 2026-12-02 that the students consented. | Accepted by the owner. No change. |
+| *content/badges/*.ob.json* (about 750 files), *artifacts/runs/2026-11-27-lint-drift-learn-map.md:34* | none | Input validation | The issuer address appears in the badge files and one run report. | Accepted by the owner as a non-issue. No change. |
+| *plans/decisions/answers.jsonl:43*, *plans/memory-dream-2026-11-21.md:8*, *tools/dream.test.ts:159*, 12 files under *artifacts/* | minor | Readability | Absolute home-directory paths exposed the username and the local layout. | Fixed. Each path now reads */Users/example*; the dream tests pass (35 pass, 0 fail). |
+| *content/notes/how-my-sessions-walk-the-tree.md*, *content/notes/how-the-model-layer-works.md* | none | Readability | Both are PUBLISHED with no *social:* block. | Accepted by the owner: companion notes need no share block. |
+| *content/badges/* (737 files) | minor | Readability | Badge ids and image links still use the old *tjakoen.github.io* host, against the rule to print *portfolio.tjakoen.com*. | Accepted by the owner as fine. No change. |
+| *content/notes/what-a-number-is-for.md* | minor | Readability | A DRAFT with no figure. N5 requires one before it publishes. | Accepted by the owner as fine. No change. |
+| *content/notes/whitepaper-one-vocabulary.md:213-223, 382*, *content/notes/feels-like-an-app.md:21*, *content/notes/ten-times-zero.md:564* | minor | Readability | Eleven voice-lint warnings: emoji in published prose and a word that came free with the model. Zero tells. | Accepted by the owner as fine. No change. |
 | *bun test*, test name not captured | minor | Tests | One test timed out at 5000 ms in the full run (1201 pass, 1 fail, 150 s). A second run printed no timeout. | Open. Rerun with the reporter that names the test, then raise its timeout or remove the contention. |
 | PANTRY doctor, run ledger | minor | Tests | The doctor says 44 of 110 run reports lack evidence, while *lint:runs* says 0 problems. The two checks cover different scopes. | Carried from 2026-12-01. Name the scope difference in the doctor output. |
 
@@ -75,7 +74,6 @@ bun run diagrams:check          every diagram fence is named and has a committed
 
 ## Done means
 
-Nothing is fixed yet. The owner confirmed student consent on 2026-12-02, which clears the blocker;
-the issuer address row is the remaining privacy decision, and the rest are mechanical edits that
-wait for a go-ahead. Close the class: add a gate that fails when a file under *content/badges*
-names a recipient without a recorded consent field.
+The owner reviewed the findings on 2026-12-02: the student pages, the issuer address, the missing
+share blocks, the old host, the draft figure and the voice warnings are accepted as they are. The
+absolute paths are fixed. The unit-test timeout and the doctor scope difference stay open as minors.

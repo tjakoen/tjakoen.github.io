@@ -51,7 +51,7 @@ installer per host rather than a second copy of the rules.
 
 ## What was done
 
-A new section 4c in [HOOKS.md](/Users/tjakoenstolk/Local/Development/bread-repos/tjakoen.github.io/standards/HOOKS.md),
+A new section 4c in [HOOKS.md](/Users/example/Local/Development/bread-repos/tjakoen.github.io/standards/HOOKS.md),
 between the output gates and the limits. It states six signals a harness has to be able to give,
 each tied to the rule it carries: start of session, before a write, before a spawn, after a tool
 call, end of turn, session identity. Then ten conformance cases, each an action and the observation
@@ -151,7 +151,7 @@ a run report: the date is the evidence, not the list.
   one is the stronger idea and the larger one.
 - Whether six signals is the right number, or whether session identity is a harness capability the
   contract cannot ask for everywhere.
-- The two screenshots in [the review folder](/Users/tjakoenstolk/Local/Development/bread-repos/tjakoen.github.io/artifacts/reviews/2026-11-08-review-harness-adapter/01-hooks-adapter-contract.png).
+- The two screenshots in [the review folder](/Users/example/Local/Development/bread-repos/tjakoen.github.io/artifacts/reviews/2026-11-08-review-harness-adapter/01-hooks-adapter-contract.png).
 
 ## Correction, dated the same day
 

@@ -130,7 +130,7 @@ $ bunx playwright test
 
 $ bun run export
 [export] preflight: every component the templates reference resolves
-[export] wrote /Users/tjakoenstolk/Local/Development/bread-repos/tjakoen.github.io/dist
+[export] wrote /Users/example/Local/Development/bread-repos/tjakoen.github.io/dist
 
 $ bun run verify:export
 [verify-export] sitemap.xml: every <loc> resolves to a real file, all trailing-slash canonical

@@ -5,7 +5,7 @@ owner: ai
 touches:
   - artifacts/runs/
   - plans/memory-dream-2026-11-21.md
-  - /Users/tjakoenstolk/Local/agent-config/machines/tjakoens-macbook-air/projects/-Users-tjakoenstolk-Local-Development-bread-repos-tjakoen-github-io/memory/MEMORY.md
+  - /Users/example/Local/agent-config/machines/tjakoens-macbook-air/projects/-Users-example-Local-Development-bread-repos-tjakoen-github-io/memory/MEMORY.md
 ---
 
 # Refresh the portfolio memory index
