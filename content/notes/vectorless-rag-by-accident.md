@@ -9,7 +9,7 @@ type: note
 date: 2026-11-26
 updated: 2026-12-02
 changelog:
-  - "2026-12-02 | Added a section on who checks the table of contents, after a reader asked how I notice a pointer that has gone stale. It names the one pointer I write by hand, the checks I added for it, and the second-reader pass I have written down and not yet run."
+  - "2026-12-02 | Added a section on who checks the table of contents, after a reader asked how I notice a pointer that has gone stale. It names the one pointer I write by hand, the checks I added for it, the second-reader pass, what its first run showed, and what is still unproven."
 readingTime: "~10 min"
 tags: [ai, rag, retrieval, standards, tooling]
 people: [shivani-virdi, stanimir-tenev]
@@ -463,7 +463,9 @@ That flat pile is where similarity would earn its place. I have not built that h
 
 After I posted this, [Stanimir Tenev](/people#stanimir-tenev) asked the question the note had skipped: when my table of contents points at the wrong file, how do I notice? Most of the map cannot drift, because the index and the skills are rebuilt from the standards and hashed against their source. One pointer I write by hand can, and it is the line at the top of each standard that tells a session when to open it. Nothing held that line to its file.
 
-His own setup has the same split. His task board is rebuilt from the folders every time, and the one hand-written line per task is checked by a second model that reads it against the logbook and ranks the ones that disagree. So I did two things. The tests now fail when a when line does not open the way every line does, names a standard that is gone, or cites a section number that no longer exists. And [WHEN-CHECK](/standards/when-check) writes down the second-reader pass. I have not run that pass yet. Until I do, the tests show that the pointers resolve, and nothing shows that the lines are still true.
+His own setup has the same split. His task board is rebuilt from the folders every time, and the one hand-written line per task is checked by a second model that reads it against the logbook and ranks the ones that disagree. So I did two things. The tests now fail when a when line does not open the way every line does, names a standard that is gone, or cites a section number that no longer exists. And [WHEN-CHECK](/standards/when-check) is the second-reader pass, built as a tool: it sends the when line, the summary and the heading tree to a model, scores how well they still agree, and ranks the lowest. I ran it once across all 30 standards. The lowest score was 0.60, and reading the file showed the model was half right. It reads headings only, so it flagged a rule that sits in a prompt below them. A low score means hard to find, not false.
+
+A row at session start now lists the standards whose when line, summary or headings have changed since a pass last covered them. The pass still costs money, so I start it by hand. I ran that first pass through subagents, because the tool's own call to a model was signed out, so that path has not run yet. The tests show that the pointers resolve, and the pass shows what is hard to find. Neither shows that a when line is still true.
 
 ## The name was the only part missing
 
