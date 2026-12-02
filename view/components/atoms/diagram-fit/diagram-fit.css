@@ -1,0 +1,10 @@
+/* atoms/diagram-fit: portfolio. MILL draws each diagram once, in a headless browser that does not have the
+   site's Redaction face, so every node box is sized for the browser's default serif. On the page the same
+   labels are set in Redaction, which is wider, and the box clipped them ("You decide and dra"). Setting the
+   labels in the face the boxes were measured with makes them fit. The sizing fix belongs in MILL, which
+   should load the site font before it measures; this rule goes when that ships and the cache is rebuilt. */
+svg[id^="mill-d-"] :is(.nodeLabel, .edgeLabel, .label, .cluster-label) {
+  font-family: "Times New Roman", Times, serif;
+}
+/* The boxes carry padding, so a label a few pixels wider than its measure spills into it instead of being cut. */
+svg[id^="mill-d-"] foreignObject { overflow: visible; }

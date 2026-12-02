@@ -242,6 +242,7 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk__footer button.primary, .bk__footer button[aria-pressed="true"] { background:var(--q-accent); color:var(--q-accent-ink); }
 .bk__stop-nav > button { width:26px; display:grid; place-items:center; padding-inline:0; }
 .bk__stop-nav > button:disabled { opacity:.35; box-shadow:none; cursor:default; }
+.bk__transport svg { display:block; width:1.2em; height:1.2em; margin:auto; fill:currentColor; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
 .bk__stop-nav svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
 .bk__stop-nav .route-picker summary { box-sizing:border-box; width:19ch; white-space:nowrap; min-height:0; padding:.15rem .4rem; font:.68rem/1.2 ui-monospace,monospace; box-shadow:3px 3px 0 var(--q-ink); }
 .picker-row { display:flex; align-items:center; gap:.45rem; padding:.35rem .5rem; border:2px solid var(--q-ink); background:var(--q-paper); box-shadow:2px 2px 0 var(--q-ink); }
@@ -303,6 +304,9 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 /* GRAIN styles its own diagram: the book only gives it the tokens the component reads and one
    behaviour change, so a vertical swipe scrolls the note instead of panning the drawing. */
 .bk__text .diagram__svg { touch-action:pan-y pinch-zoom; }
+/* The diagram boxes were measured in the headless browser's serif, so the labels use it too (see atoms/diagram-fit). */
+.bk__text svg[id^="mill-d-"] :is(.nodeLabel, .edgeLabel, .label, .cluster-label) { font-family:"Times New Roman", Times, serif; }
+.bk__text svg[id^="mill-d-"] foreignObject { overflow:visible; }
 .bk__text mark.hl { color:inherit; }
 .bk--bionic .bk__text mark.hl { outline:none; font-weight:400; background:color-mix(in srgb,var(--q-accent) 28%,transparent); }
 .bk__text .hl-fig { display:block; outline:3px solid var(--q-accent); outline-offset:4px; border-radius:0; box-shadow:0 0 0 8px color-mix(in srgb,var(--q-accent) 22%,transparent); }
