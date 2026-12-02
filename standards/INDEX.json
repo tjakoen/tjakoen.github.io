@@ -4519,7 +4519,7 @@
       "title": "WHEN-CHECK.md — the check on a standard's when line",
       "summary": "How the when line that decides whether an agent opens a standard is held to the folder by the tests, and how a second reader ranks the lines that no longer match their file.",
       "when": "Read this BEFORE adding, renaming or rewriting the when line of any standard, before adding or renaming a section that another standard cites by number, and before running a pass that asks whether the lines still match their files. It owns the check on the when line: what the tests prove, what only a second reader can judge, and what neither can see. Don't skip because the tests are green - green means the pointers resolve, and a line can resolve and still lead nowhere.",
-      "lines": 98,
+      "lines": 101,
       "lead": {
         "lines": [
           13,
@@ -4556,7 +4556,7 @@
           "anchor": "the-second-reader-pass",
           "lines": [
             51,
-            72
+            75
           ],
           "summary": "The second-reader pass asks a different model whether a when line and its file still agree, and it is run by hand.",
           "refs": []
@@ -4566,8 +4566,8 @@
           "heading": "What is held back",
           "anchor": "what-is-held-back",
           "lines": [
-            74,
-            83
+            77,
+            86
           ],
           "summary": "The pass sends the when line, the summary and the headings, never the body of the standard.",
           "refs": []
@@ -4577,8 +4577,8 @@
           "heading": "When to run it",
           "anchor": "when-to-run-it",
           "lines": [
-            85,
-            90
+            88,
+            93
           ],
           "summary": "The mechanical checks run whenever the tests run, so there is nothing to schedule.",
           "refs": []
@@ -4588,8 +4588,8 @@
           "heading": "What this does not fix",
           "anchor": "what-this-does-not-fix",
           "lines": [
-            92,
-            98
+            95,
+            101
           ],
           "summary": "A when line can be accurate and still weak.",
           "refs": []

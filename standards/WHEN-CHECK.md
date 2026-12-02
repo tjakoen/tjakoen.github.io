@@ -64,18 +64,21 @@ tells a reader with no other context when to open this file.
 
 Score from 0 to 1 how well the when line and the headings still agree. Lower the score if the when
 line promises something no heading holds, or if a heading holds a rule that a reader following the
-when line would never be led to the file to find. Answer with the score and one sentence naming the
-mismatch, or saying there is none.
+when line would never be led to the file to find. Answer with one line of JSON and nothing else:
+{"score": 0.0, "sentence": "one sentence naming the mismatch, or saying there is none"}
 ```
 
-No script runs this yet, and the first pass has not been run. Until one has, the second reader is a
-procedure on paper, and the mechanical checks are the only part that is enforced.
+The pass is written down as a tool, tools/when-check.ts. With no flag it sends nothing: it lists how
+many standards it would send and prints the first prompt. With the run flag it sends each standard
+through the claude command in print mode, with no tools and no saved session, and writes the dated
+report described below. The tests for it use an injected reader, so they never reach a model. The first
+real pass has not been run, so the scores it would give are not yet a measurement of anything.
 
 ## What is held back
 
 The pass sends the when line, the summary and the headings, never the body of the standard. A
-standard marked confidential, or one not meant for publishing, is not sent at all, and the report
-names it as skipped so the gap is visible.
+standard marked confidential in its frontmatter is not sent at all, and the report names it as
+skipped so the gap is visible.
 
 Each run is recorded as a dated report in the docs folder. It carries the score for every standard sent, the
 three lowest with the sentence the model gave for each, and what was changed in the when line as a
