@@ -10,7 +10,7 @@
 // the current one bright, pauses as chips. Marks you write (a / for a pause, *word* for emphasis) are kept per beat in
 // view/learn-map/audio/<lesson>/script.json. Every take is cleaned with ffmpeg on save (rumble, hiss, edge silence, loudness);
 // the untouched recording stays in .cache/lesson-raw, which git ignores.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, renameSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dir, "..", "view", "learn-map");
@@ -55,16 +55,39 @@ const readScript = (id: string): Record<string, string> => (existsSync(scriptPat
 
 // A clean-up pass on every saved take: cut rumble, reduce steady hiss, trim the silence at both ends, and level the loudness.
 // The untouched recording stays in .cache/lesson-raw, which git ignores, so a take can be cleaned again with other settings.
-const CLEAN = "highpass=f=80,afftdn=nr=12:nf=-45:tn=1,"
+const CLEAN = "highpass=f=90,afftdn=nr=24:nf=-55:tn=1,"
+  + "agate=threshold=0.01:ratio=4:attack=10:release=400:range=0.03,"
   + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,"
   + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,"
   + "loudnorm=I=-18:TP=-1.5:LRA=11";
+// The gate sits before the loudness step on purpose: levelling the whole take raised a quiet room's floor by about 6 dB, which
+// is what made a clean take sound ambient. Measured on a real take, the floor went from -61 dB raw to -85 dB cleaned.
+// Cleaning runs one take at a time in the background, so saving never waits on it and a busy machine only delays the polish.
+const pending = new Set<string>();
+let queue: Promise<void> = Promise.resolve();
+function enqueue(id: string, key: string, raw: string, out: string) {
+  const tag = `${id}/${key}`;
+  pending.add(tag);
+  queue = queue.then(async () => {
+    try {
+      const ms = await clean(raw, out);
+      const takes = readTakes(id);
+      takes[key] = { file: `${key}.webm`, ms };
+      writeFileSync(takesPath(id), JSON.stringify(takes, null, 1) + "\n");
+    } catch (e) { console.error(`clean-up failed for ${tag}, the raw take stays:`, String(e)); }
+    finally { pending.delete(tag); }
+  });
+}
 async function clean(raw: string, out: string): Promise<number> {
-  const run = Bun.spawn(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", CLEAN, "-c:a", "libopus", "-b:a", "48k", out], { stderr: "pipe" });
+  const tmp = `${out}.tmp.webm`;
+  const run = Bun.spawn(["nice", "-n", "10", "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", CLEAN, "-c:a", "libopus", "-b:a", "48k", tmp], { stderr: "pipe" });
   if ((await run.exited) !== 0) throw new Error(await new Response(run.stderr).text());
-  const probe = Bun.spawn(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], { stdout: "pipe" });
+  const probe = Bun.spawn(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", tmp], { stdout: "pipe" });
   await probe.exited;
-  return Math.round(Number((await new Response(probe.stdout).text()).trim()) * 1000);
+  const ms = Math.round(Number((await new Response(probe.stdout).text()).trim()) * 1000);
+  if (!(ms > 0)) throw new Error("clean-up produced an empty file");
+  renameSync(tmp, out);
+  return ms;
 }
 const readLesson = (id: string): Lesson => JSON.parse(readFileSync(join(LESSONS, `${id}.json`), "utf8"));
 const takesPath = (id: string) => join(AUDIO, id, "takes.json");
@@ -95,7 +118,7 @@ const server = Bun.serve({
     }
     const lesson = path.match(/^\/api\/lesson\/([^/]+)$/);
     if (lesson && SAFE.test(lesson[1]) && lessonIds().includes(lesson[1])) {
-      return json({ ...readLesson(lesson[1]), takes: readTakes(lesson[1]), script: readScript(lesson[1]) });
+      return json({ ...readLesson(lesson[1]), takes: readTakes(lesson[1]), script: readScript(lesson[1]), pending: [...pending].filter((t) => t.startsWith(`${lesson[1]}/`)).map((t) => t.split("/")[1]) });
     }
     const take = path.match(/^\/api\/take\/([^/]+)\/(\d+-\d+)$/);
     if (take && SAFE.test(take[1]) && lessonIds().includes(take[1])) {
@@ -111,16 +134,13 @@ const server = Bun.serve({
         mkdirSync(join(RAW, id), { recursive: true });
         const file = `${key}.webm`, raw = join(RAW, id, file);
         writeFileSync(raw, bytes);
-        let measured = ms, cleaned = false;
-        if (url.searchParams.get("clean") !== "0") {
-          try { measured = await clean(raw, join(AUDIO, id, file)); cleaned = true; }
-          catch (e) { console.error("clean-up failed, saving the raw take:", String(e)); }
-        }
-        if (!cleaned) writeFileSync(join(AUDIO, id, file), bytes);
+        writeFileSync(join(AUDIO, id, file), bytes);
         const takes = readTakes(id);
-        takes[key] = { file, ms: measured };
+        takes[key] = { file, ms };
         writeFileSync(takesPath(id), JSON.stringify(takes, null, 1) + "\n");
-        return json({ ok: true, file, ms: measured, cleaned });
+        const cleaning = url.searchParams.get("clean") !== "0";
+        if (cleaning) enqueue(id, key, raw, join(AUDIO, id, file));
+        return json({ ok: true, file, ms, cleaning });
       }
       const file = join(AUDIO, id, `${key}.webm`);
       if (req.method === "GET" && existsSync(file)) return new Response(Bun.file(file), { headers: { "content-type": "audio/webm" } });
@@ -225,28 +245,50 @@ $("prev").onclick = () => { if (!rec && cur > 0) { cur--; show(); } };
 $("next").onclick = () => { if (!rec && cur < flat.length - 1) { cur++; show(); } };
 $("nextTodo").onclick = () => { const i = flat.findIndex((b, j) => j > cur && !takes[keyOf(b)]); if (!rec && i >= 0) { cur = i; show(); } };
 $("play").onclick = () => { const b = flat[cur]; $("audio").src = "/api/take/" + lesson.id + "/" + keyOf(b) + "?t=" + Date.now(); $("audio").play(); };
+let beatAtStart;
 async function start() {
   try { stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }); }
   catch (e) { say("Microphone blocked: " + e.message); return; }
   const ctx = new AudioContext(), src = ctx.createMediaStreamSource(stream); analyser = ctx.createAnalyser(); src.connect(analyser);
   const buf = new Uint8Array(analyser.fftSize);
   const tick = () => { analyser.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $("meter").firstElementChild.style.width = Math.min(100, m / 1.28) + "%"; raf = requestAnimationFrame(tick); };
-  chunks = []; rec = new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus" });
+  beatAtStart = flat[cur]; chunks = []; rec = new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus" });
   rec.ondataavailable = (e) => chunks.push(e.data);
+  const mine = rec, b = beatAtStart;
   rec.onstop = async () => {
     cancelAnimationFrame(raf); $("meter").firstElementChild.style.width = "0"; ctx.close();
-    const ms = Math.round(performance.now() - t0), b = flat[cur], blob = new Blob(chunks, { type: "audio/webm" });
+    const ms = Math.round(performance.now() - t0), blob = new Blob(chunks, { type: "audio/webm" });
+    say("Saving...");
     const res = await fetch("/api/take/" + lesson.id + "/" + keyOf(b) + "?ms=" + ms, { method: "POST", body: blob });
-    if (res.ok) { takes[keyOf(b)] = await res.json(); say("Saved " + (ms / 1000).toFixed(1) + " s."); } else say("Save failed: " + (await res.text()));
-    rec = null; $("rec").setAttribute("aria-pressed", "false"); $("rec").textContent = "Record (Space)"; show();
+    if (res.ok) { takes[keyOf(b)] = await res.json(); say("Saved " + (ms / 1000).toFixed(1) + " s. Cleaning in the background."); poll(); } else say("Save failed: " + (await res.text()));
+    show();
   };
   t0 = performance.now(); rec.start(); tick(); $("rec").setAttribute("aria-pressed", "true"); $("rec").textContent = "Stop (Space)"; say("Recording...");
 }
-const toggle = () => (rec ? rec.stop() : start());
-$("rec").onclick = toggle;
+// The button and meter go back at the click, not after the save: stopping has to feel instant.
+function stop() {
+  const r = rec; rec = null;
+  $("rec").setAttribute("aria-pressed", "false"); $("rec").textContent = "Record (Space)"; $("meter").firstElementChild.style.width = "0";
+  r.stop();
+}
+let polling = false;
+async function poll() {
+  if (polling) return; polling = true;
+  while (true) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const fresh = await (await fetch("/api/lesson/" + lesson.id)).json();
+    takes = fresh.takes;
+    if (!fresh.pending.length) { say("All takes cleaned."); break; }
+    say("Cleaning " + fresh.pending.length + " take" + (fresh.pending.length > 1 ? "s" : "") + " in the background...");
+  }
+  polling = false; show();
+}
+const toggle = () => (rec ? stop() : start());
+$("rec").onclick = () => { toggle(); $("rec").blur(); };
+addEventListener("keyup", (e) => { if (e.code === "Space" && !["SELECT", "TEXTAREA"].includes(e.target.tagName)) e.preventDefault(); });
 addEventListener("keydown", (e) => {
   if (["SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
-  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  if (e.code === "Space") { e.preventDefault(); if (!e.repeat) toggle(); }
   const n = document.querySelectorAll(".s").length;
   if (e.code === "ArrowDown" && focus < n - 1) { e.preventDefault(); focus++; renderLine(); }
   if (e.code === "ArrowUp" && focus > 0) { e.preventDefault(); focus--; renderLine(); }
