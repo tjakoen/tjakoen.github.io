@@ -128,7 +128,7 @@ const GROUPS: Group[] = [
     name: "Quality and proof",
     caption: "The checks that make unattended work safe: the audit, conformance, hooks, the model policy.",
     best: "trusting it unattended",
-    skills: ["audit-standard", "conformance", "hooks", "models", "models-verify", "graph"],
+    skills: ["audit-standard", "conformance", "hooks", "models", "models-verify", "graph", "when-check"],
     figure: figChecks,
   },
   {

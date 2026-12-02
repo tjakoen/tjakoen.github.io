@@ -3637,7 +3637,7 @@
       "title": "standards/ — how I build, write, and work with AI",
       "summary": "The index - one line per standard, so a reader loads one file, not nineteen.",
       "when": null,
-      "lines": 120,
+      "lines": 121,
       "lead": null,
       "sections": [
         {
@@ -3646,7 +3646,7 @@
           "anchor": "the-standards",
           "lines": [
             26,
-            57
+            58
           ],
           "summary": "A table: Read this when you're…, Standard, In one line.",
           "refs": [
@@ -3661,6 +3661,9 @@
             },
             {
               "to": "glossary"
+            },
+            {
+              "to": "when-check"
             },
             {
               "to": "local-ai-standard"
@@ -3741,8 +3744,8 @@
           "heading": "How they fit together",
           "anchor": "how-they-fit-together",
           "lines": [
-            59,
-            111
+            60,
+            112
           ],
           "summary": "AI-DEVELOPMENT + SESSION-LOOP are the engineering pair: the first is the standards, the second is the session mechanics that run against them.",
           "refs": []
@@ -3752,8 +3755,8 @@
           "heading": "The one rule this folder lives by",
           "anchor": "the-one-rule-this-folder-lives-by",
           "lines": [
-            113,
-            120
+            114,
+            121
           ],
           "summary": "Single source of truth, everywhere.",
           "refs": []
@@ -3787,6 +3790,7 @@
         "tour-standard",
         "tree",
         "voice",
+        "when-check",
         "which-skill"
       ],
       "refsIn": [
@@ -4505,6 +4509,95 @@
         "readme",
         "readme-standard",
         "which-skill"
+      ]
+    },
+    {
+      "slug": "when-check",
+      "file": "standards/WHEN-CHECK.md",
+      "url": "https://portfolio.tjakoen.com/standards/when-check",
+      "skill": "when-check",
+      "title": "WHEN-CHECK.md — the check on a standard's when line",
+      "summary": "How the when line that decides whether an agent opens a standard is held to the folder by the tests, and how a second reader ranks the lines that no longer match their file.",
+      "when": "Read this BEFORE adding, renaming or rewriting the when line of any standard, before adding or renaming a section that another standard cites by number, and before running a pass that asks whether the lines still match their files. It owns the check on the when line: what the tests prove, what only a second reader can judge, and what neither can see. Don't skip because the tests are green - green means the pointers resolve, and a line can resolve and still lead nowhere.",
+      "lines": 98,
+      "lead": {
+        "lines": [
+          13,
+          18
+        ],
+        "summary": "An agent that starts blank has to choose which standard to open, and the only thing it reads to choose is the when line at the top of each file."
+      },
+      "sections": [
+        {
+          "level": 2,
+          "heading": "Why the when line needs its own check",
+          "anchor": "why-the-when-line-needs-its-own-check",
+          "lines": [
+            20,
+            33
+          ],
+          "summary": "A when line fails in two ways, and neither one makes a noise.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "What the mechanical checks cover",
+          "anchor": "what-the-mechanical-checks-cover",
+          "lines": [
+            35,
+            49
+          ],
+          "summary": "The standards index test, tools/standards-index.test.ts, holds every when line to three facts the folder can prove.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "The second-reader pass",
+          "anchor": "the-second-reader-pass",
+          "lines": [
+            51,
+            72
+          ],
+          "summary": "The second-reader pass asks a different model whether a when line and its file still agree, and it is run by hand.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "What is held back",
+          "anchor": "what-is-held-back",
+          "lines": [
+            74,
+            83
+          ],
+          "summary": "The pass sends the when line, the summary and the headings, never the body of the standard.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "When to run it",
+          "anchor": "when-to-run-it",
+          "lines": [
+            85,
+            90
+          ],
+          "summary": "The mechanical checks run whenever the tests run, so there is nothing to schedule.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "What this does not fix",
+          "anchor": "what-this-does-not-fix",
+          "lines": [
+            92,
+            98
+          ],
+          "summary": "A when line can be accurate and still weak.",
+          "refs": []
+        }
+      ],
+      "refsOut": [],
+      "refsIn": [
+        "readme"
       ]
     },
     {
