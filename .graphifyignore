@@ -1,0 +1,5 @@
+# Kept out of the code graph: vendored minified code, one generated page per badge, and design mockups.
+# They are many nodes of the same shape and answer no architecture question.
+vendor/
+content/badges/
+docs/mockups/
