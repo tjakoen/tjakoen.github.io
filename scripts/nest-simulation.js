@@ -151,3 +151,126 @@ export function worshipTarget(nextParty) {
 export function worshipReturnAt(until) {
   return until - 2200;
 }
+
+// The rival is an opponent, not a mirror. It keeps a little over half the main colony, so the
+// player's nest can win a straight fight, and a later rival starts from the colony in front of it.
+export function rivalCaps(crewCount, tier) {
+  const crew = Math.max(6, crewCount);
+  const level = Math.max(1, tier);
+  const share = 0.58 + Math.min(0.1, (level - 1) * 0.025);
+  return {
+    ants: Math.max(3, Math.min(20, Math.round(crew * share))),
+    trails: Math.max(3, Math.min(5, Math.ceil(crew / 7) + level - 1)),
+    minis: Math.max(1, Math.min(3, Math.floor(crew / 8) + level - 1)),
+  };
+}
+
+export const moundSide = (homeX, pageWidth) => (homeX < pageWidth / 2 ? 1 : -1);
+
+const moundBox = (x, y, { w, h }) => [x - w / 2 - 10, y - h - 10, x + w / 2 + 10, y + 10];
+const homeDistance = (p, home) => Math.hypot(p.x - home[0], p.y - home[1]);
+
+// Where the rival's first mound goes. Three stages, each looser than the one before:
+//   ring        18 spots on four ellipses around home, on the far side, away from the last mound;
+//   scan        a page-wide grid with the same separation from the last mound, preferring far spots;
+//   last-resort a coarser grid with no separation at all, only a pull toward the far side.
+// Separation from the previous mound is therefore a preference, not an invariant: a page whose only
+// clear patch is the old one still gets a rival, because a colony that never appears reads worse
+// than one that founds close to where the last stood. The stage is returned so a test can pin it.
+export function chooseMoundSpot({ home, side, lastBase, page, size, clear, rand = Math.random }) {
+  const apart = (x, y) => !lastBase || Math.hypot(x - lastBase[0], y - lastBase[1]) >= 260;
+  let spots = [];
+  let stage = "ring";
+  for (const radius of [460, 560, 660, 760]) {
+    for (let k = 0; k < 18; k++) {
+      const angle = (k / 18) * Math.PI * 2 + rand() * 0.2;
+      const x = home[0] + Math.cos(angle) * radius;
+      const y = home[1] + Math.sin(angle) * radius * 0.62;
+      if ((x - home[0]) * side < 260) continue;
+      if (Math.hypot(x - home[0], y - home[1]) < 430) continue;
+      if (Math.abs(y - home[1]) > 460) continue;
+      if (!apart(x, y)) continue;
+      if (clear(moundBox(x, y, size))) spots.push({ x, y });
+    }
+  }
+  if (!spots.length) {
+    stage = "scan";
+    for (let y = 80; y < page.height - 40; y += 46) {
+      for (let x = 100; x < page.width - 100; x += 46) {
+        if (Math.abs(y - home[1]) > 460) continue;
+        if (!apart(x, y)) continue;
+        if (clear(moundBox(x, y, size))) spots.push({ x, y });
+      }
+    }
+    const far = spots.filter((p) => homeDistance(p, home) > 360);
+    const opposite = far.filter((p) => (p.x - home[0]) * side > 260);
+    if (opposite.length) spots = opposite;
+    else if (far.length) spots = far;
+  }
+  if (!spots.length) {
+    stage = "last-resort";
+    for (let y = 80; y < page.height - 40; y += 54) {
+      for (let x = 100; x < page.width - 100; x += 54) {
+        if (clear(moundBox(x, y, size))) spots.push({ x, y });
+      }
+    }
+    const away = spots.filter((p) => (p.x - home[0]) * side > 220);
+    if (away.length) spots = away;
+  }
+  if (!spots.length) return null;
+  const nearest = Math.min(...spots.map((p) => homeDistance(p, home)));
+  const pool = spots.filter((p) => homeDistance(p, home) < nearest + 140);
+  const { x, y } = pool[Math.floor(rand() * pool.length)];
+  return { x, y, stage };
+}
+
+// Sites for the rival's mini mounds around its main mound. `occupied` is read, never changed.
+export function miniSiteSpots({ moundBase, homeBase, occupied, count, fits }) {
+  const taken = occupied.slice();
+  const sites = [];
+  for (const radius of [130, 170, 210]) {
+    for (let k = 0; k < 18; k++) {
+      const a = (k / 18) * Math.PI * 2;
+      const x = moundBase[0] + Math.cos(a) * radius;
+      const y = moundBase[1] + Math.sin(a) * radius * 0.6;
+      if (!fits(x, y)) continue;
+      if (Math.hypot(x - homeBase[0], y - homeBase[1]) < 180) continue;
+      if (taken.some(([bx, by]) => Math.hypot(bx - x, by - y) < 90)) continue;
+      taken.push([x, y]);
+      sites.push({ x, y });
+      if (sites.length === count) return sites;
+    }
+  }
+  return sites;
+}
+
+const RIVAL_REACH = 620;
+const sameCell = (candidate, end) => Math.round(candidate.x) === Math.round(end.x) && Math.round(candidate.y) === Math.round(end.y);
+
+// A candidate is { ox, oy, x, y }: where the letter sits and where the trail would end.
+// The first trail takes the closest reachable letter. Later ones spread away from every open end.
+export function pickSpreadTarget(candidates, hole, avoid) {
+  let best = null;
+  let bestScore = -Infinity;
+  for (const c of candidates) {
+    const d = Math.hypot(c.ox - hole[0], c.oy - hole[1]);
+    if (d > RIVAL_REACH) continue;
+    if (avoid.some((end) => sameCell(c, end))) continue;
+    const spread = avoid.length ? Math.min(...avoid.map((end) => Math.hypot(c.x - end.x, c.y - end.y))) : -d;
+    if (spread > bestScore) { bestScore = spread; best = c; }
+  }
+  return best;
+}
+
+// A branch needs 55px of its own from every open end and takes the widest gap.
+export function pickBranchTarget(candidates, hole, avoid) {
+  let best = null;
+  let bestScore = -Infinity;
+  for (const c of candidates) {
+    if (Math.hypot(c.x - hole[0], c.y - hole[1]) > RIVAL_REACH) continue;
+    const nearest = avoid.length ? Math.min(...avoid.map((end) => Math.hypot(c.x - end.x, c.y - end.y))) : Math.hypot(c.x - hole[0], c.y - hole[1]);
+    if (nearest < 55) continue;
+    if (nearest > bestScore) { bestScore = nearest; best = c; }
+  }
+  return best;
+}
