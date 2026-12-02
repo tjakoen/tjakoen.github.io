@@ -10,8 +10,9 @@
 // the current one bright, pauses as chips. Marks you write (a / for a pause, *word* for emphasis) are kept per beat in
 // view/learn-map/audio/<lesson>/script.json. Every take is cleaned with ffmpeg on save (rumble, hiss, edge silence, loudness);
 // the untouched recording stays in .cache/lesson-raw, which git ignores.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, renameSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { cleanTake } from "./lesson-clean.ts";
 
 const ROOT = resolve(import.meta.dir, "..", "view", "learn-map");
 const LESSONS = join(ROOT, "lessons");
@@ -53,15 +54,6 @@ const RAW = resolve(import.meta.dir, "..", ".cache", "lesson-raw");
 const scriptPath = (id: string) => join(AUDIO, id, "script.json");
 const readScript = (id: string): Record<string, string> => (existsSync(scriptPath(id)) ? JSON.parse(readFileSync(scriptPath(id), "utf8")) : {});
 
-// A clean-up pass on every saved take: cut rumble, reduce steady hiss, trim the silence at both ends, and level the loudness.
-// The untouched recording stays in .cache/lesson-raw, which git ignores, so a take can be cleaned again with other settings.
-const CLEAN = "highpass=f=90,afftdn=nr=24:nf=-55:tn=1,"
-  + "agate=threshold=0.01:ratio=4:attack=10:release=400:range=0.03,"
-  + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,"
-  + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,"
-  + "loudnorm=I=-18:TP=-1.5:LRA=11";
-// The gate sits before the loudness step on purpose: levelling the whole take raised a quiet room's floor by about 6 dB, which
-// is what made a clean take sound ambient. Measured on a real take, the floor went from -61 dB raw to -85 dB cleaned.
 // Cleaning runs one take at a time in the background, so saving never waits on it and a busy machine only delays the polish.
 const pending = new Set<string>();
 let queue: Promise<void> = Promise.resolve();
@@ -70,38 +62,13 @@ function enqueue(id: string, key: string, raw: string, out: string) {
   pending.add(tag);
   queue = queue.then(async () => {
     try {
-      const ms = await clean(raw, out);
+      const { ms } = await cleanTake(raw, out);
       const takes = readTakes(id);
       takes[key] = { file: `${key}.webm`, ms };
       writeFileSync(takesPath(id), JSON.stringify(takes, null, 1) + "\n");
     } catch (e) { console.error(`clean-up failed for ${tag}, the raw take stays:`, String(e)); }
     finally { pending.delete(tag); }
   });
-}
-// Some microphones reach the browser as a stereo stream with one dead side, which plays in one ear. The take is always
-// saved as mono: the live side when the other is silent, otherwise both mixed.
-async function monoStage(raw: string): Promise<string> {
-  const probe = Bun.spawn(["nice", "-n", "10", "ffmpeg", "-nostdin", "-hide_banner", "-i", raw, "-af", "astats=metadata=0", "-f", "null", "-"], { stderr: "pipe" });
-  const text = await new Response(probe.stderr).text();
-  await probe.exited;
-  const rms = [...text.matchAll(/Channel: (\d+)[\s\S]*?RMS level dB: (-?[\d.]+|-inf)/g)].map((m) => Number(m[2]));
-  if (rms.length < 2) return "pan=mono|c0=c0";
-  const [l, r] = rms;
-  if (l - r > 40) return "pan=mono|c0=c0";
-  if (r - l > 40) return "pan=mono|c0=c1";
-  return "pan=mono|c0=0.5*c0+0.5*c1";
-}
-async function clean(raw: string, out: string): Promise<number> {
-  const mono = await monoStage(raw);
-  const tmp = `${out}.tmp.webm`;
-  const run = Bun.spawn(["nice", "-n", "10", "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", `${mono},${CLEAN}`, "-c:a", "libopus", "-b:a", "48k", tmp], { stderr: "pipe" });
-  if ((await run.exited) !== 0) throw new Error(await new Response(run.stderr).text());
-  const probe = Bun.spawn(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", tmp], { stdout: "pipe" });
-  await probe.exited;
-  const ms = Math.round(Number((await new Response(probe.stdout).text()).trim()) * 1000);
-  if (!(ms > 0)) throw new Error("clean-up produced an empty file");
-  renameSync(tmp, out);
-  return ms;
 }
 const readLesson = (id: string): Lesson => JSON.parse(readFileSync(join(LESSONS, `${id}.json`), "utf8"));
 const takesPath = (id: string) => join(AUDIO, id, "takes.json");
