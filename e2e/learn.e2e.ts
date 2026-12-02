@@ -515,6 +515,13 @@ test("a recorded line sets the pace: the text follows the audio, pause holds it,
   await expect(book.locator(".bk__note h3")).toBeVisible();
   const firstLine = (await say.textContent())!;
   const play = book.locator('[data-do="play"]');
+  // a lesson with recordings gets a mute button, which keeps the voice running as the clock and only silences it
+  const mute = book.locator('[data-do="mute"]');
+  await expect(mute).toBeVisible();
+  await expect(mute).toHaveAttribute("aria-pressed", "false");
+  await mute.click();
+  await expect(mute).toHaveAttribute("aria-pressed", "true");
+  await expect(mute).toHaveAttribute("aria-label", "Unmute the voice");
   await play.click();
   // real time: a fake clock cannot move audio, which is the point of the test
   await expect.poll(async () => (await say.textContent())!.length, { timeout: 4000 }).toBeGreaterThan(0);
@@ -525,6 +532,18 @@ test("a recorded line sets the pace: the text follows the audio, pause holds it,
   await play.click();
   // the recording ends after four seconds and the next line starts, so the guide no longer shows the first line's opening
   await expect.poll(async () => { const t = (await say.textContent())!; return t.length > 0 && !firstLine.startsWith(t); }, { timeout: 9000 }).toBe(true);
+  // the choice is remembered, and muting did not stop the typing above
+  expect(await frame.evaluate(() => localStorage.getItem("learn.muted.v1"))).toBe("1");
+});
+
+test("a lesson with no recordings has no mute button", async ({ page }) => {
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { localStorage.removeItem("learn.muted.v1"); selectQuest("start-here"); });
+  await frame.locator('[data-act="begin"]').click();
+  await expect(frame.locator(".bk .bk__note h3")).toBeVisible();
+  await expect(frame.locator('.bk [data-do="mute"]')).toBeHidden();
 });
 
 test("Questbook reading controls and transcript pacing work on the Harbor lesson", async ({ page }) => {
