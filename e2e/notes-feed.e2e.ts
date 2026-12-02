@@ -176,13 +176,18 @@ test.describe("the /notes feed (JS on)", () => {
   });
 
   test("a ?tag= for a tag with no notes yet shows the empty state and keeps the full list", async ({ page }) => {
-    const totalBefore = await (async () => { await page.goto("/notes"); return page.locator(".note-card").count(); })();
+    // the unfiltered feed, once the island has run: a series shows as one collapsed card, the rest as notes
+    const totalBefore = await (async () => {
+      await page.goto("/notes");
+      await expect(page.locator("[data-feed-controls]")).toBeVisible();
+      return page.locator(".note-card:not([hidden])").count();
+    })();
 
     await page.goto("/notes?tag=no-such-tag-yet");
     const empty = page.locator("[data-feed-empty]");
     await expect(empty).toBeVisible();
     await expect(empty).toContainText("no-such-tag-yet");
-    // an unknown tag filters nothing — the full list stays visible
+    // an unknown tag filters nothing — the feed looks exactly as it did unfiltered
     expect(await page.locator(".note-card:not([hidden])").count()).toBe(totalBefore);
   });
 
@@ -230,9 +235,9 @@ test.describe("the /notes feed (no JS)", () => {
 
   test("a ?tag= query is ignored without JS: full list, controls and empty state hidden", async ({ page }) => {
     await page.goto("/notes?tag=no-such-tag-yet");
-    const cards = page.locator(".note-card");
+    const cards = page.locator(".note-card:not([data-series-card])");   // the series summary card is hidden by design
     await expect(cards.first()).toBeVisible();
-    expect(await page.locator(".note-card:not([hidden])").count()).toBe(await cards.count());
+    expect(await page.locator(".note-card:not([data-series-card]):not([hidden])").count()).toBe(await cards.count());
     await expect(page.locator("[data-feed-controls]")).toBeHidden();
     await expect(page.locator("[data-feed-empty]")).toBeHidden();
   });
