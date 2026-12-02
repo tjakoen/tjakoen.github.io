@@ -36,9 +36,16 @@ import { parsePhotos, type EventPhoto } from "./photos.ts";
 import { renderPhotoGrid, renderGallery, renderVideoCard } from "./event-media.ts";
 import { renderShareBlock, CONTENT_COPY_SCRIPT } from "./share.ts";
 import { noteEntryFrom, sortNoteEntries, type NoteFeedEntry } from "./note-feed.ts";
+import {
+  isPublishedStatus, mdSlug, docsLink, draftSlugsIn, notesLinkWith,
+  renderNoteEdited, renderNoteChangelog, renderArticleMeta, slugList,
+} from "./note-metadata.ts";
 import { NOTE_SERIES, readSeries, seriesMembersOf, type SeriesMember } from "./note-series.ts";
 export { noteEntryFrom, sortNoteEntries, type NoteFeedEntry } from "./note-feed.ts";
 
+export {
+  isPublishedStatus, parseChangelog, renderNoteEdited, renderNoteChangelog, renderArticleMeta,
+} from "./note-metadata.ts";
 export { NOTE_SERIES, readSeries, seriesMembersOf, type SeriesMember } from "./note-series.ts";
 // Re-exported so the renderers and parsers can move without every caller changing at once.
 export { renderBadgeEntry, badgeMedallionSvg, BADGE_COURSE_NAMES } from "./badge-page.ts";
@@ -69,21 +76,6 @@ function realFilesSource(dir: string): ContentSource {
     },
     read: async (slug) => ((await aliasSlugs()).has(slug.toLowerCase()) ? null : base.read(slug)),
   };
-}
-
-/**
- * A note's `status` frontmatter, read as a publish decision. NOTE-STANDARD has told authors for
- * months to mark an unfinished note `status: DRAFT`, and until 2026-08-20 nothing here ever
- * compared that field to anything: every draft was served, listed, sitemapped and exported exactly
- * like a finished note. This is the comparison that was missing.
- *
- * It hides on an explicit DRAFT and on nothing else, which is deliberately the loose reading. A
- * gate that hid every value it did not recognise would take a live page down over a typo in a
- * status line or a vocabulary word invented later, and a page vanishing by accident is a worse
- * failure than a draft staying up one more day. A missing `status` publishes for the same reason.
- */
-export function isPublishedStatus(status: unknown): boolean {
-  return !(typeof status === "string" && status.trim().toUpperCase() === "DRAFT");
 }
 
 /**
@@ -148,20 +140,9 @@ const DRAFTS_PREFIX = "/drafts";
 // (README/PHILOSOPHY/plan files) have no rendered page and ship as-authored —
 // KNOWN GAP: the export's dead-link warning only sees root-absolute hrefs
 // (batch/export/rewrite.ts extractRefs), so these relative leftovers are NOT
-// caught by it; they 404 on the site until those docs get rendered pages.
-const mdSlug = (file: string) => file.replace(/\.md$/, "").toLowerCase();
-
-function docsLink(currentPrefix: string) {
-  return (href: string): string => {
-    const [path, frag = ""] = href.split(/(#.*)$/, 2);
-    const cross = path.match(/(?:^|\/)(grain|batch)\/docs\/([A-Za-z0-9._-]+)\.md$/);
-    if (cross) return `/${cross[1]}/docs/${mdSlug(cross[2])}${frag}`;
-    const local = path.match(/^(?:\.\/)?([A-Za-z0-9._-]+)\.md$/);
-    if (local) return `${currentPrefix}/${mdSlug(local[1])}${frag}`;
-    return href;
-  };
-}
-
+// caught by it; they 404 on the site until those docs get rendered pages. The rewriting itself
+// lives in note-metadata.ts.
+//
 // A link to a note that is still a DRAFT goes to its unlisted /drafts/<slug> twin, which the export
 // ships. A published note can then point at a follow-up before that one is ready, and neither the
 // reader nor the export check meets a dead /notes/ address. The set is reread at most every two
@@ -170,25 +151,15 @@ let draftSlugsCache: { dir: string; at: number; slugs: Set<string> } | null = nu
 export function draftNoteSlugs(dir = join(import.meta.dir, "..", "content", "notes")): Set<string> {
   const now = Date.now();
   if (draftSlugsCache && draftSlugsCache.dir === dir && now - draftSlugsCache.at < 2000) return draftSlugsCache.slugs;
-  const slugs = new Set<string>();
-  for (const file of readdirSync(dir)) {
-    if (!file.endsWith(".md")) continue;
-    const status = parseFrontmatter(readFileSync(join(dir, file), "utf8")).data.status;
-    if (!isPublishedStatus(status)) slugs.add(mdSlug(file));
-  }
+  const files = readdirSync(dir).filter((file) => file.endsWith(".md"))
+    .map((name) => ({ name, raw: readFileSync(join(dir, name), "utf8") }));
+  const slugs = draftSlugsIn(files);
   draftSlugsCache = { dir, at: now, slugs };
   return slugs;
 }
-const noteHref = (slug: string, frag = "") => `${draftNoteSlugs().has(slug) ? "/drafts" : "/notes"}/${slug}${frag}`;
 
 // Notes link to each other as bare siblings (why-i-teach.md) or note:slug (MILL's default).
-function notesLink(href: string): string {
-  if (href.startsWith("note:")) return noteHref(href.slice(5));
-  const [path, frag = ""] = href.split(/(#.*)$/, 2);
-  const local = path.match(/^(?:\.\/)?([A-Za-z0-9._-]+)\.md$/);
-  if (local) return noteHref(mdSlug(local[1]), frag);
-  return href;
-}
+const notesLink = notesLinkWith(() => draftNoteSlugs());
 
 // ---- heading ids for deep-link answers (A1) -----------------------------------
 // MILL's default grain-adapter now stamps the slug id on every level-2/3 heading it renders
@@ -1517,10 +1488,6 @@ export function readingEntries(): Map<string, CreditEntry> {
   return out;
 }
 
-function slugList(raw: unknown): string[] {
-  return Array.isArray(raw) ? raw.filter((v): v is string => typeof v === "string" && v.trim() !== "").map((v) => v.trim()) : [];
-}
-
 /** The "Where to next" block that closes a note: the next older published note (the oldest wraps
  *  to the newest, so no note is a dead end), the full list, and contact. Same markup as the block
  *  on the static pages in view/pages, so one stylesheet and one test cover both. Read
@@ -1553,42 +1520,7 @@ export function renderNoteNext(slug: string): string {
   return `<nav class="where-next" aria-label="Where to next"><hr class="rule" style="margin:3rem 0 1.5rem"><h2 class="section-head"><span>Where to next</span></h2><div class="card-grid">${nextCard}${card("/notes", "All notes", "Every note on the desk, newest first, with a tag filter.")}${card("/about#contact", "Contact", "A question, a correction, or a talk. I read everything.")}</div></nav>`;
 }
 
-// ---- edited date, changelog and the share dialog -------------------------------------------
-// `date` stays the day a note was first published, so the feed order and a reader's memory of when
-// they read it both hold. A note that later changes in substance says so with two more keys:
-//
-//   updated: 2026-11-12
-//   changelog:
-//     - "2026-11-12 | What changed, in a sentence a returning reader can act on."
-//
-// Both are for major changes only: a claim revised, a section added or cut, a number corrected. A
-// typo or a grammar fix gets neither, because a changelog that logs commas stops being read.
-const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
-export function parseChangelog(raw: unknown): { date: string; text: string }[] {
-  if (!Array.isArray(raw)) return [];
-  const out: { date: string; text: string }[] = [];
-  for (const item of raw) {
-    if (typeof item !== "string") continue;
-    const cut = item.indexOf("|");
-    if (cut < 0) continue;
-    const date = item.slice(0, cut).trim();
-    const text = item.slice(cut + 1).trim();
-    if (ISO_DAY.test(date) && text) out.push({ date, text });
-  }
-  return out.toSorted((a, b) => b.date.localeCompare(a.date));
-}
-export function renderNoteEdited(frontmatter: Record<string, unknown>): string {
-  const updated = typeof frontmatter.updated === "string" ? frontmatter.updated.trim() : "";
-  if (!ISO_DAY.test(updated) || updated === frontmatter.date) return "";
-  const link = parseChangelog(frontmatter.changelog).length ? ` <a href="#changelog">What changed</a>` : "";
-  return `<p class="note-edited">Edited <time datetime="${updated}">${updated}</time>.${link}</p>`;
-}
-export function renderNoteChangelog(frontmatter: Record<string, unknown>): string {
-  const entries = parseChangelog(frontmatter.changelog);
-  if (!entries.length) return "";
-  const items = entries.map((e) => `<li><time datetime="${e.date}">${e.date}</time><span>${escapeHtml(e.text)}</span></li>`).join("");
-  return `<section class="note-changelog" id="changelog" aria-labelledby="changelog-head"><h2 class="note-changelog__head" id="changelog-head">Changelog</h2><ul class="note-changelog__list">${items}</ul></section>`;
-}
+// ---- the share dialog ---------------------------------------------------------------------
 /** The Share dialog: the note's address and a copy button, in the same card markup as the clear
  *  dialog in site.js. Opened by the Share tab, which stays hidden until this script runs, so a
  *  reader without JavaScript never sees a button that does nothing. */
@@ -1604,23 +1536,6 @@ function renderShareDialog(title: string, href: string): string {
   <div class="crumb-pop__foot"><button class="btn" type="button" data-share-copy aria-live="polite" autofocus>Copy link</button>
   <button class="btn" data-variant="soft" value="">Done</button></div></form></dialog></template>
 <script>(function(){var b=document.querySelector('[data-note-share]'),t=document.querySelector('[data-note-share-template]');if(!b||!t||typeof HTMLDialogElement!=='function')return;b.hidden=false;b.addEventListener('click',function(){var d=t.content.firstElementChild.cloneNode(true);document.body.appendChild(d);d.addEventListener('close',function(){d.remove();});window.dispatchEvent(new CustomEvent('note-share:open',{detail:d}));d.showModal();});})();</script>`;
-}
-
-/** The x- metas seo.ts turns into a note's BlogPosting dates, keywords and abstract. */
-export function renderArticleMeta(fm: Record<string, unknown>): string {
-  const day = (v: unknown) => {
-    const t = v instanceof Date ? v.toISOString() : typeof v === "string" ? v : "";
-    return /^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(0, 10) : "";
-  };
-  const one = (name: string, value: string) => value ? `<meta name="${name}" content="${escapeHtml(value)}">` : "";
-  const tags = Array.isArray(fm.tags) ? fm.tags.filter((t): t is string => typeof t === "string").join(", ") : "";
-  const published = day(fm.date);
-  return [
-    one("x-note-published", published),
-    one("x-note-modified", day(fm.updated) || published),
-    one("x-note-keywords", tags),
-    one("x-note-reading-time", typeof fm.readingTime === "string" ? fm.readingTime.trim() : ""),
-  ].filter(Boolean).join("");
 }
 
 function renderNoteCredits(frontmatter: Record<string, unknown>): string {
