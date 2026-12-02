@@ -503,6 +503,45 @@ function silentWav(seconds: number): Buffer {
   return Buffer.concat([head, body]);
 }
 
+test("a human take keeps the wizard guide and the AI alternate switches to the robot with its label", async ({ page }) => {
+  await page.route("**/learn-map/audio/harbor/takes.json", (route) => route.fulfill({ json: { "0-0": { file: "me.wav", ms: 3000, ai: { file: "me.ai.wav", ms: 3000, synthetic: true } }, "0-1": { file: "x.ai.wav", ms: 3000, synthetic: true } } }));
+  await page.route("**/learn-map/audio/harbor/*.wav", (route) => route.fulfill({ body: silentWav(3), contentType: "audio/wav" }));
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { localStorage.removeItem("learn.voice.v1"); selectQuest("start-here"); });
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  const plate = book.locator(".bk__guide .plate"), label = book.locator(".bk__guide .aivoice"), toggle = book.locator('[data-do="voice"]');
+  // line one is recorded by Tjakoen: the wizard, no label, and the switch is offered because an AI read exists
+  await expect(plate).toHaveText("Tjakoen, the Guide");
+  await expect(label).toBeHidden();
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  const wizard = await book.locator(".bk__guide canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(plate).toHaveText("Meccha-Tjakoen, the new guide");
+  await expect(label).toBeVisible();
+  await expect(label).toContainText("AI voice, trained on my recordings");
+  expect(await book.locator(".bk__guide canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL())).not.toBe(wizard);
+  await toggle.click();
+  await expect(plate).toHaveText("Tjakoen, the Guide");
+  await expect(label).toBeHidden();
+});
+
+test("a line that only has an AI take is always the robot, whatever the switch says", async ({ page }) => {
+  await page.route("**/learn-map/audio/harbor/takes.json", (route) => route.fulfill({ json: { "0-0": { file: "x.ai.wav", ms: 3000, synthetic: true } } }));
+  await page.route("**/learn-map/audio/harbor/*.wav", (route) => route.fulfill({ body: silentWav(3), contentType: "audio/wav" }));
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { localStorage.removeItem("learn.voice.v1"); selectQuest("start-here"); });
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  await expect(book.locator(".bk__guide .plate")).toHaveText("Meccha-Tjakoen, the new guide");
+  await expect(book.locator(".bk__guide .aivoice")).toBeVisible();
+  await expect(book.locator('[data-do="voice"]')).toBeHidden();   // no human take to switch from
+});
+
 test("a recorded line sets the pace: the text follows the audio, pause holds it, and the next line follows when it ends", async ({ page }) => {
   await page.route("**/learn-map/audio/harbor/takes.json", (route) => route.fulfill({ json: { "0-0": { file: "test.wav", ms: 4000 } } }));
   await page.route("**/learn-map/audio/harbor/test.wav", (route) => route.fulfill({ body: silentWav(4), contentType: "audio/wav" }));

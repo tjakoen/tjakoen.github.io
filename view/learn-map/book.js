@@ -28,11 +28,17 @@
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   /* ---------- pixel art: the Guide and the runes, whole pixels like the rest of the map ---------- */
-  function drawGuide(cv) {
+  /* The Guide is the wizard when Tjakoen's own recording plays, and a robot in the same hat and robe when the AI voice plays. */
+  function drawGuide(cv, robot = false) {
     const c = (k, f) => (typeof P !== 'undefined' && P[k]) || f;
     const s = spr(); const robe = c('castle', '#6a5aa8'), robe2 = c('castle2', '#51438a'), out = c('outline', '#2b1d12');
-    s.rect(-4, 3, 8, 8, robe); s.rect(-4, 3, 2, 8, robe2); s.rect(-3, -3, 6, 6, '#e8bf94'); s.rect(-3, 2, 6, 3, '#d9d3c4'); s.rect(-3, -4, 6, 2, robe); s.rect(-2, -8, 4, 4, robe);
-    s.set(0, -9, c('amber', '#f5b83d')); s.set(-1, -6, c('glow', '#ffe08a')); s.set(-2, -1, '#2b1d12'); s.set(1, -1, '#2b1d12'); s.rect(-4, -2, 1, 4, out); s.rect(3, -2, 1, 4, out); s.rect(-4, -3, 8, 1, out);
+    s.rect(-4, 3, 8, 8, robe); s.rect(-4, 3, 2, 8, robe2);
+    if (robot) {
+      s.rect(-3, -3, 6, 6, '#aab8c6'); s.rect(-3, -3, 6, 1, '#c9d4de'); s.rect(-3, -2, 6, 2, '#1d2b3a'); s.set(-2, -2, '#5fe0ff'); s.set(1, -2, '#5fe0ff');
+      for (let x = -2; x <= 1; x++) s.set(x, 2, x % 2 ? '#5b6b7b' : '#1d2b3a'); s.rect(-4, -1, 1, 2, '#7d8fa1'); s.rect(3, -1, 1, 2, '#7d8fa1');
+    } else { s.rect(-3, -3, 6, 6, '#e8bf94'); s.rect(-3, 2, 6, 3, '#d9d3c4'); }
+    s.rect(-3, -4, 6, 2, robe); s.rect(-2, -8, 4, 4, robe);
+    s.set(0, -9, c('amber', '#f5b83d')); s.set(-1, -6, c('glow', '#ffe08a')); if (!robot) { s.set(-2, -1, '#2b1d12'); s.set(1, -1, '#2b1d12'); } s.rect(-4, -2, 1, 4, out); s.rect(3, -2, 1, 4, out); s.rect(-4, -3, 8, 1, out);
     s.rect(-3, 11, 2, 1, out); s.rect(1, 11, 2, 1, out); s.rect(6, -2, 1, 13, c('trunk', '#7a4d2b')); s.set(6, -3, c('glow', '#ffe08a')); s.outline(out);
     const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, cv.width, cv.height); const sc = cv.width / 24;
     s.blit((x, y, col) => { ctx.fillStyle = col; ctx.fillRect(Math.round((x + 11) * sc), Math.round((y + 10) * sc), Math.ceil(sc), Math.ceil(sc)); }, 0, 0);
@@ -260,12 +266,18 @@
   const clipUrl = (clip) => `audio/${encodeURIComponent(S.lesson.id)}/${clip.file}`;
   /* While a line plays, load the next line's recording into the spare element so the next line can start the moment this one ends. */
   function preloadNext() {
-    const key = `${S.stop}-${S.beat + 1}`, clip = S.takes?.[key];
+    const key = `${S.stop}-${S.beat + 1}`, clip = takeOf(key);
     if (!clip || aheadKey === key) return;
     ahead.src = clipUrl(clip); ahead.load(); aheadKey = key;
   }
   const clipKey = () => `${S.stop}-${S.beat}`;
-  const clipOf = () => S.takes?.[clipKey()];
+  /* The recording a line plays. Tjakoen's own take is the default; with the AI voice chosen, a line that has an AI read plays that instead. A take marked synthetic is the AI voice, and so is the alternate in its ai field. */
+  const takeOf = (key) => {
+    const t = S.takes?.[key];
+    if (!t) return null;
+    return S.ai && t.ai && !t.synthetic ? { ...t.ai, synthetic: true, alt: true } : t;
+  };
+  const clipOf = () => takeOf(clipKey());
   const clipLive = () => !!clipOf() && clipLoaded === clipKey();
   function speak(ms, done) { const mine = ++token; clearTimeout(timer); timer = setTimeout(() => { if (mine === token) done(); }, ms); }
   function pauseVoice() { token++; clearTimeout(timer); clearInterval(typer); voice.pause(); }
@@ -280,7 +292,7 @@
     }
     voice.muted = S.muted; voice.playbackRate = S.speed;
     preloadNext();
-    const fail = () => { if (mine !== token) return; delete S.takes[key]; clipLoaded = ''; if (S.playing) say(); };
+    const fail = () => { if (mine !== token) return; if (clip.alt) delete S.takes[key].ai; else delete S.takes[key]; clipLoaded = ''; if (S.playing) say(); };
     voice.onended = () => { if (mine === token && S.playing) speak(BEAT_PAUSE_MS, () => { if (S.playing) advanceBeat(); }); };
     voice.onerror = fail;
     voice.play().catch(fail);
@@ -291,7 +303,8 @@
   /* The line buttons are skip icons (a bar and a triangle), so the step reads as "next line" and not as a second play button. */
   const skipPaths = { prev: 'M7 5v14M19 5L9 12l10 7z', next: 'M17 5v14M5 5l10 7-10 7z' };
   /* The voice can be muted without stopping it: the recording keeps running as the clock, so the text still types and the next line still follows. */
-  const MUTE_KEY = 'learn.muted.v1';
+  const MUTE_KEY = 'learn.muted.v1', VOICE_KEY = 'learn.voice.v1';
+  S.ai = (() => { try { return localStorage.getItem(VOICE_KEY) === 'ai'; } catch { return false; } })();
   const soundIcon = (muted) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/>${muted ? '<path d="M16 9l5 6M21 9l-5 6" fill="none"/>' : '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none"/>'}</svg>`;
   const skipIcon = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${skipPaths[key]}"/></svg>`;
   const ui = {};
@@ -341,7 +354,7 @@
         <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button><button data-do="nextquest" hidden>Next quest</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
       <div class="bk__footer controls" hidden>
-        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
+        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button> <button data-do="voice" aria-pressed="false" hidden></button></div>
         <div class="bk__stop-nav" role="group" aria-label="Stop navigation"><button type="button" data-do="prevstop" aria-label="Previous stop">${panelNavIcon('prev')}</button><details class="route-picker"><summary title="Choose a stop"><span class="check" aria-hidden="true"></span><span class="label"></span></summary><div class="route-picker__popup"><div class="route-picker__list"></div></div></details><button type="button" data-do="nextstop" aria-label="Next stop">${panelNavIcon('next')}</button></div>
       </div>
       <div class="bk__toasts" role="region" aria-label="Rune notifications" aria-live="polite" hidden></div><div class="toast bk__toast" hidden></div></div>
@@ -443,6 +456,12 @@
         try { localStorage.setItem(MUTE_KEY, S.muted ? '1' : '0'); } catch { /* the choice just does not persist */ }
         updateMute();
       }
+      else if (a === 'voice') {
+        S.ai = !S.ai;
+        try { localStorage.setItem(VOICE_KEY, S.ai ? 'ai' : 'me'); } catch { /* the choice just does not persist */ }
+        const was = S.playing; aheadKey = ''; clipLoaded = ''; if (was) pauseVoice();
+        updateVoice(); if (was) say();
+      }
       else if (a === 'speed') {
         const progress = S.playing ? Math.min(1, (performance.now() - lineStart) / beatMs(beatOf().text)) : 0;
         const speeds = [DEFAULT_SPEED, 1.25, 1.5, 2, 1, 0.75];
@@ -464,6 +483,28 @@
     button.setAttribute('aria-pressed', String(S.muted));
     const label = S.muted ? 'Unmute the voice' : 'Mute the voice';
     button.setAttribute('aria-label', label); button.title = label;
+  }
+  /* The voice switch shows only in a lesson that has both Tjakoen's takes and an AI read of them. */
+  const hasAlt = () => Object.values(S.takes || {}).some((t) => t && !t.synthetic && t.ai);
+  function updateVoice() {
+    const button = root.querySelector('[data-do="voice"]');
+    if (button) {
+      button.hidden = !hasAlt();
+      button.textContent = S.ai ? 'AI voice' : 'My voice';
+      button.setAttribute('aria-pressed', String(S.ai));
+      const label = S.ai ? 'Voice: AI. Switch to my own recording' : 'Voice: my own recording. Switch to the AI voice';
+      button.setAttribute('aria-label', label); button.title = label;
+    }
+    paintGuide();
+  }
+  /* The guide is a robot with a label exactly when the line on the page has an AI recording: the rule reads the synthetic flag of the take that plays, never the lesson or the chapter. */
+  function paintGuide() {
+    const dlg = ui.guide?.querySelector('.dlg'); if (!dlg || !S.lesson) return;
+    const ai = !!clipOf()?.synthetic;
+    drawGuide(dlg.querySelector('canvas'), ai);
+    dlg.dataset.voice = ai ? 'ai' : 'me';
+    dlg.querySelector('.plate').textContent = ai ? 'Meccha-Tjakoen, the new guide' : 'Tjakoen, the Guide';
+    dlg.querySelector('.aivoice').hidden = !ai;
   }
   function updateSpeed() {
     const button = root.querySelector('[data-do="speed"]');
@@ -731,6 +772,7 @@
   }
   function typeOut(text, ms) {
     clearInterval(typer); const el = ui.guide.querySelector('.say'); if (!el) return;
+    paintGuide();
     if (reduced() || !S.playing) { el.innerHTML = readingText(text); return; }
     const chars = Array.from(text), duration = ms * 0.75;
     function render() {
@@ -825,13 +867,13 @@
     const stopNumber = qq ? q.local + 1 : S.stop + 1;
     const stopCount = qq ? qq.stops.length : S.lesson.stops.length;
     ui.crumb.textContent = (r ? r.name + ' · ' : '') + (qq ? 'Quest ' + qq.order + ' · ' : '') + 'Stop ' + stopNumber + ' of ' + stopCount + ' · ' + s.title;
-    ui.guide.innerHTML = `<div class="dlg"><canvas width="24" height="24" aria-hidden="true"></canvas><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
+    ui.guide.innerHTML = `<div class="dlg"><div class="portrait"><canvas width="24" height="24" aria-hidden="true"></canvas><small class="aivoice" hidden>AI voice, trained on my recordings</small></div><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
       <section class="bk__takeaways"><h4>Chapter takeaways</h4><ul>${s.digest.map((point) => `<li>${readingText(point)}</li>`).join('')}</ul></section>
       <section class="trial bk__trial"></section>`;
     covered = readCovered();
     ui.objectives.open = false;
     renderObjectives(); renderTrial(); renderReadActions(); renderProjectTask(qq, q.local);
-    drawGuide(ui.guide.querySelector('canvas'));
+    paintGuide();
     renderDots();
     if (S.reader) {
       clearMarks();
@@ -1001,7 +1043,7 @@
       aheadKey = ''; clipLoaded = '';
       if (request !== navigation) return;
       S.lesson = lesson;
-      updateMute();
+      updateMute(); updateVoice();
     } catch {
       if (request === navigation) {
         close();
