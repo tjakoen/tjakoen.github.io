@@ -78,9 +78,23 @@ function enqueue(id: string, key: string, raw: string, out: string) {
     finally { pending.delete(tag); }
   });
 }
+// Some microphones reach the browser as a stereo stream with one dead side, which plays in one ear. The take is always
+// saved as mono: the live side when the other is silent, otherwise both mixed.
+async function monoStage(raw: string): Promise<string> {
+  const probe = Bun.spawn(["nice", "-n", "10", "ffmpeg", "-nostdin", "-hide_banner", "-i", raw, "-af", "astats=metadata=0", "-f", "null", "-"], { stderr: "pipe" });
+  const text = await new Response(probe.stderr).text();
+  await probe.exited;
+  const rms = [...text.matchAll(/Channel: (\d+)[\s\S]*?RMS level dB: (-?[\d.]+|-inf)/g)].map((m) => Number(m[2]));
+  if (rms.length < 2) return "pan=mono|c0=c0";
+  const [l, r] = rms;
+  if (l - r > 40) return "pan=mono|c0=c0";
+  if (r - l > 40) return "pan=mono|c0=c1";
+  return "pan=mono|c0=0.5*c0+0.5*c1";
+}
 async function clean(raw: string, out: string): Promise<number> {
+  const mono = await monoStage(raw);
   const tmp = `${out}.tmp.webm`;
-  const run = Bun.spawn(["nice", "-n", "10", "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", CLEAN, "-c:a", "libopus", "-b:a", "48k", tmp], { stderr: "pipe" });
+  const run = Bun.spawn(["nice", "-n", "10", "ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", `${mono},${CLEAN}`, "-c:a", "libopus", "-b:a", "48k", tmp], { stderr: "pipe" });
   if ((await run.exited) !== 0) throw new Error(await new Response(run.stderr).text());
   const probe = Bun.spawn(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", tmp], { stdout: "pipe" });
   await probe.exited;
@@ -247,7 +261,7 @@ $("nextTodo").onclick = () => { const i = flat.findIndex((b, j) => j > cur && !t
 $("play").onclick = () => { const b = flat[cur]; $("audio").src = "/api/take/" + lesson.id + "/" + keyOf(b) + "?t=" + Date.now(); $("audio").play(); };
 let beatAtStart;
 async function start() {
-  try { stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }); }
+  try { stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false } }); }
   catch (e) { say("Microphone blocked: " + e.message); return; }
   const ctx = new AudioContext(), src = ctx.createMediaStreamSource(stream); analyser = ctx.createAnalyser(); src.connect(analyser);
   const buf = new Uint8Array(analyser.fftSize);
