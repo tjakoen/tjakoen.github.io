@@ -545,12 +545,29 @@ test("the next line's recording is requested while the current one plays, so lin
   await frame.evaluate(() => selectQuest("start-here"));
   await frame.locator('[data-act="begin"]').click();
   await expect(frame.locator(".bk .bk__note h3")).toBeVisible();
+  await frame.evaluate(() => {
+    const events: [string, number][] = [];
+    (window as unknown as { __events: typeof events }).__events = events;
+    const proto = HTMLMediaElement.prototype, play = proto.play;
+    proto.play = function (this: HTMLMediaElement) {
+      events.push(["play", performance.now()]);
+      this.addEventListener("ended", () => events.push(["ended", performance.now()]), { once: true });
+      return play.apply(this);
+    };
+  });
   const started = Date.now();
   await frame.locator('.bk [data-do="play"]').click();
   await expect.poll(() => asked.some((r) => r.file === "b.wav"), { timeout: 4000 }).toBe(true);
   const second = asked.find((r) => r.file === "b.wav")!;
   // the first line lasts three seconds at 1x and two and a half at the 1.15x default; the second was asked for well before that ends
   expect(second.at - started).toBeLessThan(2000);
+  // a second of quiet between one line and the next
+  await expect.poll(() => frame.evaluate(() => (window as unknown as { __events: unknown[] }).__events.length), { timeout: 9000 }).toBeGreaterThanOrEqual(3);
+  const events = await frame.evaluate(() => (window as unknown as { __events: [string, number][] }).__events);
+  const gap = events[2][1] - events[1][1];
+  expect(events.map((e) => e[0]).slice(0, 3)).toEqual(["play", "ended", "play"]);
+  expect(gap).toBeGreaterThan(950);
+  expect(gap).toBeLessThan(1250);
 });
 
 test("a lesson with no recordings has no mute button", async ({ page }) => {

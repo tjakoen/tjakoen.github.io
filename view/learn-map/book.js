@@ -13,6 +13,9 @@
 (function () {
   /* The default is a little faster than the recording, because lines read slightly slow at 1×. */
   const DEFAULT_SPEED = 1.15;
+  /* A second of quiet between one recorded line and the next, and the text runs this many seconds of speech ahead of the voice and
+     is complete shortly before the line ends, so the reader's eye is never waiting for the words. */
+  const BEAT_PAUSE_MS = 1000, TEXT_LEAD_S = 0.6, TEXT_EARLY_S = 0.2;
   const RUNE_KEY = 'learn.runes.v1';
   const OBJECTIVE_KEY = 'learn.objectives.v1';
   const RUNES = ['0110110|1001001|1000001|0100010|0010100|0001000|0001000', '0001000|0011100|0101010|1001001|0001000|0001000|0001000', '1111111|1000001|1011101|1010101|1011101|1000001|1111111', '0100010|0100010|0111110|0000100|0001000|0010000|0100000', '1001001|0101010|0011100|1111111|0011100|0101010|1001001', '0011100|0100010|1000001|1000001|1000001|0100010|0011100', '1110000|0010000|0011100|0000100|0000111|0000001|0000001', '0001000|0001000|1111111|0001000|0001000|1111111|0001000'];
@@ -189,7 +192,7 @@
     voice.muted = S.muted; voice.playbackRate = S.speed;
     preloadNext();
     const fail = () => { if (mine !== token) return; delete S.takes[key]; clipLoaded = ''; if (S.playing) say(); };
-    voice.onended = () => { if (mine === token && S.playing) advanceBeat(); };
+    voice.onended = () => { if (mine === token && S.playing) speak(BEAT_PAUSE_MS, () => { if (S.playing) advanceBeat(); }); };
     voice.onerror = fail;
     voice.play().catch(fail);
   }
@@ -558,7 +561,10 @@
 
   function say(progress = 0) {
     const b = beatOf(), clip = clipOf();
-    if (clip) { playClip(clip); typeOut(b.text, clip.ms / S.speed); return; }
+    if (clip) {
+      if (clipLive() && voice.ended) { advanceBeat(); return; }       // resumed during the pause after a line: go on, do not replay it
+      playClip(clip); typeOut(b.text, clip.ms / S.speed); return;
+    }
     const ms = beatMs(b.text);
     lineStart = performance.now() - ms * progress;
     typeOut(b.text, ms);
@@ -569,7 +575,7 @@
     if (reduced() || !S.playing) { el.innerHTML = readingText(text); return; }
     const chars = Array.from(text), duration = ms * 0.75;
     function render() {
-      const spoken = clipLive() ? voice.currentTime / (voice.duration || clipOf().ms / 1000) / 0.92 : (performance.now() - lineStart) / duration;
+      const spoken = clipLive() ? (voice.currentTime + TEXT_LEAD_S) / ((voice.duration || clipOf().ms / 1000) - TEXT_EARLY_S) : (performance.now() - lineStart) / duration;
       const count = Math.min(chars.length, Math.floor(spoken * chars.length));
       el.innerHTML = readingText(chars.slice(0, count).join(''));
       if (count === chars.length) clearInterval(typer);
