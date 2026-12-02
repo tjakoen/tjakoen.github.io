@@ -245,6 +245,51 @@ describe("the real standards folder", () => {
     expect(blank).toEqual([]);
   });
 
+  // The when line is the one pointer a person writes by hand, and it is the only thing an agent reads
+  // before deciding whether to open the file. The index is generated, so it cannot drift; this line can.
+  // These checks hold it to what the folder can prove: it opens the way every when line does, and every
+  // standard it names, and every numbered section it cites, still exists. They cannot say whether it is
+  // still true. That judgement is the second-reader pass in standards/WHEN-CHECK.md.
+  describe("the when line is held to the folder", () => {
+    const withWhen = index.standards.filter((s) => s.when);
+    const bySlug = new Map(index.standards.map((s) => [s.slug, s]));
+    // Named in a when line but not a standard in this folder: a repo or a layer, not a pointer to a file.
+    const NOT_A_STANDARD = new Set(["GRAIN"]);
+
+    test("every when line opens with Read this, the phrase an agent scans for", () => {
+      const off = withWhen.filter((s) => !/^Read this\b/.test(s.when!)).map((s) => s.slug);
+      expect(off).toEqual([]);
+    });
+
+    test("every standard a when line says it owns or cites resolves to a standard here", () => {
+      const missing: string[] = [];
+      for (const s of withWhen) {
+        for (const m of s.when!.matchAll(/\b([A-Z][A-Z]+(?:-[A-Z]+)*)(?= owns| section \d)/g)) {
+          const name = m[1]!;
+          if (!NOT_A_STANDARD.has(name) && !bySlug.has(name.toLowerCase())) missing.push(`${s.slug} -> ${name}`);
+        }
+      }
+      expect(missing).toEqual([]);
+    });
+
+    test("every section number a when line cites still exists in the standard it cites", () => {
+      const missing: string[] = [];
+      for (const s of withWhen) {
+        for (const m of s.when!.matchAll(/\b([A-Z][A-Z]+(?:-[A-Z]+)*) section (\d+)([a-z]?)/g)) {
+          const [, name, num, letter] = m as unknown as [string, string, string, string];
+          const target = bySlug.get(name.toLowerCase());
+          const heads = target ? target.sections : [];
+          const found = letter
+            ? heads.some((h) => h.heading.startsWith(`${num}${letter}.`)) ||
+              heads.some((h) => h.heading.startsWith(`${num}.`) && (h.children ?? []).some((c) => c.heading.startsWith(`(${letter})`)))
+            : heads.some((h) => h.heading.startsWith(`${num}.`));
+          if (!found) missing.push(`${s.slug} -> ${name} section ${num}${letter}`);
+        }
+      }
+      expect(missing).toEqual([]);
+    });
+  });
+
   test("the committed standards/INDEX.json is current (run bun run standards:index if not)", () => {
     expect(readFileSync(INDEX_PATH, "utf8")).toBe(render(index));
   });
