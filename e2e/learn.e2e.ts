@@ -494,7 +494,43 @@ test("Begin quest opens the book over the map: the note on the left, the Guide o
   await expect(frame.locator(".stopline[data-done]")).toHaveCount(1);
 });
 
+// Four seconds of silence as a WAV file, so a recorded line can be played without committing audio to the tests.
+function silentWav(seconds: number): Buffer {
+  const rate = 8000, samples = rate * seconds, body = Buffer.alloc(samples * 2), head = Buffer.alloc(44);
+  head.write("RIFF", 0); head.writeUInt32LE(36 + body.length, 4); head.write("WAVEfmt ", 8); head.writeUInt32LE(16, 16);
+  head.writeUInt16LE(1, 20); head.writeUInt16LE(1, 22); head.writeUInt32LE(rate, 24); head.writeUInt32LE(rate * 2, 28);
+  head.writeUInt16LE(2, 32); head.writeUInt16LE(16, 34); head.write("data", 36); head.writeUInt32LE(body.length, 40);
+  return Buffer.concat([head, body]);
+}
+
+test("a recorded line sets the pace: the text follows the audio, pause holds it, and the next line follows when it ends", async ({ page }) => {
+  await page.route("**/learn-map/audio/harbor/takes.json", (route) => route.fulfill({ json: { "0-0": { file: "test.wav", ms: 4000 } } }));
+  await page.route("**/learn-map/audio/harbor/test.wav", (route) => route.fulfill({ body: silentWav(4), contentType: "audio/wav" }));
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  const say = book.locator(".say");
+  await expect(book.locator(".bk__note h3")).toBeVisible();
+  const firstLine = (await say.textContent())!;
+  const play = book.locator('[data-do="play"]');
+  await play.click();
+  // real time: a fake clock cannot move audio, which is the point of the test
+  await expect.poll(async () => (await say.textContent())!.length, { timeout: 4000 }).toBeGreaterThan(0);
+  expect((await say.textContent())!.length).toBeLessThan(firstLine.length);
+  await play.click();
+  await expect(say).toHaveText(firstLine);
+  await expect(play).toHaveAttribute("aria-label", "Play");
+  await play.click();
+  // the recording ends after four seconds and the next line starts, so the guide no longer shows the first line's opening
+  await expect.poll(async () => { const t = (await say.textContent())!; return t.length > 0 && !firstLine.startsWith(t); }, { timeout: 9000 }).toBe(true);
+});
+
 test("Questbook reading controls and transcript pacing work on the Harbor lesson", async ({ page }) => {
+  // This checks the timed voice, which a fake clock can drive. The Harbor lesson now has recordings, so they are held back here;
+  // a line with no recording is timed from its words, and the test above covers the recorded path.
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
   await page.goto("/learn");
   const frame = await frameOf(page);
   await frame.evaluate(() => selectQuest("start-here"));
