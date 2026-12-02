@@ -7,6 +7,7 @@ branch: claude/content-metadata-model-519f9d
 scope: [src/content.ts, src/note-metadata.ts, src/note-metadata.test.ts, plans/content-metadata-model.md, artifacts/runs/]
 touched: [src/content.ts, src/note-metadata.ts, src/note-metadata.test.ts, plans/content-metadata-model.md, artifacts/runs/2026-12-02-content-metadata-model.md]
 plans: [content-metadata-model]
+consulted: none
 unpushed: "2 commits, not pushed by instruction"
 ---
 
