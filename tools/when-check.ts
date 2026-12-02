@@ -64,7 +64,7 @@ export function parseScore(reply: string): { score: number; sentence: string } |
 }
 
 export function rank(rows: Row[]): Row[] {
-  return [...rows].sort((a, b) => a.score - b.score || a.slug.localeCompare(b.slug));
+  return rows.toSorted((a, b) => a.score - b.score || a.slug.localeCompare(b.slug));
 }
 
 export function renderReport(date: string, model: string, rows: Row[], skipped: string[], unreadable: string[]): string {
@@ -137,7 +137,7 @@ export function recordHashes(existing: Record<string, string>, entries: Entry[],
     if (only && !only.includes(e.slug)) continue;
     next[e.slug] = whenInputHash(e);
   }
-  return Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
+  return Object.fromEntries(Object.entries(next).toSorted(([a], [b]) => a.localeCompare(b)));
 }
 
 function record(entries: Entry[], only?: string[]) {
