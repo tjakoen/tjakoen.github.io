@@ -9,11 +9,11 @@ type: note
 series: harbor
 seriesOrder: 1
 date: 2026-11-27
-readingTime: "~7 min"
+readingTime: "~9 min"
 tags: [ai, workflow, teaching]
 summary: >
   A short welcome to the Learn path, and who I am if we have not met. I am about six months into working
-  with AI every day, I am not an expert, and most of this path was built in two days by talking to an AI. It is for students and juniors
+  with AI every day, I am not an expert, and most of this path was built in two days by talking to an AI. The Guide reads the Harbor in my own voice. It is for students and juniors
   who already know some programming and want to build their own AI workflow. I share how I work, you try
   things and make your own version, the first step is the free Claude Academy lessons, and you build one
   small project along the way: your portfolio, with an AI roadmap page.
@@ -26,6 +26,10 @@ social: |
   ramp I wish I'd had. Start at the harbor:
 socialImage: "/media/notes/start-here-social.png"
 socialImageAlt: "A card from the Harbor path of Learn AI with me, titled I'm Six Months In, Not an Expert, and I Built This Whole Path With AI, with the line: I'm six months into working with AI every day and I am not an expert."
+updated: 2026-12-03
+changelog:
+  - "2026-12-03 | The Guide now reads the whole Harbor in my own voice, and reading the note earns objectives and runes without playing it."
+  - "2026-12-03 | Added that the notes past the Harbor will be read by an AI voice, labelled on screen, because I have not recorded them."
 ---
 
 I'm going to say what I'm not first, because it saves us both some time. I'm not an AI expert. I have
@@ -142,6 +146,15 @@ read them yourself or play the Guide alongside the note. Each stop has a small t
 quest ends with an optional step for the project. Do it, or try something different with the idea.
 Either way, that's where it sticks.
 
+The Guide reads each stop to you, and for the whole Harbor it's my own voice. I recorded every line,
+about 36 minutes of me talking, as of December 3. The words type out as I say them, and you can pause,
+change the speed or mute it. At the last stop of a quest the arrow takes you on to the next one, and
+asks first, so a stray tap doesn't move you.
+
+I haven't recorded everything. The notes past the Harbor have no voice yet. I'm teaching an AI to read
+them in a voice made from my recordings. When it's there, the Guide will say so on screen, with a robot
+head and a label, so you always know which voice you're hearing. The words are the same either way.
+
 <figure class="shot" aria-label="The Learn map, from the Harbor to the mainland quests">
   <img class="shot__img" src="/media/notes/learn-map-light.png" loading="lazy"
        style="content:light-dark(url('/media/notes/learn-map-light.png'),url('/media/notes/learn-map-dark.png'));width:100%;height:auto"
@@ -152,6 +165,10 @@ Either way, that's where it sticks.
 The path reads in two halves. The first is for students and builders, and the second is for people who
 lead teams or work at senior level. It's one map, so cross over whenever you like. The last Harbor note
 says more about where the road splits.
+
+You don't have to play the Guide to make progress. Scrolling the note counts too. When a line's
+paragraph has stayed on screen long enough to read, that line earns its objective and the rune that goes
+with it. Flick past and you earn nothing.
 
 Your progress saves to a file you keep. It's self-reported, which means nothing here can check that
 you did the work, so the only person you can fool is yourself.
