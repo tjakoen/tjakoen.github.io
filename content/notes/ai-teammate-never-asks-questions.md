@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "Every group project has one: the teammate who says got it to everything and hands in something confident and wrong. You now work with that teammate every day. Here's how to brief them."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 2

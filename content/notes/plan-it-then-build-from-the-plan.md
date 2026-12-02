@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "Two hours in, the AI has touched eleven files and you can't say which of your five asks are done. A plan the AI works through, one step at a time, fixes that."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 5

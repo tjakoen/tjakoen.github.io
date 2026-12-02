@@ -293,7 +293,7 @@ test("the map walks the guided path: numbered in order, Continue follows it, and
 
   // the panel says where a quest comes in the path
   await frame.evaluate((id) => (window as unknown as { selectQuest(i: string): void }).selectQuest(id), path[2]!);
-  await expect(frame.locator(".ribbon")).toHaveText("Stage 1 · Quest 3 of 27 · Draft");
+  await expect(frame.locator(".ribbon")).toHaveText("Stage 1 · Quest 3 of 27");
 
   // the plain list reads without the map, one section per stage, quests in path order
   const list = await frame.evaluate(() => [...document.querySelectorAll("#route > ol > li")].map((li) => [li.querySelector("h2")!.textContent, [...li.querySelectorAll(":scope > ol > li > h3")].map((h) => h.textContent)]));

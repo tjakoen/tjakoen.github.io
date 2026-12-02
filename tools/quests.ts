@@ -174,6 +174,11 @@ if (import.meta.main) {
     } else {
       let have = ""; try { have = readFileSync(INDEX_FILE, "utf8"); } catch { /* missing */ }
       if (have !== next || map !== nextMap) { console.error("the quest index or the map's path is stale: run bun tools/quests.ts write"); process.exit(1); }
+      // The map keeps its own quest list, which this tool does not rewrite. A draft flag left there after a note
+      // publishes sends the book to the /drafts stub instead of the note, so the two must agree.
+      const mapDraft = new Set(readMapQuests(map).filter((q) => (q as { draft?: boolean }).draft).map((q) => q.id));
+      const drift = quests.filter((q) => Boolean(q.draft) !== mapDraft.has(q.id)).map((q) => q.id);
+      if (drift.length) { console.error(`the map's own quest list disagrees with the index about draft status for: ${drift.join(", ")}. Edit view/learn-map/map.html (qm-data).`); process.exit(1); }
       console.log(`index and map path are current, ${quests.length} quests`);
     }
   } else { console.error("usage: bun tools/quests.ts check [slug] | propose | write | verify"); process.exit(2); }

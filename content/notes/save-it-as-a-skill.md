@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "You've now typed the same plan prompt and the same audit prompt more than once. That repetition is the reason to make a skill, and it's why you won't need to guess what one should do."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 9

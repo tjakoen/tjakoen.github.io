@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "A chat window forgets you the moment you close it. A loop is what you build so the next session already knows where you are, and the first version is three small files."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 11

@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "Model, prompt, context, token, harness, agent, session, skill, loop. Eleven words my older notes used without explaining them, each in one plain line."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 10

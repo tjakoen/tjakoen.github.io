@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "You don't have to draw it yourself. The AI is good at it. What you need is one drawing, written down, that you and the AI have both read and agreed on, before it builds."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 3

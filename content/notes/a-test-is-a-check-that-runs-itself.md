@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "Testing often gets skipped in school. It's the least glamorous rule I follow and the one that does the most work: the seatbelt that lets me go fast."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 7

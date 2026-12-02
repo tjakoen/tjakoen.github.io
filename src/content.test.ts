@@ -4,6 +4,7 @@ import { test, expect } from "bun:test";
 import { readdir, unlink } from "node:fs/promises";
 import { join } from "node:path";
 import { parseFrontmatter } from "@tjakoen/mill/core/frontmatter.ts";
+import { NOTE_SERIES } from "./note-series.ts";
 import { createPortfolioContentRoutes, listNoteRoutesByDate, listRecentNotes, listLatestEvents, listEventCalendarEvents, renderNotesFeedPage, listPortfolioNotes, listPortfolioContentRoutes, listPortfolioRawContentRoutes, listNoteCalendarEvents, buildPortfolioKnowledge, isPublishedStatus, FLAGSHIP_NOTE_SLUG, peopleEntries, readingEntries } from "./content.ts";
 
 const serve = createPortfolioContentRoutes();
@@ -90,7 +91,10 @@ test("desk grounding is limited to notes, framework docs and authored facts", as
 
 test("the /notes feed = the flagship pinned to the front of the date order — the tail stays newest-first (not alphabetical), and the explorer tree (listNoteRoutesByDate → /search.json) stays PURE date order", async () => {
   const body = await renderNotesFeedPage();
-  const inPageOrder = [...body.matchAll(/note-card__title"><a href="(\/notes\/[a-z0-9._-]+)"/g)].map((m) => m[1]);
+  // A series shows as one extra card that links to its first note (see note-series.ts), so those cards are
+  // left out: this test is about the order of the notes themselves.
+  const seriesTitles = new Set(Object.values(NOTE_SERIES).map((s) => s.title));
+  const inPageOrder = [...body.matchAll(/note-card__title"><a href="(\/notes\/[a-z0-9._-]+)">([^<]*)</g)].filter((m) => !seriesTitles.has(m[2]!)).map((m) => m[1]);
   const dateOrder = await listNoteRoutesByDate();
   // the tree/search order is unchanged (pure date) — the pin lives only in the feed page
   const flagship = `/notes/${FLAGSHIP_NOTE_SLUG}`;

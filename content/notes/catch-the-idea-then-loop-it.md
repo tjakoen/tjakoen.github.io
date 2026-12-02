@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "Ideas show up while you're in the shower, on the bus, halfway through something else. The ones that matter are the ones you caught, and a caught idea is not yet a plan."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 12

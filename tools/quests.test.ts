@@ -86,3 +86,12 @@ describe("the real data", () => {
     expect(readNote("x", '---\ntitle: "X"\nstatus: DRAFT\ntags: [a, b]\n---\nbody').tags).toEqual(["a", "b"]);
   });
 });
+
+describe("the shipped quest index", () => {
+  // The static export freezes /drafts/<slug> into the public site, so a draft quest on the public map
+  // sends a reader to an unfinished note. This fails the build before that can ship.
+  test("holds no draft quest, so the public map never links an unfinished note", () => {
+    const shipped = JSON.parse(readFileSync(INDEX_FILE, "utf8")) as { quests: { id: string; draft?: boolean }[] };
+    expect(shipped.quests.filter((q) => q.draft).map((q) => q.id)).toEqual([]);
+  });
+});

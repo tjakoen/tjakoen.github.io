@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "The AI types faster than you now. That moves your job from writing code to reading it, which is the part of the fundamentals school least often drills."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 8

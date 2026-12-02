@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "Every screen is built from smaller screens, and every one of those from buttons. Brad Frost gave that idea five names. They are the cheapest way I know to keep an AI from rebuilding your button forty times."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 4

@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "A guided path for students and juniors who use a chat assistant and have never built their own AI loop. It is my notes, in order, from someone who is still learning too."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 1

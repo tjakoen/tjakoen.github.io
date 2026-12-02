@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "You've now seen most of how I work. The last note in the Harbor is the one I care about most: take what's useful, change the rest, and show me what you made."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 13

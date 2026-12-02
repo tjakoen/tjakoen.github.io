@@ -4,7 +4,7 @@ audience: [learn]
 level: intro
 subtitle: "Done is a claim, not a result. Early on, you check by hand: ask for evidence, run it yourself, then hand it to a fresh pair of eyes."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
 series: harbor
 seriesOrder: 6
