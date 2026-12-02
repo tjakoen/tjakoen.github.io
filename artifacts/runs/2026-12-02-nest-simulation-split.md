@@ -21,7 +21,6 @@ touched:
 plans:
   - nest-game-simulation-split
 consulted:
-  - docs/AUDIT-2026-12-01.md
   - skill:voice
   - skill:commit-standard
 gates:
