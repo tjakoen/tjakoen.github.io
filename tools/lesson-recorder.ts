@@ -5,6 +5,11 @@
 // A take is saved as view/learn-map/audio/<lesson>/<stop>-<beat>.webm, and view/learn-map/audio/<lesson>/takes.json
 // records each file with its measured length in milliseconds. The lesson JSON itself is never edited, so the lesson data
 // tests stay as they are. The book reads takes.json later and uses each clip's length as the beat's clock.
+//
+// Lessons are listed in the order the quest path walks them. The page shows a beat as a teleprompter: one sentence per row,
+// the current one bright, pauses as chips. Marks you write (a / for a pause, *word* for emphasis) are kept per beat in
+// view/learn-map/audio/<lesson>/script.json. Every take is cleaned with ffmpeg on save (rumble, hiss, edge silence, loudness);
+// the untouched recording stays in .cache/lesson-raw, which git ignores.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -18,7 +23,49 @@ type Beat = { text: string; section?: string };
 type Lesson = { id: string; title: string; stops: { title: string; beats: Beat[] }[] };
 type Takes = Record<string, { file: string; ms: number }>;
 
-const lessonIds = () => readdirSync(LESSONS).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
+// Lessons run in the order the quest path walks them: the map's own path and quest data say which lesson each quest uses,
+// so a part-two lesson sits right after its part one and any lesson no quest names goes last.
+type Placed = { id: string; stage: number; quest: string };
+function questOrder(): Placed[] {
+  const ids = readdirSync(LESSONS).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
+  const html = readFileSync(join(ROOT, "map.html"), "utf8");
+  const grab = (id: string) => JSON.parse(html.match(new RegExp(`id="${id}">(.*?)</script>`, "s"))![1]);
+  const path = grab("qm-path") as { stages: { n: number; quests: string[] }[] };
+  const lessonOf = new Map((grab("qm-data").quests as { id: string; lesson?: string }[]).map((q) => [q.id, q.lesson]));
+  const out: Placed[] = [];
+  for (const stage of path.stages) {
+    for (const quest of stage.quests) {
+      const id = lessonOf.get(quest);
+      if (id && ids.includes(id) && !out.some((p) => p.id === id)) out.push({ id, stage: stage.n, quest });
+    }
+  }
+  for (const id of ids.filter((i) => !out.some((p) => p.id === i)).sort()) {
+    const sibling = id.replace(/-\d+$/, "");
+    let at = -1;
+    out.forEach((p, i) => { if (p.id.replace(/-\d+$/, "") === sibling) at = i; });
+    const placed = { id, stage: out[at]?.stage ?? 0, quest: out[at]?.quest ?? "" };
+    if (at >= 0) out.splice(at + 1, 0, placed); else out.push(placed);
+  }
+  return out;
+}
+const lessonIds = () => questOrder().map((p) => p.id);
+const RAW = resolve(import.meta.dir, "..", ".cache", "lesson-raw");
+const scriptPath = (id: string) => join(AUDIO, id, "script.json");
+const readScript = (id: string): Record<string, string> => (existsSync(scriptPath(id)) ? JSON.parse(readFileSync(scriptPath(id), "utf8")) : {});
+
+// A clean-up pass on every saved take: cut rumble, reduce steady hiss, trim the silence at both ends, and level the loudness.
+// The untouched recording stays in .cache/lesson-raw, which git ignores, so a take can be cleaned again with other settings.
+const CLEAN = "highpass=f=80,afftdn=nr=12:nf=-45:tn=1,"
+  + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,"
+  + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,"
+  + "loudnorm=I=-18:TP=-1.5:LRA=11";
+async function clean(raw: string, out: string): Promise<number> {
+  const run = Bun.spawn(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", CLEAN, "-c:a", "libopus", "-b:a", "48k", out], { stderr: "pipe" });
+  if ((await run.exited) !== 0) throw new Error(await new Response(run.stderr).text());
+  const probe = Bun.spawn(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], { stdout: "pipe" });
+  await probe.exited;
+  return Math.round(Number((await new Response(probe.stdout).text()).trim()) * 1000);
+}
 const readLesson = (id: string): Lesson => JSON.parse(readFileSync(join(LESSONS, `${id}.json`), "utf8"));
 const takesPath = (id: string) => join(AUDIO, id, "takes.json");
 const readTakes = (id: string): Takes => (existsSync(takesPath(id)) ? JSON.parse(readFileSync(takesPath(id), "utf8")) : {});
@@ -32,14 +79,23 @@ const server = Bun.serve({
     const path = url.pathname;
     if (path === "/") return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8" } });
     if (path === "/api/lessons") {
-      return json(lessonIds().map((id) => {
-        const l = readLesson(id), total = l.stops.reduce((n, s) => n + s.beats.length, 0);
-        return { id, title: l.title, total, recorded: Object.keys(readTakes(id)).length };
+      return json(questOrder().map((p, i) => {
+        const l = readLesson(p.id), total = l.stops.reduce((n, s) => n + s.beats.length, 0);
+        return { id: p.id, n: i + 1, stage: p.stage, title: l.title, total, recorded: Object.keys(readTakes(p.id)).length };
       }));
+    }
+    const script = path.match(/^\/api\/script\/([^/]+)\/(\d+-\d+)$/);
+    if (script && req.method === "POST" && SAFE.test(script[1]) && lessonIds().includes(script[1])) {
+      const marked = (await req.text()).trim();
+      const all = readScript(script[1]);
+      if (marked) all[script[2]] = marked; else delete all[script[2]];
+      mkdirSync(join(AUDIO, script[1]), { recursive: true });
+      writeFileSync(scriptPath(script[1]), JSON.stringify(all, null, 1) + "\n");
+      return json({ ok: true });
     }
     const lesson = path.match(/^\/api\/lesson\/([^/]+)$/);
     if (lesson && SAFE.test(lesson[1]) && lessonIds().includes(lesson[1])) {
-      return json({ ...readLesson(lesson[1]), takes: readTakes(lesson[1]) });
+      return json({ ...readLesson(lesson[1]), takes: readTakes(lesson[1]), script: readScript(lesson[1]) });
     }
     const take = path.match(/^\/api\/take\/([^/]+)\/(\d+-\d+)$/);
     if (take && SAFE.test(take[1]) && lessonIds().includes(take[1])) {
@@ -52,12 +108,19 @@ const server = Bun.serve({
         const bytes = new Uint8Array(await req.arrayBuffer());
         if (!bytes.length) return json({ error: "empty take" }, 400);
         mkdirSync(join(AUDIO, id), { recursive: true });
-        const file = `${key}.webm`;
-        writeFileSync(join(AUDIO, id, file), bytes);
+        mkdirSync(join(RAW, id), { recursive: true });
+        const file = `${key}.webm`, raw = join(RAW, id, file);
+        writeFileSync(raw, bytes);
+        let measured = ms, cleaned = false;
+        if (url.searchParams.get("clean") !== "0") {
+          try { measured = await clean(raw, join(AUDIO, id, file)); cleaned = true; }
+          catch (e) { console.error("clean-up failed, saving the raw take:", String(e)); }
+        }
+        if (!cleaned) writeFileSync(join(AUDIO, id, file), bytes);
         const takes = readTakes(id);
-        takes[key] = { file, ms };
+        takes[key] = { file, ms: measured };
         writeFileSync(takesPath(id), JSON.stringify(takes, null, 1) + "\n");
-        return json({ ok: true, file, ms });
+        return json({ ok: true, file, ms: measured, cleaned });
       }
       const file = join(AUDIO, id, `${key}.webm`);
       if (req.method === "GET" && existsSync(file)) return new Response(Bun.file(file), { headers: { "content-type": "audio/webm" } });
@@ -77,7 +140,12 @@ body{max-width:46rem;margin:2rem auto;padding:0 1rem}
 select,button{font:inherit;padding:.4rem .8rem}
 button.rec{background:#b3261e;color:#fff;border:0;border-radius:.4rem}
 button.rec[aria-pressed=true]{background:#1b6e3a}
-.line{border:1px solid #8886;border-radius:.5rem;padding:1rem 1.2rem;margin:1rem 0;font-size:1.15rem}
+:root{--em:#a24b00}@media (prefers-color-scheme:dark){:root{--em:#f0b44a}}
+.line{border:1px solid #8886;border-radius:.5rem;padding:.6rem 1.2rem;margin:1rem 0}
+.s{opacity:.35;font-size:1.55rem;line-height:1.7;margin:.5rem 0;cursor:pointer}
+.s.on{opacity:1}
+.s strong,.row strong{color:var(--em);text-decoration:underline;text-underline-offset:.2em}
+.pause{display:inline-block;margin:0 .45em;padding:0 .4em;border-radius:3px;background:#8884;font-size:.8em;vertical-align:.1em}
 .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
 .meta{opacity:.7;font-size:.9rem}
 .dots{display:flex;flex-wrap:wrap;gap:3px;margin:.8rem 0}
@@ -91,6 +159,9 @@ button.rec[aria-pressed=true]{background:#1b6e3a}
 <div class="dots" id="dots" aria-label="Beats"></div>
 <div class="meta" id="where"></div>
 <div class="line" id="text" aria-live="polite"></div>
+<div class="row"><button id="edit">Edit marks</button><span class="meta">One sentence per line. <span class="pause">/</span> is a pause. <strong>*word*</strong> is emphasis. Up and Down move between sentences.</span></div>
+<div id="editor" hidden><textarea id="marks" rows="8" style="width:100%;font:inherit"></textarea>
+<div class="row"><button id="saveMarks">Save marks</button><button id="resetMarks">Back to automatic</button></div></div>
 <div id="meter" aria-hidden="true"><b></b></div>
 <div class="row">
 <button class="rec" id="rec" aria-pressed="false">Record (Space)</button>
@@ -104,10 +175,36 @@ button.rec[aria-pressed=true]{background:#1b6e3a}
 const $ = (id) => document.getElementById(id);
 let lesson, flat = [], takes = {}, cur = 0, rec = null, chunks = [], t0 = 0, stream, raf = 0, analyser;
 const keyOf = (b) => b.stop + "-" + b.beat;
+let focus = 0;
+// With no marks of your own, each sentence gets its own line and a pause after a comma, semicolon, colon or dash.
+const auto = (t) => t.split(/(?<=[.!?])\\s+/).map((s) => s.replace(/([,;:])\\s+/g, "$1 / ").replace(/\\s[\\u2014\\u2013]\\s/g, " / ")).join("\\n");
+const marked = (b) => lesson.script[keyOf(b)] ?? auto(b.text);
+function renderLine() {
+  const box = $("text"); box.textContent = "";
+  marked(flat[cur]).split("\\n").filter(Boolean).forEach((row, i) => {
+    const p = document.createElement("p"); p.className = "s" + (i === focus ? " on" : "");
+    p.onclick = () => { focus = i; renderLine(); };
+    for (const part of row.split(/(\\*[^*]+\\*|\\s\\/\\s)/)) {
+      if (!part) continue;
+      if (part.trim() === "/") { const m = document.createElement("span"); m.className = "pause"; m.textContent = "/"; p.append(m); }
+      else if (part.startsWith("*")) { const e = document.createElement("strong"); e.textContent = part.slice(1, -1); p.append(e); }
+      else p.append(part);
+    }
+    box.append(p);
+  });
+}
+$("edit").onclick = () => { $("marks").value = marked(flat[cur]); $("editor").hidden = !$("editor").hidden; };
+async function saveMarks(text) {
+  const b = flat[cur]; await fetch("/api/script/" + lesson.id + "/" + keyOf(b), { method: "POST", body: text });
+  if (text.trim()) lesson.script[keyOf(b)] = text.trim(); else delete lesson.script[keyOf(b)];
+  renderLine(); $("editor").hidden = true;
+}
+$("saveMarks").onclick = () => saveMarks($("marks").value);
+$("resetMarks").onclick = () => saveMarks("");
 const say = (m) => { $("status").textContent = m; };
 async function loadLessons() {
   const list = await (await fetch("/api/lessons")).json();
-  $("lesson").innerHTML = list.map((l) => '<option value="' + l.id + '">' + l.title + " (" + l.recorded + "/" + l.total + ")</option>").join("");
+  $("lesson").innerHTML = list.map((l) => '<option value="' + l.id + '">' + l.n + ". Stage " + l.stage + ": " + l.title + " (" + l.recorded + "/" + l.total + ")</option>").join("");
   await open($("lesson").value);
 }
 async function open(id) {
@@ -117,7 +214,7 @@ async function open(id) {
 }
 function show() {
   const b = flat[cur];
-  $("text").textContent = b.text;
+  focus = 0; renderLine(); $("editor").hidden = true;
   $("where").textContent = "Stop " + (b.stop + 1) + ": " + b.title + ". Line " + (b.beat + 1) + " of " + lesson.stops[b.stop].beats.length + ". " + (takes[keyOf(b)] ? "Recorded, " + (takes[keyOf(b)].ms / 1000).toFixed(1) + " s." : "Not recorded.");
   $("dots").innerHTML = flat.map((x, i) => '<i data-i="' + i + '" class="' + (takes[keyOf(x)] ? "done " : "") + (i === cur ? "cur" : "") + '" title="' + (i + 1) + '"></i>').join("");
   $("play").disabled = !takes[keyOf(b)];
@@ -147,6 +244,12 @@ async function start() {
 }
 const toggle = () => (rec ? rec.stop() : start());
 $("rec").onclick = toggle;
-addEventListener("keydown", (e) => { if (e.code === "Space" && e.target.tagName !== "SELECT") { e.preventDefault(); toggle(); } });
+addEventListener("keydown", (e) => {
+  if (["SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  const n = document.querySelectorAll(".s").length;
+  if (e.code === "ArrowDown" && focus < n - 1) { e.preventDefault(); focus++; renderLine(); }
+  if (e.code === "ArrowUp" && focus > 0) { e.preventDefault(); focus--; renderLine(); }
+});
 loadLessons();
 </script></body></html>`;
