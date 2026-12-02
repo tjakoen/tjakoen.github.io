@@ -570,6 +570,86 @@ test("the next line's recording is requested while the current one plays, so lin
   expect(gap).toBeLessThan(1250);
 });
 
+test("reading the note without the guide earns the objectives and the rune", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { localStorage.clear(); selectQuest("start-here"); });
+  await frame.locator('[data-act="note"]').click();
+  const book = frame.locator(".bk");
+  const note = book.locator(".bk__note");
+  await expect(note.locator("h3")).toBeVisible();
+  const covered = () => frame.evaluate(() => (JSON.parse(localStorage.getItem("learn.objectives.v1") || "{}")["harbor:0"] || []).slice().sort());
+  expect(await covered()).toEqual([]);
+  // scroll down the way a reader does, pausing on each screen long enough to read it
+  // in steps shorter than the panel, so no text slips between two stops
+  const steps = await note.evaluate((el) => Math.ceil((el.scrollHeight - el.clientHeight) / (el.clientHeight * 0.85)));
+  for (let step = 0; step <= steps; step++) {
+    await note.evaluate((el, k) => el.scrollTo(0, (el.scrollHeight - el.clientHeight) * k), step / steps);
+    await page.waitForTimeout(2400);
+  }
+  // all seven lines of the first chapter were read in the note, with no guide playing
+  await expect.poll(covered, { timeout: 8000 }).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  const runes = await frame.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("learn.runes.v1") || "{}")));
+  expect(runes).toContain("harbor:builders-not-coders");
+});
+
+test("with the guide open, lines on screen at the start are the guide's, and scrolling the note earns the lines read", async ({ page }) => {
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { localStorage.clear(); selectQuest("start-here"); });
+  await frame.locator('[data-act="begin"]').click();
+  const note = frame.locator(".bk .bk__note");
+  await expect(note.locator("h3")).toBeVisible();
+  const covered = () => frame.evaluate(() => (JSON.parse(localStorage.getItem("learn.objectives.v1") || "{}")["harbor:0"] || []).length);
+  await page.waitForTimeout(3500);
+  expect(await covered()).toBe(0);
+  // the reader's own scrolling, as the mouse wheel does it, and not the guide scrolling the note to light a line
+  await note.hover();
+  for (let i = 0; i < 3; i++) {
+    await page.mouse.wheel(0, 420);
+    await page.waitForTimeout(3200);
+  }
+  expect(await covered()).toBeGreaterThan(0);
+});
+
+test("flicking past the note without stopping earns nothing", async ({ page }) => {
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { localStorage.clear(); selectQuest("start-here"); });
+  await frame.locator('[data-act="note"]').click();
+  const note = frame.locator(".bk .bk__note");
+  await expect(note.locator("h3")).toBeVisible();
+  for (let step = 0; step <= 12; step++) {
+    await note.evaluate((el, k) => el.scrollTo(0, (el.scrollHeight - el.clientHeight) * k), step / 12);
+    await page.waitForTimeout(120);
+  }
+  await page.waitForTimeout(500);
+  expect(await frame.evaluate(() => (JSON.parse(localStorage.getItem("learn.objectives.v1") || "{}")["harbor:0"] || []).length)).toBeLessThan(3);
+});
+
+test("the last stop of a quest offers the next quest, and it opens that quest", async ({ page }) => {
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  await expect(book.locator(".bk__note h3")).toBeVisible();
+  const arrow = book.locator('.bk__stop-nav [data-do="nextstop"]');
+  await expect(arrow).toHaveAttribute("aria-label", "Next stop");
+  await arrow.click();
+  // the last stop of the quest: the same arrow now leads to the next quest
+  await expect(arrow).toHaveAttribute("aria-label", "Next quest");
+  await expect(arrow).toBeEnabled();
+  await arrow.click();
+  await expect(book.locator(".bk__note h3")).toContainText("Teammate Who Never Asks Questions");
+  expect(await frame.evaluate(() => sel.id)).toBe("ai-teammate-never-asks-questions");
+});
+
 test("a lesson with no recordings has no mute button", async ({ page }) => {
   await page.route("**/learn-map/audio/**", (route) => route.abort());
   await page.goto("/learn");
@@ -886,7 +966,8 @@ test("when a chapter ends playback can reset and the footer can advance", async 
   await expect(book.locator(".bk__crumb")).toContainText("Stop 2 of 2");
   for (let i = 0; i < 12; i++) { if ((await play.textContent()) === "Reset") break; await nextLine(book); }
   await expect(play).toHaveText("↻");
-  await expect(book.getByRole("button", { name: "Next stop", exact: true })).toBeDisabled();
+  // at a quest's last stop the same arrow goes on to the next quest, so it is never a dead end
+  await expect(book.getByRole("button", { name: "Next quest", exact: true }).first()).toBeEnabled();
   await play.click();
   await expect(play).toHaveText("▶");
   await expect(book.locator(".bk__crumb")).toContainText("Stop 2 of 2");
@@ -970,7 +1051,7 @@ test("the reading actions share the right footer and the bar ends at the right e
   await picker.click();
   await stops.locator('.rowbtn', { hasText: "Brief it, and stay the orchestrator" }).click();
   await expect(picker).toHaveText("Stop 2 of 2");
-  await expect(stops.getByRole("button", { name: "Next stop" })).toBeDisabled();
+  await expect(stops.getByRole("button", { name: "Next quest" })).toBeEnabled();
 });
 
 test("a rune explains what it means, not just the phrase, and reopens from the Runes tab", async ({ page }) => {

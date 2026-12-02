@@ -157,6 +157,85 @@
     if (target) scrollNote(target);
     return at >= 0;
   }
+  /* ---------- reading credit: a line also counts when its place in the note has been on screen long enough to read ---------- */
+  /* The note's text with whitespace collapsed, and where each character came from, so a quote can be found without lighting it. */
+  function quoteMap(sectionId) {
+    let norm = ''; const map = [];
+    for (const rootEl of sectionNodes(sectionId)) {
+      const w = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+      for (let t = w.nextNode(); t; t = w.nextNode()) {
+        const text = t.nodeValue;
+        for (let i = 0; i < text.length; i++) {
+          let ch = text[i];
+          if (/\s|\u00a0/.test(ch)) { if (norm.endsWith(' ') || norm === '') continue; ch = ' '; } else if (/[\u2018\u2019]/.test(ch)) ch = "'"; else if (/[\u201c\u201d]/.test(ch)) ch = '"';
+          norm += ch; map.push([t, i]);
+        }
+      }
+      if (!norm.endsWith(' ')) { norm += ' '; map.push(null); }
+    }
+    return { norm, map };
+  }
+  /* The element a line points at: the block holding its quote, its figure, or failing both its heading. */
+  function anchorOf(beat) {
+    const heading = () => (beat.section === 'intro' ? sectionNodes('intro')[0] : ui.noteBody?.querySelector('[id="' + CSS.escape(beat.section) + '"]'));
+    if (beat.figure) return figureIn(beat.section, beat.figure) || heading();
+    if (beat.quote) {
+      const { norm, map } = quoteMap(beat.section), at = norm.indexOf(squash(beat.quote));
+      const hit = at >= 0 ? map.slice(at).find(Boolean) : null;
+      const block = hit?.[0].parentElement?.closest('p, li, blockquote, figcaption, h2, h3, td');
+      if (block) return block;
+    }
+    return heading();
+  }
+  const readMs = (beat) => (beat.figure ? 2000 : Math.min(3000, Math.max(1200, squash(beat.quote || '').split(' ').length * 180)));
+  /* The reader's own scrolling, as opposed to the note being scrolled to light a line: those never fire these. */
+  const SCROLL_INPUTS = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+  let reading = null, scrollStart = null; const dwelling = new Map();
+  function stopWatching() {
+    reading?.disconnect(); reading = null; dwelling.forEach(clearTimeout); dwelling.clear();
+    if (scrollStart) { for (const type of SCROLL_INPUTS) ui.note?.removeEventListener(type, scrollStart); scrollStart = null; }
+  }
+  function watchReading() {
+    stopWatching();
+    if (!ui.noteBody || !ui.note || !S.lesson) return;
+    const beats = stopOf().beats, anchors = new Map();
+    beats.forEach((beat, i) => {
+      if (covered.has(i)) return;
+      const el = anchorOf(beat); if (!el) return;
+      if (!anchors.has(el)) anchors.set(el, []);
+      anchors.get(el).push(i);
+    });
+    if (!anchors.size) return;
+    const begin = () => {
+      // A line counts once its block has been mostly on screen, or filled much of the panel when it is a tall one, for the line's reading time.
+      // The last blocks of a note can never reach the middle of the panel, so the whole panel is the reading area.
+      reading = new IntersectionObserver((entries) => {
+        for (const entry of entries) for (const i of anchors.get(entry.target) || []) {
+          const shown = entry.intersectionRatio >= 0.5 || (entry.rootBounds && entry.intersectionRect.height >= entry.rootBounds.height * 0.45);
+          if (shown) { if (!dwelling.has(i) && !covered.has(i)) dwelling.set(i, setTimeout(() => { dwelling.delete(i); readBeat(i); }, readMs(beats[i]))); }
+          else { clearTimeout(dwelling.get(i)); dwelling.delete(i); }
+        }
+      }, { root: ui.note, threshold: [0, 0.25, 0.5, 0.75, 1] });
+      anchors.forEach((_, el) => reading.observe(el));
+    };
+    // With the guide open, what is on screen at the start is the guide's to read out, and the guide scrolls the note itself to light a
+    // line. Counting begins when the reader scrolls or presses a key in the note. Reading the note on its own counts from the start.
+    if (S.reader) begin();
+    else {
+      scrollStart = () => { for (const type of SCROLL_INPUTS) ui.note.removeEventListener(type, scrollStart); scrollStart = null; begin(); };
+      for (const type of SCROLL_INPUTS) ui.note.addEventListener(type, scrollStart, { passive: true });
+    }
+  }
+  function readBeat(i) {
+    if (!S.lesson || root.hidden) return;
+    const fresh = coverIndex(i);
+    awardRunes(stopOf().beats[i]);
+    if (!fresh) return;
+    const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
+    renderTrial(); renderReadActions(); renderDots();
+    if (onTrial) ui.guide.querySelector('.bk__trial input')?.focus({ preventScroll: true });   // a re-render must not drop focus, or Escape stops closing the book
+    if (objectivesDone() && !S.playing && !S.ended) toast(doneStop(S.stop) ? 'Every line of this chapter is covered.' : 'Every line is covered. The trial is below.');
+  }
   function marginRune(runeId) {
     const m = marks[0]; if (!m || !runeId) return; const p = m.closest('p,li,blockquote'); if (!p) return;
     p.style.position = 'relative'; const cv = h('canvas', 'margin-rune'); cv.width = 7; cv.height = 7; drawRune(cv, runeIndex(runeId), inkColor()); p.prepend(cv);
@@ -249,7 +328,7 @@
       <div class="tb bk__tabs" role="tablist" aria-label="Questbook pages"><span id="bk-tab-book" data-tab="book" role="tab" aria-controls="bk-current">Guide</span><span id="bk-tab-script" data-tab="script" role="tab" aria-controls="bk-extra">Script</span><span id="bk-tab-runes" data-tab="runes" role="tab" aria-controls="bk-extra">Runes</span><span id="bk-tab-pack" data-tab="pack" role="tab" aria-controls="bk-extra">Pack</span></div>
       <div class="leaf bk__leafnote"><div class="bk__note" tabindex="0" role="region" aria-label="Lesson note"></div></div>
       <div class="leaf bk__leafguide"><div class="bk__guide" id="bk-current" role="tabpanel" aria-labelledby="bk-tab-book"></div><div class="bk__alt" id="bk-extra" role="tabpanel" hidden></div>
-        <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
+        <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button><button data-do="nextquest" hidden>Next quest</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
       <div class="bk__footer controls" hidden>
         <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
@@ -321,10 +400,12 @@
     });
     const handleControls = (e) => { const b = e.target.closest('[data-do]'); if (!b || loading) return; const a = b.dataset.do;
       if (a === 'play') toggle(); else if (a === 'next') step(1); else if (a === 'prev') step(-1);
+      else if (a === 'nextstop' && b.dataset.quest) goNextQuest();
       else if (a === 'nextstop' || a === 'prevstop') {
         jumpToStop(questOf(S.stop).local + (a === 'nextstop' ? 1 : -1));
         if (b.disabled) ui.stopPicker.querySelector('summary').focus({preventScroll:true});
       }
+      else if (a === 'nextquest') goNextQuest();
       else if (a === 'pickstop') {
         jumpToStop(+b.dataset.stop);
         ui.stopPicker.open = false;
@@ -413,7 +494,13 @@
       return `<div class="picker-row" ${i===local?'data-current':''}><button type="button" class="rowbtn" data-do="pickstop" data-stop="${i}" ${i===local?'aria-current="step"':''}><span class="n" data-done="${completed}" ${completed?'aria-label="Done"':''}>${i+1}</span><span>${esc(title)}</span></button><button type="button" class="tick" data-do="toggledone" data-stop="${i}" aria-pressed="${completed}" aria-label="${completed?'Mark stop not done':'Mark stop done'}: ${esc(title)}"></button></div>`;
     }).join('');
     ui.footer.querySelector('[data-do="prevstop"]').disabled = local === 0;
-    ui.footer.querySelector('[data-do="nextstop"]').disabled = local === stops.length - 1;
+    // At a quest's last stop the same arrow carries on to the next quest, so no one has to go back to the map to continue the path.
+    const nextQuest = local === stops.length - 1 ? nextQuestId() : null, arrow = ui.footer.querySelector('[data-do="nextstop"]');
+    arrow.disabled = local === stops.length - 1 && !nextQuest;
+    arrow.dataset.quest = nextQuest || '';
+    arrow.classList.toggle('primary', !!nextQuest);       // filled, so the way on stands out from the plain stop arrows
+    const arrowLabel = nextQuest ? 'Next quest' : 'Next stop';
+    arrow.setAttribute('aria-label', arrowLabel); arrow.title = arrowLabel;
   }
   /* Completion can be set from the stop list, not only the trial checkbox, so the reader can tick a
      stop they finished without opening it. The trial stays the single source of truth for the save. */
@@ -424,6 +511,19 @@
     persist(); renderTrial(); renderReadActions(); renderDots();
     if (S.ended) renderChapterFinish();
     if (done) toast('+100 XP · Stop done');
+  }
+  /* The quests run in the order of the path on the map, so the next quest is the one after this in that order. */
+  function nextQuestId() {
+    const ids = PATH.stages.flatMap((stage) => stage.quests), at = ids.indexOf(questOf(S.stop).id);
+    return at >= 0 ? ids[at + 1] || null : null;
+  }
+  function goNextQuest() {
+    const id = nextQuestId(); if (!id) return;
+    const reader = S.reader, page = root.dataset.page, expanded = root.classList.contains('bk--full');
+    close(); selectQuest(id);
+    openQuest(id, !reader, -1, panel.querySelector(reader ? '[data-act="note"]' : '[data-act="begin"]'));
+    root.dataset.page = page;
+    setFull(expanded);
   }
   function jumpToStop(index) {
     const { id, local } = questOf(S.stop);
@@ -514,13 +614,29 @@
     if (S.ended) renderChapterFinish();
     if (S.tab === 'runes' || S.tab === 'pack') renderAlt(S.tab);
   }
-  function coverBeat() {
-    if (covered.has(S.beat)) return;
-    covered.add(S.beat);
+  /* A line is covered once, whether it was played, stepped to or read in the note. */
+  function coverIndex(i) {
+    if (covered.has(i)) return false;
+    covered.add(i);
     const progress = read(OBJECTIVE_KEY);
     progress[objectiveKey()] = [...covered];
     write(OBJECTIVE_KEY, progress);
     renderObjectives();
+    return true;
+  }
+  const coverBeat = () => coverIndex(S.beat);
+  /* The runes a line teaches are collected the first time the line is covered, by any of those routes. */
+  function awardRunes(beat) {
+    const have = read(RUNE_KEY);
+    const fresh = runesFor(beat).filter((rune) => !have[`${S.lesson.id}:${rune.id}`]);
+    if (!fresh.length) return;
+    const chapter = S.stop;
+    for (const rune of fresh) {
+      have[`${S.lesson.id}:${rune.id}`] = 1;
+      runeToast(rune, chapter);
+    }
+    write(RUNE_KEY, have);
+    if (S.tab === 'runes') renderAlt('runes');
   }
   function renderAlt(t) {
     const L = S.lesson; if (!L) { ui.alt.innerHTML = ''; return; }
@@ -529,7 +645,7 @@
       ui.alt.innerHTML = `<h4>Chapter ${S.stop + 1} · Script</h4><ol class="bk__script">${stopOf().beats.map((beat) => `<li>${readingText(beat.text)}</li>`).join('')}</ol>`;
       markScriptLine();
     } else if (t === 'runes') {
-      ui.alt.innerHTML = '<div class="mini"><h3>Runes</h3><div class="runes"></div><small>A rune is one idea from a chapter, collected the first time its line plays. Open one to read it again.</small></div>';
+      ui.alt.innerHTML = '<div class="mini"><h3>Runes</h3><div class="runes"></div><small>A rune is one idea from a chapter, collected the first time its line is played or read in the note. Open one to read it again.</small></div>';
       const grid = ui.alt.querySelector('.runes');
       L.stops.forEach((stop, i) => stop.runes.forEach((r) => {
         const got = have[`${L.id}:${r.id}`];
@@ -592,17 +708,7 @@
   function advanceBeat() {
     stopVoice();
     coverBeat();
-    const beat = beatOf(), have = read(RUNE_KEY);
-    const fresh = runesFor(beat).filter((rune) => !have[`${S.lesson.id}:${rune.id}`]);
-    if (fresh.length) {
-      const chapter = S.stop;
-      for (const rune of fresh) {
-        have[`${S.lesson.id}:${rune.id}`] = 1;
-        runeToast(rune, chapter);
-      }
-      write(RUNE_KEY, have);
-      if (S.tab === 'runes') renderAlt('runes');
-    }
+    awardRunes(beatOf());
     if (S.beat >= stopOf().beats.length - 1) { endStop(); return; }
     S.beat++; showBeat(); if (S.playing) say();
   }
@@ -648,7 +754,7 @@
     card.querySelector('.bk__reward-means').textContent = rune.means || beat?.text || rune.quote;
     card.querySelector('blockquote').textContent = rune.quote;
     card.querySelector('.bk__reward-where').textContent = `Chapter ${questOf(chapterIndex).local + 1} · ${stop.title}`;
-    card.querySelector('.bk__reward-xp').textContent = earned ? '+25 XP' : 'Play its line to collect it';
+    card.querySelector('.bk__reward-xp').textContent = earned ? '+25 XP' : 'Play or read its line to collect it';
     card.dataset.earned = String(earned);
     rewardReturn = returnFocus;
     ui.reward.showModal();
@@ -670,6 +776,7 @@
   }
 
   function renderStop() {
+    stopWatching();
     const s = stopOf(), q = questOf(S.stop), qq = QUESTS.find((x) => x.id === q.id), r = qq ? REG[qq.region - 1] : null;
     /* The stop number is the quest's, not the lesson file's: a note cut into two lesson parts still reads in one sequence. */
     const stopNumber = qq ? q.local + 1 : S.stop + 1;
@@ -692,6 +799,7 @@
       showBeat();
       if (S.tab !== 'book') renderAlt(S.tab);
     }
+    watchReading();
   }
   function renderDots() { ui.dots.innerHTML = S.lesson.stops.map((_, i) => `<i ${doneStop(i) ? 'data-d' : ''} ${i === S.stop ? 'data-now' : ''}></i>`).join(''); }
 
@@ -774,6 +882,8 @@
     review.textContent = objectives ? 'Scroll to Trial' : 'Show objectives';
     review.hidden = done;
     ui.finish.querySelector('[data-do="marktrial"]').hidden = !objectives || done;
+    const q = questOf(S.stop), more = nextQuestId() && q.local === QUESTS.find((x) => x.id === q.id).stops.length - 1;
+    ui.finish.querySelector('[data-do="nextquest"]').hidden = !more;
   }
   function endStop() {
     stopVoice(); S.playing = false; S.ended = true; clearMarks();
@@ -871,7 +981,7 @@
     diagramListeners?.abort();
     ui.runeNotice.replaceChildren(); ui.runeNotice.hidden = true; if (ui.reward.open) ui.reward.close();
     const at = S.lesson && !S.solo ? questOf(S.stop) : null;
-    stopVoice(); S.playing = false; clearMarks(); setFull(false); root.hidden = true; document.body.style.overflow = ''; persist();
+    stopVoice(); stopWatching(); S.playing = false; clearMarks(); setFull(false); root.hidden = true; document.body.style.overflow = ''; persist();
     background.forEach((el) => { el.inert = false; });
     background = [];
     if (typeof onBookClosed === 'function') onBookClosed(rest === true, at);
