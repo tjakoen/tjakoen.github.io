@@ -242,3 +242,72 @@ test.describe("the /notes feed (no JS)", () => {
     await expect(page.locator("[data-feed-empty]")).toBeHidden();
   });
 });
+
+test.describe("the AI roadmap tab on /notes", () => {
+  test("it groups the published notes by stage in the learning path's order, and leaves the feed controls out of the way", async ({ page }) => {
+    await page.goto("/notes");
+    const tab = page.locator('.notes-audience__tab:has(input[value="path"])');
+    await expect(tab).toContainText("AI roadmap");
+    const path = page.locator("[data-learn-path]");
+    await expect(path).toBeHidden();
+    await tab.click();
+    await expect(path).toBeVisible();
+    // the feed steps aside, and so do the sort and tag controls that would contradict the order
+    await expect(page.locator(".note-card").first()).toBeHidden();
+    await expect(page.locator(".notes-sort")).toBeHidden();
+    // stages in ascending order, quest numbers ascending across the whole page, every note a real link
+    const stages = await page.locator(".learn-stage__h").evaluateAll((els) => els.map((e) => Number(/Stage (\d+)/.exec(e.textContent ?? "")![1])));
+    expect(stages.length).toBeGreaterThan(1);
+    expect(stages).toEqual([...stages].sort((a, b) => a - b));
+    const nos = await page.locator("[data-learn-card] .note-card__byline").evaluateAll((els) => els.map((e) => Number(/Quest (\d+) of/.exec(e.textContent ?? "")![1])));
+    expect(nos).toEqual([...nos].sort((a, b) => a - b));
+    for (const href of await page.locator("[data-learn-card] .note-card__title a").evaluateAll((els) => els.map((e) => e.getAttribute("href")))) expect(href).toMatch(/^\/notes\/[a-z0-9-]+$/);
+    // the tab's count is the number of notes it lists
+    await expect(tab.locator(".notes-audience__n")).toHaveText(String(nos.length));
+    // search narrows it, and an emptied stage disappears
+    await page.locator("[data-notes-search]").fill("zzzz-no-such-note");
+    await expect(page.locator("[data-learn-card]:visible")).toHaveCount(0);
+    await expect(page.locator("[data-learn-stage]:visible")).toHaveCount(0);
+    // back on All, the feed and its controls return and the path is gone
+    await page.locator("[data-notes-search]").fill("");
+    await page.locator('.notes-audience__tab:has(input[value=""])').click();
+    await expect(path).toBeHidden();
+    await expect(page.locator(".notes-sort")).toBeVisible();
+  });
+
+  test("?for=path opens on the AI roadmap tab", async ({ page }) => {
+    await page.goto("/notes?for=path");
+    await expect(page.locator("[data-learn-path]")).toBeVisible();
+    await expect(page.locator('.notes-audience__tab:has(input[value="path"]) input')).toBeChecked();
+  });
+
+  test("it has a jump bar that scrolls to each stage, and a button into the quest map", async ({ page }) => {
+    await page.goto("/notes?for=path");
+    const links = page.locator("[data-learn-jump]");
+    const n = await links.count();
+    expect(n).toBe(await page.locator("[data-learn-stage]").count());
+    expect(n).toBeGreaterThan(1);
+    // every link names its stage and its level, and points at a real stage
+    for (let i = 0; i < n; i++) {
+      await expect(links.nth(i)).toContainText(/Stage \d+/);
+      await expect(links.nth(i)).toContainText(/Intro|Deep|Mixed/);
+      const target = (await links.nth(i).getAttribute("href"))!;
+      await expect(page.locator(target)).toHaveCount(1);
+    }
+    // the links are one size, so the bar reads as a grid whatever a stage is called
+    const sizes = await links.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+    expect(new Set(sizes.map(([w]) => w)).size).toBe(1);
+    expect(new Set(sizes.map(([, h]) => h)).size).toBe(1);
+    // choosing the last stage brings it into view without changing the address
+    const last = links.nth(n - 1);
+    const target = (await last.getAttribute("href"))!;
+    const urlBefore = page.url();
+    await last.click();
+    await expect(page.locator(target)).toBeInViewport();
+    expect(page.url()).toBe(urlBefore);
+    // the quest map button is a plain link to /learn, with the words asked for
+    const quest = page.locator(".learn-quest");
+    await expect(quest).toContainText("Learn AI with me");
+    await expect(quest).toHaveAttribute("href", "/learn");
+  });
+});
