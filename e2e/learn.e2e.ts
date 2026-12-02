@@ -570,7 +570,7 @@ test("the next line's recording is requested while the current one plays, so lin
   expect(gap).toBeLessThan(1250);
 });
 
-test("reading the note without the guide earns the objectives and the rune", async ({ page }) => {
+test("reading the note without the guide earns the objectives and the runes of every stop on that note", async ({ page }) => {
   test.setTimeout(120_000);
   await page.route("**/learn-map/audio/**", (route) => route.abort());
   await page.goto("/learn");
@@ -580,7 +580,7 @@ test("reading the note without the guide earns the objectives and the rune", asy
   const book = frame.locator(".bk");
   const note = book.locator(".bk__note");
   await expect(note.locator("h3")).toBeVisible();
-  const covered = () => frame.evaluate(() => (JSON.parse(localStorage.getItem("learn.objectives.v1") || "{}")["harbor:0"] || []).slice().sort());
+  const covered = (stop = 0) => frame.evaluate((i) => (JSON.parse(localStorage.getItem("learn.objectives.v1") || "{}")[`harbor:${i}`] || []).slice().sort(), stop);
   expect(await covered()).toEqual([]);
   // scroll down the way a reader does, pausing on each screen long enough to read it
   // in steps shorter than the panel, so no text slips between two stops
@@ -590,9 +590,12 @@ test("reading the note without the guide earns the objectives and the rune", asy
     await page.waitForTimeout(2400);
   }
   // all seven lines of the first chapter were read in the note, with no guide playing
-  await expect.poll(covered, { timeout: 8000 }).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  await expect.poll(() => covered(0), { timeout: 8000 }).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  // the same note carries the second stop too, so reading on to the bottom earns that stop's lines as well
+  await expect.poll(() => covered(1), { timeout: 8000 }).toEqual([0, 1, 2, 3, 4]);
   const runes = await frame.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("learn.runes.v1") || "{}")));
   expect(runes).toContain("harbor:builders-not-coders");
+  expect(runes).toContain("harbor:build-your-own");
 });
 
 test("with the guide open, lines on screen at the start are the guide's, and scrolling the note earns the lines read", async ({ page }) => {

@@ -195,25 +195,31 @@
     reading?.disconnect(); reading = null; dwelling.forEach(clearTimeout); dwelling.clear();
     if (scrollStart) { for (const type of SCROLL_INPUTS) ui.note?.removeEventListener(type, scrollStart); scrollStart = null; }
   }
+  /* The note on screen runs through every stop of this lesson that is cut from it, so reading on past the end of one stop is reading the next. */
   function watchReading() {
     stopWatching();
     if (!ui.noteBody || !ui.note || !S.lesson) return;
-    const beats = stopOf().beats, anchors = new Map();
-    beats.forEach((beat, i) => {
-      if (covered.has(i)) return;
-      const el = anchorOf(beat); if (!el) return;
-      if (!anchors.has(el)) anchors.set(el, []);
-      anchors.get(el).push(i);
+    const note = stopOf().note, anchors = new Map();
+    S.lesson.stops.forEach((stop, si) => {
+      if (stop.note !== note) return;
+      const done = savedCovered(si);
+      stop.beats.forEach((beat, bi) => {
+        if (done.has(bi)) return;
+        const el = anchorOf(beat); if (!el) return;
+        if (!anchors.has(el)) anchors.set(el, []);
+        anchors.get(el).push({ si, bi, beat });
+      });
     });
     if (!anchors.size) return;
     const begin = () => {
       // A line counts once its block has been mostly on screen, or filled much of the panel when it is a tall one, for the line's reading time.
       // The last blocks of a note can never reach the middle of the panel, so the whole panel is the reading area.
       reading = new IntersectionObserver((entries) => {
-        for (const entry of entries) for (const i of anchors.get(entry.target) || []) {
+        for (const entry of entries) for (const { si, bi, beat } of anchors.get(entry.target) || []) {
+          const key = `${si}:${bi}`;
           const shown = entry.intersectionRatio >= 0.5 || (entry.rootBounds && entry.intersectionRect.height >= entry.rootBounds.height * 0.45);
-          if (shown) { if (!dwelling.has(i) && !covered.has(i)) dwelling.set(i, setTimeout(() => { dwelling.delete(i); readBeat(i); }, readMs(beats[i]))); }
-          else { clearTimeout(dwelling.get(i)); dwelling.delete(i); }
+          if (shown) { if (!dwelling.has(key)) dwelling.set(key, setTimeout(() => { dwelling.delete(key); readBeat(si, bi); }, readMs(beat))); }
+          else { clearTimeout(dwelling.get(key)); dwelling.delete(key); }
         }
       }, { root: ui.note, threshold: [0, 0.25, 0.5, 0.75, 1] });
       anchors.forEach((_, el) => reading.observe(el));
@@ -226,15 +232,19 @@
       for (const type of SCROLL_INPUTS) ui.note.addEventListener(type, scrollStart, { passive: true });
     }
   }
-  function readBeat(i) {
+  function readBeat(si, bi) {
     if (!S.lesson || root.hidden) return;
-    const fresh = coverIndex(i);
-    awardRunes(stopOf().beats[i]);
+    const stop = S.lesson.stops[si], fresh = coverAt(si, bi);
+    awardRunes(stop.beats[bi], si);
     if (!fresh) return;
-    const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
-    renderTrial(); renderReadActions(); renderDots();
-    if (onTrial) ui.guide.querySelector('.bk__trial input')?.focus({ preventScroll: true });   // a re-render must not drop focus, or Escape stops closing the book
-    if (objectivesDone() && !S.playing && !S.ended) toast(doneStop(S.stop) ? 'Every line of this chapter is covered.' : 'Every line is covered. The trial is below.');
+    if (si === S.stop) {
+      const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
+      renderTrial(); renderReadActions(); renderDots();
+      if (onTrial) ui.guide.querySelector('.bk__trial input')?.focus({ preventScroll: true });   // a re-render must not drop focus, or Escape stops closing the book
+      if (objectivesDone() && !S.playing && !S.ended) toast(doneStop(S.stop) ? 'Every line of this chapter is covered.' : 'Every line is covered. The trial is below.');
+    } else if (savedCovered(si).size === stop.beats.length) {
+      toast(`Every line of chapter ${questOf(si).local + 1} is covered. Its trial is in that chapter.`);
+    }
   }
   function marginRune(runeId) {
     const m = marks[0]; if (!m || !runeId) return; const p = m.closest('p,li,blockquote'); if (!p) return;
@@ -640,22 +650,30 @@
     if (S.tab === 'runes' || S.tab === 'pack') renderAlt(S.tab);
   }
   /* A line is covered once, whether it was played, stepped to or read in the note. */
-  function coverIndex(i) {
-    if (covered.has(i)) return false;
-    covered.add(i);
+  /* The lines a stop has covered are kept per stop. The stop on screen also keeps them in memory, because the objectives list shows them. */
+  function savedCovered(si) {
+    if (si === S.stop) return covered;
+    const saved = read(OBJECTIVE_KEY)[`${S.lesson.id}:${si}`];
+    return new Set(Array.isArray(saved) ? saved : []);
+  }
+  function coverAt(si, bi) {
+    const set = savedCovered(si);
+    if (set.has(bi)) return false;
+    set.add(bi);
     const progress = read(OBJECTIVE_KEY);
-    progress[objectiveKey()] = [...covered];
+    progress[`${S.lesson.id}:${si}`] = [...set];
     write(OBJECTIVE_KEY, progress);
-    renderObjectives();
+    if (si === S.stop) renderObjectives();
     return true;
   }
+  const coverIndex = (i) => coverAt(S.stop, i);
   const coverBeat = () => coverIndex(S.beat);
   /* The runes a line teaches are collected the first time the line is covered, by any of those routes. */
-  function awardRunes(beat) {
+  function awardRunes(beat, si = S.stop) {
     const have = read(RUNE_KEY);
-    const fresh = runesFor(beat).filter((rune) => !have[`${S.lesson.id}:${rune.id}`]);
+    const fresh = runesFor(beat, S.lesson.stops[si]).filter((rune) => !have[`${S.lesson.id}:${rune.id}`]);
     if (!fresh.length) return;
-    const chapter = S.stop;
+    const chapter = si;
     for (const rune of fresh) {
       have[`${S.lesson.id}:${rune.id}`] = 1;
       runeToast(rune, chapter);
@@ -727,8 +745,8 @@
   function markRunes(b) {
     for (const r of runesFor(b)) marginRune(r.id);
   }
-  function runesFor(beat) {
-    return stopOf().runes.filter((r) => r.section === beat.section && beat.quote && squash(beat.quote).includes(squash(r.quote).slice(0, 24)));
+  function runesFor(beat, stop = stopOf()) {
+    return stop.runes.filter((r) => r.section === beat.section && beat.quote && squash(beat.quote).includes(squash(r.quote).slice(0, 24)));
   }
   function advanceBeat() {
     stopVoice();
