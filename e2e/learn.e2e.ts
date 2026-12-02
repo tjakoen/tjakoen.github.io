@@ -27,12 +27,13 @@ async function nextLine(book: Locator) {
   await book.getByRole("button", { name: "Next line", exact: true }).click();
 }
 
-test("learn opens the map from the terminal and is not advertised", async ({ page, request }) => {
+test("learn is public: indexable, in the sitemap and in search, and still opens from the terminal", async ({ page, request }) => {
   const res = await page.request.get("/learn");
   expect(res.status()).toBe(200);
-  expect(await res.text()).toContain('content="noindex, nofollow"');
-  expect(await (await request.get("/sitemap.xml")).text()).not.toMatch(/\/learn\/?<\/loc>/);
-  expect(await (await request.get("/search.json")).text()).not.toContain('"/learn');
+  expect(await res.text()).not.toContain("noindex");
+  expect(await (await request.get("/sitemap.xml")).text()).toMatch(/\/learn\/?<\/loc>/);
+  expect(await (await request.get("/search.json")).text()).toContain('"/learn"');
+  // the map's own files stay out of search: the page is the entry, the iframe's files are not pages
   expect(await (await request.get("/learn-map/map.html")).headers()["x-robots-tag"]).toContain("noindex");
   expect((await request.get("/learn-map/..%2Fsrc%2Fserver.ts")).status()).toBe(404);
 

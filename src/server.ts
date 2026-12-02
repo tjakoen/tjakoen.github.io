@@ -372,9 +372,10 @@ const renderBuilderPage = async (html: string, data: Record<string, unknown>) =>
   return stampDevDoor(out);
 };
 const servePage = makePageServer(bunRuntime, config.pagesDir, renderAppPage, PAGE_ASSETS, PAGE_HEAD);
-// The hidden learning map (/learn). Its page lives in view/unlisted, outside the pages tree, so the
-// sitemap, search, the explorer tree and the export never enumerate it; the only door is the desk
-// terminal's `learn` command. The map itself is static files in view/learn-map, served below.
+// The learning map (/learn). Its page lives in view/unlisted, outside the pages tree, so it is added to
+// the sitemap by hand below (which also puts it in /search.json and the export). The desk terminal's
+// `learn` command still opens it. The map itself is static files in view/learn-map, served below, and
+// those files stay noindex: the page is the entry, the iframe's files are not pages.
 const serveUnlisted = makePageServer(bunRuntime, join(config.pagesDir, "..", "unlisted"), renderAppPage, PAGE_ASSETS, PAGE_HEAD);
 const LEARN_MAP_DIR = join(config.pagesDir, "..", "learn-map");
 const LEARN_MIME: Record<string, string> = { ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
@@ -687,7 +688,7 @@ const planRoutes = await listPlanRoutes();
 // stay listed. The `--` is the cert-slug marker.
 const isBadgeCertRoute = (p: string) => /^\/badges\/[^/]*--[^/]*$/.test(p);
 const listableContentRoutes = contentRoutes.filter((r) => !isBadgeCertRoute(r));
-const sitemap = createSitemap(config.pagesDir, () => [...listableContentRoutes, ...deckRoutes, ...planRoutes, "/reference", "/catalog"]);   // pages tree + MILL content (minus per-recipient certs) + PROOF's plans + the generated reference
+const sitemap = createSitemap(config.pagesDir, () => [...listableContentRoutes, ...deckRoutes, ...planRoutes, "/reference", "/catalog", "/learn"]);   // pages tree + MILL content (minus per-recipient certs) + PROOF's plans + the generated reference
 // the catalog builds its own shell, so it receives the SAME global assets — otherwise it's the
 // one page that ignores the saved theme (the bug this seam fixed)
 const catalog = createCatalog(config.componentRoots, () => sitemap.routes(),
