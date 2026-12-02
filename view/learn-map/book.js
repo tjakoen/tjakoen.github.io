@@ -11,6 +11,8 @@
    This is a classic script that loads after the map's own, so it reads the map's globals (QUESTS, PROG, REG, P, spr, persist, noteHref). Progress is the
    reader's own, kept in this browser, and the lesson book writes the same save the map reads. */
 (function () {
+  /* The default is a little faster than the recording, because lines read slightly slow at 1×. */
+  const DEFAULT_SPEED = 1.15;
   const RUNE_KEY = 'learn.runes.v1';
   const OBJECTIVE_KEY = 'learn.objectives.v1';
   const RUNES = ['0110110|1001001|1000001|0100010|0010100|0001000|0001000', '0001000|0011100|0101010|1001001|0001000|0001000|0001000', '1111111|1000001|1011101|1010101|1011101|1000001|1111111', '0100010|0100010|0111110|0000100|0001000|0010000|0100000', '1001001|0101010|0011100|1111111|0011100|0101010|1001001', '0011100|0100010|1000001|1000001|1000001|0100010|0011100', '1110000|0010000|0011100|0000100|0000111|0000001|0000001', '0001000|0001000|1111111|0001000|0001000|1111111|0001000'];
@@ -160,8 +162,16 @@
   /* ---------- the pace: the transcript is the voice, so each line is timed from its words ---------- */
   let token = 0, timer = 0, typer = 0, lineStart = 0;
   const beatMs = (text) => Math.max(2200, text.split(/\s+/).length * 380) / S.speed;
-  const voice = new Audio(); voice.preload = 'auto'; voice.preservesPitch = true;
-  let clipLoaded = '';
+  const newVoice = () => { const a = new Audio(); a.preload = 'auto'; a.preservesPitch = true; return a; };
+  let voice = newVoice(), ahead = newVoice();
+  let clipLoaded = '', aheadKey = '';
+  const clipUrl = (clip) => `audio/${encodeURIComponent(S.lesson.id)}/${clip.file}`;
+  /* While a line plays, load the next line's recording into the spare element so the next line can start the moment this one ends. */
+  function preloadNext() {
+    const key = `${S.stop}-${S.beat + 1}`, clip = S.takes?.[key];
+    if (!clip || aheadKey === key) return;
+    ahead.src = clipUrl(clip); ahead.load(); aheadKey = key;
+  }
   const clipKey = () => `${S.stop}-${S.beat}`;
   const clipOf = () => S.takes?.[clipKey()];
   const clipLive = () => !!clipOf() && clipLoaded === clipKey();
@@ -171,8 +181,13 @@
   /* Play this line's recording. A recording that will not load or play falls back to the timed voice for that line. */
   function playClip(clip) {
     const key = clipKey(), mine = ++token;
-    if (clipLoaded !== key) { voice.src = `audio/${encodeURIComponent(S.lesson.id)}/${clip.file}`; voice.currentTime = 0; clipLoaded = key; }
-    voice.playbackRate = S.speed;
+    if (clipLoaded !== key) {
+      if (aheadKey === key) { voice.onended = voice.onerror = null; voice.pause(); [voice, ahead] = [ahead, voice]; aheadKey = ''; }
+      else voice.src = clipUrl(clip);
+      voice.currentTime = 0; clipLoaded = key;
+    }
+    voice.muted = S.muted; voice.playbackRate = S.speed;
+    preloadNext();
     const fail = () => { if (mine !== token) return; delete S.takes[key]; clipLoaded = ''; if (S.playing) say(); };
     voice.onended = () => { if (mine === token && S.playing) advanceBeat(); };
     voice.onerror = fail;
@@ -180,7 +195,7 @@
   }
 
   /* ---------- the book ---------- */
-  const S = { muted: (() => { try { return localStorage.getItem('learn.muted.v1') === '1'; } catch { return false; } })(), ended: false, lesson: null, stop: 0, beat: 0, playing: false, speed: 1, tab: 'book', solo: false, reader: false };
+  const S = { muted: (() => { try { return localStorage.getItem('learn.muted.v1') === '1'; } catch { return false; } })(), ended: false, lesson: null, stop: 0, beat: 0, playing: false, speed: DEFAULT_SPEED, tab: 'book', solo: false, reader: false };
   /* The line buttons are skip icons (a bar and a triangle), so the step reads as "next line" and not as a second play button. */
   const skipPaths = { prev: 'M7 5v14M19 5L9 12l10 7z', next: 'M17 5v14M5 5l10 7-10 7z' };
   /* The voice can be muted without stopping it: the recording keeps running as the clock, so the text still types and the next line still follows. */
@@ -234,7 +249,7 @@
         <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
       <div class="bk__footer controls" hidden>
-        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1×">1×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
+        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
         <div class="bk__stop-nav" role="group" aria-label="Stop navigation"><button type="button" data-do="prevstop" aria-label="Previous stop">${panelNavIcon('prev')}</button><details class="route-picker"><summary title="Choose a stop"><span class="check" aria-hidden="true"></span><span class="label"></span></summary><div class="route-picker__popup"><div class="route-picker__list"></div></div></details><button type="button" data-do="nextstop" aria-label="Next stop">${panelNavIcon('next')}</button></div>
       </div>
       <div class="bk__toasts" role="region" aria-label="Rune notifications" aria-live="polite" hidden></div><div class="toast bk__toast" hidden></div></div>
@@ -332,7 +347,7 @@
       }
       else if (a === 'speed') {
         const progress = S.playing ? Math.min(1, (performance.now() - lineStart) / beatMs(beatOf().text)) : 0;
-        const speeds = [1, 1.25, 1.5, 2, 0.75];
+        const speeds = [DEFAULT_SPEED, 1.25, 1.5, 2, 1, 0.75];
         S.speed = speeds[(speeds.indexOf(S.speed) + 1) % speeds.length]; updateSpeed();
         if (clipLive()) voice.playbackRate = S.speed;
         else if (S.playing) say(progress);
@@ -345,7 +360,7 @@
   function updateMute() {
     const button = root.querySelector('[data-do="mute"]');
     if (!button) return;
-    voice.muted = S.muted;
+    voice.muted = ahead.muted = S.muted;
     button.hidden = !Object.keys(S.takes || {}).length;       // a lesson with no recording has nothing to mute
     button.innerHTML = soundIcon(S.muted);
     button.setAttribute('aria-pressed', String(S.muted));
@@ -798,7 +813,7 @@
     setLoading(true);
     S.solo = !!opts.solo; S.reader = !!opts.reader;
     root.classList.toggle('bk--solo', S.solo || S.reader);
-    setTab('book'); S.playing = false; S.speed = 1; updateSpeed(); updateMute(); resetEnd();
+    setTab('book'); S.playing = false; S.speed = DEFAULT_SPEED; updateSpeed(); updateMute(); resetEnd();
     ui.footer.hidden = S.solo;
     root.dataset.page = 'note';
     ui.guide.textContent = ''; ui.crumb.textContent = ''; ui.note.textContent = '';
@@ -824,6 +839,7 @@
       }
       if (request !== navigation) return;
       S.takes = await fetch('audio/' + encodeURIComponent(opts.lesson) + '/takes.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+      aheadKey = ''; clipLoaded = '';
       if (request !== navigation) return;
       S.lesson = lesson;
       updateMute();

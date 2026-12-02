@@ -3,12 +3,13 @@
 //
 // The raw recording stays in .cache/lesson-raw (git ignores it), so a take can always be cleaned again. The steps are:
 //   1. mono: some microphones arrive as stereo with one dead side, which plays in one ear. Keep the live side, else mix both.
-//   2. rumble, hiss and a noise gate: the gate closes between words. It sits before the loudness step on purpose, because
+//   2. rumble, a moderate noise reduction and a noise gate: the gate closes between words. The reduction is deliberately mild (a fixed
+//      12 dB with no noise tracking): measured on a real take, stronger settings bought only a few dB more floor in the pauses. It sits before the loudness step on purpose, because
 //      levelling the whole take lifted a quiet room's floor by about 6 dB and made a clean take sound ambient.
 //   3. a key-press opening: the Space press that starts a take is heard as a thump and a second small bump before the voice.
 //      It is cut only when it has that shape: a sharp attack that decays within 60 ms at the very start, then either 240 ms of
 //      quiet or a fall under -58 dB followed by a jump to voice level. Anything else is left alone.
-//   4. edge silence trimmed, loudness levelled, encoded as 48 kbit/s Opus.
+//   4. edge silence trimmed to 60 ms before the voice and 100 ms after it, so lines follow each other closely, loudness levelled, encoded as 48 kbit/s Opus.
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -107,11 +108,11 @@ export async function cleanTake(raw: string, out: string): Promise<Cleaned> {
   const tmp = `${out}.tmp.webm`, stage = `${out}.stage.wav`;
   try {
     const mono = await monoStage(raw);
-    await ffmpeg("-i", raw, "-af", `${mono},highpass=f=90,afftdn=nr=24:nf=-55:tn=1,agate=threshold=0.01:ratio=4:attack=10:release=400:range=0.03`, stage);
+    await ffmpeg("-i", raw, "-af", `${mono},highpass=f=90,afftdn=nr=12:nf=-55,agate=threshold=0.01:ratio=4:attack=5:release=400:range=0.03`, stage);
     const start = keyPressOpening(await levels(stage));
     const trim = start > 0 ? `atrim=start=${start.toFixed(3)},asetpts=PTS-STARTPTS,` : "";
-    const edge = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,"
-      + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse";
+    const edge = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse,"
+      + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.10,areverse";
     await ffmpeg("-i", stage, "-af", `${trim}${edge},loudnorm=I=-18:TP=-1.5:LRA=11`, "-c:a", "libopus", "-b:a", "48k", tmp);
     const { out: dur } = await run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", tmp]);
     const ms = Math.round(Number(dur.trim()) * 1000);
@@ -131,12 +132,12 @@ if (import.meta.main) {
     process.exit(1);
   }
   const takesFile = join(AUDIO, lesson, "takes.json");
-  const takes = existsSync(takesFile) ? JSON.parse(readFileSync(takesFile, "utf8")) : {};
   const files = readdirSync(join(RAW, lesson)).filter((f) => f.endsWith(".webm")).sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
   for (const file of files) {
     const key = file.slice(0, -5), started = Date.now();
     try {
       const { ms, trimmedStartMs } = await cleanTake(join(RAW, lesson, file), join(AUDIO, lesson, file));
+      const takes = existsSync(takesFile) ? JSON.parse(readFileSync(takesFile, "utf8")) : {};   // read again: the recorder may have saved a take meanwhile
       takes[key] = { file, ms };
       writeFileSync(takesFile, JSON.stringify(takes, null, 1) + "\n");
       console.log(`${key}: ${(ms / 1000).toFixed(1)} s, cut ${trimmedStartMs} ms from the start (${((Date.now() - started) / 1000).toFixed(0)} s to clean)`);

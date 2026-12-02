@@ -536,6 +536,23 @@ test("a recorded line sets the pace: the text follows the audio, pause holds it,
   expect(await frame.evaluate(() => localStorage.getItem("learn.muted.v1"))).toBe("1");
 });
 
+test("the next line's recording is requested while the current one plays, so lines follow each other without a download gap", async ({ page }) => {
+  const asked: { file: string; at: number }[] = [];
+  await page.route("**/learn-map/audio/harbor/takes.json", (route) => route.fulfill({ json: { "0-0": { file: "a.wav", ms: 3000 }, "0-1": { file: "b.wav", ms: 3000 } } }));
+  await page.route("**/learn-map/audio/harbor/*.wav", (route) => { asked.push({ file: route.request().url().split("/").pop()!, at: Date.now() }); return route.fulfill({ body: silentWav(3), contentType: "audio/wav" }); });
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator('[data-act="begin"]').click();
+  await expect(frame.locator(".bk .bk__note h3")).toBeVisible();
+  const started = Date.now();
+  await frame.locator('.bk [data-do="play"]').click();
+  await expect.poll(() => asked.some((r) => r.file === "b.wav"), { timeout: 4000 }).toBe(true);
+  const second = asked.find((r) => r.file === "b.wav")!;
+  // the first line lasts three seconds at 1x and two and a half at the 1.15x default; the second was asked for well before that ends
+  expect(second.at - started).toBeLessThan(2000);
+});
+
 test("a lesson with no recordings has no mute button", async ({ page }) => {
   await page.route("**/learn-map/audio/**", (route) => route.abort());
   await page.goto("/learn");
