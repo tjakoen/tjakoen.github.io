@@ -423,6 +423,8 @@ test("the book answers one-key shortcuts for play, lines, stops, mute and speed,
   await expect(crumb).toContainText("Stop 2 of 2");
   await page.keyboard.press("[");
   await expect(crumb).toContainText("Stop 1 of 2");
+  for (const [label, hint] of [["Previous line", ","], ["Next line", "."], ["Play", "P"], ["Next stop", "]"], ["Previous stop", "["]] as const)
+    await expect(book.getByRole("button", { name: label, exact: true })).toHaveAttribute("title", new RegExp(`\\(\\${hint}\\)$`));
   await page.keyboard.press("?");
   await expect(book.locator(".bk__toast")).toContainText("P play or pause");
 });

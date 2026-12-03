@@ -354,7 +354,7 @@
         <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button><button data-do="nextquest" hidden>Next quest</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
       <div class="bk__footer controls" hidden>
-        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-keyshortcuts="," aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" aria-keyshortcuts="P" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-keyshortcuts="." aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-keyshortcuts="S" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-keyshortcuts="M" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
+        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-keyshortcuts="," aria-label="Previous line" title="Previous line (,)">${skipIcon('prev')}</button> <button data-do="play" aria-keyshortcuts="P" title="Play or pause (P)" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-keyshortcuts="." aria-label="Next line" title="Next line (.)">${skipIcon('next')}</button> <button data-do="speed" aria-keyshortcuts="S" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-keyshortcuts="M" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
         <output class="bk__readcount" aria-live="polite" hidden></output>
         <div class="bk__stop-nav" role="group" aria-label="Stop navigation"><button type="button" data-do="prevstop" aria-label="Previous stop">${panelNavIcon('prev')}</button><details class="route-picker"><summary title="Choose a stop"><span class="check" aria-hidden="true"></span><span class="label"></span></summary><div class="route-picker__popup"><div class="route-picker__list"></div></div></details><button type="button" data-do="nextstop" aria-label="Next stop">${panelNavIcon('next')}</button></div>
       </div>
@@ -501,7 +501,7 @@
     button.innerHTML = soundIcon(S.muted);
     button.setAttribute('aria-pressed', String(S.muted));
     const label = S.muted ? 'Unmute the voice' : 'Mute the voice';
-    button.setAttribute('aria-label', label); button.title = label;
+    button.setAttribute('aria-label', label); button.title = label + ' (M)';
   }
   /* The voice switch shows only in a lesson that has both Tjakoen's takes and an AI read of them. */
   const hasAlt = () => Object.values(S.takes || {}).some((t) => t && !t.synthetic && t.ai);
@@ -528,7 +528,7 @@
   function updateSpeed() {
     const button = root.querySelector('[data-do="speed"]');
     button.textContent = `${S.speed}×`;
-    button.setAttribute('aria-label', `Playback speed: ${button.textContent}`);
+    button.setAttribute('aria-label', `Playback speed: ${button.textContent}`); button.title = 'Change the playback speed (S)';
   }
   function setTab(t) {
     S.tab = t;
@@ -585,7 +585,8 @@
     arrow.dataset.quest = nextQuest || '';
     arrow.classList.toggle('primary', !!nextQuest);       // filled, so the way on stands out from the plain stop arrows
     const arrowLabel = nextQuest ? 'Next quest' : 'Next stop';
-    arrow.setAttribute('aria-label', arrowLabel); arrow.title = arrowLabel;
+    arrow.setAttribute('aria-label', arrowLabel); arrow.title = arrowLabel + ' (])';
+    ui.footer.querySelector('[data-do="prevstop"]').title = 'Previous stop ([)';
   }
   /* Completion can be set from the stop list, not only the trial checkbox, so the reader can tick a
      stop they finished without opening it. The trial stays the single source of truth for the save. */
