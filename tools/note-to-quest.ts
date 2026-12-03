@@ -56,12 +56,12 @@ export function splitQuestLines(html: string) {
 const joinQuestLines = (parts: ReturnType<typeof splitQuestLines>) =>
   [...parts.before, ...parts.quests.map((q, i) => q.raw + (i < parts.quests.length - 1 ? "," : "")), ...parts.after].join("\n");
 
-/** The map html with one quest line added after `after` (or before the first line when there is none), replaced in place when it exists. */
+/** The map html with one quest line added (a refresh keeps the line's own short, pos and region: the book recomputes region from the path at run time, and 8 shipped lines carry an old stage number)  after `after` (or before the first line when there is none), replaced in place when it exists. */
 export function upsertQuestLine(html: string, entry: Entry, after: string | null, keepShort = true): string {
   const p = splitQuestLines(html), at = p.quests.findIndex((q) => q.id === entry.id);
   if (at >= 0) {
     const old = JSON.parse(p.quests[at]!.raw) as Entry;
-    p.quests[at] = { id: entry.id, raw: JSON.stringify({ ...entry, short: keepShort ? old.short : entry.short, pos: old.pos }) };
+    p.quests[at] = { id: entry.id, raw: JSON.stringify({ ...entry, short: keepShort ? old.short : entry.short, pos: old.pos, region: old.region }) };
   } else {
     const k = after ? p.quests.findIndex((q) => q.id === after) : -1;
     p.quests.splice(k + 1, 0, { id: entry.id, raw: JSON.stringify(entry) });
@@ -92,7 +92,6 @@ export function owes(lesson: Lesson, readNoteText: (slug: string) => string | nu
   lesson.stops.forEach((s, i) => {
     const at = `${lesson.id} stop ${i + 1}`;
     if (s.beats.length < 3) out.push(`${at}: ${s.beats.length} beats, the book needs three or more`);
-    if (!s.runes.length) out.push(`${at}: no rune`);
     if (!s.trial) out.push(`${at}: no trial`);
     if (s.digest.length < 1 || s.digest.length > 3) out.push(`${at}: the digest has ${s.digest.length} lines, it wants one to three`);
     if (/\bTODO\b/.test(JSON.stringify(s))) out.push(`${at}: still has a TODO in it`);
@@ -206,6 +205,8 @@ export function convert(slug: string, opts: Opts = {}, root = ROOT): Result {
   if (opts.taskTitle && opts.taskText) { const js = rd(PATHS.tasks); if (js !== null) put(PATHS.tasks, setTask(js, slug, [opts.taskTitle, opts.taskText], before?.id ?? null), "set the project task in quest-tasks.js"); }
   else if (!(rd(PATHS.tasks) ?? "").includes(`'${slug}':`)) r.todo.push("optional: a project task for the end of the quest. Run again with --task-title and --task-text, or leave it: the book shows none.");
   if (!r.done.length) r.done.push("nothing to change: the quest is already placed and everything generated is current");
+  const bare = lessons.flatMap((l) => l.stops.flatMap((s, i) => (s.runes.length ? [] : [`${l.id} stop ${i + 1}`])));
+  if (bare.length) r.todo.push(`advice: no rune in ${bare.join(", ")}; the plan asks for one to three a stop, but some shipped lessons have none, so it does not block.`);
   r.todo.push(...voiceTodo(lessons.map((l) => l.id), root));
   const kept = JSON.parse(splitQuestLines(mapNext).quests.find((q) => q.id === slug)!.raw) as Entry;
   r.todo.push(`check the pin label "${kept.short}" and, outside the Harbor, the pin position ${JSON.stringify(kept.pos)} in the book; they are guesses until you have looked.`);
