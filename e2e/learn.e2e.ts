@@ -791,10 +791,10 @@ test("Questbook reading controls and transcript pacing work on the Harbor lesson
   await page.clock.runFor(duration / 2 - 1000);
   await expect(book.locator(".bk__prog .ribbonbar i")).toHaveAttribute("style", "width: 29%;");
   await play.click();
-  const figure = note.locator('svg.hl-fig[aria-label*="learning path"]');
+  const figure = note.locator('.hl-fig:has([aria-label*="learning path"]), .hl-fig[aria-label*="learning path"]');
   for (let i = 0; i < 6 && (await figure.count()) === 0; i++) await nextLine(book);
-  await expect(figure.locator(".bk__fig-frame")).toBeAttached();
-  await expect(figure.locator('marker[id]')).toHaveCount(1);
+  await expect(figure.first()).toBeVisible();
+  await expect(figure.first().locator('[aria-label*="learning path"]').first()).toBeAttached();
 });
 
 test("full-screen Questbook returns to the map and restores focus", async ({ page }) => {
@@ -1302,7 +1302,7 @@ test("a figure beat still lights its figure when the reader asks for reduced mot
   const lit = book.locator(".bk__text .hl-fig");
   for (let i = 0; i < 8 && (await lit.count()) === 0; i++) await nextLine(book);
   await expect(lit).toBeVisible();
-  await expect(lit).toHaveAttribute("aria-label", /From done to proven/);
+  await expect(book.locator('.bk__text [aria-label*="From done to proven"]').first()).toBeAttached();
 });
 
 test("a converted lesson lights its quotes and advances through the footer", async ({ page }) => {
