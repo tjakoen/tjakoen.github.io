@@ -95,7 +95,7 @@ when line that no longer matches.
 The session-start freshness check says when a pass is due. It hashes exactly what the pass reads for
 each standard, the when line, the summary and the heading tree, and compares that with the hash
 recorded the last time a pass covered the standard. A standard whose hash moved, or that no pass has
-covered, is listed as due, with the command that runs the pass for just those. The check is free and
+covered, is listed as due, with the command that runs the pass for just those. The record keeps the when line beside its hash, so when the line itself moved the row prints the line that was covered over the line as it stands, and when only the summary or headings moved it says so. A flag that only says moved sends a reader to dig, and two lines side by side take a moment to judge. The check is free and
 advisory. The pass is not free, so a person starts it, and records what it covered with the record
 flag of the tool so the row clears.
 

@@ -98,11 +98,11 @@ describe("the report", () => {
 });
 
 describe("recording what a pass covered", () => {
-  test("it records the named standards, keeps the others as they were, and sorts by name", () => {
+  test("it records the hash and the when line of the named standards, keeps the others as they were, and sorts by name", () => {
     const next = recordHashes({ old: "keep", zed: "stale" }, [entry("zed"), entry("alpha"), entry("skip")], ["zed", "alpha"]);
     expect(Object.keys(next)).toEqual(["alpha", "old", "zed"]);
     expect(next.old).toBe("keep");
-    expect(next.zed).toBe(whenInputHash(entry("zed")));
+    expect(next.zed).toEqual({ hash: whenInputHash(entry("zed")), when: "Read this BEFORE testing." });
     expect(next.skip).toBeUndefined();
   });
 

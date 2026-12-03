@@ -300,9 +300,21 @@ export function whenInputHash(entry: WhenInput): string {
 export const WHEN_HASHES = 'docs/WHEN-CHECK-hashes.json';
 
 /**
+ * What is recorded per standard when a pass covers it: the input hash, and the when line itself, so a
+ * later run can show the line that was covered beside the line as it stands. The first format held the
+ * hash alone, and a bare string is still read, with no old line to show.
+ */
+export type WhenRecord = { hash: string; when: string };
+export type WhenRecorded = Record<string, string | WhenRecord>;
+
+const clip = (text: string) => (text.length > 600 ? `${text.slice(0, 600)}...` : text);
+
+/**
  * The when lines the second-reader pass has not covered since they last changed. Each standard's
  * input hash is recorded when a pass covers it (tools/when-check.ts --record), and a standard whose
- * hash has moved, or was never recorded, is due. Due is advisory: this costs nothing to compute, and
+ * hash has moved, or was never recorded, is due. When the when line itself moved, the finding carries
+ * the old line over the new one, because a flag that only says moved sends a reader to dig, and the
+ * difference between two lines is quick to judge. Due is advisory: this costs nothing to compute, and
  * running the pass costs money, so a person starts it. The index is the source because it is already
  * held current by its own test.
  */
@@ -319,16 +331,22 @@ export const whenLines: Artifact = {
     if (!existsSync(hashesPath)) {
       return [{ artifact: 'when-lines', subject: 'standards', state: 'skip', detail: 'no pass recorded yet, so nothing to compare' }];
     }
-    const recorded = JSON.parse(readFileSync(hashesPath, 'utf8')) as Record<string, string>;
+    const recorded = JSON.parse(readFileSync(hashesPath, 'utf8')) as WhenRecorded;
     return entries.map((entry) => {
       const seen = recorded[entry.slug];
-      const state: State = seen === whenInputHash(entry) ? 'fresh' : 'stale';
-      return {
-        artifact: 'when-lines',
-        subject: entry.slug,
-        state,
-        detail: state === 'fresh' ? 'covered by a pass since it last changed' : seen ? 'changed since the last pass' : 'no pass has covered it',
-      };
+      const seenHash = typeof seen === 'string' ? seen : seen?.hash;
+      const oldWhen = typeof seen === 'object' ? seen.when : undefined;
+      if (seenHash === whenInputHash(entry)) {
+        return { artifact: 'when-lines', subject: entry.slug, state: 'fresh' as State, detail: 'covered by a pass since it last changed' };
+      }
+      let detail = seenHash ? 'changed since the last pass' : 'no pass has covered it';
+      if (seenHash && oldWhen !== undefined) {
+        detail +=
+          oldWhen === entry.when
+            ? '\n    the when line is unchanged; its summary or headings moved'
+            : `\n    was: ${clip(oldWhen)}\n    now: ${clip(entry.when ?? '')}`;
+      }
+      return { artifact: 'when-lines', subject: entry.slug, state: 'stale' as State, detail };
     });
   },
 };

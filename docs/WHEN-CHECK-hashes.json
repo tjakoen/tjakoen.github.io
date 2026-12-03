@@ -1,32 +1,122 @@
 {
-  "ai-development": "80e3f657a138e4c808e5680abfbc583fd5071e10879d314394ee360cde1eaf0a",
-  "ai-repo-standard": "d0a2d5a7a83af6c0b64d80881bef48acffa847c227beede3d38c1c365b4508da",
-  "audit-standard": "0f7876bb2602a3316801221d45da2b75333c1a519731e7da584c46b3b981284b",
-  "brief": "ad7dc79ed24a496097f3aa38ead846ac2f74a5454315ac13618ac10ba88b0b00",
-  "claude.starter": "2b1b76c344d8ab7ce01cf4f4c1f0094cba9c42bfcf28fa5774e0d729772e887e",
-  "commit-standard": "370c80046c648d1cfcda523303231eb04205bdb23559321ba8614fcb01d326bf",
-  "conformance": "e515498551267f842549da44a0278a39be7764fb2dd4826b2e6c4b2ba15fbe00",
-  "dashboard": "3e587f0655da19d18ff738b0380c9c527bdc816be5ce48c261d6182ad09c5380",
-  "decisions": "35552ff1e756cf016c73dc824b5dcca5103074e4158d6bb791b68a2328e4d15e",
-  "design-standard": "4b528cbae6492c0deab5ba70a4adf97b759b6ff7df4f478d832f74fd5d6a1828",
-  "figures": "3a20df833124a927551946ec0191f2e7d384cc529a91e3e568245f418008ca5c",
-  "glossary": "b907088b438eb968d26fe6f911b8a3771a18c01de40ef94c3c4ab522781c5b64",
-  "graph": "6c8739bb17a615c2924867983026abb280f523be69a90f834d4ccfa6956bbdfb",
-  "hooks": "93de6c487443a9dcf5e32dd530d599db826b8a049df0c2b23e500b8d79354505",
-  "intake": "d8fe0c253a8bfbba2afaf921274f887d1dbed2d8750638af6ca97e2615a964e2",
-  "kickstart": "f685c3ed7f42d18747e41b2582a00eecbc71b0a88673bb6f32c06fff8d6874bc",
-  "local-ai-standard": "35f0f21cc411419f304d467d627c5923064fbc8bbf96374771aa1d43588dbfb0",
-  "loop": "0a846ef45a73b71a73db1d5a0b8cc9f04a11a8c9c63e2867dfce34beaea085ec",
-  "main-flow": "4500b20d9872608ab7b72264254f3e1e011f18fc12dbfacf54c6dc3c7095896b",
-  "models": "ee777d7b105cc2857731b8d0995b172bdf75342a862c755f47cdcc94c0134719",
-  "models-verify": "e8d3430f55850c6178a979505c3e7431faa672cb04cf5b31c70456ec56064dc7",
-  "note-standard": "7e60aced3b975ebe27458775eb410caf8c85bdac796a33a176268dd9f988c1a9",
-  "prompt": "d4144fe13cedfb2b95ee5e02531a06f11c5b13e2796c157d7c3b9c7c1fb6fbbe",
-  "readme-standard": "60b51f883ec4447e2f225970051a96ebfbbf8423f870d2f7b9d296e8f993c3ae",
-  "session-loop": "5f7768c68765a8aae1946978244fe801ab66c46e332b99557b87c44245c96886",
-  "tour-standard": "bc732b26eba55fd32e86620cb6e86858a383d453ddb376562c9cc331b58e5715",
-  "tree": "59d2594fd100fbe3810a286139f25b6c371035086ff1496cb4d4d527c0690504",
-  "voice": "df5c9c783faf7256aab5128f517e14e45c43fcbacdf2b5ff709311278d5926ae",
-  "when-check": "a86940ac6ff774e75a9ece573469ff0fe2c17580048120c8cce167148f99ee58",
-  "which-skill": "57dc2b218ad758c5da6a48a6fa44e371a186fe07dc393247b7802c381520ec42"
+  "ai-development": {
+    "hash": "80e3f657a138e4c808e5680abfbc583fd5071e10879d314394ee360cde1eaf0a",
+    "when": "Read this BEFORE handing the typing to an AI on a real build task: a feature, a refactor, a bug hunt, a migration. It sets what the human owes the AI up front, the bar every change is held to before it counts as done, and the pitfalls that recur (the confident wrong answer, the silent scope creep, the doc that drifts away from the code). Don't skip because you have worked this way before - the pitfalls recur precisely because experience does not prevent them."
+  },
+  "ai-repo-standard": {
+    "hash": "d0a2d5a7a83af6c0b64d80881bef48acffa847c227beede3d38c1c365b4508da",
+    "when": "Read this BEFORE setting up a repo for AI work, or before changing any of the machinery that carries knowledge between sessions: creating or restructuring a CLAUDE.md, adding a sync table, writing an AUDIT.md, deciding what belongs in agent memory versus a committed doc, or turning a written rule into a machine-checkable one. Read it too the moment a session re-makes a mistake an earlier session already solved, because that is the symptom this file treats. Don't skip because the repo already has a CLAUDE.md - a config dump is the exact failure mode it exists to prevent."
+  },
+  "audit-standard": {
+    "hash": "0f7876bb2602a3316801221d45da2b75333c1a519731e7da584c46b3b981284b",
+    "when": "Read this BEFORE running an audit, a full pass, a health check, a quality sweep, or a \"is this codebase any good\" review, and before writing or editing a repo's AUDIT.md. It owns the rubric (the nine dimensions), the severity vocabulary, the parallel subagent fan-out, and the report artifact. AI-REPO-STANDARD owns the per-repo runbook file; this owns what a real audit actually looks at. Don't skip because you already read the code - one reader going file by file is the exact failure mode the fan-out exists to fix, and a finding without a file:line is an opinion."
+  },
+  "brief": {
+    "hash": "ad7dc79ed24a496097f3aa38ead846ac2f74a5454315ac13618ac10ba88b0b00",
+    "when": "Read this BEFORE writing anything addressed to Tjakoen rather than to the code: a chat reply, a run report, an audit, a PANTRY plan or task note, a handoff prompt, a decision request, a review or ticket reply. It owns the shape of the message; DECISIONS owns which surface it goes on, SESSION-LOOP owns what a handoff carries, VOICE owns anything published in his name. Don't skip because the model is a light one or the reply feels short - the shape is what carries the clarity a small model cannot, and a brief he has to ask about has already cost more than it saved."
+  },
+  "claude.starter": {
+    "hash": "2b1b76c344d8ab7ce01cf4f4c1f0094cba9c42bfcf28fa5774e0d729772e887e",
+    "when": "Read this BEFORE writing the CLAUDE.md for a new repo, and the first time an existing repo is wired into these standards. It is a template to copy and fill, not prose to summarize: keep the pointers to the published standards and never fork a standard's content into the new file. Don't skip because the repo is small, private, or \"just a prototype\" - the wiring costs one file, and it is the thing that makes every later session in that repo cheap."
+  },
+  "commit-standard": {
+    "hash": "370c80046c648d1cfcda523303231eb04205bdb23559321ba8614fcb01d326bf",
+    "when": "Read this BEFORE writing a commit message, a squash message or a merge title in any repo. It owns the shape (the gitmoji, the title line, the bullet body); VOICE owns how the words read. Don't skip because the change is small - a one-line fix still gets its emoji and at least one bullet, and the log is only scannable if every entry follows the same shape."
+  },
+  "conformance": {
+    "hash": "e515498551267f842549da44a0278a39be7764fb2dd4826b2e6c4b2ba15fbe00",
+    "when": "Read this BEFORE assuming an existing repo is wired into the standards, and before rolling a standard, a hook, a skill or the loop out across more than one repo. It owns the conformance pass: what the mechanical doctor already covers, the eight things only a model can judge, and the report the pass owes. KICKSTART is the sibling that runs before the repo exists. Don't skip because the repo has a CLAUDE.md and the links look fine - a file that exists and a loop that runs are different claims, and the second one is the one that decays."
+  },
+  "dashboard": {
+    "hash": "3e587f0655da19d18ff738b0380c9c527bdc816be5ce48c261d6182ad09c5380",
+    "when": "Read this BEFORE building or restyling a dashboard, a home page, a report page, a run summary, a board of work or any page whose job is to show state and point at the next move. It owns what goes on the page, in what order, and what each item owes its reader; GRAIN owns the components and FIGURES owns any chart drawn inside one. Don't skip because the page is internal or only for you - the owner is the reader these rules came from, and every rule here is a correction he already made."
+  },
+  "decisions": {
+    "hash": "35552ff1e756cf016c73dc824b5dcca5103074e4158d6bb791b68a2328e4d15e",
+    "when": "Read this BEFORE asking the human anything mid-run, and before building any surface that collects an answer: a decision request, a review tour that ends in a question, a handoff, a prompt card, an approval step. It owns which surface a question belongs on and how the answer gets back; LOOP section 4b owns how much scrutiny a change earns, and SESSION-LOOP section 5 owns the shape of the handoff itself. Don't skip because you are about to just ask in chat - asking in chat is one of the four and the right one more often than the machinery suggests, but only when someone is there to read it."
+  },
+  "design-standard": {
+    "hash": "4b528cbae6492c0deab5ba70a4adf97b759b6ff7df4f478d832f74fd5d6a1828",
+    "when": "Read this BEFORE adding a table, a column, a policy, a screen, a data flow or an integration, before choosing between two options for a project, and before writing or reviewing a plan in a project that has a design folder: ERD, data dictionary, DFD, C4, architecture diagram, user flow, wireframe, ADR, requirement, traceability, RLS test, Supabase schema, migration. Don't skip because the change is small - a new column with no dictionary entry is exactly how the design folder stops being true."
+  },
+  "figures": {
+    "hash": "3a20df833124a927551946ec0191f2e7d384cc529a91e3e568245f418008ca5c",
+    "when": "Read this BEFORE drawing the first shape of any figure that will ship: a chart, a graph, a timeline, a ratio, an architecture diagram, a flow, a loop, a pipeline. It gives the two inline-SVG scaffolds to copy, the token palette, the type scale, and the rule that no figure publishes without an accessible name. Don't skip because it is \"just a quick diagram\" or because a mermaid fence is faster to type - a freehanded figure will not match the family, and a mermaid fence without a label is refused and degrades to a code block rather than rendering."
+  },
+  "glossary": {
+    "hash": "b907088b438eb968d26fe6f911b8a3771a18c01de40ef94c3c4ab522781c5b64",
+    "when": "Read this BEFORE writing a plan, a note, a review or a handoff in this estate, and the moment a term in a ticket or a standard does not resolve in one read. It owns the shared vocabulary, not the process: LOOP, SESSION-LOOP and the standards they point at own what to do, and this file only says what the words mean. Don't skip because the term looks obvious - half of the estate's confusion is two people using one word for two things."
+  },
+  "graph": {
+    "hash": "6c8739bb17a615c2924867983026abb280f523be69a90f834d4ccfa6956bbdfb",
+    "when": "Read this BEFORE answering any question about code by searching - \"where is X\", \"what calls Y\", \"how does Z connect to W\", \"find all uses of\", \"map this directory\" - and before firing a wide grep, reading a file whole, or spawning a search subagent. Don't skip because grep feels faster or because you assume the graph is stale: a stale graph is one command to refresh, and the fan-out you were about to do costs more than checking."
+  },
+  "hooks": {
+    "hash": "93de6c487443a9dcf5e32dd530d599db826b8a049df0c2b23e500b8d79354505",
+    "when": "Read this BEFORE trusting that a rule in LOOP or SESSION-LOOP is enforced rather than merely written, before a session-start report or a blocked write surprises you, and before adding, editing or switching off anything under the machine's tools directory or wiring a new harness into the loop. It owns the machinery: which event each hook fires on, the limits that are deliberate, the off switch for each one, and the adapter contract with the case list that proves an adapter against it. Don't skip because you have read LOOP - LOOP says what the rules are, and this says which of them a machine actually stops you over, and in which harness."
+  },
+  "intake": {
+    "hash": "d8fe0c253a8bfbba2afaf921274f887d1dbed2d8750638af6ca97e2615a964e2",
+    "when": "Read this BEFORE starting work on a pasted document, a forwarded brief, a handoff from another session, or any ask that runs longer than a screen and wants something changed. It turns the blob into the envelope LOOP section 4b names (the lane, the scope cap, the hard stops, the ask-triggers) plus a definition of done, by putting four questions to the person and writing the answers down. Don't skip because the ask reads clearly - a blob that reads clearly is the one whose scope grows quietly, and an envelope invented after the work started is the one thing the scope-growth check can never catch."
+  },
+  "kickstart": {
+    "hash": "f685c3ed7f42d18747e41b2582a00eecbc71b0a88673bb6f32c06fff8d6874bc",
+    "when": "Read this BEFORE proposing an architecture or scaffolding anything for a brand-new project that might sit on the BREAD stack. It is an interview to run, not a reference to cite: interview the person first, read the public repos, and propose which layers they actually need before writing a line. Don't jump to scaffolding because the shape sounds obvious - picking layers before the interview is how a project inherits a layer it never needed and carries it for years."
+  },
+  "local-ai-standard": {
+    "hash": "35f0f21cc411419f304d467d627c5923064fbc8bbf96374771aa1d43588dbfb0",
+    "when": "Read this BEFORE adding a browser-local model, changing its prompt or runtime settings, choosing a model profile, or claiming that a local AI feature works well. Use it to audit an existing feature before tuning it. Don't skip because the model is already chosen or the demo looked fine once; that is the case this standard exists to test."
+  },
+  "loop": {
+    "hash": "0a846ef45a73b71a73db1d5a0b8cc9f04a11a8c9c63e2867dfce34beaea085ec",
+    "when": "Read this at session start before touching anything, and again BEFORE calling work done, committing, opening a PR, writing a handoff, or ending a session. Covers verify-by-second-pass, the run evidence a session owes, and uncommitted or unpushed work piling up across sessions. Don't skip because you wrote it and checked it yourself - that is one pass, not two - and don't rerun a failing gate hoping it is flaky."
+  },
+  "main-flow": {
+    "hash": "4500b20d9872608ab7b72264254f3e1e011f18fc12dbfacf54c6dc3c7095896b",
+    "when": "Read this BEFORE starting a piece of work that will outlive one exchange (a feature, a note, a migration, a refactor), when a task feels stuck because two stages are being run at once, or when you are new and the library looks like a pile of rules. It orders the standards, it does not replace them: the stage's own standard owns the rule. Don't skip because the work looks small - small work skips stages silently, and that is how a one-line fix arrives with no test and no report."
+  },
+  "models": {
+    "hash": "ee777d7b105cc2857731b8d0995b172bdf75342a862c755f47cdcc94c0134719",
+    "when": "Read this BEFORE pinning a model in an agent file, a settings file or a Codex config, before adding an agent, before reaching for a model switch mid-session, and before claiming a harness runs the loop's model policy. It owns which role sits on which tier and how the strong tier is reached; the registry in agent-config owns the identifiers, and SESSION-LOOP section 6 owns the routing advice. Don't skip because the agent file already names a model - a pin nobody checked against the registry is how five files came to disagree."
+  },
+  "models-verify": {
+    "hash": "e8d3430f55850c6178a979505c3e7431faa672cb04cf5b31c70456ec56064dc7",
+    "when": "Read this BEFORE claiming a harness runs the model policy in MODELS.md, after a harness or its adapter updates, after the registry changes, and when confirming a model identifier still marked unverified. It owns the verify prompt and its pass criteria; MODELS.md owns the policy being verified. Don't skip because the checklist row is green - the row is configured and tested evidence, and the probes here are the part only a running session can show."
+  },
+  "note-standard": {
+    "hash": "7e60aced3b975ebe27458775eb410caf8c85bdac796a33a176268dd9f988c1a9",
+    "when": "Read this BEFORE creating or finishing any file under content/notes: a blog post, a note, the whitepaper. It owns the artifact (the frontmatter block, the stakes-first opener, the figure requirement, the exact sign-off footer, where the file lives); VOICE owns how the words read, so the two are read together, not instead of each other. Don't skip because the note is only a draft or because you already know the voice - a note missing its frontmatter, its figure, or its footer is unfinished no matter how well it reads."
+  },
+  "prompt": {
+    "hash": "d4144fe13cedfb2b95ee5e02531a06f11c5b13e2796c157d7c3b9c7c1fb6fbbe",
+    "when": "Read this BEFORE acting on the first prompt of a session, and BEFORE editing a CLAUDE.md, an AGENTS.md, a skill, an agent definition or any other prompt that lives in a file. It scores an opening prompt against five checks and polishes it with at most three questions, and it holds instruction files to the debt rules. Don't skip because the prompt looks clear - a prompt that reads clearly to its writer is the one whose missing finish line nobody notices."
+  },
+  "readme-standard": {
+    "hash": "60b51f883ec4447e2f225970051a96ebfbbf8423f870d2f7b9d296e8f993c3ae",
+    "when": "Read this BEFORE writing, restyling, or reviewing a README in any repo: the title emoji, the badge row and which badges the repo has earned, the made-with badge, and the footer that links the receipts. Don't skip because the repo is internal, half-finished, or already has a README - the badge row is the one part reliably left stale, and a repo shipping without the AI-use badge is the case this standard treats as a real miss rather than a nit."
+  },
+  "session-loop": {
+    "hash": "5f7768c68765a8aae1946978244fe801ab66c46e332b99557b87c44245c96886",
+    "when": "Read this BEFORE orienting in a repo you have not worked today, and again BEFORE writing an agent-memory entry, a handoff prompt, or a plan file. It owns the inside of one session: how to orient cold, the loop to repeat, the recurring chores, what belongs in memory versus a committed doc, and how to end so the next session starts oriented. LOOP.md is the sibling that owns the gates across sessions and repos. Don't skip because you already have the context - context is the exact thing the next session will not have."
+  },
+  "tour-standard": {
+    "hash": "bc732b26eba55fd32e86620cb6e86858a383d453ddb376562c9cc331b58e5715",
+    "when": "Read this BEFORE writing a review tour, and BEFORE saying a change that renders is done: a UI change, a new component, a page, a figure, anything a person can look at. It owns the artifact (which surfaces become steps, what a review line says, what a verify line must let someone do, the status vocabulary, the handoff link); LOOP section 4a owns the rule that a rendered change owes one at all. Don't skip because you can describe the change in a sentence - the sentence is what the reviewer already cannot check, and a tour with vague verify lines is worse than none because it looks like evidence."
+  },
+  "tree": {
+    "hash": "59d2594fd100fbe3810a286139f25b6c371035086ff1496cb4d4d527c0690504",
+    "when": "Read this BEFORE adding a file to a repo root, creating a new top-level directory, moving something up out of a folder, or answering \"where should this live\". Covers what earns a root slot, the placement map for everything else, the fold threshold, and where the rule honestly stops applying. Don't skip because it is one small file - one small file at a time is exactly how a root becomes a junk drawer, and nobody ever notices the turn."
+  },
+  "voice": {
+    "hash": "df5c9c783faf7256aab5128f517e14e45c43fcbacdf2b5ff709311278d5926ae",
+    "when": "Read this BEFORE writing the first line of prose that carries Tjakoen's byline, and before editing existing prose: a note, a blog post, a README, a page, a commit message, release copy, social copy, product copy. Don't skip because it is internal, a draft, a one-liner, or \"just a README\" - the voice rules have no off switch, and no em-dash reads better here."
+  },
+  "when-check": {
+    "hash": "a86940ac6ff774e75a9ece573469ff0fe2c17580048120c8cce167148f99ee58",
+    "when": "Read this BEFORE adding, renaming or rewriting the when line of any standard, before adding or renaming a section that another standard cites by number, and before running a pass that asks whether the lines still match their files. It owns the check on the when line: what the tests prove, what only a second reader can judge, and what neither can see. Don't skip because the tests are green - green means the pointers resolve, and a line can resolve and still lead nowhere."
+  },
+  "which-skill": {
+    "hash": "57dc2b218ad758c5da6a48a6fa44e371a186fe07dc393247b7802c381520ec42",
+    "when": "Read this BEFORE choosing which standard or skill to load, when a task seems to fit more than one, when a session is new to this estate, or when you are about to answer from memory instead of opening the standard that owns the rule. It routes only: the standard it names owns the rule, and the two together are the point. Don't skip because you already know the obvious one - the failure this file prevents is the standard nobody thought to open."
+  }
 }

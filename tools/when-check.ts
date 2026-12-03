@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { INDEX_PATH } from "./standards-index.ts";
-import { WHEN_HASHES, whenInputHash } from "./map-freshness.ts";
+import { WHEN_HASHES, whenInputHash, type WhenRecorded } from "./map-freshness.ts";
 
 const ROOT = join(import.meta.dir, "..");
 
@@ -129,20 +129,20 @@ export function runPass(entries: Entry[], fileText: (e: Entry) => string, read: 
   return { rows, skipped, unreadable };
 }
 
-/** Merge the current input hash of each named standard into the recorded set. Pure, so a test can see it. */
-export function recordHashes(existing: Record<string, string>, entries: Entry[], only?: string[]): Record<string, string> {
-  const next = { ...existing };
+/** Merge the current hash and when line of each named standard into the recorded set. Pure, so a test can see it. */
+export function recordHashes(existing: WhenRecorded, entries: Entry[], only?: string[]): WhenRecorded {
+  const next: WhenRecorded = { ...existing };
   for (const e of entries) {
     if (!e.when) continue;
     if (only && !only.includes(e.slug)) continue;
-    next[e.slug] = whenInputHash(e);
+    next[e.slug] = { hash: whenInputHash(e), when: e.when };
   }
-  return Object.fromEntries(Object.entries(next).toSorted(([a], [b]) => a.localeCompare(b)));
+  return Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 function record(entries: Entry[], only?: string[]) {
   const path = join(ROOT, WHEN_HASHES);
-  let existing: Record<string, string> = {};
+  let existing: WhenRecorded = {};
   try { existing = JSON.parse(readFileSync(path, "utf8")); } catch { /* a first record starts empty */ }
   const next = recordHashes(existing, entries, only);
   writeFileSync(path, JSON.stringify(next, null, 2) + "\n");

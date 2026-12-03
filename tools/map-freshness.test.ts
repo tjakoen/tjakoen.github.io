@@ -21,6 +21,7 @@ import {
   whenInputHash,
   whenLines,
   type WhenInput,
+  type WhenRecorded,
 } from './map-freshness.ts';
 
 const dirs: string[] = [];
@@ -197,7 +198,7 @@ test('format: a stale artifact names its subject and the fix; a check that throw
 // The when lines the second-reader pass has not covered: free to compute, so it can run at session start.
 const entry = (slug: string, heading = 'One'): WhenInput => ({ slug, when: 'Read this BEFORE testing.', summary: 'A fixture.', sections: [{ heading }] });
 
-function whenRepo(entries: WhenInput[], recorded?: Record<string, string>): string {
+function whenRepo(entries: WhenInput[], recorded?: WhenRecorded): string {
   const dir = repo();
   put(dir, 'standards/INDEX.json', JSON.stringify({ standards: entries }));
   if (recorded) put(dir, 'docs/WHEN-CHECK-hashes.json', JSON.stringify(recorded));
@@ -236,4 +237,34 @@ test('when lines: a due standard is named in the session-start line with its fix
   const lines = format(checkAll(dir, [whenLines]), [whenLines]);
   expect(lines[0]).toContain('WARNING when-lines: 1 of 2 behind their source: b (stale)');
   expect(lines.join('\n')).toContain('bun tools/when-check.ts --run --only');
+});
+
+test('when lines: a moved when line shows the covered line over the line as it stands', () => {
+  const was: WhenInput = { ...entry('a'), when: 'Read this BEFORE building a tool.' };
+  const now: WhenInput = { ...entry('a'), when: 'Read this BEFORE building.' };
+  const found = whenLines.check(whenRepo([now], { a: { hash: whenInputHash(was), when: was.when! } }));
+  expect(found[0]!.state).toBe('stale');
+  expect(found[0]!.detail).toContain('was: Read this BEFORE building a tool.');
+  expect(found[0]!.detail).toContain('now: Read this BEFORE building.');
+});
+
+test('when lines: with the when line unchanged it says the summary or headings moved, and prints no lines', () => {
+  const was = entry('a', 'Old');
+  const found = whenLines.check(whenRepo([entry('a', 'New')], { a: { hash: whenInputHash(was), when: was.when! } }));
+  expect(found[0]!.detail).toContain('the when line is unchanged; its summary or headings moved');
+  expect(found[0]!.detail).not.toContain('was:');
+});
+
+test('when lines: a bare recorded hash still works, with no old line to show', () => {
+  const found = whenLines.check(whenRepo([entry('a', 'New')], { a: whenInputHash(entry('a', 'Old')) }));
+  expect(found[0]!.state).toBe('stale');
+  expect(found[0]!.detail).toBe('changed since the last pass');
+});
+
+test('when lines: a record with a matching hash is fresh, and the old and new lines reach the session-start text', () => {
+  const was: WhenInput = { ...entry('b'), when: 'Read this BEFORE one.' };
+  const now: WhenInput = { ...entry('b'), when: 'Read this BEFORE two.' };
+  const dir = whenRepo([entry('a'), now], { a: { hash: whenInputHash(entry('a')), when: entry('a').when! }, b: { hash: whenInputHash(was), when: was.when! } });
+  expect(whenLines.check(dir).map((f) => f.state)).toEqual(['fresh', 'stale']);
+  expect(format(checkAll(dir, [whenLines]), [whenLines]).join('\n')).toContain('was: Read this BEFORE one.');
 });
