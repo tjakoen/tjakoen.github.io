@@ -1083,6 +1083,42 @@ test("a badge link still reads correctly after the path is reordered, because qu
   expect(result).toEqual({ why: undefined, quests: result.expected, expected: result.expected, rune: true, earned: "2026-12" });
 });
 
+
+test("a badge page lists what the holder learned, opens a rune's idea and where it was taught, and lets a visitor copy the link", async ({ page, browser }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await resetGuild(frame);
+  const link = await frame.evaluate(async () => {
+    const lesson = await (await fetch("lessons/harbor.json")).json();
+    const runes: Record<string, number> = {}; lesson.stops.forEach((st: { runes: { id: string }[] }) => st.runes.forEach((r) => { runes["harbor:" + r.id] = 1; }));
+    const progress: Record<string, number[]> = {};
+    QUESTS.filter((q) => (q as Quest & { region: number }).region === 1).forEach((q) => { progress[q.id] = q.stops.map((_, i) => i); });
+    const bd = Guild.parseBundle(JSON.stringify({ v: 2, name: "Visitor Test", seed: "ABC234", since: "2026-11", evidence: "", progress, runes, objectives: {}, earned: { "1": "2026-12" } }));
+    return location.origin + "/learn#b=" + await Guild.shortBadgeCode({ n: 1 }, bd);
+  });
+  const context = await browser.newContext(); await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const guest = await context.newPage(); await guest.goto(link);
+  const seen = await frameOf(guest);
+  const badge = seen.getByRole("dialog", { name: /Badge: Walks the Harbor/ });
+  await expect(badge).toContainText("What they learned");
+  await expect(badge.locator(".gc__rcount")).toHaveText(/^\d+ of \d+$/);
+  const first = badge.locator("[data-rune]").first();
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await first.click();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  const detail = badge.locator("[data-runedetail]");
+  await expect(detail).toBeVisible();
+  await expect(detail.locator("blockquote")).not.toBeEmpty();
+  await expect(detail.getByRole("link", { name: "Open that stop" })).toHaveAttribute("href", /\/learn#stop=[a-z0-9-]+\.\d+$/);
+  await first.click();
+  await expect(detail).toBeHidden();
+  // a visitor can take the link away from the page itself
+  await badge.getByRole("button", { name: "Copy badge link" }).click();
+  await expect(badge.locator("[data-linkmsg]")).toHaveText("Link copied.");
+  expect(await guest.evaluate(() => navigator.clipboard.readText())).toBe(link);
+  await context.close();
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
 

@@ -117,7 +117,18 @@
 .gc__badges canvas { width:44px; height:44px; image-rendering:pixelated; } .gc__badges .off { opacity:.55; }
 .gc__note { border:2px dashed var(--q-muted); padding:.4rem .6rem; font-size:.78rem; }
 .gc__skills { display:flex; gap:.35rem; flex-wrap:wrap; } .gc__skills span { border:2px solid var(--q-line); padding:.1rem .5rem; font:.7rem ui-monospace,monospace; }
-.gc__badge { display:flex; gap:1rem; align-items:flex-start; } .gc__badge canvas { width:112px; height:112px; image-rendering:pixelated; border:3px solid var(--q-ink); background:var(--q-paper); flex:0 0 auto; }
+.gc__box--badge { width:min(680px,100%); }
+.gc__badge.gc__bhead { align-items:center; } .gc__bhead h3 { font-size:1.45rem; }
+.gc__pill { justify-self:start; padding:.1rem .6rem; border:2px solid var(--q-ink); font:700 .62rem ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; background:var(--q-accent); color:var(--q-accent-ink); } .gc__pill[data-earned=false] { background:var(--q-panel); color:var(--q-muted); }
+.gc__bdg { display:grid; gap:.85rem; min-width:0; }
+.gc__stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; } .gc__stat { display:grid; gap:.15rem; align-content:start; padding:.5rem .6rem; border:2px solid var(--q-ink); background:var(--q-panel); } .gc__stat b { font:700 1.15rem/1.2 ui-monospace,monospace; } .gc__stat b.gc__ln { font-size:.82rem; } .gc__stat span:not(.gc__steps) { font:.6rem/1.3 ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--q-muted); }
+.gc__sec { display:grid; gap:.3rem; } .gc__sec h4 { margin:0; font:700 .66rem ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--q-roof); } .gc__sec p { margin:0; } .gc__sub { font:.7rem/1.4 ui-monospace,monospace; color:var(--q-muted); }
+.gc__runes { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:.45rem; }
+.gc__rune { display:grid; gap:.2rem; text-align:left; align-content:start; padding:.45rem .6rem; border:2px solid var(--q-ink); background:var(--q-panel); cursor:pointer; min-height:44px; } .gc__rune b { font:700 .74rem ui-monospace,monospace; text-transform:capitalize; } .gc__rune i { font:italic .74rem/1.35 Georgia,serif; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.gc__rune:hover { box-shadow:3px 3px 0 var(--q-ink); } .gc__rune[aria-expanded=true] { background:var(--q-accent); color:var(--q-accent-ink); } .gc__rune[aria-expanded=true] i { -webkit-line-clamp:unset; }
+.gc__runedetail { border-left:5px solid var(--q-accent); background:var(--q-panel); padding:.55rem .8rem; display:grid; gap:.3rem; } .gc__runedetail[hidden] { display:none; } .gc__runedetail blockquote { margin:0; font:italic 1.05rem/1.45 Georgia,serif; } .gc__runedetail p { font-size:.76rem; }
+.gc__badge { display:flex; gap:1rem; align-items:flex-start; }
+@media (max-width:520px) { .gc__badge.gc__bhead { flex-direction:column; align-items:flex-start; } .gc__stat { padding:.4rem .45rem; } .gc__stat b { font-size:.95rem; } .gc__stat b.gc__ln { font-size:.68rem; } .gc__stat span:not(.gc__steps) { font-size:.52rem; } .gc__runes { grid-template-columns:minmax(0,1fr); } } .gc__badge canvas { width:112px; height:112px; image-rendering:pixelated; border:3px solid var(--q-ink); background:var(--q-paper); flex:0 0 auto; }
 /* the badge-earned overlay: bigger than a rune's, with the medal as the thing you look at */
 .gc__won { position:fixed; inset:0; z-index:70; display:grid; place-items:center; padding:1rem; }
 .gc__won-shade { position:absolute; inset:0; background:color-mix(in srgb,var(--q-ink) 72%,transparent); }
@@ -235,20 +246,58 @@
     });
   }
   function badgeBody(bd, r, foreign, canGoBack) {
-    const st = { progress: bd.progress, runes: bd.runes }, qs = regionQuests(r.n), m = badgeMeaning(r, bd), earned = m.earned;
-    const lessons = new Set(qs.flatMap((q) => (q.ls ? q.ls.map((x) => x[0]) : [q.lesson])).filter(Boolean));
-    const skills = Object.keys(st.runes).filter((k) => lessons.has(k.split(':')[0])).map((k) => esc(k.split(':')[1].replace(/-/g, ' ')));
-    const who = bd.name ? esc(bd.name) : 'This adventurer';
-    return `<div class="gc__badge"><canvas width="64" height="64" aria-hidden="true"></canvas><div style="display:grid;gap:.5rem">
-      <h3>Walks the ${esc(r.name)}</h3><small>${earned ? 'Earned' : 'Not earned yet'} · ${who}${earned && bd.earned?.[r.n] ? ' · ' + esc(monthLabel(bd.earned[r.n])) : ''}</small>
-      <p style="margin:0"><strong>What it means.</strong> ${m.means}</p>
-      <p style="margin:0"><strong>What it takes.</strong> ${m.takes}${qs[0] ? ` <a href="/learn#quest=${esc(qs[0].id)}" target="_blank" rel="noopener">See the quests</a>` : ''}</p>
-      <p style="margin:0"><strong>Progress.</strong> <span class="gc__steps">counting steps…</span> · ${m.done} of ${m.stops} chapters finished.</p>
-      <div><strong>Skills shown.</strong> The runes collected on the way.</div>
-      <div class="gc__skills">${skills.length ? skills.map((s) => '<span>' + s + '</span>').join('') : '<span>none collected yet</span>'}</div>
-      <div><strong>Evidence.</strong> ${bd.evidence ? '<a href="' + esc(bd.evidence) + '" target="_blank" rel="noopener noreferrer">' + esc(bd.evidence) + '</a>' : (foreign ? 'The holder has not linked a roadmap page.' : 'Add the link to your roadmap page on your guild card. Claude Academy badges belong on that page too.')}</div>
+    const qs = regionQuests(r.n), m = badgeMeaning(r, bd), earned = m.earned;
+    const who = bd.name ? esc(bd.name) : 'This adventurer', when = earned && bd.earned?.[r.n] ? esc(monthLabel(bd.earned[r.n])) : '';
+    const evidence = bd.evidence ? '<a href="' + esc(bd.evidence) + '" target="_blank" rel="noopener noreferrer">' + esc(bd.evidence) + '</a>' : (foreign ? 'The holder has not linked a roadmap page.' : 'Add the link to your roadmap page on your guild card. Claude Academy badges belong on that page too.');
+    return `<div class="gc__bdg">
+      <div class="gc__badge gc__bhead"><canvas width="64" height="64" aria-hidden="true"></canvas><div style="display:grid;gap:.35rem">
+        <span class="gc__pill" data-earned="${earned}">${earned ? 'Region badge' : 'In progress'}</span>
+        <h3>Walks the ${esc(r.name)}</h3>
+        <small>${earned ? 'Earned' : 'Not earned yet'} · ${who}${when ? ' · ' + when : ''}</small>
+      </div></div>
+      <div class="gc__stats">
+        <div class="gc__stat"><b>${m.done} of ${m.stops}</b> <span>chapters finished</span></div>
+        <div class="gc__stat"><b class="gc__ln"><span class="gc__steps">counting steps…</span></b> <span>lines the Guide read or the holder read in the note</span></div>
+        <div class="gc__stat"><b class="gc__rcount">…</b> <span>runes collected</span></div>
+      </div>
+      <section class="gc__sec"><h4>What it means</h4><p>${m.means}</p></section>
+      <section class="gc__sec"><h4>What it takes</h4><p>${m.takes}${qs[0] ? ` <a href="/learn#quest=${esc(qs[0].id)}" target="_blank" rel="noopener">See the quests</a>` : ''}</p></section>
+      <section class="gc__sec"><h4>What they learned</h4>
+        <p class="gc__sub">A rune is one idea from a chapter. Pick one to read it and see where it was taught.</p>
+        <div class="gc__runedetail" data-runedetail hidden role="region" aria-live="polite"></div>
+        <div class="gc__runes" role="list" data-learned><span class="gc__sub">Reading the runes…</span></div></section>
+      <section class="gc__sec"><h4>Evidence</h4><p>${evidence}</p></section>
       <div class="gc__note">Issued by the Learn path on portfolio.tjakoen.com. Self-reported. This page rebuilds from the holder's save link and is not a signed credential. The evidence is the roadmap page, so judge the work there.</div>
-      ${foreign ? '' : `<div class="gc__row">${canGoBack ? '<button data-do="back">Back to guild card</button>' : ''}<button class="primary" data-do="copylink">Copy badge link</button></div>`}</div></div>`;
+      <div class="gc__row">${canGoBack ? '<button data-do="back">Back to guild card</button>' : ''}<button class="primary" data-do="copylink">Copy badge link</button><span class="gc__sub" data-linkmsg role="status" aria-live="polite"></span></div></div>`;
+  }
+  /* The runes the holder collected in this region, read from the lesson files so each one can say what it is and where it was taught. */
+  async function fillLearned(root, r, bd) {
+    const items = [], seen = new Set();
+    for (const q of regionQuests(r.n)) {
+      const pairs = q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]);
+      for (const [i, [lesson, at]] of pairs.entries()) {
+        const data = lesson && at != null ? await lessonOf(lesson) : null, stop = data?.stops?.[at];
+        for (const rune of stop?.runes || []) {
+          const key = `${lesson}:${rune.id}`; if (seen.has(key)) continue; seen.add(key);
+          items.push({ key, id: rune.id, quote: rune.quote || '', where: q.stops[i] || stop.title || '', quest: q, index: i });
+        }
+      }
+    }
+    if (!root.isConnected) return;
+    const got = items.filter((x) => bd.runes[x.key]), grid = root.querySelector('[data-learned]'), detail = root.querySelector('[data-runedetail]');
+    root.querySelector('.gc__rcount').textContent = items.length ? `${got.length} of ${items.length}` : String(got.length);
+    if (!got.length) { grid.innerHTML = '<span class="gc__sub">none collected yet</span>'; return; }
+    grid.innerHTML = got.map((x, i) => `<button type="button" class="gc__rune" role="listitem" data-rune="${i}" aria-expanded="false" aria-controls="gc-rune-detail"><b>${esc(x.id.replace(/-/g, ' '))}</b><i>${esc(x.quote)}</i></button>`).join('');
+    detail.id = 'gc-rune-detail';
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-rune]'); if (!btn) return;
+      const x = got[+btn.dataset.rune], open = btn.getAttribute('aria-expanded') === 'true';
+      grid.querySelectorAll('[data-rune]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (open) { detail.hidden = true; return; }
+      btn.setAttribute('aria-expanded', 'true');
+      detail.innerHTML = `<small>Rune · ${esc(x.id.replace(/-/g, ' '))}</small><blockquote>${esc(x.quote || 'This rune has no quote recorded.')}</blockquote><p>Taught in <strong>${esc(x.where)}</strong> · ${esc(x.quest.short || x.quest.title)}. <a href="/learn#stop=${esc(x.quest.id)}.${x.index + 1}" target="_blank" rel="noopener">Open that stop</a></p>`;
+      detail.hidden = false; detail.scrollIntoView({ block: 'nearest' });
+    });
   }
   /* ---------- a badge, when it is earned ---------- */
   const BADGE_KEY = 'learn.badges.v1';
@@ -376,10 +425,13 @@
     const d = openDialog(badgeBody(bd, r, foreign, back) + (notice ? `<div class="gc__note" role="status">${esc(notice)}</div>` : ''), 'Badge: Walks the ' + r.name);
     drawMedal(d.querySelector('.gc__badge canvas'), HUES[(r.n - 1) % HUES.length], regionDone(r.n, { progress: bd.progress, runes: bd.runes }));
     fillSteps(d.querySelector('.gc__steps'), r, bd);
+    d.querySelector('.gc__box').classList.add('gc__box--badge');
+    fillLearned(d, r, bd);
     /* The link is built as the page opens, so the click can copy at once: a browser only lets a copy follow a click directly. */
-    const linkReady = shortBadgeCode(r, bd).then((code) => location.origin + '/learn#b=' + code);
+    /* Someone else's badge already came from a link, so that same address is the one to share. Your own is built from your save. */
+    const linkReady = foreign ? Promise.resolve(location.origin + '/learn' + location.hash) : shortBadgeCode(r, bd).then((code) => location.origin + '/learn#b=' + code);
     let link = ''; linkReady.then((l) => { link = l; });
-    d.querySelector('[data-do=copylink]')?.addEventListener('click', async (e) => { const btn = e.target; copy(link || await linkReady, btn, 'Link copied'); });
+    d.querySelector('[data-do=copylink]')?.addEventListener('click', async (e) => { const btn = e.target; copy(link || await linkReady, btn, 'Link copied', (t) => { const m = d.querySelector('[data-linkmsg]'); if (m) m.textContent = t; }); });
     if (!back) return;
     /* opened from the guild card, so the close button and Escape return to the card rather than
        dropping the reader out to the map */
