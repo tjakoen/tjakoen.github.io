@@ -59,7 +59,7 @@ if (missing.length) {
 }
 
 await mkdir(DIAGRAM_CACHE_DIR, { recursive: true });
-const mermaid = createMermaidRenderer();
+const mermaid = createMermaidRenderer({ fontFile: join(REPO_ROOT, "node_modules/@tjakoen/grain/fonts/redaction-400.woff2") });
 const render = cachedRenderer(DIAGRAM_CACHE_DIR, mermaid, DIAGRAM_VERSION_TAG);
 
 try {
