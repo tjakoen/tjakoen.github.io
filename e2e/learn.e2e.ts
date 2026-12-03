@@ -563,14 +563,15 @@ test("a recorded line sets the pace: the text follows the audio, pause holds it,
   await expect(mute).toHaveAttribute("aria-label", "Unmute the voice");
   await play.click();
   // real time: a fake clock cannot move audio, which is the point of the test
-  await expect.poll(async () => (await say.textContent())!.length, { timeout: 4000 }).toBeGreaterThan(0);
-  expect((await say.textContent())!.length).toBeLessThan(firstLine.length);
+  await expect.poll(async () => say.locator("span:not(.u)").count(), { timeout: 4000 }).toBeGreaterThan(0);
+  expect(await say.locator("span:not(.u)").count()).toBeLessThan(firstLine.length);
+  await expect(say).toHaveText(firstLine);
   await play.click();
   await expect(say).toHaveText(firstLine);
   await expect(play).toHaveAttribute("aria-label", "Play");
   await play.click();
   // the recording ends after four seconds and the next line starts, so the guide no longer shows the first line's opening
-  await expect.poll(async () => { const t = (await say.textContent())!; return t.length > 0 && !firstLine.startsWith(t); }, { timeout: 9000 }).toBe(true);
+  await expect.poll(async () => { const t = (await say.textContent())!; return t.length > 0 && t !== firstLine; }, { timeout: 9000 }).toBe(true);
   // the choice is remembered, and muting did not stop the typing above
   expect(await frame.evaluate(() => localStorage.getItem("learn.muted.v1"))).toBe("1");
 });
@@ -776,7 +777,7 @@ test("Questbook reading controls and transcript pacing work on the Harbor lesson
   const play = book.locator('[data-do="play"]');
   await play.click();
   await page.clock.runFor(1200);
-  const normalCount = (await say.textContent())!.length;
+  const normalCount = await say.locator("span:not(.u)").count();
   expect(normalCount).toBeGreaterThan(0);
   expect(normalCount).toBeLessThan(firstLine.length);
   await play.click();
@@ -786,7 +787,7 @@ test("Questbook reading controls and transcript pacing work on the Harbor lesson
   await expect(speed).toHaveText("2×");
   await play.click();
   await page.clock.runFor(1200);
-  expect((await say.textContent())!.length).toBeGreaterThan(normalCount);
+  expect(await say.locator("span:not(.u)").count()).toBeGreaterThan(normalCount);
   const duration = firstLine.split(/\s+/).length * 380;
   await page.clock.runFor(duration / 2 - 1000);
   await expect(book.locator(".bk__prog .ribbonbar i")).toHaveAttribute("style", "width: 29%;");

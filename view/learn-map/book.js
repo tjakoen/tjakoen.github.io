@@ -775,7 +775,7 @@
     paintGuide();
     if (reduced() || !S.playing) { el.innerHTML = readingText(text); return; }
     const duration = ms * 0.75;
-    // Lay the whole line out once with every letter in its own span, hidden until typed, so a word keeps its place on its line instead of wrapping when it grows.
+    // Lay the whole line out once with every letter in its own span, so the text never reflows while the voice reads it.
     el.innerHTML = readingText(text);
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -783,7 +783,7 @@
     for (const node of nodes) {
       const frag = document.createDocumentFragment();
       for (const match of node.nodeValue.matchAll(/\P{M}\p{M}*/gsu)) {
-        const cell = document.createElement('span'); cell.className = 'u'; cell.dataset.t = match[0];
+        const cell = document.createElement('span'); cell.className = 'u'; cell.textContent = match[0];
         frag.append(cell); cells.push(cell);
       }
       node.replaceWith(frag);
@@ -795,8 +795,8 @@
       // Ease toward the audio position so a stall catches up over a few frames; never pass the target, so the text stays within TEXT_LEAD_S of the voice.
       shown = target < shown || target - shown < 1 ? target : shown + (target - shown) * 0.35;
       const count = Math.floor(shown);
-      // an untyped letter keeps its width through generated content, which is invisible and absent from textContent
-      cells.forEach((cell, i) => { const on = i < count; if (cell.classList.contains('u') === on) { cell.classList.toggle('u', !on); cell.textContent = on ? cell.dataset.t : ''; } });
+      // the whole line stays on the page; the spoken part gets an underline that follows the voice
+      cells.forEach((cell, i) => cell.classList.toggle('u', i >= count));
       if (count >= cells.length) clearInterval(typer);
     }
     typer = setInterval(render, 32);
