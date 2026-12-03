@@ -128,9 +128,20 @@ requirements that live here, not there:
 
 - **Open stakes-first, not thesis-first.** A confession, a number, or mid-problem. Rotate the opener
   across pieces.
-- **Carry a figure.** He loves visuals; don't ship an all-prose note. Use inline SVG (data) or
-  mermaid (flows) per VOICE.md's *Figures* section, in the e-ink palette. A prose
-  `> *Figure: what it shows*` placeholder is a to-do, not a finished state.
+- **Carry a figure.** He loves visuals; don't ship an all-prose note. A flow, loop, pipeline or sequence is
+  a labelled mermaid fence, so it opens in GRAIN's diagram viewer with zoom, fit and pan. Data is a tokenized
+  inline SVG, a comparison is a table, a real screen is a screenshot. FIGURES owns which medium takes which
+  shape, under *Which medium a figure takes*, and `tools/note-figures.test.ts` holds every note written from
+  2026-11-27 on to it. A prose `> *Figure: what it shows*` placeholder is a to-do, not a finished state.
+- **Give every argument that has a shape its figure.** A sequence, a loop, a set of parts or a comparison each
+  earn a figure or a table, and a note whose arguments have none of those shapes does not get one added for
+  show. An on-ramp note for students is the place this matters most, because a reader who is new reads the
+  picture first. Rotate the kinds across a series.
+- **Emphasis is a small toolkit, used sparingly.** One to three pull-quotes in a note, each the line the piece
+  turns on, set after the paragraph that earns it. Italics on the single word that carries a sentence, one or two
+  to a section at most. Bold only for a label, a term at the moment it is defined, or a guide's conclusion at
+  the head of a section; VOICE.md owns the rule. A note with none of these reads flat, and a note with all of them
+  in every paragraph reads like a template.
 - **Close on a callback or a punch**, never a "In conclusion…" wrap-up.
 - **End with the sign-off footer** (below).
 
@@ -273,7 +284,7 @@ STEP 2 — WRITE:
 - Open stakes-first (confession, number, or mid-problem), not thesis-first.
 - Argue MY side with MY reasons (see VOICE.md's opinion stack). Take a side; no both-sides mush.
 - Name real specifics (Bun, Claude, the real project) instead of vague placeholders.
-- Include at least one figure (inline SVG for data, mermaid for flows, e-ink palette) or a
+- Include at least one figure (inline SVG for data, a labelled mermaid fence for every flow, e-ink palette) or a
   `> *Figure: …*` placeholder flagged as a to-do.
 - Close on a callback or a punch, not a wrap-up paragraph.
 - End with the exact footer:

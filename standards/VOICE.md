@@ -125,7 +125,9 @@ with it. Pick an image that carries part of the point.
 
 ## Signature moves
 
-- **The pull-quote.** Lift the single most important line out into a blockquote on its own:
+- **The pull-quote.** Lift the single most important line out into a blockquote on its own, one line the
+  piece turns on, set after the paragraph that earns it and not in front of it. One to three in a note, and
+  never a line that the paragraph above has not already said:
   > I wanted to stay exactly as disorganized as I am, and have the software deal with it.
 - **The homey metaphor over the grand one.** Grounded, physical, never grandiose (see *The metaphor
   bank*).
@@ -172,7 +174,12 @@ where possible, never mixed or grandiose.
   writer wants to sound technical, stays out of the ticks. Added 2026-11-10 at Tjakoen's call, on the
   review kit note.
 - **Italics for stress**, on the one word that carries the sentence: *is*, *same*, *first*. Not bold
-  on every other phrase (a tell).
+  on every other phrase (a tell). One or two stressed words in a section is plenty. A piece with none at
+  all reads flat, and a piece with one in every paragraph has gone back to being a tell.
+- **Bold is for labels and defined terms, never for stress.** Four uses are right: the action label that
+  opens a ticket comment, a term at the moment it is defined (a glossary entry, a named part of a brief),
+  a guide's conclusion at the head of a section so the skim path carries the argument, and the label on a
+  step in a plain list (*Practice:*). Bold in the middle of a sentence to make a phrase louder is the tell.
 - **Blockquotes** for (a) pull-quotes and (b) `> *Figure: ...*` placeholders describing a diagram to
   be rendered later.
 - **American spelling** (realized, not realised).
@@ -280,9 +287,10 @@ He loves visuals, so a note should carry them, not lean on walls of prose. The f
 tool-by-job rule, the **tokenized SVG scaffold** (palette as CSS custom properties, one canonical
 spec so figures are a family and not one-offs), the type scale, and the render matrix, lives in
 [`FIGURES.md`](FIGURES.md). The short version: **quantitative data-viz (bars, timelines, ratios, the
-multiplier) is inline SVG built to the scaffold, and so are flows and loops.** A hand-built flow is
-the default rather than mermaid, and a mermaid fence that does reach a page has to carry a label
-naming what it shows. Early on a figure can be a prose placeholder (`> *Figure: what it shows*`);
+multiplier) is inline SVG built to the scaffold. A flow, loop, pipeline or sequence is a labelled mermaid
+fence, which MILL renders into GRAIN's diagram viewer with zoom, fit and pan.** A hand-drawn arrow chart never
+gets the viewer, so it is the exception, and the label on the fence has to say what the figure shows.
+FIGURES owns the rule, under *Which medium a figure takes*. Early on a figure can be a prose placeholder (`> *Figure: what it shows*`);
 render it before publish. Placeholders are a to-do list, not a finished state, don't ship an
 all-prose note.
 

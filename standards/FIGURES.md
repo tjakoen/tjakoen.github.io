@@ -49,26 +49,55 @@ Every mount returns `false` on unexpected markup so the caller can restore the f
 signal. Filled, hollow and faint are the three states available, and they mean something: filled is
 done or counted, hollow is present but unabsorbed, faint is not yet.
 
-Which of the two SVG scaffolds you copy, when SVG is still right, is decided by what the figure *is*:
+Which of the two SVG scaffolds you copy, once SVG is the right medium under the viewer rule below, is decided by what the figure *is*:
 
 | The figure is… | Copy | Palette | Why |
 |---|---|---|---|
 | **Quantitative data-viz** — bars, ratios, timelines, the multiplier | the **data-viz scaffold** below | self-contained e-ink palette, hardcoded on the root | Precise proportions, exact labels, one fixed measure down the page; it carries its own palette so it looks identical everywhere, even committed as an image. |
 | **A flow, loop, relationship, or architecture** — steps, cycles, "A → B → C" | the **flow scaffold** below | inherits the page's `--color-*` theme tokens | It sizes to its own content and themes with the site (it inverts in dark), so a diagram reads as part of the page it lives on, not a pasted-in light rectangle. |
 
-**On mermaid.** For most of this standard's life it could not be published at all: the site ships
-zero framework JS, MILL had no server-side renderer, and a mermaid block that looked right in an
-editor preview arrived **blank on the live site**. Practice converged on hand-built flow SVGs, and
-that is still the default. **This changed on 2026-08-16.** MILL renders a mermaid fence to inline
-SVG on the server, styled with the page's own theme tokens, and since mill 0.4.0 the fence has to
-carry a label saying in words what the diagram shows. A fence with no label is refused, warned
-about, and degraded to a code block, which is why an unlabelled diagram cannot reach a page by
-accident. Reach for the flow scaffold first for a simple flow: a hand-built flow is smaller, it needs no
-render step, and it is the family the rest of the site is drawn in. Don't reach for mermaid to chart a
-proportional bar either, that has always been an SVG.
+## Which medium a figure takes (the viewer rule)
 
-**Reach for the mermaid renderer when the diagram is more complicated than a flow you can draw by hand.**
-It earns its place when the diagram is generated from structure rather than composed: an entity
+A labelled mermaid fence is the default for anything with a direction. MILL renders it server-side into
+GRAIN's diagram viewer, which gives the reader a toolbar to zoom, fit and pan, and traces a path on hover.
+A hand-drawn SVG never gets any of that, however well it is built. So the question that picks the medium is
+whether the reader would want to zoom, follow or trace it.
+
+| The figure is… | Build it as | Gets the viewer |
+|---|---|---|
+| **A flow, loop, pipeline, sequence, state machine or relationship**: steps, cycles, A then B then C | a **labelled mermaid fence** | yes |
+| **A generated structure**: an ERD, a use case or data flow diagram | a labelled mermaid fence | yes |
+| **Quantitative data-viz**: bars, ratios, timelines with real scale, the multiplier | the data-viz scaffold, inline SVG | no, and it does not need it |
+| **A shape mermaid cannot draw**: a pyramid, a wireframe, a mockup, a mapping of names to sentences | tokenized inline SVG | no |
+| **A comparison where the point is the cells** | a table | not applicable |
+| **A real screen** | a screenshot in a figure element with an aria-label | not applicable |
+| **Something the reader changes** | HTML in a shared module (see above) | not applicable |
+
+The old default was the reverse: hand-built flow SVGs first, mermaid for anything too big to draw by hand.
+It was written when a mermaid block arrived blank on the live site. MILL has rendered the fence since
+2026-08-16, and the viewer made the trade run the other way: a flow that is drawn by hand costs the reader the
+zoom, the fit and the pan, and costs the author a coordinate for every box. The flow scaffold below stays
+for the one case where a flow has to live in a context that is not a MILL page, and for notes written
+before 2026-11-27, which keep the figures they shipped with. A note written on or after that day follows the
+table, and `tools/note-figures.test.ts` holds it to it: every such note carries a figure, and an SVG with
+hand-drawn arrows has to be on the short list of exceptions, each with its reason.
+
+**How a fence earns the viewer.** The fence opens with the language and a label attribute, the label says in
+words what the diagram shows node by node, and a rendered SVG for it sits in the committed cache. Without
+the label the fence is refused. Without the cache the deploy has no browser and the fence degrades to a code
+block. Both failures are silent, which is why `tools/diagram-cache-gate.ts` fails the build on either.
+
+**An on-ramp note owes visuals, not decoration.** Count the arguments in the note that have a shape: a
+sequence, a loop, a comparison, a set of parts. Each one gets a figure or a table, and a note with none of
+those shapes gets a pull-quote and nothing else. Rotate the kinds between notes in a series so the run
+does not read as one template: a loop in one, a table in the next, a stack in the next. Do not add a figure to
+make a note look finished.
+
+**On mermaid.** The label rule is about access, not about mermaid: a generated diagram carries the same
+accessible name a hand-drawn one does. Don't reach for mermaid to chart a proportional bar, that has always
+been an SVG.
+
+**The renderer also takes the diagrams that are generated from structure rather than composed,** which is its second job: an entity
 relationship diagram (an *erDiagram* block), a sequence diagram, a state machine, a use case or data flow
 diagram, or a flow with more nodes and crossings than the flow scaffold holds without a hand-placed
 coordinate for every box. Write the fence, label it in words, and let MILL lay it out. The worked

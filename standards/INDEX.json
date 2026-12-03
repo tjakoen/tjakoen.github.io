@@ -1695,7 +1695,7 @@
       "title": "FIGURES.md — figures & visualizations",
       "summary": "The standard for every diagram and chart - HTML when a figure has state, two tokenized inline-SVG scaffolds when it does not, one palette each, and a generated diagram carries the same accessible name a hand-drawn one does.",
       "when": "Read this BEFORE drawing the first shape of any figure that will ship: a chart, a graph, a timeline, a ratio, an architecture diagram, a flow, a loop, a pipeline. It gives the two inline-SVG scaffolds to copy, the token palette, the type scale, and the rule that no figure publishes without an accessible name. Don't skip because it is \"just a quick diagram\" or because a mermaid fence is faster to type - a freehanded figure will not match the family, and a mermaid fence without a label is refused and degrades to a code block rather than rendering.",
-      "lines": 264,
+      "lines": 293,
       "lead": {
         "lines": [
           14,
@@ -1710,9 +1710,20 @@
           "anchor": "three-figure-shapes-two-media-the-one-rule",
           "lines": [
             23,
-            85
+            57
           ],
           "summary": "A figure that has state is HTML.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "Which medium a figure takes (the viewer rule)",
+          "anchor": "which-medium-a-figure-takes-the-viewer-rule",
+          "lines": [
+            59,
+            114
+          ],
+          "summary": "A labelled mermaid fence is the default for anything with a direction.",
           "refs": []
         },
         {
@@ -1720,8 +1731,8 @@
           "heading": "The data-viz scaffold (copy this, don't freehand)",
           "anchor": "the-data-viz-scaffold-copy-this-dont-freehand",
           "lines": [
-            87,
-            157
+            116,
+            186
           ],
           "summary": "Every data-viz SVG starts from this exact skeleton.",
           "refs": [],
@@ -1731,8 +1742,8 @@
               "heading": "The tokens (the palette, single source)",
               "anchor": "the-tokens-the-palette-single-source",
               "lines": [
-                106,
-                115
+                135,
+                144
               ],
               "summary": "A table: Token, Value, Role.",
               "refs": []
@@ -1742,8 +1753,8 @@
               "heading": "The type scale",
               "anchor": "the-type-scale",
               "lines": [
-                117,
-                120
+                146,
+                149
               ],
               "summary": "Serif always (Georgia / Times, set once on the root and inherited).",
               "refs": []
@@ -1753,8 +1764,8 @@
               "heading": "Non-negotiables",
               "anchor": "non-negotiables",
               "lines": [
-                122,
-                134
+                151,
+                163
               ],
               "summary": "Canvas is 0 0 620 H, width=\"100%\", max-width:560px.",
               "refs": []
@@ -1764,8 +1775,8 @@
               "heading": "A figure may be upgraded, never replaced",
               "anchor": "a-figure-may-be-upgraded-never-replaced",
               "lines": [
-                136,
-                157
+                165,
+                186
               ],
               "summary": "An earlier version of this rule said \"no client JS\" and gave as its reason that script would break the zero-framework-JS promise.",
               "refs": []
@@ -1777,8 +1788,8 @@
           "heading": "The flow scaffold (steps, loops, relationships)",
           "anchor": "the-flow-scaffold-steps-loops-relationships",
           "lines": [
-            159,
-            214
+            188,
+            243
           ],
           "summary": "A flow is structural, not quantitative, so it does the opposite of the data-viz figure on one point: it inherits the page's theme tokens instead of carrying its own palette, so it themes with the...",
           "refs": [],
@@ -1788,8 +1799,8 @@
               "heading": "Non-negotiables (flow)",
               "anchor": "non-negotiables-flow",
               "lines": [
-                198,
-                214
+                227,
+                243
               ],
               "summary": "Theme tokens, never hex. --color-fg / --color-bg / --color-line / --color-muted only.",
               "refs": []
@@ -1801,8 +1812,8 @@
           "heading": "The reference figures (built to this standard)",
           "anchor": "the-reference-figures-built-to-this-standard",
           "lines": [
-            216,
-            222
+            245,
+            251
           ],
           "summary": "All live in ten-times-zero.md.",
           "refs": []
@@ -1812,8 +1823,8 @@
           "heading": "Rendering reality (know this before you build)",
           "anchor": "rendering-reality-know-this-before-you-build",
           "lines": [
-            224,
-            264
+            253,
+            293
           ],
           "summary": "Inline SVG renders everywhere the site serves, today, with zero dependencies.",
           "refs": []
@@ -3254,7 +3265,7 @@
       "title": "NOTE-STANDARD.md — the note / blog-post standard",
       "summary": "How a note is put together - frontmatter, structure, the sign-off footer, plus a reusable drafting prompt.",
       "when": "Read this BEFORE creating or finishing any file under content/notes: a blog post, a note, the whitepaper. It owns the artifact (the frontmatter block, the stakes-first opener, the figure requirement, the exact sign-off footer, where the file lives); VOICE owns how the words read, so the two are read together, not instead of each other. Don't skip because the note is only a draft or because you already know the voice - a note missing its frontmatter, its figure, or its footer is unfinished no matter how well it reads.",
-      "lines": 296,
+      "lines": 307,
       "lead": {
         "lines": [
           14,
@@ -3319,7 +3330,7 @@
           "anchor": "structure",
           "lines": [
             111,
-            135
+            146
           ],
           "summary": "Every note ships with social post copy, a 1200×1200 image (or an animated GIF) and the image's alt text, made in the same pass as the note.",
           "refs": [],
@@ -3330,7 +3341,7 @@
               "anchor": "the-share-block",
               "lines": [
                 113,
-                135
+                146
               ],
               "summary": "Every note ships with social post copy, a 1200×1200 image (or an animated GIF) and the image's alt text, made in the same pass as the note.",
               "refs": [
@@ -3346,8 +3357,8 @@
           "heading": "Two kinds of note, and picking the wrong one is expensive",
           "anchor": "two-kinds-of-note-and-picking-the-wrong-one-is-expensive",
           "lines": [
-            137,
-            168
+            148,
+            179
           ],
           "summary": "Everything above this section describes the personal note, and for years that was the only kind this standard had.",
           "refs": []
@@ -3357,8 +3368,8 @@
           "heading": "What a guide owes on top of everything above",
           "anchor": "what-a-guide-owes-on-top-of-everything-above",
           "lines": [
-            170,
-            211
+            181,
+            222
           ],
           "summary": "Derived from a comparison pass against Addy Osmani's blog run on 2026-08-18, which is the closest public writing to what these guides are trying to be.",
           "refs": [
@@ -3372,8 +3383,8 @@
               "heading": "The pair pattern, when a guide runs long",
               "anchor": "the-pair-pattern-when-a-guide-runs-long",
               "lines": [
-                200,
-                211
+                211,
+                222
               ],
               "summary": "Practitioner blogs in this genre run 1,500 to 3,000 words, and a guide with a real plan in it will not.",
               "refs": []
@@ -3385,8 +3396,8 @@
           "heading": "The footer (bottom of every note)",
           "anchor": "the-footer-bottom-of-every-note",
           "lines": [
-            213,
-            233
+            224,
+            244
           ],
           "summary": "The sign-off speaks only to the content's authorship, the same way a repo footer speaks to the code's.",
           "refs": [
@@ -3400,8 +3411,8 @@
           "heading": "Guardrails (this repo is public)",
           "anchor": "guardrails-this-repo-is-public",
           "lines": [
-            235,
-            247
+            246,
+            258
           ],
           "summary": "Non-negotiable, and they precede voice, a specific being real doesn't make it publishable: No em-dashes, no backticks in prose.",
           "refs": [
@@ -3415,8 +3426,8 @@
           "heading": "The prompt (paste into Claude Code to draft or finish a note)",
           "anchor": "the-prompt-paste-into-claude-code-to-draft-or-finish-a-note",
           "lines": [
-            249,
-            296
+            260,
+            307
           ],
           "summary": "A projection of how these notes already get made.",
           "refs": []
@@ -4183,7 +4194,7 @@
       "title": "VOICE.md: voice and tone",
       "summary": "The standard for anything published in Tjakoen's name - cadence, the machine-tells to avoid, the honesty clause, and what a reader meets first.",
       "when": "Read this BEFORE writing the first line of prose that carries Tjakoen's byline, and before editing existing prose: a note, a blog post, a README, a page, a commit message, release copy, social copy, product copy. Don't skip because it is internal, a draft, a one-liner, or \"just a README\" - the voice rules have no off switch, and no em-dash reads better here.",
-      "lines": 677,
+      "lines": 685,
       "lead": {
         "lines": [
           12,
@@ -4246,9 +4257,9 @@
           "anchor": "signature-moves",
           "lines": [
             126,
-            138
+            140
           ],
-          "summary": "The pull-quote. Lift the single most important line out into a blockquote on its own: > I wanted to stay exactly as disorganized as I am, and have the software deal with it.",
+          "summary": "The pull-quote. Lift the single most important line out into a blockquote on its own, one line the piece turns on, set after the paragraph that earns it and not in front of it.",
           "refs": []
         },
         {
@@ -4256,8 +4267,8 @@
           "heading": "The metaphor bank",
           "anchor": "the-metaphor-bank",
           "lines": [
-            140,
-            157
+            142,
+            159
           ],
           "summary": "Homey and physical over grand and abstract.",
           "refs": []
@@ -4267,8 +4278,8 @@
           "heading": "Punctuation & formatting conventions",
           "anchor": "punctuation-formatting-conventions",
           "lines": [
-            159,
-            194
+            161,
+            201
           ],
           "summary": "No backticks in prose. This is a hard rule.",
           "refs": [
@@ -4285,8 +4296,8 @@
           "heading": "What a reader meets first",
           "anchor": "what-a-reader-meets-first",
           "lines": [
-            196,
-            275
+            203,
+            282
           ],
           "summary": "Twenty-five of his code reviews went out with the verdict on the last line.",
           "refs": [],
@@ -4296,8 +4307,8 @@
               "heading": "Ticket and pull request comments",
               "anchor": "ticket-and-pull-request-comments",
               "lines": [
-                235,
-                275
+                242,
+                282
               ],
               "summary": "A ticket comment gets read in a sidebar, between two other tickets, by someone deciding whether it is their turn.",
               "refs": []
@@ -4309,8 +4320,8 @@
           "heading": "Figures & visualizations",
           "anchor": "figures-visualizations",
           "lines": [
-            277,
-            287
+            284,
+            295
           ],
           "summary": "He loves visuals, so a note should carry them, not lean on walls of prose.",
           "refs": [
@@ -4324,8 +4335,8 @@
           "heading": "The specifics bank",
           "anchor": "the-specifics-bank",
           "lines": [
-            289,
-            332
+            297,
+            340
           ],
           "summary": "Reach into this shelf instead of writing \"a modern typeface\" or \"a recent project.\" All real.",
           "refs": []
@@ -4335,8 +4346,8 @@
           "heading": "The opinion stack: what he argues",
           "anchor": "the-opinion-stack-what-he-argues",
           "lines": [
-            334,
-            352
+            342,
+            360
           ],
           "summary": "So a draft takes his side with his reasoning, not a plausible-sounding stranger's.",
           "refs": []
@@ -4346,8 +4357,8 @@
           "heading": "Diction: reach for / avoid (quick pass; full tell-list below)",
           "anchor": "diction-reach-for-avoid-quick-pass-full-tell-list-below",
           "lines": [
-            354,
-            362
+            362,
+            370
           ],
           "summary": "A table: Reach for, Avoid.",
           "refs": []
@@ -4357,8 +4368,8 @@
           "heading": "Do not sound like the machine",
           "anchor": "do-not-sound-like-the-machine",
           "lines": [
-            364,
-            474
+            372,
+            482
           ],
           "summary": "Half the reason this guide exists: nothing under his name should read like it came out of a chatbot.",
           "refs": []
@@ -4368,8 +4379,8 @@
           "heading": "Editing a draft that already exists",
           "anchor": "editing-a-draft-that-already-exists",
           "lines": [
-            476,
-            494
+            484,
+            502
           ],
           "summary": "Most of this guide describes writing.",
           "refs": []
@@ -4379,8 +4390,8 @@
           "heading": "Writing to Tjakoen",
           "anchor": "writing-to-tjakoen",
           "lines": [
-            496,
-            510
+            504,
+            518
           ],
           "summary": "Everything above governs prose that goes out under his name.",
           "refs": []
@@ -4390,8 +4401,8 @@
           "heading": "Content guardrails (this repo is public)",
           "anchor": "content-guardrails-this-repo-is-public",
           "lines": [
-            512,
-            519
+            520,
+            527
           ],
           "summary": "Money stays vague. Always. Never publish specific salary/pay numbers or exact ratios.",
           "refs": []
@@ -4401,8 +4412,8 @@
           "heading": "The honesty clause (non-negotiable)",
           "anchor": "the-honesty-clause-non-negotiable",
           "lines": [
-            521,
-            526
+            529,
+            534
           ],
           "summary": "Never claim a benefit you have not shown.",
           "refs": []
@@ -4412,8 +4423,8 @@
           "heading": "Structure of a typical piece",
           "anchor": "structure-of-a-typical-piece",
           "lines": [
-            528,
-            541
+            536,
+            549
           ],
           "summary": "A repertoire, not a template; don't hit every beat every time (see the formula tell).",
           "refs": [
@@ -4427,8 +4438,8 @@
           "heading": "Rationalizations: what talks a session out of this file",
           "anchor": "rationalizations-what-talks-a-session-out-of-this-file",
           "lines": [
-            543,
-            556
+            551,
+            564
           ],
           "summary": "Every one of these has been used, and every one of them sounds reasonable at the moment it is thought.",
           "refs": []
@@ -4438,8 +4449,8 @@
           "heading": "Red flags: in how the session is working, not just how the prose reads",
           "anchor": "red-flags-in-how-the-session-is-working-not-just-how-the-prose-reads",
           "lines": [
-            558,
-            572
+            566,
+            580
           ],
           "summary": "The smell test below catches bad sentences.",
           "refs": []
@@ -4449,8 +4460,8 @@
           "heading": "Verification (before it ships under his name)",
           "anchor": "verification-before-it-ships-under-his-name",
           "lines": [
-            574,
-            593
+            582,
+            601
           ],
           "summary": "Mechanical and evidence-shaped, so it can be checked rather than felt.",
           "refs": [
@@ -4464,8 +4475,8 @@
           "heading": "The off-voice smell test",
           "anchor": "the-off-voice-smell-test",
           "lines": [
-            595,
-            630
+            603,
+            638
           ],
           "summary": "Fast pass before anything ships under his name.",
           "refs": []
@@ -4475,8 +4486,8 @@
           "heading": "Calibration pair: same facts, two writers",
           "anchor": "calibration-pair-same-facts-two-writers",
           "lines": [
-            632,
-            660
+            640,
+            668
           ],
           "summary": "Same content: the token playground demo.",
           "refs": []
@@ -4486,8 +4497,8 @@
           "heading": "Raw vs. finished: keep the bluntness",
           "anchor": "raw-vs-finished-keep-the-bluntness",
           "lines": [
-            662,
-            677
+            670,
+            685
           ],
           "summary": "His unpolished writing is blunter, faster, and less literary than the finished notes: short declaratives, relentless forward momentum, folk-plain causation (I chose it cause…), catastrophes told in...",
           "refs": []
