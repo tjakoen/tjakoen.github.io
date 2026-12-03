@@ -240,16 +240,16 @@
   }
   function readBeat(si, bi) {
     if (!S.lesson || root.hidden) return;
-    const stop = S.lesson.stops[si], fresh = coverAt(si, bi);
+    const stop = S.lesson.stops[si], was = doneStop(si), fresh = coverAt(si, bi), justDone = !was && doneStop(si);
     awardRunes(stop.beats[bi], si);
     if (!fresh) return;
     if (si === S.stop) {
       const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
       renderTrial(); renderReadActions(); renderDots();
       if (onTrial) ui.guide.querySelector('.bk__trial input')?.focus({ preventScroll: true });   // a re-render must not drop focus, or Escape stops closing the book
-      if (objectivesDone() && !S.playing && !S.ended) toast(doneStop(S.stop) ? 'Every line of this chapter is covered.' : 'Every line is covered. The trial is below.');
-    } else if (savedCovered(si).size === stop.beats.length) {
-      toast(`Every line of chapter ${questOf(si).local + 1} is covered. Its trial is in that chapter.`);
+      if (objectivesDone() && !S.playing && !S.ended && !justDone) toast('Every line of this chapter is covered.');
+    } else if (savedCovered(si).size === stop.beats.length && !justDone) {
+      toast(`Every line of chapter ${questOf(si).local + 1} is covered.`);
     }
   }
   function marginRune(runeId) {
@@ -712,7 +712,21 @@
     progress[`${S.lesson.id}:${si}`] = [...set];
     write(OBJECTIVE_KEY, progress);
     if (si === S.stop) renderObjectives();
+    if (set.size === S.lesson.stops[si].beats.length) completeStop(si);
     return true;
+  }
+  /* Covering every line of a stop, by listening or by reading it in the note, is what the trial checkbox stands for, so it ticks itself.
+     The reader can still untick it. A line covered again later does not tick it back, because only the last new line gets here. */
+  function completeStop(si) {
+    const q = questOf(si), set = PROG[q.id];
+    if (!set || set.has(q.local)) return;
+    set.add(q.local); persist();
+    toast('+100 XP · Chapter complete');
+    if (si !== S.stop) return;
+    const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
+    renderTrial(); renderReadActions(); renderDots();
+    if (onTrial) ui.guide.querySelector('.bk__trial input')?.focus({ preventScroll: true });
+    if (S.ended) renderChapterFinish();
   }
   const coverIndex = (i) => coverAt(S.stop, i);
   const coverBeat = () => coverIndex(S.beat);
@@ -1067,7 +1081,7 @@
     ui.playBtn.classList.remove('primary');
     ui.guide.querySelector('.say').innerHTML = esc(lastStop() ? "That's the last chapter." : "That's the chapter.");
     renderChapterFinish();
-    if (objectivesDone() && !doneStop(S.stop)) {
+    if (objectivesDone()) {
       ui.objectives.open = false;
       setTab('book');
       ui.guide.querySelector('.bk__trial').scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });

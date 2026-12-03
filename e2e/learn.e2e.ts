@@ -636,6 +636,10 @@ test("reading the note without the guide earns the objectives and the runes of e
   const runes = await frame.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("learn.runes.v1") || "{}")));
   expect(runes).toContain("harbor:builders-not-coders");
   expect(runes).toContain("harbor:build-your-own");
+  // reading every line of a stop ticks its trial and counts its XP, for both stops cut from the note
+  const done = () => frame.evaluate(() => (JSON.parse(localStorage.getItem("learn.progress.v1") || "{}")["start-here"] || []).slice().sort());
+  await expect.poll(done, { timeout: 8000 }).toEqual([0, 1]);
+  await expect(book.locator(".bk__trial input")).toBeChecked();
 });
 
 test("with the guide open, lines on screen at the start are the guide's, and scrolling the note earns the lines read", async ({ page }) => {
@@ -1037,16 +1041,12 @@ test("when a chapter ends playback can reset and the footer can advance", async 
   await expect(book.locator(".bk__crumb")).toContainText("Stop 1 of 2");
   for (let i = 0; i < 12; i++) { if ((await play.textContent()) === "Reset") break; await nextLine(book); }
   await expect(play).toHaveText("↻");
-  await expect(book.locator(".bk__finish")).toContainText("Objectives complete. Do the trial");
-  await expect(play).not.toHaveClass(/primary/);
-  await expect(book.locator(".bk__trial")).toBeInViewport();
-  await book.getByRole("tab", { name: "Script" }).click();
-  await book.getByRole("button", { name: "Scroll to Trial" }).click();
-  const trial = book.locator(".bk__trial");
-  await expect(trial.getByRole("checkbox")).toBeFocused();
-  await book.getByRole("button", { name: "Mark trial done", exact: true }).click();
-  await expect(trial.getByRole("checkbox")).toBeChecked();
+  // covering every line ticks the trial by itself, so the chapter is complete without a click
   await expect(book.locator(".bk__finish p")).toHaveText("Chapter complete.");
+  await expect(play).not.toHaveClass(/primary/);
+  const trial = book.locator(".bk__trial");
+  await expect(trial).toBeInViewport();
+  await expect(trial.getByRole("checkbox")).toBeChecked();
   await expect(book.getByRole("button", { name: "Scroll to Trial" })).toBeHidden();
   await book.getByRole("button", { name: "Next stop", exact: true }).click();
   await expect(book.locator(".bk__crumb")).toContainText("Stop 2 of 2");
@@ -1092,7 +1092,7 @@ test("covering the rune line checks its objective and celebrates the first unloc
   await next.click();
   await next.click();
   await expect(reward).toBeHidden();
-  await expect(book.locator(".bk__finish")).toContainText("Objectives complete");
+  await expect(book.locator(".bk__finish")).toContainText("Chapter complete");
 });
 
 test("the reading actions share the right footer and the bar ends at the right edge", async ({ page }) => {
