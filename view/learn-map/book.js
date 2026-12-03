@@ -885,7 +885,7 @@
     const stopNumber = qq ? q.local + 1 : S.stop + 1;
     const stopCount = qq ? qq.stops.length : S.lesson.stops.length;
     ui.crumb.textContent = (r ? r.name + ' · ' : '') + (qq ? 'Quest ' + qq.order + ' · ' : '') + 'Stop ' + stopNumber + ' of ' + stopCount + ' · ' + s.title;
-    ui.guide.innerHTML = `<div class="dlg"><div class="portrait"><canvas width="24" height="24" aria-hidden="true"></canvas><small class="aivoice" hidden>AI voice, trained on my recordings</small></div><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
+    ui.guide.innerHTML = `<div class="dlg"><div class="portrait"><canvas width="24" height="24" aria-hidden="true"></canvas><small class="aivoice" hidden>AI Voice</small></div><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
       <section class="bk__takeaways"><h4>Chapter takeaways</h4><ul>${s.digest.map((point) => `<li>${readingText(point)}</li>`).join('')}</ul></section>
       <section class="trial bk__trial"></section>`;
     covered = readCovered();

@@ -522,7 +522,7 @@ test("a human take keeps the wizard guide and the AI alternate switches to the r
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(plate).toHaveText("Meccha-Tjakoen, the new guide");
   await expect(label).toBeVisible();
-  await expect(label).toContainText("AI voice, trained on my recordings");
+  await expect(label).toContainText("AI Voice");
   expect(await book.locator(".bk__guide canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL())).not.toBe(wizard);
   await toggle.click();
   await expect(plate).toHaveText("Tjakoen, the Guide");
