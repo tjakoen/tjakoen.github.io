@@ -247,6 +247,7 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk--full .bk__sheet { width:100%; height:100dvh; box-shadow:none; }
 .bk__footer:not([hidden]) { position:relative; z-index:5; grid-area:4 / 2; display:flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:.3rem; padding:.35rem .8rem .4rem; border-top:1px solid var(--q-line); background:var(--q-paper); }
 .bk__footer .bk__transport { margin-inline-end:auto; }
+.skiplink { position:fixed; left:8px; top:-60px; z-index:200; padding:.5rem .8rem; background:var(--q-accent); color:var(--q-accent-ink); border:3px solid var(--q-ink); font:700 .8rem ui-monospace,monospace; } .skiplink:focus { top:8px; }
 .bk__readcount { margin-inline-end:auto; font:.68rem ui-monospace,monospace; color:var(--q-muted); } .bk__readcount[hidden] { display:none; }
 .bk__transport, .bk__stop-nav { display:flex; align-items:center; gap:.25rem; min-width:0; }
 .bk__footer button { font:.68rem/1.2 ui-monospace,monospace; padding:.15rem .4rem; border:2px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); cursor:pointer; }
@@ -681,6 +682,7 @@ html:not(.js), html:not(.js) body { height:auto; overflow:auto; background:var(-
 </style>
 </head>
 <body>
+<a class="skiplink" href="#panel" id="skipmain">Skip to the main action</a>
 <!--qm-route-->
 <div id="route" class="route">
 <h1>Learn AI with me</h1>
@@ -1729,6 +1731,7 @@ function openQuest(id,lesson,stop,opener,task){ const qq=QUESTS.find(x=>x.id===i
 /* The book (book.js) calls this when it closes, so the map shows the stops the reader finished. */
 function onBookClosed(rest, at){ if(motion&&!raf) raf=requestAnimationFrame(fxLoop);  QUESTS.forEach(q=>{ const saved=loadSaved()[q.id]||[]; PROG[q.id]=new Set(saved.filter(i=>i<q.stops.length)); }); refreshProgress(); placeYou(); if(at&&QUESTS.some(q=>q.id===at.id)) selectStop(at.id, at.local); else renderPanel(); draw(); if(rest) toast('Progress saved. Rest well.'); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2400); }
+document.getElementById('skipmain').addEventListener('click',e=>{ e.preventDefault(); const b=document.querySelector('#panel [data-act="start"], #panel [data-act="begin"], #panel [data-act="cont"]'); if(b) b.focus(); });
 document.getElementById('q').addEventListener('input',e=>{ q=e.target.value; typing=true; renderPanel(); typing=false; });
 /* Searching opens the panel on Enter or on the icon: unfolded on a wide screen, as the modal on a phone. */
 function submitSearch(){ openPanel(); renderPanel(); if(!wide()) setPM(true); }

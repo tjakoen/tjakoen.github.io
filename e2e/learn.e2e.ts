@@ -397,6 +397,36 @@ test("Begin quest on a quest already finished starts again from its first stop, 
   await expect(frame.locator(".bk__crumb")).toContainText("Stop 1 of 2");
 });
 
+test("the book answers one-key shortcuts for play, lines, stops, mute and speed, and the map has a skip link to its main action", async ({ page }) => {
+  await page.goto("/learn#stop=start-here.1");
+  const frame = await frameOf(page);
+  await frame.locator("#skipmain").focus();
+  await expect(frame.getByRole("link", { name: "Skip to the main action" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(frame.getByRole("button", { name: /^Begin (this stop|quest)/ })).toBeFocused();
+  await frame.getByRole("button", { name: /^Begin (this stop|quest)/ }).click();
+  const book = frame.locator(".bk");
+  const crumb = book.locator(".bk__crumb");
+  await expect(book.locator(".bk__sheet")).toHaveAttribute("aria-busy", "false");
+  await page.keyboard.press("p");
+  await expect(book.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await page.keyboard.press("p");
+  await expect(book.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+  await page.keyboard.press(".");
+  await expect(book.locator(".bk__objectives summary small")).toHaveText("1 of 7");
+  await page.keyboard.press(",");
+  await page.keyboard.press("m");
+  await expect(book.getByRole("button", { name: /Unmute the voice/ })).toBeVisible();
+  await page.keyboard.press("s");
+  await expect(book.locator('[data-do="speed"]')).not.toHaveText("1.15×");
+  await page.keyboard.press("]");
+  await expect(crumb).toContainText("Stop 2 of 2");
+  await page.keyboard.press("[");
+  await expect(crumb).toContainText("Stop 1 of 2");
+  await page.keyboard.press("?");
+  await expect(book.locator(".bk__toast")).toContainText("P play or pause");
+});
+
 test("a Harbor task links back to an earlier milestone and hides future work", async ({ page }) => {
   await page.goto("/learn#stop=ai-teammate-never-asks-questions.2");
   const frame = await frameOf(page);

@@ -354,7 +354,7 @@
         <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button><button data-do="nextquest" hidden>Next quest</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
       <div class="bk__footer controls" hidden>
-        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
+        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-keyshortcuts="," aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" aria-keyshortcuts="P" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-keyshortcuts="." aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-keyshortcuts="S" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-keyshortcuts="M" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
         <output class="bk__readcount" aria-live="polite" hidden></output>
         <div class="bk__stop-nav" role="group" aria-label="Stop navigation"><button type="button" data-do="prevstop" aria-label="Previous stop">${panelNavIcon('prev')}</button><details class="route-picker"><summary title="Choose a stop"><span class="check" aria-hidden="true"></span><span class="label"></span></summary><div class="route-picker__popup"><div class="route-picker__list"></div></div></details><button type="button" data-do="nextstop" aria-label="Next stop">${panelNavIcon('next')}</button></div>
       </div>
@@ -404,6 +404,17 @@
       const expand = e.target.closest('[data-expand-fig]');
       if (expand) { toggleFigureModal(expand.closest('figure.diagram')); return; }
       if (e.target.closest('[data-close-fig]')) toggleFigureModal(null);
+    });
+    /* One-key shortcuts for the lesson controls, so a keyboard student does not Tab through the book to reach them. They press the
+       same buttons a mouse would, and stand down while typing, with a modifier held, or while a card is open over the book. */
+    const KEYS = { p: 'play', '.': 'next', ',': 'prev', m: 'mute', s: 'speed', ']': 'nextstop', '[': 'prevstop' };
+    root.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || loading || ui.reward.open || ui.confirm.open) return;
+      if (e.target.closest?.('input,textarea,select,[contenteditable]')) return;
+      if (e.key === '?') { toast('Keys: P play or pause, . next line, , previous line, S speed, M mute, [ and ] previous and next stop.'); return; }
+      const button = KEYS[e.key.toLowerCase()] && root.querySelector(`.bk__footer [data-do="${KEYS[e.key.toLowerCase()]}"]`);
+      if (!button || button.disabled || button.hidden || !button.getClientRects().length) return;
+      e.preventDefault(); button.click();
     });
     root.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
