@@ -58,6 +58,8 @@ move. When people say "the AI built this", they mean an agent.
 whatever the files look like when you stop. It forgets everything afterwards, so what you want to keep
 has to live in your project.
 
+> It forgets everything afterwards, so what you want to keep has to live in your project.
+
 ## The top layer: what you set up around it
 
 **Plan.** A file in your project with the goal and the steps. It's what a new session reads to find out
@@ -72,6 +74,12 @@ and ask. It's the contract you write for your own project, the part of the setup
 **Loop.** The workflow around all of it: write the brief, make the plan, build one step, check it, report
 what happened, and start the next session knowing where you are. The next note is the first small version
 of it.
+
+| Layer | The words | What the layer does |
+|---|---|---|
+| Bottom | model, prompt, token, context | Answers, and sees only what is in front of it |
+| Middle | harness, agent, session | Lets the model act on your files, one run at a time |
+| Top | plan, skill, standard, loop | Remembers for it, so the next session starts oriented |
 
 ```mermaid label="How the words stack: you give a prompt to an agent, which is a model inside a harness, and the plan, skills and standards in your project are what the agent reads each session."
 flowchart TB

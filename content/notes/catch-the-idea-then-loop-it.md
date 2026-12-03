@@ -47,6 +47,8 @@ Keep the inbox ugly and the lines short. A catch that takes longer than ten seco
 
 ## Then don't build from the line
 
+> The line in your inbox is a catch, not a brief.
+
 This is the part I want you to hear, because it's the mistake a cheap build tempts you into. The line in
 your inbox is a catch, not a brief. If you paste "a page that shows which of my roadmap links have died"
 straight into an agent, you'll get something. It'll be confident and a bit beside the point, which is the

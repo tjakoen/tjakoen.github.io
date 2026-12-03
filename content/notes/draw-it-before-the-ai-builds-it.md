@@ -40,7 +40,10 @@ be undone.
 When you type the code yourself, you pick up the shape of the thing as you go. You know where the data
 lives and which screen leads to which, because your fingers were there. When the AI types it, you get the
 result without the walk. A drawing is the walk you skipped. It's a map you hold, so you can tell whether
-what came back matches what you meant. You know the system less than you think you do.
+what came back matches what you meant.
+You know the system less than you think you do.
+
+> A drawing is the walk you skipped.
 
 And here's the main point of this note. You don't have to draw it. The AI is very good at drawing these.
 Describe what you want in plain words and it'll produce the diagram in seconds. What matters isn't who

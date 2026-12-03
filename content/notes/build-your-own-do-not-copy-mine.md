@@ -44,6 +44,8 @@ Claude-built dashboard for managing their work, and no two look alike. It's a bi
 standard. [Show Them the Board](show-them-the-board.md) tells that story. They each built something that
 fit how they think, which is the thing I couldn't have handed them.
 
+> They each built something that fit how they think, which is the thing I couldn't have handed them.
+
 ## What you should have by now
 
 If you've done the turns, you're holding more than you think. Read this as a list of things you made, not
@@ -94,6 +96,11 @@ Summit are about getting a team to do this, keeping it honest when many people a
 engineering underneath. You can read them early if you're curious, and I'd encourage it. They're simply
 written for a reader with a team, so some of it won't apply to you yet. When it does, you'll know where to
 look.
+
+| Half | Places | Written for |
+|---|---|---|
+| First | Loop Forest, Model Mines | Students and builders: the practice, in order |
+| Second | Guild Hall, GRAIN Keep, the Summit | People who lead teams or work at senior level |
 
 Either way, you don't need my permission to skip ahead. The map is a suggestion, and you're the one walking it.
 

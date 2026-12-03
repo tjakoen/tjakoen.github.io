@@ -89,6 +89,8 @@ a new color belongs in the tokens, a new field in a form changes the molecule, a
 be an organism. A request that
 names the level is hard to misread.
 
+> "Use the existing button atom" is a much better sentence than "add a button".
+
 For now, tell the AI which part to use. The goal is to put that rule where the AI can find it the next
 time without you repeating it. In [Quest 3](draw-it-before-the-ai-builds-it.md), that was a pointer to a
 drawing. Here it points to the design rules and the reusable components. The

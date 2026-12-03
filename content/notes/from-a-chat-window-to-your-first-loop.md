@@ -49,6 +49,12 @@ it up to date.
 
 You don't need my setup to start. You need these.
 
+| Piece | What it holds | Who reads it, and when |
+|---|---|---|
+| Front-door file | What the project is, how to run it, your rules | The agent, first, every session |
+| Plan file | The goal, the steps, a done line for each | The new session, to find out where you are |
+| One check | A single command that says whether it still works | The agent, after each step |
+
 **A front-door file.** One short file at the top of your project that the agent reads first. It says what the
 project is, how to run it, and the rules you care about, such as "ask before deleting anything" or "write
 a test for each step". Different harnesses look for different file names, so ask yours what it expects. Keep it
@@ -75,6 +81,8 @@ flowchart LR
 
 That's it. It isn't clever and that's the point. The loop is boring on purpose, because a boring loop is one
 you'll actually run.
+
+> The loop is boring on purpose, because a boring loop is one you'll actually run.
 
 ## Any harness works
 

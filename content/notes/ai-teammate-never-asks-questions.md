@@ -71,50 +71,20 @@ flowchart TD
 ```
 
 A coding agent does the same thing with more reach: it can edit files, add packages and reorganize
-things you didn't mention. It isn't being sneaky. It filled every gap with a guess, because nobody told it
+things you didn't mention. It *isn't* being sneaky. It filled every gap with a guess, because nobody told it
 where the gaps were.
 
-<svg viewBox="0 0 600 250" width="100%" role="img"
-     aria-label="Two paths from the same request. Without a brief: a vague request, the agent guesses, a confident wrong result, found late. With a brief: a short brief, the agent works inside it, a result you can check against what you wrote."
-     style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto 1.5rem;font-family:Georgia,'Times New Roman',serif;font-size:13.5px">
-  <defs>
-    <marker id="fl-twopaths" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/>
-    </marker>
-  </defs>
-  <g style="fill:none;stroke:var(--color-line);stroke-width:1">
-    <rect x="20" y="36" width="250" height="34" rx="6"/>
-    <rect x="330" y="36" width="250" height="34" rx="6"/>
-    <rect x="20" y="88" width="250" height="34" rx="6"/>
-    <rect x="330" y="88" width="250" height="34" rx="6"/>
-    <rect x="20" y="140" width="250" height="34" rx="6"/>
-    <rect x="20" y="192" width="250" height="34" rx="6"/>
-  </g>
-  <g style="fill:var(--color-fg);stroke:var(--color-fg)">
-    <rect x="330" y="140" width="250" height="68" rx="6"/>
-  </g>
-  <g style="stroke:var(--color-muted);stroke-width:1.5;fill:none">
-    <line x1="145" y1="70" x2="145" y2="88" marker-end="url(#fl-twopaths)"/>
-    <line x1="455" y1="70" x2="455" y2="88" marker-end="url(#fl-twopaths)"/>
-    <line x1="145" y1="122" x2="145" y2="140" marker-end="url(#fl-twopaths)"/>
-    <line x1="455" y1="122" x2="455" y2="140" marker-end="url(#fl-twopaths)"/>
-    <line x1="145" y1="174" x2="145" y2="192" marker-end="url(#fl-twopaths)"/>
-  </g>
-  <g text-anchor="middle">
-    <text x="145.0" y="57.5" style="fill:var(--color-fg)">A vague request</text>
-    <text x="455.0" y="57.5" style="fill:var(--color-fg)">A short brief</text>
-    <text x="145.0" y="109.5" style="fill:var(--color-fg)">The agent guesses</text>
-    <text x="455.0" y="109.5" style="fill:var(--color-fg)">The agent works inside it</text>
-    <text x="145.0" y="161.5" style="fill:var(--color-fg)">A confident, wrong result</text>
-    <text x="455.0" y="170.0" style="fill:var(--color-bg)">A result you can check</text>
-    <text x="455.0" y="187.0" style="fill:var(--color-bg)">against what you wrote</text>
-    <text x="145.0" y="213.5" style="fill:var(--color-fg)">Found late</text>
-  </g>
-  <g text-anchor="middle" style="fill:var(--color-muted);font-size:12px;stroke:var(--color-bg);stroke-width:3;paint-order:stroke">
-    <text x="145" y="22">without a brief</text>
-    <text x="455" y="22">with a brief</text>
-  </g>
-</svg>
+```mermaid label="Two paths from the same request. Without a brief: a vague request, the agent guesses, a confident wrong result, found late. With a brief: a short brief, the agent works inside it, a result you can check against what you wrote."
+flowchart LR
+  subgraph without["Without a brief"]
+    direction TB
+    V["A vague request"] --> G["The agent guesses"] --> W["A confident, wrong result"] --> L["Found late"]
+  end
+  subgraph with["With a brief"]
+    direction TB
+    B["A short brief"] --> I["The agent works inside it"] --> C["A result you can check against what you wrote"]
+  end
+```
 
 *Two paths from the same request: a guess you find late, and a brief you can check against.*
 
@@ -133,6 +103,8 @@ meant, what the rules are or what done looks like unless you wrote it down. So I
 **the documentation is the work and the code is the cheap part.** The thing you can't hand over is the
 thinking about what to build. If you don't control that narrative, the AI writes one, and it's usually a
 generic one. It works, and it could belong to anyone.
+
+> The documentation is the work. The code is the cheap part.
 
 That's not bad news. The typing goes to the AI, and you keep the fun part, deciding what the thing should
 be.

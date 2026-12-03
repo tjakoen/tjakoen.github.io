@@ -105,9 +105,21 @@ keeps the AI accountable to its own definition of done, because it can't say "do
 failing. It also helps whoever comes next. The next session, another forgetful AI, can change the code and
 run the tests to see whether it broke something. The tests are a memory that runs.
 
+```mermaid label="The test loop: the AI writes a test for a done line and you watch it fail, it builds until the test passes, you commit, and a later change that breaks the piece turns the test red again so the next session sees it."
+flowchart LR
+  Write["Write a test for one done line"] --> Red["Watch it fail"]
+  Red --> Build["Build until it passes"]
+  Build --> Green["Green: commit"]
+  Green --> Later["A later change breaks it"]
+  Later --> Red2["The test goes red and says where"]
+  Red2 --> Build
+```
+
 You don't need to read every test line by line yet. Read the names, and ask what each one proves. And ask
 to see a new test fail before it passes, because a test that has never failed might not be checking
 anything.
+
+> A test that has never failed might not be checking anything.
 
 ## Your turn
 

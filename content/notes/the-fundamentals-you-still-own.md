@@ -35,6 +35,13 @@ writing a lot of code and reading very little that isn't yours. So this note is 
 decide whether you can supervise the teammate who never asks questions, which is how the first note in this
 path describes your AI. I'm not going to teach them. Each one has a good teacher already, and I'll send you there.
 
+| You still own | What it protects you from | The practice |
+|---|---|---|
+| Reading a diff | Approving on trust | Have the AI explain it line by line |
+| Git | A bad session costing an afternoon | Commit before every step |
+| Code a stranger can follow | A fresh session that cannot follow it | Ask what would confuse a stranger |
+| Tests | Done that only sounds done | A test per done line, seen failing first |
+
 ## Reading a diff
 
 A diff is the list of changes between two versions of your project: these lines removed, these lines added.
@@ -58,6 +65,8 @@ Git is how you give yourself an undo button that goes back days instead of secon
 agent than it did before, because an agent changes many files in one go and can be confidently wrong about all
 of them. If your last commit is clean, a bad session costs you nothing. If it isn't, a bad session costs you
 an afternoon.
+
+> If your last commit is clean, a bad session costs you nothing.
 
 The habit that does the most work is small commits, one per step of your plan, each with a message that says
 what it did. That's also what lets you read the history later and see where something broke. The free
@@ -103,7 +112,7 @@ flowchart LR
 
 I'm not saying you must master all four before you begin. You learn them by using them, and an AI is a patient
 tutor for each: ask it to explain a diff, to walk you through undoing a commit, to say why a function is hard
-to read. What I'm saying is that skipping them doesn't make you faster. It makes you someone who can start
+to read. What I'm saying is that skipping them doesn't make you *faster*. It makes you someone who can start
 things and can't finish or fix them, and that's the person an AI makes most dangerous to themselves.
 
 The test I keep coming back to is the one from the plan note. Could I explain this, and fix it, if the AI
