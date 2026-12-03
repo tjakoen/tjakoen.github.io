@@ -9,7 +9,7 @@
    This is a classic script that loads after the map's own and the book's, so it reads their globals (QUESTS, REG, PROG, persist, refreshProgress,
    placeYou, renderPanel, draw). The book writes the progress and rune keys that XP is counted from. */
 (function () {
-  const GUILD_KEY = 'learn.guild.v1', RUNE_KEY = 'learn.runes.v1', OBJECTIVE_KEY = 'learn.objectives.v1';
+  const GUILD_KEY = 'learn.guild.v1', RUNE_KEY = 'learn.runes.v1', OBJECTIVE_KEY = 'learn.objectives.v1', EARNED_KEY = 'learn.earned.v1';
   const XP_TRIAL = 100, XP_RUNE = 25;
   const LEVELS = [{ n: 1, name: 'Newcomer', at: 0 }, { n: 2, name: 'Apprentice', at: 200 }, { n: 3, name: 'Journeyman', at: 600 }, { n: 4, name: 'Adept', at: 1200 }, { n: 5, name: 'Master', at: 2400 }];
   const HUES = ['#4e9a52', '#2f7d33', '#8a8a8a', '#b8442f', '#6b5ca5', '#d79a2b'];
@@ -67,7 +67,7 @@
   const b64 = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64 = (c) => new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0)));
   const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
-  function bundle() { const st = stateNow(); return { v: 2, name: G.name || '', seed: G.seed, since: G.since || '', evidence: G.evidence || '', progress: st.progress, runes: st.runes, objectives: read(OBJECTIVE_KEY) }; }
+  function bundle() { const st = stateNow(); return { v: 2, name: G.name || '', seed: G.seed, since: G.since || '', evidence: G.evidence || '', progress: st.progress, runes: st.runes, objectives: read(OBJECTIVE_KEY), earned: read(EARNED_KEY) }; }
   function parseBundle(text) {
     let o; try { o = JSON.parse(text); } catch { return null; }
     if (!o || ![1, 2].includes(o.v) || !isRecord(o.progress) || !isRecord(o.runes)
@@ -78,7 +78,8 @@
     const objectives = o.v === 2 ? Object.fromEntries(Object.entries(o.objectives)
       .filter(([key, beats]) => /^[a-z0-9-]+:\d+$/.test(key) && Array.isArray(beats))
       .map(([key, beats]) => [key, [...new Set(beats.filter((i) => Number.isSafeInteger(i) && i >= 0))]])) : null;
-    return { v: o.v, name: cleanName(o.name), seed, since, evidence: cleanUrl(o.evidence), progress, runes, objectives };
+    const earned = {}; if (isRecord(o.earned)) Object.entries(o.earned).forEach(([k, v]) => { if (/^\d{1,2}$/.test(k) && /^\d{4}-\d{2}$/.test(String(v))) earned[k] = v; });
+    return { v: o.v, name: cleanName(o.name), seed, since, evidence: cleanUrl(o.evidence), progress, runes, objectives, earned };
   }
   const codeOf = (bd) => b64(JSON.stringify(bd));
   const bundleFromCode = (code) => { try { return parseBundle(unb64(String(code).trim())); } catch { return null; } };
@@ -86,6 +87,7 @@
     QUESTS.forEach((q) => { PROG[q.id] = new Set(bd.progress[q.id] || []); });
     persist(); write(RUNE_KEY, bd.runes);
     if (bd.objectives !== null) write(OBJECTIVE_KEY, bd.objectives);
+    write(EARNED_KEY, bd.earned || {});
     G = { name: bd.name, seed: bd.seed, since: bd.since, evidence: bd.evidence, lv: levelOf(xpOf(bd)).n }; write(GUILD_KEY, G);
     refreshProgress(); placeYou(); renderPanel(); draw(); refreshHud();
     window.Book?.refreshSavedProgress();
@@ -238,14 +240,14 @@
     const skills = Object.keys(st.runes).filter((k) => lessons.has(k.split(':')[0])).map((k) => esc(k.split(':')[1].replace(/-/g, ' ')));
     const who = bd.name ? esc(bd.name) : 'This adventurer';
     return `<div class="gc__badge"><canvas width="64" height="64" aria-hidden="true"></canvas><div style="display:grid;gap:.5rem">
-      <h3>Walks the ${esc(r.name)}</h3><small>${earned ? 'Earned' : 'Not earned yet'} · ${who}</small>
+      <h3>Walks the ${esc(r.name)}</h3><small>${earned ? 'Earned' : 'Not earned yet'} · ${who}${earned && bd.earned?.[r.n] ? ' · ' + esc(monthLabel(bd.earned[r.n])) : ''}</small>
       <p style="margin:0"><strong>What it means.</strong> ${m.means}</p>
-      <p style="margin:0"><strong>What it takes.</strong> ${m.takes}</p>
+      <p style="margin:0"><strong>What it takes.</strong> ${m.takes}${qs[0] ? ` <a href="/learn#quest=${esc(qs[0].id)}" target="_blank" rel="noopener">See the quests</a>` : ''}</p>
       <p style="margin:0"><strong>Progress.</strong> <span class="gc__steps">counting steps…</span> · ${m.done} of ${m.stops} chapters finished.</p>
       <div><strong>Skills shown.</strong> The runes collected on the way.</div>
       <div class="gc__skills">${skills.length ? skills.map((s) => '<span>' + s + '</span>').join('') : '<span>none collected yet</span>'}</div>
       <div><strong>Evidence.</strong> ${bd.evidence ? '<a href="' + esc(bd.evidence) + '" target="_blank" rel="noopener noreferrer">' + esc(bd.evidence) + '</a>' : (foreign ? 'The holder has not linked a roadmap page.' : 'Add the link to your roadmap page on your guild card. Claude Academy badges belong on that page too.')}</div>
-      <div class="gc__note">Self-reported. This page rebuilds from the holder's save link and is not a signed credential. The evidence is the roadmap page, so judge the work there.</div>
+      <div class="gc__note">Issued by the Learn path on portfolio.tjakoen.com. Self-reported. This page rebuilds from the holder's save link and is not a signed credential. The evidence is the roadmap page, so judge the work there.</div>
       ${foreign ? '' : `<div class="gc__row">${canGoBack ? '<button data-do="back">Back to guild card</button>' : ''}<button class="primary" data-do="copylink">Copy badge link</button></div>`}</div></div>`;
   }
   /* ---------- a badge, when it is earned ---------- */
@@ -285,60 +287,87 @@
     const st = stateNow();
     for (const r of badgeRegions()) {
       if (seal[r.n] || !regionDone(r.n, st)) continue;
-      seal[r.n] = 1; sealBadges(seal); celebrateBadge(r); return;
+      seal[r.n] = 1; sealBadges(seal);
+      const earnedAt = read(EARNED_KEY); earnedAt[r.n] = new Date().toISOString().slice(0, 7); write(EARNED_KEY, earnedAt);
+      celebrateBadge(r); return;
     }
   }
 
   /* ---------- the short badge link ----------
-     A badge page shows one region, so its link carries only that: the name, the evidence link, which stops are done, how many lines were
-     read in each, and which runes were collected, packed as numbers and ended with a checksum. The old link carried the whole save, over
-     a thousand characters after a finished path. The pieces that depend on the path's shape (stop counts, rune order) are tied to a
-     fingerprint of the region as it is now, so a link made before the path changed says so instead of showing the wrong skills.
-     A checksum catches a link that a chat app cut or changed. It does not stop anyone writing a link by hand: nothing on a static site
-     holds a secret to sign with, and the badge page already says it is self-reported. */
+     A badge page shows one region, so its link carries only that: the name, the evidence link, the month it was earned, and for each quest
+     the holder has touched its finished stops, the lines read and the runes. Quests, lessons and runes are named by a short hash of their
+     own ids, never by their place in a list, so reordering the path or adding a quest leaves old links reading correctly; anything a link
+     names that the path no longer has is left out. The last two bytes are a checksum, which catches a link that a chat app cut or changed.
+     It does not stop anyone writing a link by hand: a static site holds no secret to sign with, and the page says it is self-reported. */
+  const BADGE_LINK_VERSION = 4;
   const ints = { w: () => { const b = []; return { b, int(n) { while (n >= 128) { b.push((n % 128) | 128); n = Math.floor(n / 128); } b.push(n); }, str(t) { const u = new TextEncoder().encode(t); this.int(u.length); b.push(...u); } }; } };
   const reader = (bytes) => { let i = 0; const need = () => { if (i >= bytes.length) throw new Error('short'); }; return { int() { let n = 0, m = 1; for (;;) { need(); const c = bytes[i++]; n += (c & 127) * m; if (c < 128) return n; m *= 128; if (m > 2 ** 42) throw new Error('long'); } }, str() { const len = this.int(); if (i + len > bytes.length) throw new Error('short'); const t = new TextDecoder().decode(Uint8Array.from(bytes.slice(i, i + len))); i += len; return t; }, done: () => i === bytes.length }; };
   const checksum = (bytes) => { let a = 1, b = 0; for (const x of bytes) { a = (a + x) % 251; b = (b + a) % 251; } return a * 251 + b; };
+  const hash16 = (text) => { let a = 0x811c9dc5; for (const ch of String(text)) { a ^= ch.charCodeAt(0); a = Math.imul(a, 0x01000193); } return (a >>> 0) % 65521; };
   const toB64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const fromB64 = (c) => Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0));
   const maskParts = (flags) => { const out = []; for (let at = 0; at < flags.length; at += 28) { let n = 0; flags.slice(at, at + 28).forEach((on, k) => { if (on) n += 2 ** k; }); out.push(n); } return out; };
   const flagsFrom = (reads, length) => { const flags = []; for (let at = 0; at < length; at += 28) { const n = reads(); for (let k = 0; k < 28 && at + k < length; k++) flags.push(Math.floor(n / 2 ** k) % 2 === 1); } return flags; };
-  /* what a region is made of right now: its quests with their stops, and the lines and runes of each lesson stop, in a fixed order */
-  async function regionShape(r) {
-    const quests = regionQuests(r.n), pairs = [], lessons = [];
-    for (const q of quests) for (const [lesson, at] of (q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]))) {
+  const monthLabel = (ym) => { const [y, m] = String(ym).split('-').map(Number); return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + y; };
+  const monthNumber = (ym) => { const m = /^(\d{4})-(\d{2})$/.exec(ym || ''); return m ? (+m[1] - 2000) * 12 + (+m[2] - 1) + 1 : 0; };
+  const monthText = (n) => n > 0 ? `${2000 + Math.floor((n - 1) / 12)}-${String(((n - 1) % 12) + 1).padStart(2, '0')}` : '';
+  /* a quest's lines, in order, as { lesson, at, lines } so a count can be written for each */
+  async function questSteps(q) {
+    const out = [];
+    for (const [lesson, at] of (q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]))) {
       const data = lesson && at != null ? await lessonOf(lesson) : null;
-      pairs.push({ lesson, at, lines: data?.stops?.[at]?.beats?.length || 0 });
-      if (data && !lessons.some((l) => l.id === lesson)) lessons.push({ id: lesson, runes: (data.stops || []).flatMap((st) => (st.runes || []).map((x) => x.id)) });
+      out.push({ lesson, at, lines: data?.stops?.[at]?.beats?.length || 0, runes: data && lesson ? (data.stops || []).flatMap((st) => (st.runes || []).map((x) => x.id)) : [] });
     }
-    const text = quests.map((q) => q.id + ':' + q.stops.length).join('|') + '#' + pairs.map((x) => x.lines).join(',') + '#' + lessons.map((l) => l.id + ':' + l.runes.join('.')).join('|');
-    return { quests, pairs, lessons, print: checksum(Array.from(new TextEncoder().encode(text))) };
+    return out;
   }
   async function shortBadgeCode(r, bd) {
-    const shape = await regionShape(r), w = ints.w();
-    w.int(3); w.int(r.n); w.int(shape.print); w.str(bd.name || ''); w.str(bd.evidence || ''); w.str(bd.since || '');
-    shape.quests.forEach((q) => maskParts(q.stops.map((_, i) => (bd.progress[q.id] || []).includes(i))).forEach((n) => w.int(n)));
-    shape.pairs.forEach((x) => w.int(x.lesson && x.at != null ? Math.min((bd.objectives?.[`${x.lesson}:${x.at}`] || []).filter((i) => i < x.lines).length, x.lines) : 0));
-    shape.lessons.forEach((l) => maskParts(l.runes.map((id) => !!bd.runes[`${l.id}:${id}`])).forEach((n) => w.int(n)));
+    const w = ints.w(), quests = regionQuests(r.n);
+    w.int(BADGE_LINK_VERSION); w.int(r.n); w.int(monthNumber(bd.earned?.[r.n])); w.str(bd.name || ''); w.str(bd.evidence || '');
+    const touched = [];
+    for (const q of quests) {
+      const steps = await questSteps(q), read = steps.map((x) => (x.lesson && x.at != null ? Math.min((bd.objectives?.[`${x.lesson}:${x.at}`] || []).filter((i) => i < x.lines).length, x.lines) : 0));
+      if ((bd.progress[q.id] || []).length || read.some((c) => c > 0)) touched.push({ q, read });
+    }
+    w.int(touched.length);
+    for (const { q, read } of touched) {
+      w.int(hash16(q.id)); w.int(q.stops.length);
+      maskParts(q.stops.map((_, i) => (bd.progress[q.id] || []).includes(i))).forEach((n) => w.int(n));
+      read.forEach((c) => w.int(c));
+    }
+    const lessons = new Map();
+    for (const q of quests) for (const x of await questSteps(q)) if (x.lesson && !lessons.has(x.lesson)) lessons.set(x.lesson, x.runes);
+    const got = [...lessons].map(([id, runes]) => [id, runes.filter((rune) => bd.runes[`${id}:${rune}`])]).filter(([, list]) => list.length);
+    w.int(got.length);
+    got.forEach(([id, list]) => { w.int(hash16(id)); w.int(list.length); list.forEach((rune) => w.int(hash16(rune))); });
     const sum = checksum(w.b); w.b.push(sum >> 8, sum & 255);
     return toB64(w.b);
   }
-  /* gives { why: 'damaged' } for a link that was cut or changed, { r, why: 'changed', bd } when the path has changed since it was made
-     (only the name and the evidence can be trusted then), or { r, bd } for a badge that reads back exactly */
+  /* { why: 'damaged' } for a link that was cut or changed, { why: 'newer' } for one from a later format, otherwise { r, bd } */
   async function badgeFromShort(code) {
     let bytes; try { bytes = fromB64(code); } catch { return { why: 'damaged' }; }
     if (bytes.length < 8 || checksum(bytes.slice(0, -2)) !== (bytes[bytes.length - 2] << 8 | bytes[bytes.length - 1])) return { why: 'damaged' };
     try {
-      const rd = reader(bytes.slice(0, -2));
-      if (rd.int() !== 3) return { why: 'damaged' };
-      const n = rd.int(), r = REG.find((x) => x.n === n); if (!r || !regionQuests(n).length) return { why: 'damaged' };
-      const print = rd.int(), name = cleanName(rd.str()), evidence = cleanUrl(rd.str()), sinceRaw = rd.str(), since = /^\d{4}-\d{2}$/.test(sinceRaw) ? sinceRaw : '';
-      const shape = await regionShape(r), who = { name, evidence, since, seed: 'BADGE' };
-      if (shape.print !== print) return { r, why: 'changed', bd: { ...who, progress: {}, runes: {}, objectives: null } };
-      const progress = {}; shape.quests.forEach((q) => { const got = flagsFrom(() => rd.int(), q.stops.length).map((on, i) => (on ? i : -1)).filter((i) => i >= 0); if (got.length) progress[q.id] = got; });
-      const objectives = {}; shape.pairs.forEach((x) => { const c = rd.int(); if (x.lesson && x.at != null && c > 0) objectives[`${x.lesson}:${x.at}`] = Array.from({ length: Math.min(c, x.lines) }, (_, i) => i); });
-      const runes = {}; shape.lessons.forEach((l) => { flagsFrom(() => rd.int(), l.runes.length).forEach((on, i) => { if (on) runes[`${l.id}:${l.runes[i]}`] = 1; }); });
-      return rd.done() ? { r, bd: { ...who, progress, runes, objectives } } : { why: 'damaged' };
+      const rd = reader(bytes.slice(0, -2)), version = rd.int();
+      if (version > BADGE_LINK_VERSION) return { why: 'newer' };
+      if (version !== BADGE_LINK_VERSION) return { why: 'damaged' };
+      const n = rd.int(), r = REG.find((x) => x.n === n), quests = regionQuests(n); if (!r || !quests.length) return { why: 'damaged' };
+      const earned = monthText(rd.int()), name = cleanName(rd.str()), evidence = cleanUrl(rd.str());
+      const progress = {}, objectives = {}, runes = {};
+      for (let k = rd.int(); k > 0; k--) {
+        const id = rd.int(), count = rd.int(), q = quests.find((x) => hash16(x.id) === id);
+        const flags = flagsFrom(() => rd.int(), count), steps = q ? await questSteps(q) : [];
+        const counts = Array.from({ length: count }, () => rd.int());
+        if (!q || q.stops.length !== count) continue;                  // the quest changed shape: leave its old numbers out
+        const got = flags.map((on, i) => (on ? i : -1)).filter((i) => i >= 0); if (got.length) progress[q.id] = got;
+        steps.forEach((x, i) => { const c = counts[i] || 0; if (x.lesson && x.at != null && c > 0) objectives[`${x.lesson}:${x.at}`] = Array.from({ length: Math.min(c, x.lines) }, (_, j) => j); });
+      }
+      const lessons = new Map();
+      for (const q of quests) for (const x of await questSteps(q)) if (x.lesson && !lessons.has(hash16(x.lesson))) lessons.set(hash16(x.lesson), { id: x.lesson, runes: x.runes });
+      for (let k = rd.int(); k > 0; k--) {
+        const lesson = lessons.get(rd.int()), count = rd.int();
+        for (let j = 0; j < count; j++) { const h = rd.int(); const id = lesson?.runes.find((rune) => hash16(rune) === h); if (lesson && id) runes[`${lesson.id}:${id}`] = 1; }
+      }
+      return rd.done() ? { r, bd: { name, evidence, since: '', seed: 'BADGE', progress, runes, objectives, earned: earned ? { [n]: earned } : {} } } : { why: 'damaged' };
     } catch { return { why: 'damaged' }; }
   }
 
@@ -408,9 +437,9 @@
     const short = /^#b=([A-Za-z0-9_-]+)$/.exec(location.hash);
     if (short) {
       const got = await badgeFromShort(short[1]);
-      if (got.bd && !got.why) { openBadge(got.r, got.bd, true); return; }
-      if (got.bd) { openBadge(got.r, got.bd, true, null, 'This link was made before the path changed, so only the name and the evidence link can be shown. Ask the holder for a fresh link.'); return; }
-      openDialog('<div class="gc__badge"><div style="display:grid;gap:.5rem"><h3>This badge link did not open</h3><p style="margin:0">The link looks cut off or changed on the way, often by a chat app. Ask the holder to copy it again from their guild card.</p></div></div>', 'Badge link problem');
+      if (got.bd) { openBadge(got.r, got.bd, true); return; }
+      const text = got.why === 'newer' ? 'This link was made by a newer version of the path than this page. Reload to get the latest, or ask the holder for a fresh link.' : 'The link looks cut off or changed on the way, often by a chat app. Ask the holder to copy it again from their guild card.';
+      openDialog(`<div class="gc__badge"><div style="display:grid;gap:.5rem"><h3>This badge link did not open</h3><p style="margin:0">${text}</p></div></div>`, 'Badge link problem');
       return;
     }
     const m = /^#badge=(\d{1,2})\.([A-Za-z0-9_-]+)$/.exec(location.hash); if (!m) return;
@@ -418,7 +447,7 @@
   }
   addEventListener('hashchange', applyHash);
 
-  window.Guild = { xp: () => xpOf(stateNow()), level: () => levelOf(xpOf(stateNow())), bundle, codeOf, bundleFromCode, parseBundle, applyBundle, open: openCard, LEVELS };
+  window.Guild = { xp: () => xpOf(stateNow()), level: () => levelOf(xpOf(stateNow())), bundle, codeOf, bundleFromCode, parseBundle, applyBundle, shortBadgeCode, badgeFromShort, open: openCard, LEVELS };
   if (!G.lv) { G.lv = levelOf(xpOf(stateNow())).n; write(GUILD_KEY, G); }
   refreshHud(); setInterval(tick, 700);
   (window.qmReady || Promise.resolve()).then(applyHash);
