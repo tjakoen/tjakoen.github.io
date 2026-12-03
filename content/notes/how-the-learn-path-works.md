@@ -141,8 +141,9 @@ The words are the same either way. The label is there because you should always 
 listening to. I am not hiding the machine. A clone that passed as me would be a small lie about a thing I
 care about, and I teach people to check what they are told.
 
-The clone is still being generated. As I write this, the voice for the later quests is only partly done, so
-for now some of them are read by the clone and the rest are still waiting for it.
+The clone has finished reading every line of the path. That is 216 lines it made for the quests after the
+Harbor, plus 23 alternate takes on lines I had already recorded. In the Harbor you can switch between my
+voice and the clone's.
 
 ## What I have not shown
 
