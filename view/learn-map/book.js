@@ -245,7 +245,7 @@
     if (!fresh) return;
     if (si === S.stop) {
       const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
-      renderTrial(); renderReadActions(); renderDots();
+      renderTrial(); renderReadActions(); renderDots(); renderReadCount();
       if (onTrial) ui.guide.querySelector('.bk__trial input')?.focus({ preventScroll: true });   // a re-render must not drop focus, or Escape stops closing the book
       if (objectivesDone() && !S.playing && !S.ended && !justDone) toast('Every line of this chapter is covered.');
     } else if (savedCovered(si).size === stop.beats.length && !justDone) {
@@ -355,6 +355,7 @@
           </div></div>
       <div class="bk__footer controls" hidden>
         <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
+        <output class="bk__readcount" aria-live="polite" hidden></output>
         <div class="bk__stop-nav" role="group" aria-label="Stop navigation"><button type="button" data-do="prevstop" aria-label="Previous stop">${panelNavIcon('prev')}</button><details class="route-picker"><summary title="Choose a stop"><span class="check" aria-hidden="true"></span><span class="label"></span></summary><div class="route-picker__popup"><div class="route-picker__list"></div></div></details><button type="button" data-do="nextstop" aria-label="Next stop">${panelNavIcon('next')}</button></div>
       </div>
       <div class="bk__toasts" role="region" aria-label="Rune notifications" aria-live="polite" hidden></div><div class="toast bk__toast" hidden></div></div>
@@ -367,7 +368,7 @@
     ui.reward = root.querySelector('.bk__reward:not(.bk__confirm)');
     ui.confirm = root.querySelector('.bk__confirm');
     ui.runeNotice = root.querySelector('.bk__toasts');
-    ui.footer = root.querySelector('.bk__footer');
+    ui.footer = root.querySelector('.bk__footer'); ui.readcount = root.querySelector('.bk__readcount');
     /* The rune card floats above the control bar, so it has to know how tall that bar is: two rows on
        a phone, one on a wide screen, and no rows in note-only mode. */
     new ResizeObserver(() => root.style.setProperty('--bk-footer-h', `${ui.footer.getBoundingClientRect().height}px`)).observe(ui.footer);
@@ -533,6 +534,13 @@
     }
   }
   function revealScriptLine() { ui.alt.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }
+  /* Reading the note alone has no Guide to say how far along it is, so the footer says it: a part counts once it has stayed on screen for a moment. */
+  function renderReadCount() {
+    const on = S.reader && !!S.lesson; ui.readcount.hidden = !on; if (!on) return;
+    const total = stopOf().beats.length, n = Math.min(covered.size, total);
+    ui.readcount.textContent = n === total ? 'Every part read' : `${n} of ${total} parts read`;
+    ui.readcount.title = 'A part counts once it has been on screen for a moment, so scroll at reading pace.';
+  }
   function renderTrial() {
     const trial = ui.guide.querySelector('.bk__trial');
     trial.innerHTML = `<h4>Trial</h4><span>${readingText(stopOf().trial)}</span>
@@ -920,7 +928,7 @@
       <section class="trial bk__trial"></section>`;
     covered = readCovered();
     ui.objectives.open = false;
-    renderObjectives(); renderTrial(); renderReadActions(); renderProjectTask(qq, q.local);
+    renderObjectives(); renderTrial(); renderReadActions(); renderProjectTask(qq, q.local); renderReadCount();
     updateVoice();
     renderDots();
     if (S.reader) {
@@ -937,6 +945,16 @@
   function renderDots() { ui.dots.innerHTML = S.lesson.stops.map((_, i) => `<i ${doneStop(i) ? 'data-d' : ''} ${i === S.stop ? 'data-now' : ''}></i>`).join(''); }
 
   let navigation = 0, diagramListeners;
+  /* Figures grow when they upgrade, after the note has already scrolled to the stop's line, and that can push the line off screen
+     (a phone opening on a later stop showed the top of the note under a stop 2 heading). Put the line back only if it has gone. */
+  function keepPlace() {
+    if (!S.lesson || S.solo || !ui.noteBody) return;
+    const from = stopOf().from;
+    const target = S.reader ? (from === 'intro' ? null : ui.noteBody.querySelector(`#${CSS.escape(from)}`)) : marks[0];
+    if (!target) return;
+    const box = ui.note.getBoundingClientRect(), at = target.getBoundingClientRect();
+    if (at.bottom < box.top || at.top > box.bottom) scrollNote(target);
+  }
   async function mountNote(slug, request) {
     diagramListeners?.abort();
     clearMarks(); ui.noteBody = null;
@@ -947,8 +965,7 @@
       const box = note.cloneNode(true);
       if (root.classList.contains('bk--bionic')) setNoteBionic(box, true);
       ui.note.replaceChildren(box); ui.noteBody = box; ui.note.scrollTop = 0;
-      mountNoteDiagrams(box);
-      mountNoteFigures(box);
+      Promise.all([mountNoteDiagrams(box), mountNoteFigures(box)]).then(() => { if (request === navigation && ui.noteBody === box) keepPlace(); });
     }
     catch {
       if (request !== navigation) return;
@@ -1112,7 +1129,7 @@
     opener = opts.opener || document.activeElement;
     root.hidden = false; document.body.style.overflow = 'hidden';
     root.querySelector('.bk__x').focus();
-    background = Array.from(document.body.children).filter((el) => el instanceof HTMLElement && el !== root && !el.inert && !el.matches('script,style'));
+    background = Array.from(document.body.children).filter((el) => el instanceof HTMLElement && el !== root && !el.inert && !el.matches('script,style,.lvl'));   // the level-up banner is a live region the book itself triggers, so it must stay announced
     background.forEach((el) => { el.inert = true; });
     const request = ++navigation;
     setLoading(true);

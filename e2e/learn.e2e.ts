@@ -379,6 +379,24 @@ test("a phone reader can complete a stop and reach the roadmap and evidence with
   await expect(reloaded.locator("#panel .stopline").first()).toHaveAttribute("data-done", "");
 });
 
+test("on a phone, beginning a later stop opens the note at that stop, not at the top of the note", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/learn#stop=start-here.2");
+  const frame = await frameOf(page);
+  await frame.getByRole("button", { name: "Begin this stop" }).click();
+  const book = frame.locator(".bk");
+  await expect(book.locator(".bk__crumb")).toContainText("Stop 2 of 2");
+  await expect(book.locator(".bk__note mark").first()).toBeInViewport({ timeout: 8000 });
+});
+
+test("Begin quest on a quest already finished starts again from its first stop, not its last", async ({ page }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { PROG["start-here"].add(0); PROG["start-here"].add(1); persist(); selectQuest("start-here"); });
+  await frame.locator('[data-act="begin"]').click();
+  await expect(frame.locator(".bk__crumb")).toContainText("Stop 1 of 2");
+});
+
 test("a Harbor task links back to an earlier milestone and hides future work", async ({ page }) => {
   await page.goto("/learn#stop=ai-teammate-never-asks-questions.2");
   const frame = await frameOf(page);
@@ -622,6 +640,7 @@ test("reading the note without the guide earns the objectives and the runes of e
   await expect(note.locator("h3")).toBeVisible();
   const covered = (stop = 0) => frame.evaluate((i) => (JSON.parse(localStorage.getItem("learn.objectives.v1") || "{}")[`harbor:${i}`] || []).slice().sort(), stop);
   expect(await covered()).toEqual([]);
+  await expect(book.locator(".bk__readcount")).toHaveText("0 of 7 parts read");
   // scroll down the way a reader does, pausing on each screen long enough to read it
   // in steps shorter than the panel, so no text slips between two stops
   const steps = await note.evaluate((el) => Math.ceil((el.scrollHeight - el.clientHeight) / (el.clientHeight * 0.85)));
@@ -640,6 +659,7 @@ test("reading the note without the guide earns the objectives and the runes of e
   const done = () => frame.evaluate(() => (JSON.parse(localStorage.getItem("learn.progress.v1") || "{}")["start-here"] || []).slice().sort());
   await expect.poll(done, { timeout: 8000 }).toEqual([0, 1]);
   await expect(book.locator(".bk__trial input")).toBeChecked();
+  await expect(book.locator(".bk__readcount")).toHaveText("Every part read");
 });
 
 test("with the guide open, lines on screen at the start are the guide's, and scrolling the note earns the lines read", async ({ page }) => {
@@ -892,6 +912,57 @@ test("the guild card saves a code, loads it back, and refuses a bad one", async 
   await frame.locator('[data-do="loadcode"]').click();
   expect(await frame.evaluate(() => localStorage.getItem("learn.progress.v1"))).toContain('"start-here":[0]');
   expect(await frame.evaluate(() => localStorage.getItem("learn.objectives.v1"))).toBe('{"start-here:0":[0,1]}');
+});
+
+test("the guild card takes Enter in its fields, says when a code is copied, and says when progress is restored", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await resetGuild(frame);
+  const code = await frame.evaluate(() => {
+    PROG["start-here"].add(0); PROG["start-here"].add(1);
+    persist();
+    const saved = Guild.codeOf(Guild.bundle());
+    PROG["start-here"].clear();
+    persist();
+    return saved;
+  });
+  await frame.locator(".gh").click();
+  const card = frame.getByRole("dialog", { name: "Guild card" });
+  await card.getByRole("textbox", { name: "Adventurer name" }).fill("Sam");
+  await card.getByRole("textbox", { name: "Adventurer name" }).press("Enter");
+  await expect(card.getByRole("heading")).toHaveText("Sam");
+  await card.getByRole("textbox", { name: "Roadmap page link" }).fill("https://example.com/roadmap");
+  await card.getByRole("textbox", { name: "Roadmap page link" }).press("Enter");
+  await expect(card.getByRole("status")).toHaveText("Evidence link saved.");
+  await card.getByRole("button", { name: "Copy save code" }).click();
+  await expect(card.getByRole("status")).toHaveText("Save code copied.");
+  await card.getByRole("textbox", { name: "Save code" }).fill(code);
+  await card.getByRole("textbox", { name: "Save code" }).press("Enter");
+  await expect(frame.getByRole("dialog", { name: "Guild card" }).getByRole("status")).toHaveText("Progress restored: Apprentice, 200 XP.");
+});
+
+test("a level won inside the Questbook shows in front of the book and is announced, not hidden behind it", async ({ page }) => {
+  await page.goto("/learn#stop=start-here.1");
+  const frame = await frameOf(page);
+  await frame.getByRole("button", { name: /^Begin (this stop|quest)/ }).click();
+  const book = frame.locator(".bk");
+  await book.locator(".bk__trial input").check();
+  await book.getByRole("button", { name: "Next stop" }).click();
+  await book.locator(".bk__trial input").check();
+  await expect(frame.locator(".lvl")).toBeVisible();
+  expect(await frame.evaluate(() => {
+    const z = (sel: string) => Number(getComputedStyle(document.querySelector(sel)!).zIndex);
+    return z(".lvl") > z(".bk") && !(document.querySelector(".lvl") as HTMLElement).inert;
+  })).toBe(true);
+});
+
+test("the quest brief promises the XP a student can earn: a hundred a trial, and runes on top", async ({ page }) => {
+  await page.goto("/learn#stop=start-here.1");
+  const frame = await frameOf(page);
+  await expect(frame.locator("#panel .quest-meta")).toContainText("+200 XP and runes");  const done = frame.getByRole("button", { name: "Mark stop 1 as done" });
+  await done.click();
+  await expect(frame.getByRole("button", { name: "Mark stop 1 as not done" })).toBeVisible();
 });
 
 test("a badge link rebuilds the badge page from the code alone, with the evidence link and no claim of a credential", async ({ page }) => {

@@ -130,7 +130,8 @@
 .gc__won-card button.primary { background:var(--q-accent); color:var(--q-accent-ink); }
 @media (max-width:640px) { .gc__won-card { grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; } }
 @media (prefers-reduced-motion:no-preference) { .gc__won-card { animation:wonin .45s cubic-bezier(.2,.9,.3,1) both; } @keyframes wonin { from { transform:translateY(18px) scale(.96); opacity:0; } to { transform:none; opacity:1; } } }
-.lvl { position:fixed; left:50%; top:14px; transform:translateX(-50%); z-index:80; display:flex; gap:.7rem; align-items:center; padding:.55rem 1.1rem; background:var(--q-accent); color:var(--q-accent-ink); border:3px solid var(--q-ink); box-shadow:4px 4px 0 var(--q-ink); font:700 .85rem ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; animation:lvlpop .5s steps(5) 1; }
+/* Above the questbook (z-index 100): the lessons are where trials get ticked, so that is where a level is won. */
+.lvl { position:fixed; left:50%; top:14px; transform:translateX(-50%); z-index:120; display:flex; gap:.7rem; align-items:center; padding:.55rem 1.1rem; background:var(--q-accent); color:var(--q-accent-ink); border:3px solid var(--q-ink); box-shadow:4px 4px 0 var(--q-ink); font:700 .85rem ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; animation:lvlpop .5s steps(5) 1; }
 .lvl[hidden] { display:none; } @keyframes lvlpop { from { transform:translate(-50%,-40px); } to { transform:translate(-50%,0); } }
 @media (prefers-reduced-motion: reduce) { .lvl { animation:none; } }
 @media (max-width:860px) { .gh { right:auto; left:50px; } }
@@ -304,12 +305,13 @@
     const cross = d.querySelector('.gc__x'), fresh = cross.cloneNode(true);
     cross.replaceWith(fresh); fresh.addEventListener('click', toCard);
   }
-  function copy(text, btn, msg) {
-    const done = () => { const old = btn.textContent; btn.textContent = msg; setTimeout(() => { btn.textContent = old; }, 1600); };
+  function copy(text, btn, msg, say) {
+    const done = () => { const old = btn.textContent; btn.textContent = msg; setTimeout(() => { btn.textContent = old; }, 1600); say?.(msg + '.'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => window.prompt('Copy this', text)); else window.prompt('Copy this', text);
   }
 
-  function openCard(trigger = document.activeElement) {
+  const restored = () => { const x = xpOf(stateNow()); return 'Progress restored: ' + levelOf(x).name + ', ' + x + ' XP.'; };
+  function openCard(trigger = document.activeElement, notice = '') {
     const { xp, lv } = refreshHud(), nx = nextOf(lv), st = stateNow(), pct = nx ? Math.round((xp - lv.at) / (nx.at - lv.at) * 100) : 100;
     const d = openDialog(`<div class="gc__head"><canvas width="24" height="24" aria-hidden="true"></canvas><div style="display:grid;gap:.15rem"><h3>${esc(G.name || 'Unnamed adventurer')}</h3><div>${esc(lv.name)} · Lv ${lv.n}</div><small>${G.since ? 'Member since ' + esc(G.since) + ' · ' : ''}seed ${esc(G.seed)}</small></div></div>
       <div><small>Experience</small><div class="xpbar" role="img" aria-label="${pct} percent of the way to the next level"><i style="width:${pct}%"></i></div><strong>${xp} XP${nx ? ' · ' + (nx.at - xp) + ' to ' + esc(nx.name) : ' · top level'}</strong></div>
@@ -318,7 +320,7 @@
       <label>Link to your roadmap page (the evidence)<span class="gc__row"><input type="url" data-f="evidence" value="${esc(G.evidence || '')}" placeholder="https://you.github.io/roadmap" aria-label="Roadmap page link"><button data-do="evidence">Save link</button></span></label>
       <div class="gc__row"><button class="primary" data-do="savefile">Save file</button><button data-do="savecode">Copy save code</button><button data-do="loadfile">Load file</button><input type="file" accept="application/json,.json" hidden data-f="file"></div>
       <label>Load a save code<span class="gc__row"><input type="text" data-f="code" placeholder="Paste a save code" aria-label="Save code"><button data-do="loadcode">Load</button></span></label>
-      <div class="gc__note" data-msg role="status" aria-live="polite">Progress is saved in this browser. The file or code moves it to another device. It is self-reported and not a signed credential.</div>`, 'Guild card', trigger);
+      <div class="gc__note" data-msg role="status" aria-live="polite">${esc(notice) || 'Progress is saved in this browser. The file or code moves it to another device. It is self-reported and not a signed credential.'}</div>`, 'Guild card', trigger);
     drawHero(d.querySelector('.gc__head canvas'), G.name || G.seed);
     const row = d.querySelector('.gc__badges'), msg = d.querySelector('[data-msg]'), say = (t) => { msg.textContent = t; };
     badgeRegions().forEach((r) => { const on = regionDone(r.n, st), b = h('button', on ? '' : 'off'); b.type = 'button'; b.append(medalCanvas(r.n, on)); b.append(h('span', '', esc(r.name))); b.setAttribute('aria-label', r.name + ' badge, ' + (on ? 'earned' : 'not earned yet')); b.addEventListener('click', () => openBadge(r, bundle(), false, trigger)); row.append(b); });
@@ -328,13 +330,19 @@
       if (a === 'name') { G.name = cleanName(d.querySelector('[data-f=name]').value); write(GUILD_KEY, G); refreshHud(); closeDialog(); openCard(trigger); }
       else if (a === 'evidence') { const raw = d.querySelector('[data-f=evidence]').value.trim(), u = cleanUrl(raw); if (raw && !u) { say('That is not a web address. Use one that starts with https://.'); return; } G.evidence = u; write(GUILD_KEY, G); say(u ? 'Evidence link saved.' : 'Evidence link cleared.'); }
       else if (a === 'savefile') { download('grain-quest-' + slug() + '.json', JSON.stringify(bundle(), null, 2)); say('Save file downloaded.'); }
-      else if (a === 'savecode') copy(codeOf(bundle()), e.target, 'Code copied');
+      else if (a === 'savecode') copy(codeOf(bundle()), e.target, 'Save code copied', say);
       else if (a === 'loadfile') d.querySelector('[data-f=file]').click();
-      else if (a === 'loadcode') { const bd = bundleFromCode(d.querySelector('[data-f=code]').value); if (!bd) { say('That code did not load. Check that you pasted all of it.'); return; } applyBundle(bd); closeDialog(); openCard(trigger); }
+      else if (a === 'loadcode') { const bd = bundleFromCode(d.querySelector('[data-f=code]').value); if (!bd) { say('That code did not load. Check that you pasted all of it.'); return; } applyBundle(bd); closeDialog(); openCard(trigger, restored()); }
+    });
+    /* Enter in a field does what its button beside it does, so a typed name or pasted code does not need a second trip to the mouse. */
+    d.addEventListener('keydown', (e) => {
+      const field = e.key === 'Enter' && !e.isComposing && e.target.matches?.('input[data-f]') ? e.target.dataset.f : '';
+      const action = { name: 'name', evidence: 'evidence', code: 'loadcode' }[field]; if (!action) return;
+      e.preventDefault(); d.querySelector(`[data-do=${action}]`).click();
     });
     d.querySelector('[data-f=file]').addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return; if (f.size > 200000) { say('That file is too large to be a save.'); return; }
-      f.text().then((t) => { const bd = parseBundle(t); if (!bd) { say('That file did not load. It is not a save from this path.'); return; } applyBundle(bd); closeDialog(); openCard(trigger); }, () => say('That file could not be read.'));
+      f.text().then((t) => { const bd = parseBundle(t); if (!bd) { say('That file did not load. It is not a save from this path.'); return; } applyBundle(bd); closeDialog(); openCard(trigger, restored()); }, () => say('That file could not be read.'));
     });
   }
   hud.addEventListener('click', () => openCard(hud));

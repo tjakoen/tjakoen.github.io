@@ -247,6 +247,7 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk--full .bk__sheet { width:100%; height:100dvh; box-shadow:none; }
 .bk__footer:not([hidden]) { position:relative; z-index:5; grid-area:4 / 2; display:flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:.3rem; padding:.35rem .8rem .4rem; border-top:1px solid var(--q-line); background:var(--q-paper); }
 .bk__footer .bk__transport { margin-inline-end:auto; }
+.bk__readcount { margin-inline-end:auto; font:.68rem ui-monospace,monospace; color:var(--q-muted); } .bk__readcount[hidden] { display:none; }
 .bk__transport, .bk__stop-nav { display:flex; align-items:center; gap:.25rem; min-width:0; }
 .bk__footer button { font:.68rem/1.2 ui-monospace,monospace; padding:.15rem .4rem; border:2px solid var(--q-ink); background:var(--q-panel); color:var(--q-ink); cursor:pointer; }
 .bk__footer button.primary, .bk__footer button[aria-pressed="true"] { background:var(--q-accent); color:var(--q-accent-ink); }
@@ -1172,7 +1173,7 @@ const PATH=JSON.parse(document.getElementById('qm-path').textContent);
 const DONE=new Set(DATA.done);
 const YOU=[66,96];
 const LEVEL={intro:1,intermediate:2,deep:3}, CLASS={learn:'Learner',build:'Builder',lead:'Leader',teach:'Teacher'};
-QUESTS.forEach(q=>{ q.lv=LEVEL[q.level]||1; q.xp=25*q.min+100*q.stops.length; q.cls=q.aud.map(a=>CLASS[a]||a).join(', '); q.done=DONE.has(q.id); });
+QUESTS.forEach(q=>{ q.lv=LEVEL[q.level]||1; q.xp=100*q.stops.length; q.cls=q.aud.map(a=>CLASS[a]||a).join(', '); q.done=DONE.has(q.id); });
 /* Progress is per stop. The saved progress here is a sample: two quests finished and one stop of the third. In the real build it comes from the guild card's save. */
 const PARTIAL=DATA.partial, PROG={};
 /* Progress is the reader's own, kept in this browser and nowhere else (self-reported, so only the reader can be fooled). The lesson book
@@ -1689,9 +1690,9 @@ function renderPanel(){
   else { const qq=QUESTS.find(x=>x.id===sel.id), r=REG[qq.region-1];
     const primary=qq.lesson?`<button class="primary" data-act="begin">${sel.t==='stop'?'Begin this stop':'Begin quest'}</button>`:'<button class="primary" data-act="note">Read the note</button>';
     const readOnly=qq.lesson?'<button data-act="note">Read the note only</button>':'';
-    const markStop=sel.t==='stop'?`<button data-act="done">${PROG[qq.id].has(sel.i)?'Undo: open again':'Mark stop '+(sel.i+1)+' as done'}</button>`:'';
+    const markStop=sel.t==='stop'?`<button data-act="done">${PROG[qq.id].has(sel.i)?'Mark stop '+(sel.i+1)+' as not done':'Mark stop '+(sel.i+1)+' as done'}</button>`:'';
     h=(sel.t==='stop'?pnav(qq.short,`data-q="${qq.id}"`,`${qq.short} › Stop ${sel.i+1}`,neighbours()):pnav(r.name,`data-r="${r.n}"`,`${r.name} › ${qq.short}`,neighbours()))+sceneHead(r.scene,40,'quest-scene')+`<div class="pc-body quest-brief"><span class="ribbon">Stage ${qq.stage} · Quest ${qq.order} of ${QUESTS.length}${qq.draft?' · Draft':''}</span><h3>${qq.title}</h3>
-      <p class="quest-meta">Lv ${qq.lv} · +${qq.xp.toLocaleString()} XP · ~${qq.min} min</p>
+      <p class="quest-meta">Lv ${qq.lv} · +${qq.xp.toLocaleString()} XP and runes · ~${qq.min} min</p>
       <div class="quest-topics"><strong>It covers</strong><ul>${qq.learn.map(l=>`<li>${l}</li>`).join('')}</ul></div>
       <div class="stopbox"><div class="stopbox__h"><strong>${qq.stops.length} stops</strong>${primary}</div>${qq.stops.map((st,j)=>`<div class="stopline" data-s="${j}" ${sel.t==='stop'&&sel.i===j?'data-sel':''} ${PROG[qq.id].has(j)?'data-done':''}><span class="sn">${PROG[qq.id].has(j)?'\u2713':j+1}</span><span>${st}</span>${(qq.id===YOUQ.id&&j===YOUQ.i)?'<b class="here">You are here</b>':''}</div>`).join('')}
       ${readOnly||markStop?`<div class="quest-actions" role="group" aria-label="More quest actions">${readOnly}${markStop}</div>`:''}</div></div>`; }
@@ -1722,7 +1723,7 @@ panel.addEventListener('click',e=>{ const b=e.target.closest('[data-q],[data-r],
    the reader on to /notes/<slug> once it publishes, so a link to it never has to change by hand. */
 const noteHref=qq=>(qq.draft?'/drafts/':'/notes/')+qq.id;
 function openQuest(id,lesson,stop,opener,task){ const qq=QUESTS.find(x=>x.id===id);
-  if(qq.lesson){ let j=stop>=0?stop:0; if(stop<0) while(j<qq.stops.length-1&&PROG[qq.id].has(j)) j++; /* a note whose lesson is cut in two parts names each stop's lesson and place in ls */ const at=qq.ls?qq.ls[j]:[qq.lesson,qq.li[j]]; Book.open({lesson:at[0],stop:at[1],reader:!lesson,opener,task}); return; }
+  if(qq.lesson){ let j=stop>=0?stop:0; if(stop<0){ while(j<qq.stops.length-1&&PROG[qq.id].has(j)) j++; if(PROG[qq.id].has(j)) j=0; /* every stop done: begin again from the first */ } /* a note whose lesson is cut in two parts names each stop's lesson and place in ls */ const at=qq.ls?qq.ls[j]:[qq.lesson,qq.li[j]]; Book.open({lesson:at[0],stop:at[1],reader:!lesson,opener,task}); return; }
   if(lesson) toast('This note has no lesson yet. Opening the note.');
   Book.open({quest:id,solo:true,opener,task}); }
 /* The book (book.js) calls this when it closes, so the map shows the stops the reader finished. */
