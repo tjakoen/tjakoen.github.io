@@ -84,8 +84,8 @@ The recording was the easy part and the clean-up was not. Two things went wrong 
 listening.
 
 The first was the room. I ran the loudness step first, which levels the whole take, and it lifted my quiet
-room's noise by about 6 dB, so a clean take sounded ambient. The fix was to put a noise gate before the levelling, so the pauses are shut before
-anything gets louder. Order mattered more than any setting.
+room's noise by about 6 dB, so a clean take sounded ambient. The fix was to put a noise gate before the
+levelling, so the pauses are shut before anything gets louder. Order mattered more than any setting.
 
 The second was my own thumb. Every take started with the thump of the key I pressed to begin, and then a
 second small bump when I let go. The clean-up now finds that shape and cuts it, and leaves a take alone
@@ -99,7 +99,7 @@ not the same person from the first lesson to the last.
 ## Then I asked myself the question
 
 150 lines in, I stopped and asked whether I really wanted to keep doing this. Reading my own notes into a
-microphone, one line at a time, for every quest on the path, for every quest on the path, was a lot to sign up for, and the honest
+microphone, one line at a time, for every quest on the path, was a lot to sign up for, and the honest
 alternative to a clone was a path that goes quiet after the first island.
 
 I was never a fan of AI voices. That is a plain fact about me, and I would have said no to this a year ago.
