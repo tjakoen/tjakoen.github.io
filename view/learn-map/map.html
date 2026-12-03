@@ -320,6 +320,11 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 /* GRAIN styles its own diagram: the book only gives it the tokens the component reads and one
    behaviour change, so a vertical swipe scrolls the note instead of panning the drawing. */
 .bk__text .diagram__svg { touch-action:pan-y pinch-zoom; }
+.bk--figmodal .bk__leafnote { z-index:50; overflow:visible; } /* lift the note's page above the book's own bar while a diagram is open */
+.bk__fig-shade { position:fixed; inset:0; z-index:40; background:color-mix(in srgb,var(--q-ink) 55%,transparent); }
+.bk__text figure.bk__fig-modal { position:fixed; inset:.75rem; z-index:41; margin:0; max-width:none; display:flex; flex-direction:column; background:var(--q-panel); border:3px solid var(--q-ink); padding:.5rem; box-sizing:border-box; }
+.bk__text figure.bk__fig-modal .diagram__svg { flex:1 1 auto; min-height:0; width:100%; height:100%; max-height:none; }
+.bk__text .diagram__bar [data-expand-fig] { margin-inline-start:auto; }
 /* The diagram boxes were measured in the headless browser's serif, so the labels use it too (see atoms/diagram-fit). */
 .bk__text svg[id^="mill-d-"] :is(.nodeLabel, .edgeLabel, .label, .cluster-label) { font-family:"Times New Roman", Times, serif; }
 .bk__text svg[id^="mill-d-"] foreignObject { overflow:visible; }

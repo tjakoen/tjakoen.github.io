@@ -399,8 +399,14 @@
     const expand = root.querySelector('[data-expand]');
     expand.addEventListener('click', () => setFull(!root.classList.contains('bk--full')));
     document.addEventListener('click', (e) => { if (ui.stopPicker?.open && !ui.stopPicker.contains(e.target)) ui.stopPicker.open = false; }, true);
+    root.addEventListener('click', (e) => {
+      const expand = e.target.closest('[data-expand-fig]');
+      if (expand) { toggleFigureModal(expand.closest('figure.diagram')); return; }
+      if (e.target.closest('[data-close-fig]')) toggleFigureModal(null);
+    });
     root.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      if (root.querySelector('figure.bk__fig-modal')) { e.stopPropagation(); toggleFigureModal(null); return; }
       e.stopPropagation();
       if (ui.reward.open || ui.confirm.open) return;       // each closes itself on Escape
       if (ui.stopPicker.open) {
@@ -938,6 +944,29 @@
      viewer's class names, and a Mermaid fence arrives as a plain figure with a bare SVG. Both are
      handed to the same generated island the note pages load, so pan, zoom and tracing behave the same
      here as on the page. */
+  /* A diagram opens full size over the book, for a screen too small to read it in the column. The figure itself moves into view, so pan and zoom keep working; a placeholder keeps the note from jumping. */
+  function toggleFigureModal(figure) {
+    const open = root.querySelector('figure.bk__fig-modal');
+    if (open) {
+      open.classList.remove('bk__fig-modal');
+      root.classList.remove('bk--figmodal');
+      root.querySelector('.bk__fig-shade')?.remove();
+      const back = open.querySelector('[data-expand-fig]'); back.textContent = '⤢'; back.title = back.ariaLabel = 'Open the diagram full size';
+      open._holder?.remove(); open._holder = null;
+      open.querySelector('[data-zoom="reset"]')?.click();
+      back.focus();
+      if (!figure || figure === open) return;
+    }
+    if (!figure) return;
+    const holder = document.createElement('div'); holder.style.height = figure.getBoundingClientRect().height + 'px';
+    figure.before(holder); figure._holder = holder;
+    const shade = document.createElement('div'); shade.className = 'bk__fig-shade'; shade.dataset.closeFig = '';
+    figure.before(shade);   // beside the figure, so both share one stacking context
+    figure.classList.add('bk__fig-modal');
+    root.classList.add('bk--figmodal');
+    const close = figure.querySelector('[data-expand-fig]'); close.textContent = '✕'; close.title = close.ariaLabel = 'Close the full-size diagram';
+    figure.querySelector('[data-zoom="reset"]')?.click();
+  }
   async function mountNoteDiagrams(note) {
     const figures = [...note.querySelectorAll('figure.diagram, figure[data-variant="diagram"]')];
     if (!figures.length) return;
@@ -959,6 +988,16 @@
         figure.classList.add('diagram');
         figure.dataset.diagram = frame.dataset.diagram;
         figure.prepend(frame.querySelector('.diagram__bar'));
+      }
+      // Panning is the one thing the hint needs to say; the buttons explain themselves.
+      for (const figure of figures) {
+        const hint = figure.querySelector('.diagram__hint'); if (hint) hint.textContent = 'Drag to pan.';
+        const bar = figure.querySelector('.diagram__bar');
+        if (bar && !bar.querySelector('[data-expand-fig]')) {
+          const open = document.createElement('button');
+          open.type = 'button'; open.dataset.expandFig = ''; open.textContent = '⤢'; open.title = open.ariaLabel = 'Open the diagram full size';
+          bar.append(open);
+        }
       }
       diagramListeners = new AbortController();
       mountDiagrams(diagramListeners.signal);

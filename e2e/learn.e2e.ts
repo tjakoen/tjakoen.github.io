@@ -1478,3 +1478,21 @@ test.describe("on a phone, close in", () => {
     await expect(frame.locator("#q")).toBeHidden();
   });
 });
+
+test("a diagram opens full size over the book, says only that it pans, and Escape closes it without closing the book", async ({ page }) => {
+  await page.route("**/learn-map/audio/**", (route) => route.abort());
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => { localStorage.clear(); selectQuest("start-here"); });
+  await frame.locator('[data-act="note"]').click();
+  const book = frame.locator(".bk");
+  const figure = book.locator(".bk__note figure.diagram").first();
+  await expect(figure.locator(".diagram__hint")).toHaveText("Drag to pan.");
+  await figure.locator("[data-expand-fig]").click();
+  await expect(figure).toHaveClass(/bk__fig-modal/);
+  const box = (await figure.boundingBox())!;
+  expect(box.height).toBeGreaterThan(300);
+  await page.keyboard.press("Escape");
+  await expect(figure).not.toHaveClass(/bk__fig-modal/);
+  await expect(book).toBeVisible();
+});
