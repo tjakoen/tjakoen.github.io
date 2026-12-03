@@ -181,7 +181,9 @@ code { background:var(--q-paper); border:1px solid var(--q-line); padding:0 .3re
 .dlg .aivoice[hidden] { display:none; }
 .dlg .plate { font:700 .62rem ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--q-muted); }
 .dlg .say { font:.8rem/1.45 Georgia,serif; color:var(--q-ink); }
-.dlg .say span:not(.u) { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.22em; text-decoration-color:var(--q-ink); }
+.dlg .say .u { opacity:.4; }
+.dlg .say .now { background:color-mix(in srgb, var(--q-ink) 14%, transparent); border-radius:2px; }
+@media (prefers-reduced-motion:no-preference) { .dlg .say span { transition:opacity .18s linear; } }
 .trial { border:2px dashed var(--q-muted); padding:.4rem .5rem; display:grid; gap:.25rem; }
 .trial label { font:.72rem ui-monospace,monospace; display:flex; gap:.4rem; align-items:center; }
 .leaf ul { margin:0; padding-left:1rem; }
