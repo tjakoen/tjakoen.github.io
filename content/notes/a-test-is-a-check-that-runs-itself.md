@@ -106,7 +106,7 @@ failing. It also helps whoever comes next. The next session, another forgetful A
 run the tests to see whether it broke something. The tests are a memory that runs.
 
 ```mermaid label="The test loop: the AI writes a test for a done line and you watch it fail, it builds until the test passes, you commit, and a later change that breaks the piece turns the test red again so the next session sees it."
-flowchart LR
+flowchart TD
   Write["Write a test for one done line"] --> Red["Watch it fail"]
   Red --> Build["Build until it passes"]
   Build --> Green["Green: commit"]
