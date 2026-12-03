@@ -7,9 +7,10 @@ author: "Tjakoen Stolk"
 status: PUBLISHED
 type: note
 date: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-03
 changelog:
   - "2026-12-02 | Added a section on who checks the table of contents, after a reader asked how I notice a pointer that has gone stale. It names the one pointer I write by hand, the checks I added for it, the second-reader pass, what its first run showed, and what is still unproven."
+  - "2026-12-03 | The session-start row now prints the when line a pass covered over the line as it stands, after the same reader asked whether to show the old line or only flag the move. It says what that covers and what an edit before the first recording would leave unseen."
 readingTime: "~10 min"
 tags: [ai, rag, retrieval, standards, tooling]
 people: [shivani-virdi, stanimir-tenev]
@@ -465,7 +466,7 @@ After I posted this, [Stanimir Tenev](/people#stanimir-tenev) asked the question
 
 His own setup has the same split. His task board is rebuilt from the folders every time, and the one hand-written line per task is checked by a second model that reads it against the logbook and ranks the ones that disagree. So I did two things. The tests now fail when a when line does not open the way every line does, names a standard that is gone, or cites a section number that no longer exists. And [WHEN-CHECK](/standards/when-check) is the second-reader pass, built as a tool: it sends the when line, the summary and the heading tree to a model, scores how well they still agree, and ranks the lowest. I ran it once across all 30 standards. The lowest score was 0.60, and reading the file showed the model was half right. It reads headings only, so it flagged a rule that sits in a prompt below them. A low score means hard to find, not false.
 
-A row at session start now lists the standards whose when line, summary or headings have changed since a pass last covered them. The pass still costs money, so I start it by hand. A full run takes about 25 minutes, since each call loads my session hooks. The tests show that the pointers resolve, and the pass shows what is hard to find. Neither shows that a when line is still true.
+A row at session start now lists the standards whose when line, summary or headings have changed since a pass last covered them. When the when line itself moved, the row prints the line that was covered over the line as it stands, because the difference between two lines is quick to judge and a bare flag sends me digging. That came from the same reader, who tested a version of it on his own tool. I recovered the covered lines for all 30 standards from git, so none of them started without a history. Anything edited before the first recording would have stayed unseen. The pass still costs money, so I start it by hand. A full run takes about 25 minutes, since each call loads my session hooks. The tests show that the pointers resolve, and the pass shows what is hard to find. Neither shows that a when line is still true.
 
 ## The name was the only part missing
 
