@@ -521,8 +521,8 @@ test("a human take keeps the wizard guide and the AI alternate switches to the r
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(plate).toHaveText("Meccha-Tjakoen, the new guide");
-  await expect(label).toBeVisible();
-  await expect(label).toContainText("AI Voice");
+  await expect(toggle).toHaveText("AI Voice");   // the switch names the voice, so the static label stays hidden
+  await expect(label).toBeHidden();
   expect(await book.locator(".bk__guide canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL())).not.toBe(wizard);
   await toggle.click();
   await expect(plate).toHaveText("Tjakoen, the Guide");

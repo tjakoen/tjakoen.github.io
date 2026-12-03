@@ -354,7 +354,7 @@
         <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button><button data-do="nextquest" hidden>Next quest</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
       <div class="bk__footer controls" hidden>
-        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button> <button data-do="voice" aria-pressed="false" hidden></button></div>
+        <div class="bk__transport" role="group" aria-label="Lesson playback"><button data-do="prev" aria-label="Previous line" title="Previous line">${skipIcon('prev')}</button> <button data-do="play" class="primary" aria-label="Play">\u25b6</button> <button data-do="next" aria-label="Next line" title="Next line">${skipIcon('next')}</button> <button data-do="speed" aria-label="Playback speed: 1.15×">1.15×</button> <button data-do="mute" aria-pressed="false" aria-label="Mute the voice" title="Mute the voice" hidden></button></div>
         <div class="bk__stop-nav" role="group" aria-label="Stop navigation"><button type="button" data-do="prevstop" aria-label="Previous stop">${panelNavIcon('prev')}</button><details class="route-picker"><summary title="Choose a stop"><span class="check" aria-hidden="true"></span><span class="label"></span></summary><div class="route-picker__popup"><div class="route-picker__list"></div></div></details><button type="button" data-do="nextstop" aria-label="Next stop">${panelNavIcon('next')}</button></div>
       </div>
       <div class="bk__toasts" role="region" aria-label="Rune notifications" aria-live="polite" hidden></div><div class="toast bk__toast" hidden></div></div>
@@ -469,6 +469,7 @@
         if (clipLive()) voice.playbackRate = S.speed;
         else if (S.playing) say(progress);
       } };
+    ui.guide.addEventListener('click', (e) => { if (e.target.closest('[data-do="voice"]')) handleControls(e); });
     ui.ctl.addEventListener('click', handleControls);
     ui.footer.addEventListener('click', handleControls);
     root.dataset.page = 'note';
@@ -490,7 +491,7 @@
     const button = root.querySelector('[data-do="voice"]');
     if (button) {
       button.hidden = !hasAlt();
-      button.textContent = S.ai ? 'AI voice' : 'My voice';
+      button.textContent = S.ai ? 'AI Voice' : 'My Voice';
       button.setAttribute('aria-pressed', String(S.ai));
       const label = S.ai ? 'Voice: AI. Switch to my own recording' : 'Voice: my own recording. Switch to the AI voice';
       button.setAttribute('aria-label', label); button.title = label;
@@ -504,7 +505,7 @@
     drawGuide(dlg.querySelector('canvas'), ai);
     dlg.dataset.voice = ai ? 'ai' : 'me';
     dlg.querySelector('.plate').textContent = ai ? 'Meccha-Tjakoen, the new guide' : 'Tjakoen, the Guide';
-    dlg.querySelector('.aivoice').hidden = !ai;
+    dlg.querySelector('.aivoice').hidden = !ai || hasAlt();   // with a switch, the switch names the voice
   }
   function updateSpeed() {
     const button = root.querySelector('[data-do="speed"]');
@@ -894,13 +895,13 @@
     const stopNumber = qq ? q.local + 1 : S.stop + 1;
     const stopCount = qq ? qq.stops.length : S.lesson.stops.length;
     ui.crumb.textContent = (r ? r.name + ' · ' : '') + (qq ? 'Quest ' + qq.order + ' · ' : '') + 'Stop ' + stopNumber + ' of ' + stopCount + ' · ' + s.title;
-    ui.guide.innerHTML = `<div class="dlg"><div class="portrait"><canvas width="24" height="24" aria-hidden="true"></canvas><small class="aivoice" hidden>AI Voice</small></div><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
+    ui.guide.innerHTML = `<div class="dlg"><div class="portrait"><canvas width="24" height="24" aria-hidden="true"></canvas><small class="aivoice" hidden>AI Voice</small><button type="button" class="voicebtn" data-do="voice" aria-pressed="false" hidden></button></div><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
       <section class="bk__takeaways"><h4>Chapter takeaways</h4><ul>${s.digest.map((point) => `<li>${readingText(point)}</li>`).join('')}</ul></section>
       <section class="trial bk__trial"></section>`;
     covered = readCovered();
     ui.objectives.open = false;
     renderObjectives(); renderTrial(); renderReadActions(); renderProjectTask(qq, q.local);
-    paintGuide();
+    updateVoice();
     renderDots();
     if (S.reader) {
       clearMarks();

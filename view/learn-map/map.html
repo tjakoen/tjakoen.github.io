@@ -159,7 +159,7 @@ code { background:var(--q-paper); border:1px solid var(--q-line); padding:0 .3re
 .note .crumb { font:.75rem ui-monospace,monospace; color:var(--q-muted); letter-spacing:.06em; text-transform:uppercase; margin-left:-1.6rem; }
 .note h3 { font-size:1.5rem; line-height:1.2; margin:.4rem 0 1rem; }
 .note p { position:relative; }
-.hl { background:linear-gradient(transparent 55%, color-mix(in srgb,var(--q-accent) 32%,transparent) 55%); outline:2px solid var(--q-accent); outline-offset:2px; }
+.hl { outline:2px solid var(--q-accent); outline-offset:2px; }
 .margin-rune { position:absolute; left:-2.1rem; top:.1rem; width:28px; height:28px; border:2px solid var(--q-ink); background:var(--q-panel); box-shadow:0 0 0 3px color-mix(in srgb,var(--q-accent) 45%,transparent); }
 .toast { position:absolute; right:1rem; bottom:1rem; background:var(--q-accent); color:var(--q-accent-ink); border:3px solid var(--q-ink); box-shadow:3px 3px 0 var(--q-ink); padding:.25rem .7rem; font:700 .74rem ui-monospace,monospace; }
 .side { padding:.9rem; background:var(--q-ground); display:grid; gap:.7rem; align-content:start; }
@@ -179,6 +179,9 @@ code { background:var(--q-paper); border:1px solid var(--q-line); padding:0 .3re
 .dlg[data-voice="ai"] { grid-template-columns:min(8rem,34%) 1fr; }
 .dlg .aivoice { font:700 .58rem/1.3 ui-monospace,monospace; color:var(--q-ink); background:var(--q-ground2); border:1px solid var(--q-ink); padding:.2rem .3rem; overflow-wrap:break-word; hyphens:none; text-align:center; box-sizing:border-box; align-self:stretch; }
 .dlg .aivoice[hidden] { display:none; }
+.dlg .voicebtn { font:700 .58rem/1.3 ui-monospace,monospace; color:var(--q-ink); background:var(--q-ground2); border:1px solid var(--q-ink); padding:.2rem .3rem; text-align:center; box-sizing:border-box; align-self:stretch; width:100%; min-width:0; cursor:pointer; }
+.dlg .voicebtn[hidden] { display:none; }
+.dlg .voicebtn:hover { background:var(--q-panel); }
 .dlg .plate { font:700 .62rem ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--q-muted); }
 .dlg .say { font:.8rem/1.45 Georgia,serif; color:var(--q-ink); }
 .dlg .say .u { opacity:.4; }
