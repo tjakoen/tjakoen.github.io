@@ -662,7 +662,7 @@
   function focusTrial() {
     setTab('book');
     const trial = ui.guide.querySelector('.bk__trial');
-    trial.scrollIntoView({ block: 'nearest' });
+    trial.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
     trial.querySelector('input').focus({ preventScroll: true });
   }
   function renderObjectives() {
@@ -753,7 +753,7 @@
     line?.setAttribute('aria-current', 'step');
     if (previous && line) {
       const panelBounds = ui.alt.getBoundingClientRect(), previousBounds = previous.getBoundingClientRect();
-      if (previousBounds.top < panelBounds.bottom && previousBounds.bottom > panelBounds.top) line.scrollIntoView({ block: 'nearest' });
+      if (previousBounds.top < panelBounds.bottom && previousBounds.bottom > panelBounds.top) line.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
     }
   }
 
@@ -998,7 +998,7 @@
     if (objectivesDone() && !doneStop(S.stop)) {
       ui.objectives.open = false;
       setTab('book');
-      ui.guide.querySelector('.bk__trial').scrollIntoView({ block: 'nearest' });
+      ui.guide.querySelector('.bk__trial').scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
     }
     ui.fill.style.width = '100%'; ui.flag.style.left = 'calc(100% - 10px)';
   }
