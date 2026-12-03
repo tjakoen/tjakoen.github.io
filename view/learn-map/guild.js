@@ -289,12 +289,68 @@
     }
   }
 
-  function openBadge(r, bd, foreign, backTo = null) {
+  /* ---------- the short badge link ----------
+     A badge page shows one region, so its link carries only that: the name, the evidence link, which stops are done, how many lines were
+     read in each, and which runes were collected, packed as numbers and ended with a checksum. The old link carried the whole save, over
+     a thousand characters after a finished path. The pieces that depend on the path's shape (stop counts, rune order) are tied to a
+     fingerprint of the region as it is now, so a link made before the path changed says so instead of showing the wrong skills.
+     A checksum catches a link that a chat app cut or changed. It does not stop anyone writing a link by hand: nothing on a static site
+     holds a secret to sign with, and the badge page already says it is self-reported. */
+  const ints = { w: () => { const b = []; return { b, int(n) { while (n >= 128) { b.push((n % 128) | 128); n = Math.floor(n / 128); } b.push(n); }, str(t) { const u = new TextEncoder().encode(t); this.int(u.length); b.push(...u); } }; } };
+  const reader = (bytes) => { let i = 0; const need = () => { if (i >= bytes.length) throw new Error('short'); }; return { int() { let n = 0, m = 1; for (;;) { need(); const c = bytes[i++]; n += (c & 127) * m; if (c < 128) return n; m *= 128; if (m > 2 ** 42) throw new Error('long'); } }, str() { const len = this.int(); if (i + len > bytes.length) throw new Error('short'); const t = new TextDecoder().decode(Uint8Array.from(bytes.slice(i, i + len))); i += len; return t; }, done: () => i === bytes.length }; };
+  const checksum = (bytes) => { let a = 1, b = 0; for (const x of bytes) { a = (a + x) % 251; b = (b + a) % 251; } return a * 251 + b; };
+  const toB64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const fromB64 = (c) => Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0));
+  const maskParts = (flags) => { const out = []; for (let at = 0; at < flags.length; at += 28) { let n = 0; flags.slice(at, at + 28).forEach((on, k) => { if (on) n += 2 ** k; }); out.push(n); } return out; };
+  const flagsFrom = (reads, length) => { const flags = []; for (let at = 0; at < length; at += 28) { const n = reads(); for (let k = 0; k < 28 && at + k < length; k++) flags.push(Math.floor(n / 2 ** k) % 2 === 1); } return flags; };
+  /* what a region is made of right now: its quests with their stops, and the lines and runes of each lesson stop, in a fixed order */
+  async function regionShape(r) {
+    const quests = regionQuests(r.n), pairs = [], lessons = [];
+    for (const q of quests) for (const [lesson, at] of (q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]))) {
+      const data = lesson && at != null ? await lessonOf(lesson) : null;
+      pairs.push({ lesson, at, lines: data?.stops?.[at]?.beats?.length || 0 });
+      if (data && !lessons.some((l) => l.id === lesson)) lessons.push({ id: lesson, runes: (data.stops || []).flatMap((st) => (st.runes || []).map((x) => x.id)) });
+    }
+    const text = quests.map((q) => q.id + ':' + q.stops.length).join('|') + '#' + pairs.map((x) => x.lines).join(',') + '#' + lessons.map((l) => l.id + ':' + l.runes.join('.')).join('|');
+    return { quests, pairs, lessons, print: checksum(Array.from(new TextEncoder().encode(text))) };
+  }
+  async function shortBadgeCode(r, bd) {
+    const shape = await regionShape(r), w = ints.w();
+    w.int(3); w.int(r.n); w.int(shape.print); w.str(bd.name || ''); w.str(bd.evidence || ''); w.str(bd.since || '');
+    shape.quests.forEach((q) => maskParts(q.stops.map((_, i) => (bd.progress[q.id] || []).includes(i))).forEach((n) => w.int(n)));
+    shape.pairs.forEach((x) => w.int(x.lesson && x.at != null ? Math.min((bd.objectives?.[`${x.lesson}:${x.at}`] || []).filter((i) => i < x.lines).length, x.lines) : 0));
+    shape.lessons.forEach((l) => maskParts(l.runes.map((id) => !!bd.runes[`${l.id}:${id}`])).forEach((n) => w.int(n)));
+    const sum = checksum(w.b); w.b.push(sum >> 8, sum & 255);
+    return toB64(w.b);
+  }
+  /* gives { why: 'damaged' } for a link that was cut or changed, { r, why: 'changed', bd } when the path has changed since it was made
+     (only the name and the evidence can be trusted then), or { r, bd } for a badge that reads back exactly */
+  async function badgeFromShort(code) {
+    let bytes; try { bytes = fromB64(code); } catch { return { why: 'damaged' }; }
+    if (bytes.length < 8 || checksum(bytes.slice(0, -2)) !== (bytes[bytes.length - 2] << 8 | bytes[bytes.length - 1])) return { why: 'damaged' };
+    try {
+      const rd = reader(bytes.slice(0, -2));
+      if (rd.int() !== 3) return { why: 'damaged' };
+      const n = rd.int(), r = REG.find((x) => x.n === n); if (!r || !regionQuests(n).length) return { why: 'damaged' };
+      const print = rd.int(), name = cleanName(rd.str()), evidence = cleanUrl(rd.str()), sinceRaw = rd.str(), since = /^\d{4}-\d{2}$/.test(sinceRaw) ? sinceRaw : '';
+      const shape = await regionShape(r), who = { name, evidence, since, seed: 'BADGE' };
+      if (shape.print !== print) return { r, why: 'changed', bd: { ...who, progress: {}, runes: {}, objectives: null } };
+      const progress = {}; shape.quests.forEach((q) => { const got = flagsFrom(() => rd.int(), q.stops.length).map((on, i) => (on ? i : -1)).filter((i) => i >= 0); if (got.length) progress[q.id] = got; });
+      const objectives = {}; shape.pairs.forEach((x) => { const c = rd.int(); if (x.lesson && x.at != null && c > 0) objectives[`${x.lesson}:${x.at}`] = Array.from({ length: Math.min(c, x.lines) }, (_, i) => i); });
+      const runes = {}; shape.lessons.forEach((l) => { flagsFrom(() => rd.int(), l.runes.length).forEach((on, i) => { if (on) runes[`${l.id}:${l.runes[i]}`] = 1; }); });
+      return rd.done() ? { r, bd: { ...who, progress, runes, objectives } } : { why: 'damaged' };
+    } catch { return { why: 'damaged' }; }
+  }
+
+  function openBadge(r, bd, foreign, backTo = null, notice = '') {
     const back = backTo !== null;
-    const d = openDialog(badgeBody(bd, r, foreign, back), 'Badge: Walks the ' + r.name);
+    const d = openDialog(badgeBody(bd, r, foreign, back) + (notice ? `<div class="gc__note" role="status">${esc(notice)}</div>` : ''), 'Badge: Walks the ' + r.name);
     drawMedal(d.querySelector('.gc__badge canvas'), HUES[(r.n - 1) % HUES.length], regionDone(r.n, { progress: bd.progress, runes: bd.runes }));
     fillSteps(d.querySelector('.gc__steps'), r, bd);
-    d.querySelector('[data-do=copylink]')?.addEventListener('click', (e) => { copy(location.origin + '/learn#badge=' + r.n + '.' + codeOf(bundle()), e.target, 'Link copied'); });
+    /* The link is built as the page opens, so the click can copy at once: a browser only lets a copy follow a click directly. */
+    const linkReady = shortBadgeCode(r, bd).then((code) => location.origin + '/learn#b=' + code);
+    let link = ''; linkReady.then((l) => { link = l; });
+    d.querySelector('[data-do=copylink]')?.addEventListener('click', async (e) => { const btn = e.target; copy(link || await linkReady, btn, 'Link copied'); });
     if (!back) return;
     /* opened from the guild card, so the close button and Escape return to the card rather than
        dropping the reader out to the map */
@@ -348,7 +404,15 @@
   hud.addEventListener('click', () => openCard(hud));
 
   /* a badge link: #badge=<region>.<code> shows that holder's badge page from the code alone, and never touches this browser's own progress */
-  function applyHash() {
+  async function applyHash() {
+    const short = /^#b=([A-Za-z0-9_-]+)$/.exec(location.hash);
+    if (short) {
+      const got = await badgeFromShort(short[1]);
+      if (got.bd && !got.why) { openBadge(got.r, got.bd, true); return; }
+      if (got.bd) { openBadge(got.r, got.bd, true, null, 'This link was made before the path changed, so only the name and the evidence link can be shown. Ask the holder for a fresh link.'); return; }
+      openDialog('<div class="gc__badge"><div style="display:grid;gap:.5rem"><h3>This badge link did not open</h3><p style="margin:0">The link looks cut off or changed on the way, often by a chat app. Ask the holder to copy it again from their guild card.</p></div></div>', 'Badge link problem');
+      return;
+    }
     const m = /^#badge=(\d{1,2})\.([A-Za-z0-9_-]+)$/.exec(location.hash); if (!m) return;
     const r = REG.find((x) => x.n === +m[1]), bd = bundleFromCode(m[2]); if (r && bd) openBadge(r, bd, true);
   }

@@ -14,7 +14,7 @@ declare function selectRegion(n: number): void;
 declare function selectQuest(id: string): void;
 declare function selectStop(id: string, i: number): void;
 declare function persist(): void;
-declare const Guild: { xp(): number; codeOf(b: unknown): string; bundle(): { objectives: Record<string, number[]> } };
+declare const Guild: { xp(): number; codeOf(b: unknown): string; bundle(): { objectives: Record<string, number[]> }; parseBundle(text: string): unknown; applyBundle(bd: unknown): void };
 
 const frameOf = async (page: Page) => {
   const handle = await page.locator("#learn-frame").elementHandle();
@@ -1016,6 +1016,46 @@ test("a badge link rebuilds the badge page from the code alone, with the evidenc
   await expect(badge.locator(".gc__steps")).toHaveText("Step progress is unavailable for this older badge.");
   // looking at someone else's badge never writes to this browser's own progress
   expect(await frame.evaluate(() => localStorage.getItem("learn.progress.v1"))).toBeNull();
+});
+
+test("the copied badge link is short, rebuilds the badge with its steps and skills, and says so when it was cut off", async ({ page, context, browser }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await resetGuild(frame);
+  const rune = await frame.evaluate(async () => {
+    const lesson = await (await fetch("lessons/harbor.json")).json();
+    const id: string = lesson.stops[0].runes[0].id;
+    const progress: Record<string, number[]> = {};
+    QUESTS.filter((q) => (q as Quest & { region: number }).region === 1).forEach((q) => { progress[q.id] = q.stops.map((_, i) => i); });
+    const save = { v: 2, name: "Short Link", seed: "ABC234", since: "2026-11", evidence: "https://example.com/roadmap", progress, runes: { ["harbor:" + id]: 1 }, objectives: { "harbor:0": [0, 1, 2] } };
+    Guild.applyBundle(Guild.parseBundle(JSON.stringify(save)));
+    return id.replace(/-/g, " ");
+  });
+  await frame.locator(".gh").click();
+  const card = frame.getByRole("dialog", { name: "Guild card" });
+  await card.getByRole("button", { name: /Harbor badge/ }).click();
+  const badge = frame.getByRole("dialog", { name: /Badge: Walks the Harbor/ });
+  await badge.getByRole("button", { name: "Copy badge link" }).click();
+  await expect(badge.getByRole("button", { name: "Link copied" })).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toMatch(/\/learn#b=[A-Za-z0-9_-]+$/);
+  expect(link.length).toBeLessThan(400);
+  // a stranger opens it in a clean browser
+  const other = await browser.newContext(); const guest = await other.newPage();
+  await guest.goto(link);
+  const seen = await frameOf(guest);
+  const shown = seen.getByRole("dialog", { name: /Badge: Walks the Harbor/ });
+  await expect(shown).toContainText("Earned · Short Link");
+  await expect(shown.locator('a[href="https://example.com/roadmap"]')).toBeVisible();
+  await expect(shown.locator(".gc__steps")).toHaveText("3 of " + (await shown.locator(".gc__steps").textContent())!.split(" of ")[1]);
+  await expect(shown).toContainText(rune);
+  expect(await seen.evaluate(() => localStorage.getItem("learn.progress.v1"))).toBeNull();
+  // a chat app that cuts the link in half does not leave a blank page
+  const cut = guest.url().replace(/\/learn#b=(.{20}).*$/, "/learn#b=$1");
+  await guest.goto(cut); await guest.reload();
+  await expect((await frameOf(guest)).getByRole("dialog", { name: "Badge link problem" })).toContainText("cut off or changed");
+  await other.close();
 });
 
 test.describe("on a phone", () => {
