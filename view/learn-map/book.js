@@ -788,8 +788,14 @@
       }
       node.replaceWith(frag);
     }
-    let wordId = -1, inWord = false;
-    const wordOf = cells.map((cell) => { const letter = /[\p{L}\p{N}]/u.test(cell.textContent); if (letter && !inWord) wordId++; inWord = letter || (inWord && /['’-]/.test(cell.textContent)); return letter || inWord ? wordId : -1; });
+    // a sentence ends at . ! ? or … once a space or the end follows it
+    let sentenceId = 0, ended = false;
+    const sentenceOf = cells.map((cell) => {
+      const ch = cell.textContent;
+      if (ended && /\s/.test(ch)) { sentenceId++; ended = false; return sentenceId - 1; }
+      if (!/[\s"'”’)\]]/.test(ch)) ended = /[.!?…]/.test(ch);
+      return sentenceId;
+    });
     let shown = 0;
     function render() {
       const spoken = clipLive() ? (voice.currentTime + TEXT_LEAD_S) / ((voice.duration || clipOf().ms / 1000) - TEXT_EARLY_S) : (performance.now() - lineStart) / duration;
@@ -797,10 +803,9 @@
       // Ease toward the audio position so a stall catches up over a few frames; never pass the target, so the text stays within TEXT_LEAD_S of the voice.
       shown = target < shown || target - shown < 1 ? target : shown + (target - shown) * 0.35;
       const count = Math.floor(shown);
-      // the whole line stays on the page: unread letters are dimmed and the word being spoken is highlighted
-      let word = -1;
-      for (let i = Math.min(count, cells.length) - 1; i >= 0 && word < 0; i--) word = wordOf[i];
-      cells.forEach((cell, i) => { cell.classList.toggle('u', i >= count); cell.classList.toggle('now', word >= 0 && wordOf[i] === word); });
+      // the whole line stays on the page: unread letters are dimmed and the sentence being spoken is highlighted
+      const sentence = count > 0 ? sentenceOf[Math.min(count, cells.length) - 1] : -1;
+      cells.forEach((cell, i) => { cell.classList.toggle('u', i >= count); cell.classList.toggle('now', sentenceOf[i] === sentence); });
       if (count >= cells.length) clearInterval(typer);
     }
     typer = setInterval(render, 32);
