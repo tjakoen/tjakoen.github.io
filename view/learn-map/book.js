@@ -934,6 +934,7 @@
       if (root.classList.contains('bk--bionic')) setNoteBionic(box, true);
       ui.note.replaceChildren(box); ui.noteBody = box; ui.note.scrollTop = 0;
       mountNoteDiagrams(box);
+      mountNoteFigures(box);
     }
     catch {
       if (request !== navigation) return;
@@ -966,6 +967,28 @@
     root.classList.add('bk--figmodal');
     const close = figure.querySelector('[data-expand-fig]'); close.textContent = '✕'; close.title = close.ariaLabel = 'Close the full-size diagram';
     figure.querySelector('[data-zoom="reset"]')?.click();
+  }
+  /* A note can carry live figures, such as the six rules or the model picker. They arrive as static
+     HTML and are upgraded by the same script the note pages load, with the same stylesheet, so a figure
+     that plays on its page plays here. Links inside one stay in the note instead of moving the map. */
+  async function mountNoteFigures(note) {
+    if (!note.querySelector('[data-live-figure]')) return;
+    try {
+      if (!document.querySelector('link[data-live-figure-css]')) {
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet'; sheet.href = '/learn-map/live-figure.css'; sheet.dataset.liveFigureCss = '';
+        await new Promise((done) => { sheet.onload = sheet.onerror = done; document.head.append(sheet); });
+      }
+      const { mountLiveFigures } = await import('/site/figures.js');
+      if (root.hidden || ui.noteBody !== note) return;
+      await mountLiveFigures(note);
+    } catch { /* the static figure stays, and it already says what the figure says */ }
+    for (const link of note.querySelectorAll('[data-live-figure] a[href^="#"]')) {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        note.querySelector('[id="' + CSS.escape(link.getAttribute('href').slice(1)) + '"]')?.scrollIntoView({ block: 'start' });
+      });
+    }
   }
   async function mountNoteDiagrams(note) {
     const figures = [...note.querySelectorAll('figure.diagram, figure[data-variant="diagram"]')];

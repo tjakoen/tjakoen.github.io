@@ -382,10 +382,14 @@ const LEARN_MIME: Record<string, string> = { ".html": "text/html; charset=utf-8"
 // GRAIN's diagram component ships its own stylesheet, and the Questbook shows the same figures the notes
 // do. Serving it from the package keeps one copy: a figure that works on its page works in the book.
 const DIAGRAM_CSS = fileURLToPath(import.meta.resolve("@tjakoen/grain/components/organisms/diagram/diagram.css"));
+const LIVE_FIGURE_CSS = join(config.pagesDir, "..", "components", "molecules", "live-figure", "live-figure.css");
 async function serveLearnMap(pathname: string, req: Request): Promise<Response> {
   const rel = decodeURIComponent(pathname.slice("/learn-map/".length));
   if (rel === "diagram.css") {
     return new Response(Bun.file(DIAGRAM_CSS), { headers: { "Content-Type": "text/css; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-cache" } });
+  }
+  if (rel === "live-figure.css") {
+    return new Response(Bun.file(LIVE_FIGURE_CSS), { headers: { "Content-Type": "text/css; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-cache" } });
   }
   const file = resolve(LEARN_MAP_DIR, rel);
   const mime = LEARN_MIME[extname(file)];

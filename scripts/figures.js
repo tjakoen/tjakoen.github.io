@@ -10,7 +10,8 @@
 // script would break the zero-framework-JS promise. That promise is about frameworks. This page
 // already ships a dozen small vanilla islands (theme, cmdk, lightbox, tabs, terminal), and this is
 // one more of exactly that shape. The static fallback is what keeps the standard's real intent.
-const hosts = [...document.querySelectorAll("[data-live-figure]")];
+export async function mountLiveFigures(root = document) {
+const hosts = [...root.querySelectorAll("[data-live-figure]")];
 const names = new Set(hosts.map((host) => host.dataset.liveFigure));
 const needsWidgets = ["ratio", "matrix", "sprint", "loop", "trap"].some((name) => names.has(name));
 const needsFloor = ["whiplash", "buildorder", "rulegate", "roadmap", "agentloop", "gates", "twopath", "failreport", "costwait", "promotion"]
@@ -65,3 +66,6 @@ for (const host of hosts) {
     host.innerHTML = fallback;
   }
 }
+}
+
+await mountLiveFigures();

@@ -1496,3 +1496,25 @@ test("a diagram opens full size over the book, says only that it pans, and Escap
   await expect(figure).not.toHaveClass(/bk__fig-modal/);
   await expect(book).toBeVisible();
 });
+
+// A note carries live figures (the six rules, the model picker, the Nest). The book has to upgrade them the way the note page does,
+// not leave the static markup that stands in when scripts are off.
+for (const slug of ["how-the-model-layer-works", "necessity-and-the-model-layer", "ten-times-zero", "build-the-floor", "close-the-window-find-a-room", "the-voice-file", "the-site-has-ants"]) {
+  test(`the live figures in ${slug} come alive in the book`, async ({ page }) => {
+    await page.route("**/learn-map/audio/**", (route) => route.abort());
+    await page.goto("/learn");
+    const frame = await frameOf(page);
+    const known = await frame.evaluate((id) => QUESTS.some((q) => q.id === id), slug);
+    test.skip(!known, `${slug} is not a quest`);
+    await frame.evaluate((id) => { localStorage.clear(); selectQuest(id); }, slug);
+    await frame.locator('[data-act="note"]').click();
+    const hosts = frame.locator(".bk__text [data-live-figure]");
+    await expect(hosts.first()).toBeVisible();
+    const staticMarkup = await frame.evaluate(async (id) => {
+      const q = QUESTS.find((x) => x.id === id) as unknown as { draft?: boolean };
+      const html = await (await fetch((q.draft ? "/drafts/" : "/notes/") + id)).text();
+      return [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("[data-live-figure]")].map((h) => (h as HTMLElement).innerHTML.replace(/\s+/g, " ").trim());
+    }, slug);
+    await expect.poll(async () => await hosts.evaluateAll((els, was) => els.filter((e, i) => e.innerHTML.replace(/\s+/g, " ").trim() === was[i]).length, staticMarkup), { timeout: 15000 }).toBe(0);
+  });
+}
