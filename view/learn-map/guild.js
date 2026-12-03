@@ -117,18 +117,20 @@
 .gc__badges canvas { width:44px; height:44px; image-rendering:pixelated; } .gc__badges .off { opacity:.55; }
 .gc__note { border:2px dashed var(--q-muted); padding:.4rem .6rem; font-size:.78rem; }
 .gc__skills { display:flex; gap:.35rem; flex-wrap:wrap; } .gc__skills span { border:2px solid var(--q-line); padding:.1rem .5rem; font:.7rem ui-monospace,monospace; }
-.gc__box--badge { width:min(680px,100%); }
-.gc__badge.gc__bhead { align-items:center; } .gc__bhead h3 { font-size:1.45rem; }
-.gc__pill { justify-self:start; padding:.1rem .6rem; border:2px solid var(--q-ink); font:700 .62rem ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; background:var(--q-accent); color:var(--q-accent-ink); } .gc__pill[data-earned=false] { background:var(--q-panel); color:var(--q-muted); }
-.gc__bdg { display:grid; gap:.85rem; min-width:0; }
-.gc__stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; } .gc__stat { display:grid; gap:.15rem; align-content:start; padding:.5rem .6rem; border:2px solid var(--q-ink); background:var(--q-panel); } .gc__stat b { font:700 1.15rem/1.2 ui-monospace,monospace; } .gc__stat b.gc__ln { font-size:.82rem; } .gc__stat span:not(.gc__steps) { font:.6rem/1.3 ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--q-muted); }
-.gc__sec { display:grid; gap:.3rem; } .gc__sec h4 { margin:0; font:700 .66rem ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--q-roof); } .gc__sec p { margin:0; } .gc__sub { font:.7rem/1.4 ui-monospace,monospace; color:var(--q-muted); }
-.gc__runes { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:.45rem; }
-.gc__rune { display:grid; gap:.2rem; text-align:left; align-content:start; padding:.45rem .6rem; border:2px solid var(--q-ink); background:var(--q-panel); cursor:pointer; min-height:44px; } .gc__rune b { font:700 .74rem ui-monospace,monospace; text-transform:capitalize; } .gc__rune i { font:italic .74rem/1.35 Georgia,serif; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.gc__rune:hover { box-shadow:3px 3px 0 var(--q-ink); } .gc__rune[aria-expanded=true] { background:var(--q-accent); color:var(--q-accent-ink); } .gc__rune[aria-expanded=true] i { -webkit-line-clamp:unset; }
-.gc__runedetail { border-left:5px solid var(--q-accent); background:var(--q-panel); padding:.55rem .8rem; display:grid; gap:.3rem; } .gc__runedetail[hidden] { display:none; } .gc__runedetail blockquote { margin:0; font:italic 1.05rem/1.45 Georgia,serif; } .gc__runedetail p { font-size:.76rem; }
+.gc__box--badge { width:min(880px,100%); }
+.gc__bdg { display:grid; grid-template-columns:minmax(0,290px) minmax(0,1fr); gap:1rem 1.5rem; min-width:0; } .gc__bnote { grid-column:1 / -1; }
+.gc__bleft, .gc__bright { display:grid; gap:.8rem; align-content:start; min-width:0; } .gc__bright { padding-left:1.3rem; border-left:2px dashed var(--q-line); }
+.gc__badge.gc__bhead { align-items:center; } .gc__bhead h3 { font-size:1.3rem; line-height:1.2; }
+.gc__stats { margin:0; display:grid; border:2px solid var(--q-ink); background:var(--q-panel); } .gc__stats > div { display:grid; grid-template-columns:4.6rem minmax(0,1fr); gap:.5rem; align-items:baseline; padding:.35rem .6rem; } .gc__stats > div + div { border-top:2px solid var(--q-line); }
+.gc__stats dt { font:700 .6rem ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--q-roof); } .gc__stats dd { margin:0; font:700 .9rem ui-monospace,monospace; } .gc__stats dd span { font:.7rem ui-monospace,monospace; color:var(--q-muted); font-weight:400; } .gc__stats dd .gc__steps { color:inherit; font:inherit; font-size:.82rem; }
+.gc__sec { display:grid; gap:.25rem; } .gc__sec h4, .gc__bright > h4 { margin:0; font:700 .66rem ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--q-roof); } .gc__sec p { margin:0; } .gc__sub { font:.7rem/1.4 ui-monospace,monospace; color:var(--q-muted); }
+.gc__rgroup { display:grid; gap:.35rem; } .gc__rgroup + .gc__rgroup { margin-top:.5rem; } .gc__rgroup h5 { margin:0; font:700 .74rem Georgia,serif; display:flex; justify-content:space-between; gap:.5rem; border-bottom:2px solid var(--q-line); padding-bottom:.15rem; } .gc__rgroup h5 small { font:.62rem ui-monospace,monospace; color:var(--q-muted); }
+.gc__rtiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+.gc__rune { display:grid; grid-template-columns:34px minmax(0,1fr); gap:.45rem; align-items:center; text-align:left; padding:.25rem .4rem .25rem .25rem; min-height:44px; border:2px solid var(--q-ink); background:var(--q-panel); box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; } .gc__rune canvas { width:34px; height:34px; image-rendering:pixelated; border:2px solid var(--q-ink); background:var(--q-paper); } .gc__rune span { font:700 .68rem/1.25 ui-monospace,monospace; text-transform:capitalize; overflow-wrap:anywhere; }
+.gc__rune:hover, .gc__rune:focus-visible { background:color-mix(in srgb,var(--q-accent) 18%,var(--q-panel)); } .gc__rune[aria-expanded=true] { background:var(--q-accent); color:var(--q-accent-ink); box-shadow:none; transform:translate(2px,2px); } .gc__rune[aria-expanded=true] canvas { background:var(--q-paper); }
+.gc__runedetail { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.8rem; padding:.7rem .85rem; border:3px solid var(--q-ink); background:var(--q-panel); box-shadow:4px 4px 0 var(--q-ink); } .gc__runedetail[hidden] { display:none; } .gc__runedetail > canvas { width:64px; height:64px; image-rendering:pixelated; border:3px solid var(--q-ink); background:var(--q-paper); } .gc__runedetail > div { display:grid; gap:.3rem; min-width:0; } .gc__runedetail .gc__rname { font-size:1.1rem; text-transform:capitalize; } .gc__runedetail blockquote { margin:0; font:italic 1.02rem/1.45 Georgia,serif; } .gc__runedetail p { margin:0; font-size:.78rem; } .gc__said { color:var(--q-ink); }
 .gc__badge { display:flex; gap:1rem; align-items:flex-start; }
-@media (max-width:520px) { .gc__badge.gc__bhead { flex-direction:column; align-items:flex-start; } .gc__stat { padding:.4rem .45rem; } .gc__stat b { font-size:.95rem; } .gc__stat b.gc__ln { font-size:.68rem; } .gc__stat span:not(.gc__steps) { font-size:.52rem; } .gc__runes { grid-template-columns:minmax(0,1fr); } } .gc__badge canvas { width:112px; height:112px; image-rendering:pixelated; border:3px solid var(--q-ink); background:var(--q-paper); flex:0 0 auto; }
+@media (max-width:700px) { .gc__bdg { grid-template-columns:minmax(0,1fr); } .gc__bright { padding-left:0; border-left:0; border-top:2px dashed var(--q-line); padding-top:.8rem; } .gc__runedetail { grid-template-columns:minmax(0,1fr); } .gc__rtiles { grid-template-columns:minmax(0,1fr); } }
 /* the badge-earned overlay: bigger than a rune's, with the medal as the thing you look at */
 .gc__won { position:fixed; inset:0; z-index:70; display:grid; place-items:center; padding:1rem; }
 .gc__won-shade { position:absolute; inset:0; background:color-mix(in srgb,var(--q-ink) 72%,transparent); }
@@ -250,52 +252,62 @@
     const who = bd.name ? esc(bd.name) : 'This adventurer', when = earned && bd.earned?.[r.n] ? esc(monthLabel(bd.earned[r.n])) : '';
     const evidence = bd.evidence ? '<a href="' + esc(bd.evidence) + '" target="_blank" rel="noopener noreferrer">' + esc(bd.evidence) + '</a>' : (foreign ? 'The holder has not linked a roadmap page.' : 'Add the link to your roadmap page on your guild card. Claude Academy badges belong on that page too.');
     return `<div class="gc__bdg">
-      <div class="gc__badge gc__bhead"><canvas width="64" height="64" aria-hidden="true"></canvas><div style="display:grid;gap:.35rem">
-        <span class="gc__pill" data-earned="${earned}">${earned ? 'Region badge' : 'In progress'}</span>
-        <h3>Walks the ${esc(r.name)}</h3>
-        <small>${earned ? 'Earned' : 'Not earned yet'} · ${who}${when ? ' · ' + when : ''}</small>
-      </div></div>
-      <div class="gc__stats">
-        <div class="gc__stat"><b>${m.done} of ${m.stops}</b> <span>chapters finished</span></div>
-        <div class="gc__stat"><b class="gc__ln"><span class="gc__steps">counting steps…</span></b> <span>lines the Guide read or the holder read in the note</span></div>
-        <div class="gc__stat"><b class="gc__rcount">…</b> <span>runes collected</span></div>
+      <div class="gc__bleft">
+        <div class="gc__badge gc__bhead"><canvas width="64" height="64" aria-hidden="true"></canvas><div style="display:grid;gap:.25rem"><h3>Walks the ${esc(r.name)}</h3>
+          <small>${earned ? 'Earned' : 'Not earned yet'} · ${who}${when ? ' · ' + when : ''}</small></div></div>
+        <dl class="gc__stats">
+          <div><dt>Chapters</dt><dd>${m.done} of ${m.stops} <span>chapters finished</span></dd></div>
+          <div><dt>Lines</dt><dd><span class="gc__steps">counting steps…</span></dd></div>
+          <div><dt>Runes</dt><dd><span class="gc__rcount">…</span> <span>runes collected</span></dd></div>
+        </dl>
+        <section class="gc__sec"><h4>What it means</h4><p>${m.means}</p></section>
+        <section class="gc__sec"><h4>What it takes</h4><p>${m.takes}${qs[0] ? ` <a href="/learn#quest=${esc(qs[0].id)}" target="_blank" rel="noopener">See the quests</a>` : ''}</p></section>
+        <section class="gc__sec"><h4>Evidence</h4><p>${evidence}</p></section>
+        <div class="gc__row">${canGoBack ? '<button data-do="back">Back to guild card</button>' : ''}<button class="primary" data-do="copylink">Copy badge link</button><span class="gc__sub" data-linkmsg role="status" aria-live="polite"></span></div>
       </div>
-      <section class="gc__sec"><h4>What it means</h4><p>${m.means}</p></section>
-      <section class="gc__sec"><h4>What it takes</h4><p>${m.takes}${qs[0] ? ` <a href="/learn#quest=${esc(qs[0].id)}" target="_blank" rel="noopener">See the quests</a>` : ''}</p></section>
-      <section class="gc__sec"><h4>What they learned</h4>
-        <p class="gc__sub">A rune is one idea from a chapter. Pick one to read it and see where it was taught.</p>
-        <div class="gc__runedetail" data-runedetail hidden role="region" aria-live="polite"></div>
-        <div class="gc__runes" role="list" data-learned><span class="gc__sub">Reading the runes…</span></div></section>
-      <section class="gc__sec"><h4>Evidence</h4><p>${evidence}</p></section>
-      <div class="gc__note">Issued by the Learn path on portfolio.tjakoen.com. Self-reported. This page rebuilds from the holder's save link and is not a signed credential. The evidence is the roadmap page, so judge the work there.</div>
-      <div class="gc__row">${canGoBack ? '<button data-do="back">Back to guild card</button>' : ''}<button class="primary" data-do="copylink">Copy badge link</button><span class="gc__sub" data-linkmsg role="status" aria-live="polite"></span></div></div>`;
+      <section class="gc__bright"><h4>What they learned</h4>
+        <p class="gc__sub">Each rune is one idea they collected. Pick one to read it in the Guide's words.</p>
+        <div class="gc__runedetail" data-runedetail id="gc-rune-detail" hidden role="region" aria-live="polite"></div>
+        <div data-learned><span class="gc__sub">Reading the runes…</span></div>
+      </section>
+      <div class="gc__note gc__bnote">Issued by the Learn path on portfolio.tjakoen.com. Self-reported. This page rebuilds from the holder's save link and is not a signed credential. The evidence is the roadmap page, so judge the work there.</div></div>`;
   }
-  /* The runes the holder collected in this region, read from the lesson files so each one can say what it is and where it was taught. */
+  /* The runes the holder collected in this region, drawn as the glyphs the book uses and grouped by quest. Each says what it is, in the
+     Guide's own words, and where it was taught. They come from the lesson files, so this waits for those. */
   async function fillLearned(root, r, bd) {
-    const items = [], seen = new Set();
+    const groups = [], seen = new Set();
     for (const q of regionQuests(r.n)) {
-      const pairs = q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]);
+      const pairs = q.ls || q.stops.map((_, i) => [q.lesson, (q.li || [])[i]]), items = [];
       for (const [i, [lesson, at]] of pairs.entries()) {
         const data = lesson && at != null ? await lessonOf(lesson) : null, stop = data?.stops?.[at];
         for (const rune of stop?.runes || []) {
           const key = `${lesson}:${rune.id}`; if (seen.has(key)) continue; seen.add(key);
-          items.push({ key, id: rune.id, quote: rune.quote || '', where: q.stops[i] || stop.title || '', quest: q, index: i });
+          const beat = (stop.beats || []).find((x) => x.section === rune.section && x.quote && String(x.quote).replace(/\s+/g, ' ').includes(String(rune.quote || '').replace(/\s+/g, ' ').slice(0, 24)));
+          items.push({ key, id: rune.id, quote: rune.quote || '', said: rune.means || beat?.text || '', where: q.stops[i] || stop.title || '', quest: q, index: i, have: !!bd.runes[key] });
         }
       }
+      if (items.length) groups.push({ q, items });
     }
     if (!root.isConnected) return;
-    const got = items.filter((x) => bd.runes[x.key]), grid = root.querySelector('[data-learned]'), detail = root.querySelector('[data-runedetail]');
-    root.querySelector('.gc__rcount').textContent = items.length ? `${got.length} of ${items.length}` : String(got.length);
-    if (!got.length) { grid.innerHTML = '<span class="gc__sub">none collected yet</span>'; return; }
-    grid.innerHTML = got.map((x, i) => `<button type="button" class="gc__rune" role="listitem" data-rune="${i}" aria-expanded="false" aria-controls="gc-rune-detail"><b>${esc(x.id.replace(/-/g, ' '))}</b><i>${esc(x.quote)}</i></button>`).join('');
-    detail.id = 'gc-rune-detail';
-    grid.addEventListener('click', (e) => {
+    const all = groups.flatMap((g) => g.items), got = all.filter((x) => x.have), host = root.querySelector('[data-learned]'), detail = root.querySelector('[data-runedetail]');
+    root.querySelector('.gc__rcount').textContent = all.length ? `${got.length} of ${all.length}` : String(got.length);
+    if (!got.length) { host.innerHTML = '<span class="gc__sub">No runes collected yet.</span>'; return; }
+    const ink = getComputedStyle(root).getPropertyValue('--q-ink').trim() || '#2b1d12', glyph = (cv, id) => window.Book?.drawRune?.(cv, window.Book.runeIndex(id), ink);
+    host.innerHTML = groups.filter((g) => g.items.some((x) => x.have)).map((g) => {
+      const mine = g.items.filter((x) => x.have);
+      return `<div class="gc__rgroup"><h5>${esc(g.q.short || g.q.title)} <small>${mine.length} of ${g.items.length}</small></h5><div class="gc__rtiles">${mine.map((x) => `<button type="button" class="gc__rune" data-rune="${all.indexOf(x)}" aria-expanded="false" aria-controls="gc-rune-detail"><canvas width="21" height="21" aria-hidden="true"></canvas><span>${esc(x.id.replace(/-/g, ' '))}</span></button>`).join('')}</div></div>`;
+    }).join('');
+    host.querySelectorAll('[data-rune]').forEach((b) => glyph(b.querySelector('canvas'), all[+b.dataset.rune].id));
+    host.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-rune]'); if (!btn) return;
-      const x = got[+btn.dataset.rune], open = btn.getAttribute('aria-expanded') === 'true';
-      grid.querySelectorAll('[data-rune]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      const x = all[+btn.dataset.rune], open = btn.getAttribute('aria-expanded') === 'true';
+      host.querySelectorAll('[data-rune]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
       if (open) { detail.hidden = true; return; }
       btn.setAttribute('aria-expanded', 'true');
-      detail.innerHTML = `<small>Rune · ${esc(x.id.replace(/-/g, ' '))}</small><blockquote>${esc(x.quote || 'This rune has no quote recorded.')}</blockquote><p>Taught in <strong>${esc(x.where)}</strong> · ${esc(x.quest.short || x.quest.title)}. <a href="/learn#stop=${esc(x.quest.id)}.${x.index + 1}" target="_blank" rel="noopener">Open that stop</a></p>`;
+      detail.innerHTML = `<canvas width="42" height="42" aria-hidden="true"></canvas><div><small>Rune</small><strong class="gc__rname">${esc(x.id.replace(/-/g, ' '))}</strong>
+        <blockquote>${esc(x.quote || 'This rune has no quote recorded.')}</blockquote>${x.said ? `<p class="gc__said"><em>In the Guide's words:</em> ${esc(x.said)}</p>` : ''}
+        <p>Taught in <strong>${esc(x.where)}</strong> · ${esc(x.quest.short || x.quest.title)}. <a href="/learn#stop=${esc(x.quest.id)}.${x.index + 1}" target="_blank" rel="noopener">Open that stop</a></p></div>`;
+      glyph(detail.querySelector('canvas'), x.id);
       detail.hidden = false; detail.scrollIntoView({ block: 'nearest' });
     });
   }

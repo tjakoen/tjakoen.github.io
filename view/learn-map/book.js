@@ -1207,5 +1207,5 @@
     const button = opener?.isConnected ? opener : action && document.querySelector(`#panel button[data-act="${CSS.escape(action)}"]`);
     button?.focus();
   }
-  window.Book = { open, close, refreshSavedProgress };
+  window.Book = { open, close, refreshSavedProgress, drawRune, runeIndex };
 })();
