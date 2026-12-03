@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { apply, convert, dropQuestLine, learnOf, setTask, shortOf, splitQuestLines, unquest, upsertQuestLine } from "./note-to-quest.ts";
+import { apply, convert, voiceTodo, dropQuestLine, learnOf, setTask, shortOf, splitQuestLines, unquest, upsertQuestLine } from "./note-to-quest.ts";
 import { loadNote } from "./quests.ts";
 import { lessonIds, loadLesson } from "./lesson-data.ts";
 
@@ -238,6 +238,21 @@ describe("the pieces", () => {
     const withB = setTask(js, "b", ["It's", "Text"], "a");
     expect(withB.split("\n")[2]).toBe("  'b': ['It\\'s', 'Text'],");
     expect(setTask(withB, "b", null, null)).toBe(js);
+  });
+});
+
+describe("the AI voice", () => {
+  test("it only reports: a lesson with no takes is named with the command, a lesson with takes is not, and a running generator is waited for", () => {
+    const f = fixture(), env = mkdtempSync(join(tmpdir(), "venv-"));
+    mkdirSync(join(env, "tools"), { recursive: true }); writeFileSync(join(env, "tools/run.sh"), "");
+    expect(voiceTodo(["beans"], f.root, env)[0]).toContain("bash " + env + "/tools/run.sh");
+    writeFileSync(join(env, "gen.log"), "line 1\n");
+    expect(voiceTodo(["beans"], f.root, env)[0]).toContain("in progress");
+    writeFileSync(join(env, "gen.log"), "ALLDONE\nLOOPEND\n");
+    expect(voiceTodo(["beans"], f.root, env)[0]).not.toContain("in progress");
+    f.put("view/learn-map/audio/beans/takes.json", "{}");
+    expect(voiceTodo(["beans"], f.root, env)).toEqual([]);
+    expect(voiceTodo(["other"], f.root, join(env, "none"))[0]).toContain("not on this machine");
   });
 });
 

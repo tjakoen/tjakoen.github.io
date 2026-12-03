@@ -13,6 +13,7 @@
 // Steps 1, 2, 4, 5, 6 and 7 are deterministic and done here. Step 3 is the judgment: this tool scaffolds the files and never overwrites one.
 // The map is only touched once the whole lesson is written and every quote is found, so no half-quest reaches the book. It is safe to run twice.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { buildLesson, problemsOf, serializeLesson, type Lesson } from "./lesson-data.ts";
 import { cutStops, groupLessons, sectionsOf as cutSections, yamlOf } from "./lessons.ts";
@@ -205,9 +206,20 @@ export function convert(slug: string, opts: Opts = {}, root = ROOT): Result {
   if (opts.taskTitle && opts.taskText) { const js = rd(PATHS.tasks); if (js !== null) put(PATHS.tasks, setTask(js, slug, [opts.taskTitle, opts.taskText], before?.id ?? null), "set the project task in quest-tasks.js"); }
   else if (!(rd(PATHS.tasks) ?? "").includes(`'${slug}':`)) r.todo.push("optional: a project task for the end of the quest. Run again with --task-title and --task-text, or leave it: the book shows none.");
   if (!r.done.length) r.done.push("nothing to change: the quest is already placed and everything generated is current");
+  r.todo.push(...voiceTodo(lessons.map((l) => l.id), root));
   const kept = JSON.parse(splitQuestLines(mapNext).quests.find((q) => q.id === slug)!.raw) as Entry;
   r.todo.push(`check the pin label "${kept.short}" and, outside the Harbor, the pin position ${JSON.stringify(kept.pos)} in the book; they are guesses until you have looked.`);
   return r;
+}
+
+/** What is left for the AI voice. The generator lives outside the repo (~/Local/voice-env), is slow, and must never run twice at once, so this
+ *  only reports: it never starts it. A lesson with a takes.json already has takes; a run still in progress is one whose log has no LOOPEND. */
+export function voiceTodo(ids: string[], root = ROOT, env = process.env.VOICE_ENV ?? join(homedir(), "Local", "voice-env")): string[] {
+  const bare = ids.filter((id) => !existsSync(join(root, "view/learn-map/audio", id, "takes.json")));
+  if (!bare.length) return [];
+  const log = join(env, "gen.log"), running = existsSync(log) && !readFileSync(log, "utf8").includes("LOOPEND");
+  if (!existsSync(join(env, "tools/run.sh"))) return [`no AI voice yet for ${bare.join(", ")}, and the generator (${env}) is not on this machine. Record it with tools/lesson-recorder.ts instead.`];
+  return [`no AI voice yet for ${bare.join(", ")}. ${running ? "A generator run is in progress (its log has no LOOPEND): wait for it to finish, then" : "Run"} \`bash ${env}/tools/run.sh\` once, never twice at once. About 10 to 14 lines an hour, and it only reads the lesson JSON this tool just wrote. Tjakoen decides whether the voice is final.`];
 }
 
 /** Take a quest back out: its region entry, map line, task and generated lesson JSON, and the lesson files nobody else shares. */
