@@ -18,7 +18,30 @@ if (document.querySelector("[data-lightbox]")) {
 if (document.querySelector("[data-live-figure]")) tasks.push(import("/site/figures.js"));
 
 // A note that carries a GRAIN diagram gets its pan, zoom and hover tracing, and nothing else gets the script.
-if (document.querySelector(".diagram")) tasks.push(import("/site/diagram-island.js"));
+// A labelled Mermaid fence arrives as a plain figure with a bare SVG, so it is given the same toolbar frame
+// GRAIN's own diagrams carry before the island mounts. The Questbook does the same for the note it opens.
+if (document.querySelector(".diagram, figure[data-variant=\"diagram\"]")) {
+  tasks.push(import("/site/diagram-island.js").then(({ mermaidFrame, mountDiagrams }) => {
+    const template = document.createElement("template");
+    template.innerHTML = mermaidFrame;
+    for (const figure of document.querySelectorAll('figure[data-variant="diagram"]:not(.diagram)')) {
+      const svg = figure.querySelector("svg[viewBox]");
+      if (!svg) continue;
+      const { x, y, width, height } = svg.viewBox.baseVal;
+      if (x || y || !width || !height) continue;
+      const frame = template.content.firstElementChild.cloneNode(true);
+      svg.classList.add("diagram__svg");
+      svg.style.removeProperty("max-width");
+      svg.dataset.w = width;
+      svg.dataset.h = height;
+      figure.classList.add("diagram");
+      figure.dataset.diagram = frame.dataset.diagram;
+      figure.prepend(frame.querySelector(".diagram__bar"));
+    }
+    // The island wires only figures it has not wired already, so a page with both kinds is safe.
+    mountDiagrams();
+  }));
+}
 
 // The ant in the status bar is the door, not the colony. The small launcher below owns the ant,
 // the first click and the open API. The game module loads when someone opens the Nest or a stray

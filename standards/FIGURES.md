@@ -82,7 +82,7 @@ before 2026-11-27, which keep the figures they shipped with. A note written on o
 table, and `tools/note-figures.test.ts` holds it to it: every such note carries a figure, and an SVG with
 hand-drawn arrows has to be on the short list of exceptions, each with its reason.
 
-**How a fence earns the viewer.** The fence opens with the language and a label attribute, the label says in
+**How a fence earns the viewer.** MILL renders the fence to a plain figure with a bare SVG, and the page script (scripts/page-islands.js) gives it GRAIN's toolbar frame and wires it; the Questbook does the same for the note it opens. The fence opens with the language and a label attribute, the label says in
 words what the diagram shows node by node, and a rendered SVG for it sits in the committed cache. Without
 the label the fence is refused. Without the cache the deploy has no browser and the fence degrades to a code
 block. Both failures are silent, which is why `tools/diagram-cache-gate.ts` fails the build on either.
