@@ -49,11 +49,6 @@
   "ms": 39007,
   "synthetic": true
  },
- "2-2": {
-  "file": "2-2.webm",
-  "ms": 88707,
-  "synthetic": true
- },
  "2-3": {
   "file": "2-3.webm",
   "ms": 34807,
@@ -77,6 +72,11 @@
  "3-3": {
   "file": "3-3.webm",
   "ms": 28507,
+  "synthetic": true
+ },
+ "2-2": {
+  "file": "2-2.webm",
+  "ms": 42107,
   "synthetic": true
  }
 }
