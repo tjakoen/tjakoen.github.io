@@ -344,7 +344,7 @@
         <div class="bk__tools" role="group" aria-label="Reading controls">
           <button data-size="-1" aria-label="Decrease text size" title="Decrease text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6')}</button><output aria-live="polite">100%</output>
           <button data-size="1" aria-label="Increase text size" title="Increase text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6m-3-3v6')}</button>
-          <button data-bionic aria-label="Bionic" title="Bionic reading" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14"/><path d="M5 5h5M5 12h5M5 19h5" stroke-width="4"/></svg></button>
+          <button data-bionic aria-label="Bionic" title="Bionic reading" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           <button data-expand aria-label="Expand questbook" title="Expand questbook" aria-pressed="false">${icon('M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}${icon('M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5')}</button>
           <button class="bk__x" aria-label="Back to map" title="Back to map">${icon('m6 6 12 12M18 6 6 18')}</button></div>
         <div class="bk__pg"><button data-page="note">Note</button><button data-page="guide">Lesson</button></div></div>
@@ -491,7 +491,7 @@
     const button = root.querySelector('[data-do="voice"]');
     if (button) {
       button.hidden = !hasAlt();
-      button.textContent = S.ai ? 'AI Voice' : 'My Voice';
+      button.textContent = S.ai ? 'AI Voice' : "TJ's Voice";
       button.setAttribute('aria-pressed', String(S.ai));
       const label = S.ai ? 'Voice: AI. Switch to my own recording' : 'Voice: my own recording. Switch to the AI voice';
       button.setAttribute('aria-label', label); button.title = label;
@@ -774,10 +774,10 @@
   function typeOut(text, ms) {
     clearInterval(typer); const el = ui.guide.querySelector('.say'); if (!el) return;
     paintGuide();
-    if (reduced() || !S.playing) { el.innerHTML = readingText(text); return; }
+    if (reduced() || !S.playing) { el.innerHTML = esc(text); return; }
     const duration = ms * 0.75;
     // Lay the whole line out once with every letter in its own span, so the text never reflows while the voice reads it.
-    el.innerHTML = readingText(text);
+    el.innerHTML = esc(text);
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     const cells = [];
@@ -1003,7 +1003,7 @@
     ui.playBtn.textContent = '↻';
     ui.playBtn.setAttribute('aria-label', 'Reset this chapter');
     ui.playBtn.classList.remove('primary');
-    ui.guide.querySelector('.say').innerHTML = readingText(lastStop() ? "That's the last chapter." : "That's the chapter.");
+    ui.guide.querySelector('.say').innerHTML = esc(lastStop() ? "That's the last chapter." : "That's the chapter.");
     renderChapterFinish();
     if (objectivesDone() && !doneStop(S.stop)) {
       ui.objectives.open = false;
