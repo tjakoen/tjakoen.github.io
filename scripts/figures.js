@@ -11,7 +11,9 @@
 // already ships a dozen small vanilla islands (theme, cmdk, lightbox, tabs, terminal), and this is
 // one more of exactly that shape. The static fallback is what keeps the standard's real intent.
 export async function mountLiveFigures(root = document) {
-const hosts = [...root.querySelectorAll("[data-live-figure]")];
+// A figure is built once. The script mounts the whole document when it is first imported, and a page that loads it late (the Questbook)
+// asks again for the note it just opened, so a figure already live is left alone: building it twice would swap in a dead copy.
+const hosts = [...root.querySelectorAll("[data-live-figure]:not([data-live-mounted])")];
 const names = new Set(hosts.map((host) => host.dataset.liveFigure));
 const needsWidgets = ["ratio", "matrix", "sprint", "loop", "trap"].some((name) => names.has(name));
 const needsFloor = ["whiplash", "buildorder", "rulegate", "roadmap", "agentloop", "gates", "twopath", "failreport", "costwait", "promotion"]
@@ -61,7 +63,8 @@ for (const host of hosts) {
   if (!build) continue;                      // unknown name: leave the static figure alone
   const fallback = host.innerHTML;           // keep it, so a thrown builder is not a blank hole
   try {
-    if (!build(host)) host.innerHTML = fallback;
+    if (build(host)) host.dataset.liveMounted = "";
+    else host.innerHTML = fallback;
   } catch {
     host.innerHTML = fallback;
   }

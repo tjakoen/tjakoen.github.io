@@ -1619,5 +1619,12 @@ for (const slug of ["how-the-model-layer-works", "necessity-and-the-model-layer"
       return [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("[data-live-figure]")].map((h) => (h as HTMLElement).innerHTML.replace(/\s+/g, " ").trim());
     }, slug);
     await expect.poll(async () => await hosts.evaluateAll((els, was) => els.filter((e, i) => e.innerHTML.replace(/\s+/g, " ").trim() === was[i]).length, staticMarkup), { timeout: 15000 }).toBe(0);
+    // upgraded is not enough: the picker has to draw and answer a click, which a second mount of the same figure silently broke
+    const rules = frame.locator('.bk__text [data-live-figure="rules"]');
+    if (await rules.count()) {
+      await expect(rules.locator("[data-rules-svg] > *").first()).toBeAttached({ timeout: 8000 });
+      await rules.locator('[data-rule="2"]').click();
+      await expect(rules.locator("[data-rules-svg]")).toHaveAttribute("aria-label", /^Paid only on a typed yes/);
+    }
   });
 }
