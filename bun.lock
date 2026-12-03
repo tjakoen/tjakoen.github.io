@@ -8,7 +8,7 @@
         "@tjakoen/batch": "^0.3.0",
         "@tjakoen/crumb": "^0.1.10",
         "@tjakoen/grain": "^0.1.46",
-        "@tjakoen/mill": "^0.4.3",
+        "@tjakoen/mill": "^0.4.4",
         "@tjakoen/proof": "^0.1.5",
         "highlight.js": "^11.12.0",
       },
@@ -84,7 +84,7 @@
 
     "@tjakoen/grain": ["@tjakoen/grain@0.1.46", "", {}, "sha512-H/5z0RKjF/zEhVDTzKAogeq18HcY2tw6EK7f/ExPKbCfzKKx5zHkGsOuuOdU/YLthOYB+5EQCBMMUe2UupqcHw=="],
 
-    "@tjakoen/mill": ["@tjakoen/mill@0.4.3", "", { "dependencies": { "@tjakoen/grain": "^0.1.23" } }, "sha512-H9CGrYDTlJlmFche9H2MMnKYJPY4fzr6h9fFC0dHnIlafA7oHJ1lel/dtN8Ynvt9g8XYzqH7mOUifnVCNByz5A=="],
+    "@tjakoen/mill": ["@tjakoen/mill@0.4.4", "", { "dependencies": { "@tjakoen/grain": "^0.1.23" } }, "sha512-WaiAbJQPgcj6+mA+pzwvmKYxXoeWZcN0YzoSJrfb88xbwbwkHaP5m/NYKI3TJS4NE6mo8bFU9aVWprrbcWWEVw=="],
 
     "@tjakoen/proof": ["@tjakoen/proof@0.1.5", "", { "dependencies": { "@tjakoen/batch": "github:tjakoen/batch#d13d361", "@tjakoen/grain": "^0.1.8", "@tjakoen/mill": "^0.2.0" }, "bin": { "proof": "cli.ts" } }, "sha512-He8shMOEbcosOr5O0F/igpfMAvRjTYG3SUA23lwFOsb7eJOf1NfaPrzWjcwcE9vAB+bYf3aKqSO/XklUCwV50w=="],
 
@@ -313,8 +313,6 @@
     "@tjakoen/crumb/@tjakoen/grain": ["@tjakoen/grain@0.1.23", "", {}, "sha512-TsRetdKqKnjax4/0nZDQdJnYEuDOpNnQSyjOgKNIN2+DVoTtEqzoYWFEiuU4/WLZjTluKIfu1furcEFKuhOG3g=="],
 
     "@tjakoen/crumb/@tjakoen/mill": ["@tjakoen/mill@0.2.2", "", { "dependencies": { "@tjakoen/grain": "^0.1.8" } }, "sha512-cT7Hh3a1owWw9xfCV3W0+Gl0e1+5ir4arZ/iBG+CprebHk16mztbBo9qO/RzkNyyyq9BpeUu5T1uzbLvrWzUXA=="],
-
-    "@tjakoen/mill/@tjakoen/grain": ["@tjakoen/grain@0.1.34", "", {}, "sha512-172gmmMF4lWaiVFQbsl070bGzrdpbBgZ20eEglvcQxn+sQKykyhx78GE2t9hMmtebjxSZ7wK2uwOfje0yZq3rg=="],
 
     "@tjakoen/proof/@tjakoen/batch": ["@tjakoen/batch@github:tjakoen/batch#d13d361", {}, "tjakoen-batch-d13d361", "sha512-/gtFCmugE5X1MmQrt8+yu6SYgJsKOGW35L/2NFRKUSwVWDkRKtczpiJJXBHFj1tm1O17e/k0Azm09hR8+c+fpA=="],
 
