@@ -23,7 +23,20 @@ const frameOf = async (page: Page) => {
   return frame!;
 };
 
+/* Stepping by hand covers a line only after it has stayed up as long as a reader needs (3 s is the longest), so a test that wants coverage waits like one. */
 async function nextLine(book: Locator) {
+  await expect(book.locator(".bk__sheet")).toHaveAttribute("aria-busy", "false");
+  // Move the frame's clock forward instead of sleeping, so the dwell costs no test time.
+  await book.evaluate(() => {
+    const w = window as unknown as { __skip?: (ms: number) => void };
+    if (!w.__skip) {
+      const real = performance.now.bind(performance);
+      let off = 0;
+      performance.now = () => real() + off;
+      w.__skip = (ms) => { off += ms; };
+    }
+    w.__skip(3100);
+  });
   await book.getByRole("button", { name: "Next line", exact: true }).click();
 }
 
@@ -412,6 +425,7 @@ test("the book answers one-key shortcuts for play, lines, stops, mute and speed,
   await expect(book.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
   await page.keyboard.press("p");
   await expect(book.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+  await book.evaluate(() => { const real = performance.now.bind(performance); performance.now = () => real() + 3100; });
   await page.keyboard.press(".");
   await expect(book.locator(".bk__objectives summary small")).toHaveText("1 of 7");
   await page.keyboard.press(",");
@@ -518,7 +532,7 @@ test("Begin quest opens the book over the map: the note on the left, the Guide o
   await expect(book.locator("mark.hl")).toHaveText("I'm not an AI expert.");
   // the line is the transcript, so it reads without sound
   await expect(book.locator(".bk__guide .say")).toContainText("I'm not an expert");
-  await book.locator('[data-do="next"]').click();
+  await nextLine(book);
   await expect(book.locator("mark.hl")).toHaveText("This isn't a tutorial or a step-by-step guide.");
   await book.getByRole("tab", { name: "Script" }).click();
   await expect(book.locator(".bk__guide")).toBeHidden();
@@ -1270,7 +1284,7 @@ test("covering the rune line checks its objective and celebrates the first unloc
   await frame.evaluate(() => selectQuest("start-here"));
   await frame.locator('[data-act="begin"]').click();
   const book = frame.locator(".bk");
-  const next = book.getByRole("button", { name: "Next line", exact: true });
+  const next = { click: () => nextLine(book) };
   const objectives = book.locator(".bk__objectives summary");
   const reward = book.getByRole("dialog", { name: "Rune earned" });
   await expect(objectives).toHaveText("Objectives 0 of 7");
@@ -1353,7 +1367,7 @@ test("a rune explains what it means, not just the phrase, and reopens from the R
   await frame.locator('[data-act="begin"]').click();
   const book = frame.locator(".bk");
   const reward = book.getByRole("dialog", { name: "Rune earned" });
-  for (let i = 0; i < 7; i++) await book.getByRole("button", { name: "Next line", exact: true }).click();
+  for (let i = 0; i < 7; i++) await nextLine(book);
   await book.getByRole("button", { name: "Rune earned: builders not coders" }).click();
   await expect(reward).toBeVisible();
   await expect(reward.getByRole("heading")).toHaveText("Rune earned");
@@ -1731,3 +1745,17 @@ for (const slug of ["how-the-model-layer-works", "necessity-and-the-model-layer"
     }
   });
 }
+
+test("clicking Next line through the stop does not earn it: a line counts only after it stayed up long enough to read", async ({ page }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  const next = book.getByRole("button", { name: "Next line", exact: true });
+  await expect(book.locator(".bk__objectives summary")).toHaveText("Objectives 0 of 7");
+  for (let i = 0; i < 7; i++) await next.click();
+  await expect(book.locator(".bk__finish p")).not.toHaveText("Chapter complete.");
+  await expect(book.locator(".bk__objectives summary")).not.toHaveText("Objectives 7 of 7");
+  await expect(book.locator(".bk__trial").getByRole("checkbox")).not.toBeChecked();
+});

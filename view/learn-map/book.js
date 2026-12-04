@@ -860,8 +860,9 @@
   }
   function advanceBeat() {
     stopVoice();
-    coverBeat();
-    awardRunes(beatOf());
+    /* Playing the line covers it. Stepping past it by hand covers it only if it stayed up as long as a reader needs, so Next line cannot pay out the trial. */
+    const stayed = performance.now() - beatShownAt >= readMs(beatOf());
+    if (S.playing || stayed) { coverBeat(); awardRunes(beatOf()); }
     if (S.beat >= stopOf().beats.length - 1) { endStop(); return; }
     S.beat++; showBeat(); if (S.playing) say();
   }
@@ -919,7 +920,9 @@
     if (back?.isConnected) back.focus();
   }
 
+  let beatShownAt = 0;
   function showBeat() {
+    beatShownAt = performance.now();
     const s = stopOf(), b = beatOf(); light(b.section, b.quote, b.figure); markRunes(b);
     if (!S.playing) typeOut(b.text, 0);
     markScriptLine();
