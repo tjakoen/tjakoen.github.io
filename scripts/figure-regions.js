@@ -25,11 +25,11 @@ export function mountRegions(host) {
       <img class="regions__img" data-regions-img src="${src(first.key)}" width="800" height="472" alt="" data-lightbox>
       <p class="regions__cap" data-regions-cap aria-live="polite"></p>
     </div>
+    <p class="regions__what" data-regions-what></p>
     <div class="regions__list" role="group" aria-label="Pick a region">
       ${REGIONS.map((r, i) => `<button type="button" class="regions__btn" data-region="${i}" aria-pressed="false">
         <b class="regions__name">${esc(r.name)}</b>
-        <span class="regions__what">${esc(r.what)}</span>
-        <span class="regions__q">Quests ${esc(r.quests)} (${r.count} in all)</span>
+        <span class="regions__q">${esc(r.quests)}</span>
       </button>`).join('')}
     </div>
   </div>`;
@@ -37,6 +37,7 @@ export function mountRegions(host) {
   if (!root) return false;
   const img = root.querySelector('[data-regions-img]');
   const cap = root.querySelector('[data-regions-cap]');
+  const what = root.querySelector('[data-regions-what]');
   let plays = 0;
 
   const show = (i) => {
@@ -45,6 +46,7 @@ export function mountRegions(host) {
     // A GIF restarts only when it is fetched again, so each play asks for the same file with a new query.
     img.src = `${src(r.key)}?play=${++plays}`;
     img.alt = `The map flying in to ${r.name}, quests ${r.quests}.`;
+    what.textContent = `${r.what} Quests ${r.quests}, ${r.count} in all.`;
     cap.classList.remove('is-in');
     cap.textContent = `${r.name} · quests ${r.quests}`;
     void cap.offsetWidth; // restart the fade
