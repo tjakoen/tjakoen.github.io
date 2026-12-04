@@ -1,9 +1,8 @@
-// tools/map-gif-learn-path.ts: record the Learn path map on a first visit as a GIF for the note's "The map" section.
+// tools/map-gif-learn-path.ts: record the Learn path map on a first visit, held still on the whole island, as a GIF for the note's "The map" section.
 // Run with: bun tools/map-gif-learn-path.ts   (needs the dev server on port 3001 and ffmpeg on the path)
 //
 // The real /learn page is driven on a fake clock, one frame at a time. The map sits on its first-visit view with
-// the whole island and the Learn AI with me panel, then the Start at the Harbor button is pressed and the map flies
-// to the Harbor while the panel changes to its route. The shell's tab bar is hidden and CSS transitions are
+// the whole island and the Learn AI with me panel, and the camera stays on it, so only the map's own life moves: the boats, the snow and the water. The shell's tab bar is hidden and CSS transitions are
 // switched off, because the fake clock does not drive them and a half-slid panel would show up in a frame.
 import { chromium } from "@playwright/test";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -16,8 +15,7 @@ const W = 1200;
 const H = 708;
 const OUT_W = 960;
 const FPS = 12;
-const FRAMES = 60; // five seconds
-const PRESS_AT = 24;
+const FRAMES = 48; // four seconds
 
 const dir = await mkdtemp(join(tmpdir(), "learn-map-gif-"));
 const browser = await chromium.launch();
@@ -36,7 +34,6 @@ try {
   await frame.addStyleTag({ content: "*{transition:none !important}" });
   await page.clock.runFor(800);
   for (let f = 0; f < FRAMES; f++) {
-    if (f === PRESS_AT) await frame.getByRole("button", { name: /Start at the Harbor/ }).click();
     await page.screenshot({ path: join(dir, `f${String(f).padStart(3, "0")}.png`), clip: { x: 0, y: 0, width: W, height: H } });
     await page.clock.runFor(1000 / FPS);
   }

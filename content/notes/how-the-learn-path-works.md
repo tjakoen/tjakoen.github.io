@@ -1,51 +1,61 @@
 ---
-title: "I Turned My Notes Into a Map You Can Walk Through"
+title: "I Built a Game Map for Learning AI the Way I Learned It"
 audience: [learn]
 level: intro
-subtitle: "How the Learn path works: the map, the book, the runes you collect, and the badges you can show."
+subtitle: "A quest map with runes to collect and badges to earn, made from the notes I wrote while learning AI myself."
 author: "Tjakoen Stolk"
 status: DRAFT
 type: note
 date: 2026-12-03
-readingTime: "~7 min"
+readingTime: "~8 min"
 tags: [ai, teaching, learn]
 summary: >
-  The Learn path is a map of my notes, cut into 27 short quests. You pick one, read it or listen to it,
-  try the small thing at the end, and collect runes (one idea each) and badges (one per region) as you
-  go. Everything stays in your browser. Nothing checks your work, so the only person you can fool is you.
+  I wanted learning AI to feel like playing a game, so I turned the notes I wrote while learning it into a
+  map. You pick a quest, read it or listen to it, try one small thing, and collect runes (one idea each)
+  and a badge for every region you finish. It follows the order I learned things in. Everything stays in
+  your browser, and nothing checks your work.
 social: |
-  I have a lot of notes, and a note you only read is a note you agree with and forget.
+  I learned AI by building things and writing down what happened. Notes are flat, though, so I made a
+  game out of them.
 
-  So I turned them into a map. You pick a quest, read it or listen to it, try one small thing, and collect
-  runes (one idea each) and a badge for each region you finish.
+  There's a map. You pick a quest, read it or listen to it, try one small thing, and collect runes (one
+  idea each) and a badge for every region you finish. It goes in the order I learned it, and I'm still
+  learning.
 
-  If you're a student or a junior working out how to use AI, here is how it works and why I built it:
+  If you're a student or a junior working out how to use AI, here is how it works:
 socialImage: "/media/notes/how-the-learn-path-works-social.gif"
 socialImageAlt: "A six second recording of the Learn path map. A pixel-art island with six regions sits beside a panel that reads Learn AI with me, then the view flies in turn to the Harbor, Loop Forest, Model Mines, Guild Hall, GRAIN Keep and the Summit, the panel changing to describe each, before zooming back out."
 ---
 
-I have a lot of notes, and I noticed something about the way I read other people's. I nod along, I agree
-with every line, and a week later I couldn't tell you one thing I took away. A note you only read is a note
-you will agree with and forget.
+I learned most of what I know about AI by building things and writing down what happened. The notes are
+an honest record, and they are also flat. You read them, you nod, and a week later you couldn't tell me one
+thing you took away.
 
 > A note you only read is a note you will agree with and forget.
 
-So I turned mine into a map. As of December 4 it holds 27 quests across 6 regions, about five hours of
-reading in total, and you can walk through it in whatever order you like.
+So I wanted to build something more fun, an interactive way for people to learn AI the way I did: by moving
+through it, trying small things, and picking up ideas as you go. The result is a game map. As of December 4
+it holds 27 quests across 6 regions, about five hours of reading in total, and you can walk through it in
+whatever order you like.
 
-## What this is, and who made it
+## Who made it, and why it is a game
 
 I'm a teacher, and what I like making most is notes. I'm not a professional course maker and I'm not an AI
 expert. I've been working with AI every day for about six months, and I wanted a place to share the
 journey while I'm still on it. It's for students and juniors, which is the version of me from not long
 ago, and probably you.
 
-## The map
+The game part is on purpose. Learning something new is easier to keep up when there is somewhere to go next
+and a small win at the end of each stretch, so the notes became quests, the ideas became runes you collect,
+and the finished regions became badges. It's not a game with stakes. Nobody loses, and nothing is graded.
+The fun is meant to get you to the next note, which is the part that teaches.
+
+## A map you can wander
 
 <figure class="shot">
   <img class="shot__img" src="/media/notes/learn-map-fresh.gif" width="960" height="566" loading="lazy" data-lightbox
-       alt="The Learn path map on a first visit: a pixel-art island with six regions, the Harbor in the bottom left and the Summit in the top right, and a panel on the left that reads Learn AI with me. The Start at the Harbor button is pressed, the map flies to the Harbor, and the panel changes to the Harbor's route of quests.">
-  <figcaption class="shot__cap">The map on a first visit, then Start at the Harbor. The Harbor is where you start, and the Summit is where it ends.</figcaption>
+       alt="The Learn path map on a first visit, held still: a pixel-art island with six regions, the Harbor in the bottom left and the Summit in the top right, snow drifting and boats moving, and a panel on the left that reads Learn AI with me.">
+  <figcaption class="shot__cap">The map on a first visit. The Harbor is where you start, and the Summit is where it ends.</figcaption>
 </figure>
 
 Each region is a stretch of the path. The Harbor covers the basics, Loop Forest is about working in loops,
@@ -70,8 +80,8 @@ A small figure marks where you are, and a green tick marks a region you have fin
 
 *Pick a region to watch the map fly in to it. Each is a stop on the path, and the numbers are the quests inside it.*
 
-You can wander, or you can press Start at the Harbor and follow the order I would read them in. Both are
-fine. On a first visit, press Start.
+You can wander, or you can press Start at the Harbor and follow the order I would read them in, which is
+close to the order I ran into the ideas myself. Both are fine. On a first visit, press Start.
 
 ## How you use it
 
@@ -108,7 +118,7 @@ stayed on screen long enough to read.
   <figcaption class="shot__cap">The book. The note is on the left, and the Guide, the Script and the Runes tabs are on the right.</figcaption>
 </figure>
 
-## Runes: one idea worth keeping
+## Runes: the ideas you collect
 
 Some lines in a note carry a rune. A rune is one idea from a stop, small enough to remember, and each one
 has a small pixel icon of its own. You collect it the first time its line is played or read, which means
@@ -139,7 +149,7 @@ you up through five levels.
 XP is a way to see how far you have walked. It doesn't prove anything, and I'd rather say that than dress
 it up.
 
-## Badges: one for each region
+## Badges: something to show for it
 
 Finish every stop in a region and you earn its badge. There are six, one for each region, and the first one
 is Walks the Harbor, which takes 13 quests, 38 stops and 26 runes.
