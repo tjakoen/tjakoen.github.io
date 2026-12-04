@@ -43,9 +43,9 @@ ago, and probably you.
 ## The map
 
 <figure class="shot">
-  <img class="shot__img" src="/media/notes/learn-map-fresh.jpg" width="1788" height="1055" loading="lazy" data-lightbox
-       alt="The Learn path map on a first visit: a pixel-art island with six numbered regions, the Harbor in the bottom left, the Summit in the top right, and a panel on the left that reads Learn AI with me, with a Start at the Harbor button.">
-  <figcaption class="shot__cap">The map on a first visit. The Harbor is where you start, and the Summit is where it ends.</figcaption>
+  <img class="shot__img" src="/media/notes/learn-map-fresh.gif" width="960" height="566" loading="lazy" data-lightbox
+       alt="The Learn path map on a first visit: a pixel-art island with six regions, the Harbor in the bottom left and the Summit in the top right, and a panel on the left that reads Learn AI with me. The Start at the Harbor button is pressed, the map flies to the Harbor, and the panel changes to the Harbor's route of quests.">
+  <figcaption class="shot__cap">The map on a first visit, then Start at the Harbor. The Harbor is where you start, and the Summit is where it ends.</figcaption>
 </figure>
 
 Each region is a stretch of the path. The Harbor covers the basics, Loop Forest is about working in loops,
