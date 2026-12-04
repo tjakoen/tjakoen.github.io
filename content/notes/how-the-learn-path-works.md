@@ -1,50 +1,64 @@
 ---
-title: "I Read 150 Lines Into a Microphone, Then Asked Myself If I Wanted To Keep Going"
+title: "I Turned My Notes Into a Map You Can Walk Through"
 audience: [learn]
 level: intro
-subtitle: "How the Learn path works, why I built it, and why the Guide has two voices, one of them a free clone made on my own laptop."
+subtitle: "How the Learn path works: the map, the book, the runes you collect, and the badges you can show."
 author: "Tjakoen Stolk"
 status: DRAFT
 type: note
 date: 2026-12-03
-readingTime: "~6 min"
-tags: [ai, teaching, learn, voice]
+readingTime: "~7 min"
+tags: [ai, teaching, learn]
 summary: >
-  The Learn path is a map of my notes, each one cut into short quests that a Guide reads aloud while it
-  lights the sentence on the page. You pick a quest, listen or read, try the small thing at the end, and
-  leave with your own way of working with AI and one small project. I recorded the Harbor in my own voice,
-  and the rest is read by a free voice clone made on my laptop, which is labelled on screen because it is
-  not the best quality.
+  The Learn path is a map of my notes, cut into 27 short quests. You pick one, read it or listen to it,
+  try the small thing at the end, and collect runes (one idea each) and badges (one per region) as you
+  go. Everything stays in your browser. Nothing checks your work, so the only person you can fool is you.
 social: |
-  I recorded 150 lines of my own voice for a learning path. About 36 minutes. Then I asked myself whether
-  I really wanted to keep doing that.
+  I have a lot of notes, and a note you only read is a note you agree with and forget.
 
-  So the rest of the path is read by a free voice clone, made on my own laptop from my recordings. It is
-  not the best quality, and the Guide says so on screen, with a robot head and a label.
+  So I turned them into a map. You pick a quest, read it or listen to it, try one small thing, and collect
+  runes (one idea each) and a badge for each region you finish.
 
-  If you are a student or a junior and want a map of notes you can listen to, here is how it works and why
-  I made it:
+  If you're a student or a junior working out how to use AI, here is how it works and why I built it:
 socialImage: "/media/notes/how-the-learn-path-works-social.png"
-socialImageAlt: "A card titled How the Learn path works, showing two lines side by side: The Harbor, in my own voice, and Everything after, a free clone made on my laptop and labelled on screen."
+socialImageAlt: "A card titled A map you can walk through, listing what the Learn path holds: 27 quests, 55 runes and 6 badges, as of December 4."
 ---
 
-I read 150 lines into a microphone, and when I was done I asked myself whether I really wanted to do it
-again. That is about 36 minutes of me talking to a laptop, one sentence at a time, as of December 3.
-Everything else in this note follows from the answer.
+I have a lot of notes, and I noticed something about the way I read other people's. I nod along, I agree
+with every line, and a week later I couldn't tell you one thing I took away. A note you only read is a note
+you will agree with and forget.
 
-## What this thing is
+> A note you only read is a note you will agree with and forget.
 
-The Learn path is a map of my notes. Each note is a quest, and each quest is cut into short stops. You open
-the map, pick a quest, and a book opens with the note on the left and the Guide on the right.
+So I turned mine into a map. As of December 4 it holds 27 quests across 6 regions, about five hours of
+reading in total, and you can walk through it in whatever order you like.
 
-I'll be honest about who made it, because it decides how much to trust it. I'm a teacher, and what I like
-making most is notes. I'm not a professional course maker, and I'm not an AI expert. I'm learning this as I
-go, and I wanted a place to share the journey while I'm still on it. It's for juniors and students, which
-is the version of me from not long ago, and probably you.
+## What this is, and who made it
+
+I'm a teacher, and what I like making most is notes. I'm not a professional course maker and I'm not an AI
+expert. I've been working with AI every day for about six months, and I wanted a place to share the
+journey while I'm still on it. It's for students and juniors, which is the version of me from not long
+ago, and probably you.
+
+## The map
+
+<figure class="shot">
+  <img class="shot__img" src="/media/notes/learn-map-fresh.jpg" width="1788" height="1055" loading="lazy" data-lightbox
+       alt="The Learn path map on a first visit: a pixel-art island with six numbered regions, the Harbor in the bottom left, the Summit in the top right, and a panel on the left that reads Learn AI with me, with a Start at the Harbor button.">
+  <figcaption class="shot__cap">The map on a first visit. The Harbor is where you start, and the Summit is where it ends.</figcaption>
+</figure>
+
+Each region is a stretch of the path. The Harbor covers the basics, Loop Forest is about working in loops,
+Model Mines is about choosing and reading models, Guild Hall is about putting a team on AI work, GRAIN
+Keep is about designing for an AI to operate, and the Summit holds the two arguments the rest rests on.
+A small figure marks where you are, and a green tick marks a region you have finished.
+
+You can wander, or you can press Start at the Harbor and follow the order I would read them in. Both are
+fine. On a first visit, press Start.
 
 ## How you use it
 
-```mermaid label="How a quest runs: you pick a quest on the map, choose Begin quest or Read the note only, the Guide reads each stop and lights the sentence it is on, you try the small thing the stop ends with, and at the last stop the arrow offers the next quest and asks first."
+```mermaid label="How a quest runs: you pick a quest on the map, choose Begin quest or Read the note only, the book opens with the note on the left and the Guide on the right, the Guide reads each stop and lights the sentence it is on, you try the small thing the stop ends with, and at the last stop the arrow offers the next quest and asks first."
 flowchart LR
   Map["Pick a quest on the map"] --> Mode{"Begin quest or<br/>Read the note only"}
   Mode --> Book["Book: note left,<br/>Guide right"]
@@ -53,107 +67,106 @@ flowchart LR
   Try --> Next["Last stop: arrow offers<br/>the next quest, asks first"]
 ```
 
-Press Begin quest and the Guide reads each stop to you and lights the sentence it is on, so you can follow
-along or just listen. Press Read the note only and you get the page without the voice. There is play and
-pause, arrows to move line by line, a speed button and a mute button. At the last stop of a quest the arrow
-offers the next quest and asks first, so a stray tap does not carry you off.
+A quest is one of my notes, cut into short stops. Pick one and you get two choices.
 
-Some lines earn an objective, and some carry a rune, which is one idea worth keeping. You earn them by
-listening, or by reading and scrolling the note, so the voice is never a toll booth. Each stop ends with a
-trial, the small thing to try, and you tick it yourself. Nothing can check that you did it, so the only
-person you can fool is you.
+- **Begin quest** opens a book with the note on the left and the Guide on the right. The Guide reads each
+  stop aloud and lights the sentence it is on, so you can follow along or just listen.
+- **Read the note only** gives you the page with no voice, for when you're on a train or just faster
+  without it.
 
-Your progress, your level and your badges stay in your browser. You can save them to a file or a short
-code and take them somewhere else.
+The controls are the ones you'd expect. There is play and pause, an arrow for the next line and the
+previous one, a speed button and a mute button, and the P, M and S keys do the first, the mute and the
+speed if you'd rather stay on the keyboard. On a phone they sit in two tidy rows. At the last stop of a
+quest the arrow offers the next quest and asks first, so a stray tap doesn't carry you off.
 
-## What I want you to leave with
+Each stop ends with a trial, which is the small thing to try. Write one sentence, draw one picture, run
+one check. You tick it yourself. Nothing can check that you did it, so the only person you can fool is you.
+Covering every line of a stop, by listening or by reading it in the note, ticks the trial for you, and
+clicking Next line through a stop in a few seconds does not count, because a line only counts once it has
+stayed on screen long enough to read.
 
-Not a finished map. I want you to leave with your own way of working with AI, built from things I tried and
-you changed, and one small project that shows it. That is the whole reason every stop ends with something
-to do. A note you only read is a note you will agree with and forget.
+<figure class="shot">
+  <img class="shot__img" src="/media/notes/learn-book-runes.jpg" width="1788" height="1055" loading="lazy" data-lightbox
+       alt="The questbook open over the map. The note is on the left with one sentence outlined, and on the right the Runes tab shows four collected runes with pixel icons, each with its name and the line it came from. Below are the objectives bar and the play controls.">
+  <figcaption class="shot__cap">The book. The note is on the left, and the Guide, the Script and the Runes tabs are on the right.</figcaption>
+</figure>
 
-> A note you only read is a note you will agree with and forget.
+## Runes: one idea worth keeping
 
-## The part where I recorded it myself
+Some lines in a note carry a rune. A rune is one idea from a stop, small enough to remember, and each one
+has a small pixel icon of its own. You collect it the first time its line is played or read, which means
+listening works, and so does reading the note and scrolling, so the voice is never a toll booth.
 
-The Harbor is the first island, the short notes on the basics, and I recorded all of it in my own voice. I
-built a small recorder for it, with a teleprompter that shows one sentence at a time, so I could read the
-way I would talk.
+Why have them at all? Because I wanted you to leave with a handful of ideas, not a feeling that you read a
+lot. Open a rune and the book tells you what it means in the Guide's words, and shows the line it came from and
+the stop it belongs to. The Runes tab keeps the whole set, so a week later you can look at four words
+and remember the paragraph. There are 55 of them across the path right now, and a rune is worth 25 XP.
 
-The recording was the easy part and the clean-up was not. Two things went wrong in ways I only found by
-listening.
+<figure class="shot">
+  <img class="shot__img" src="/media/notes/learn-rune-card.jpg" width="1788" height="1055" loading="lazy" data-lightbox
+       alt="A card over the book titled Rune earned, for the rune Builders Not Coders. It shows a pixel icon, a paragraph under What it means, the line it came from under From the note, the stop it belongs to, and plus 25 XP.">
+  <figcaption class="shot__cap">Opening a rune shows what it means, and the line it came from.</figcaption>
+</figure>
 
-The first was the room. I ran the loudness step first, which levels the whole take, and it lifted my quiet
-room's noise by about 6 dB, so a clean take sounded ambient. The fix was to put a noise gate before the
-levelling, so the pauses are shut before anything gets louder. Order mattered more than any setting.
+XP is the other half of keeping score. A finished stop pays 100 XP and a rune pays 25, and the totals move
+you up through five levels.
 
-The second was my own thumb. Every take started with the thump of the key I pressed to begin, and then a
-second small bump when I let go. The clean-up now finds that shape and cuts it, and leaves a take alone
-when it starts straight into speech. I wrote a test for it using real takes, which is a sentence I never
-expected to type.
-
-There was a quieter surprise too. Across the lessons my reading pace drifted from about 167 words a minute
-to about 214. That is a snapshot of my own recordings, and I did not notice it while I was reading. My pace was
-not the same person from the first lesson to the last.
-
-## Then I asked myself the question
-
-150 lines in, I stopped and asked whether I really wanted to keep doing this. Reading my own notes into a
-microphone, one line at a time, for every quest on the path, was a lot to sign up for, and the honest
-alternative to a clone was a path that goes quiet after the first island.
-
-I was never a fan of AI voices. That is a plain fact about me, and I would have said no to this a year ago.
-But it was worth a try, and I don't mind how it sounds.
-
-So the notes past the Harbor are read by a voice clone. It is free, it runs on my own laptop, and it was
-made from my recordings. It is not the best quality, and I would rather you hear that from me than notice
-it on your own.
-
-## How the clone got made, and the 38 GB problem
-
-Getting it to work was its own challenge, and a fun one. The voice model reads a line, writes a sound
-file, and moves on. On my laptop, it also slowly held on to more memory with every line, until the model
-had grown to 38 GB and the Mac started swapping to disk, and the job had to be restarted.
-The fix was not clever. The job now restarts itself every few lines, so the memory never gets the chance to
-grow.
-
-```mermaid label="How a line of the Learn path becomes sound: the Harbor lines are my own recordings, cleaned with a noise gate before levelling and a cut of the key thump. The lines after the Harbor are generated by a free voice model on my laptop from those recordings, restarting every few lines to keep its memory in check. Either way the Guide labels which voice you hear."
-flowchart TD
-  Mic["I read a line"] --> Gate["Noise gate, then levelling"]
-  Gate --> Cut["Cut the key thump"]
-  Cut --> Own["Harbor: my own voice"]
-  Cut -.-> Clone["Free voice model on my laptop<br/>(restarts every few lines)"]
-  Clone --> Synth["Everything after the Harbor:<br/>the clone"]
-  Own --> Label["The Guide says which voice<br/>you are hearing"]
-  Synth --> Label
-```
-
-## Two voices, and which one you are hearing
-
-| | My own voice | The clone |
+| Level | Name | XP needed |
 |---|---|---|
-| Where | The Harbor, 150 lines | Every quest after it |
-| Made by | Me, one line at a time | A free model on my laptop, from my recordings |
-| Quality | As good as my room and my reading | Not the best, and I say so |
-| On screen | The Guide as usual | A robot head, the name Meccha-Tjakoen, and a label |
+| 1 | Newcomer | 0 |
+| 2 | Apprentice | 200 |
+| 3 | Journeyman | 600 |
+| 4 | Adept | 1200 |
+| 5 | Master | 2400 |
 
-The words are the same either way. The label is there because you should always know which voice you are
-listening to. I am not hiding the machine. A clone that passed as me would be a small lie about a thing I
-care about, and I teach people to check what they are told.
+XP is a way to see how far you have walked. It doesn't prove anything, and I'd rather say that than dress
+it up.
 
-The clone has finished reading every line of the path. That is 216 lines it made for the quests after the
-Harbor, plus 23 alternate takes on lines I had already recorded. In the Harbor you can switch between my
-voice and the clone's.
+## Badges: one for each region
 
-## What I have not shown
+Finish every stop in a region and you earn its badge. There are six, one for each region, and the first one
+is Walks the Harbor, which takes 13 quests, 38 stops and 26 runes.
 
-I have not shown that listening teaches better than reading. I like it, and the path works either way, but
-that needs real learners and I have not asked them. The 36 minutes and the 150 lines are a snapshot of
-December 3, and they will grow. And whether a clone that is not the best quality is good enough to carry a
-lesson is a call each listener makes, which is the other reason the mute button is there.
+<figure class="shot">
+  <img class="shot__img" src="/media/notes/learn-badge-page.jpg" width="1788" height="1055" loading="lazy" data-lightbox
+       alt="A badge page titled Walks the Harbor with a green medal, earned by a student named Sam in December 2026. The left column shows 38 of 38 stops, 150 of 150 steps and 26 of 26 runes, plus what the badge means and what it takes. The right column lists the runes they learned, grouped by quest, each with its pixel icon.">
+  <figcaption class="shot__cap">A badge page. The name here is made up, and so is the progress behind it.</figcaption>
+</figure>
 
-I asked myself if I wanted to keep reading into a microphone. I didn't. So the Harbor sounds like me, the
-rest sounds like my laptop doing an impression, and the Guide tells you which is which.
+A badge page says who earned it and in which month, what the region means, and what it took. The right
+side lists the runes that person collected, grouped by quest, and anyone looking can open one to see the
+idea. That's the part I care about. A badge that says "finished" tells you nothing, and a badge that shows
+the ideas the person actually met tells you something.
+
+You can copy a short link to your own badge and send it to anyone. It opens without an account, because
+the link itself carries what the page needs. I'll be honest about the limit, though. A static site has no
+secret to sign anything with, so a badge is self-reported. Anyone could write a link by hand, and the page
+says so. It's a way to show your work and not a certificate, and I made that call on purpose.
+
+## Your progress stays with you
+
+Your progress, level and badges live in your browser. You can save them to a file or to a short code and
+load them on another device. I don't have accounts, and I can't see what you've done.
+
+## About the voice
+
+The Harbor is in my own voice. I read all 150 lines into a microphone, about 36 minutes of it, and when I
+was done I asked myself whether I really wanted to do that for every quest after it. I didn't. So the rest
+is read by a free voice clone I made on my laptop from those recordings, and the Guide shows a robot head
+and a label whenever you're hearing it. Getting it to run was its own small adventure: the model slowly ate
+memory with every line until it hit 38 GB and the Mac started swapping, so the job now restarts itself every
+few lines. It's not the best quality, and I'd rather you hear that from me. The mute button is there for
+exactly that reason.
+
+## What I haven't shown
+
+I haven't shown that listening teaches better than reading. I like it, and the path works either way, but
+that needs real learners and I haven't asked them. I've checked it at phone width in a browser and not on a
+spread of real phones. The counts here are a snapshot of December 4, and they will grow. If something looks
+broken or reads wrong to you, tell me, because that's how it gets better.
+
+I asked myself what I wanted you to leave with. Not a finished map. A few ideas you can say in your own
+words, and one small thing you built because of them.
 
 ---
 
