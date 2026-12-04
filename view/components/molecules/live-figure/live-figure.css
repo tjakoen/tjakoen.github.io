@@ -873,3 +873,29 @@
 .lessons__item[aria-selected="true"] .lessons__n { background: var(--paper); color: var(--ink); }
 @media (max-width: 40rem) { .lessons { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .lessons__item { transition: none; } }
+
+/* The Learn path's six regions (scripts/figure-regions.js): a recording of the map flying in on the left, one
+   button per region on the right. The caption fades in after the flight lands, so the details arrive once the
+   region does. On a narrow screen the buttons drop under the picture. */
+.live-fig--regions { max-width: 100%; }
+.regions, .regions-static { width: 100%; }
+.regions { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--space-4); align-items: start;
+  border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--paper); padding: var(--space-3); }
+.regions__view { position: relative; }
+.regions__img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 472; border: 1px solid var(--line-soft); border-radius: var(--radius-sm);
+  image-rendering: pixelated; background: var(--paper); }
+.regions__cap { position: absolute; left: var(--space-2); bottom: var(--space-2); margin: 0; padding: var(--space-1) var(--space-2);
+  background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--text-xs); border-radius: var(--radius-sm); opacity: 0; }
+.regions__cap.is-in { animation: regions-in .5s ease 1s forwards; }
+.regions__list { display: flex; flex-direction: column; gap: var(--space-2); }
+.regions__btn { display: flex; flex-direction: column; gap: 2px; text-align: left; min-height: 44px; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.regions__btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.regions__what, .regions__q { font-size: var(--text-xs); }
+.regions__q { font-family: var(--font-mono); opacity: .75; }
+.regions-static { border-collapse: collapse; font-size: var(--text-sm); }
+.regions-static caption { text-align: left; padding-bottom: var(--space-2); color: var(--ink-muted); }
+.regions-static th, .regions-static td { border: 1px solid var(--line-soft); padding: var(--space-1) var(--space-2); text-align: left; vertical-align: top; }
+@keyframes regions-in { to { opacity: 1; } }
+@media (max-width: 720px) { .regions { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .regions__cap.is-in { animation: none; opacity: 1; } }

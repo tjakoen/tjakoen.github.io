@@ -53,6 +53,23 @@ Model Mines is about choosing and reading models, Guild Hall is about putting a 
 Keep is about designing for an AI to operate, and the Summit holds the two arguments the rest rests on.
 A small figure marks where you are, and a green tick marks a region you have finished.
 
+<div class="live-fig live-fig--regions" data-live-figure="regions" data-surface="figure:regions">
+<table class="regions-static">
+<caption>The six regions of the map, in the order the path visits them.</caption>
+<thead><tr><th scope="col">Region</th><th scope="col">What it covers</th><th scope="col">Quests</th></tr></thead>
+<tbody>
+<tr><th scope="row">The Harbor</th><td>The basics. Where you start, and the longest stretch of the path.</td><td>1 to 13 (13 in all)</td></tr>
+<tr><th scope="row">Loop Forest</th><td>Working in loops: plan, run, check, repeat.</td><td>14 to 17 (4 in all)</td></tr>
+<tr><th scope="row">Model Mines</th><td>Choosing a model and reading what it says back.</td><td>18 to 20 (3 in all)</td></tr>
+<tr><th scope="row">Guild Hall</th><td>Putting a team on AI work.</td><td>21 to 23 (3 in all)</td></tr>
+<tr><th scope="row">GRAIN Keep</th><td>Designing so an AI can operate it.</td><td>24 to 25 (2 in all)</td></tr>
+<tr><th scope="row">The Summit</th><td>The two arguments the rest rests on.</td><td>26 to 27 (2 in all)</td></tr>
+</tbody>
+</table>
+</div>
+
+*Pick a region to watch the map fly in to it. Each is a stop on the path, and the numbers are the quests inside it.*
+
 You can wander, or you can press Start at the Harbor and follow the order I would read them in. Both are
 fine. On a first visit, press Start.
 
