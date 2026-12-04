@@ -23,7 +23,7 @@ social: |
 
   It's a starting point for students and juniors, and I'm still learning too. Here is how it works:
 socialImage: "/media/notes/how-the-learn-path-works-social.gif"
-socialImageAlt: "A six second recording of the Learn path map. A pixel-art island with six regions sits beside a panel that reads Learn AI with me, then the view flies in turn to the Harbor, Loop Forest, Model Mines, Guild Hall, GRAIN Keep and the Summit, the panel changing to describe each, before zooming back out."
+socialImageAlt: "A six second recording of the whole Learn path map held still: a pixel-art island with six regions, the Harbor in the bottom left and the Summit in the top right, with snow drifting and boats moving on the water."
 ---
 
 I learned most of what I know about AI by building things and writing down what happened. The notes are
