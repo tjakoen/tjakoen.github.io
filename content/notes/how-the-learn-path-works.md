@@ -40,7 +40,7 @@ it holds 27 quests across 6 regions, about five hours of reading in total, and y
 whatever order you like.
 
 It is meant as a starting point for students and juniors who want to learn to work with AI at their own
-pace and in their own time. There is no schedule and no account. You can do one quest on a train, leave it for
+pace and in their own time. There is no schedule and no account. You can do one quest on a lunch break, leave it for
 a week, and pick it up again, and your progress will be where you left it, in the same browser.
 
 ## Who made it, and why it is a game
@@ -50,8 +50,8 @@ expert. I've been working with AI every day for about six months, and I wanted a
 journey while I'm still on it. It's for students and juniors, which is the version of me from not long
 ago, and probably you.
 
-The game part is on purpose, and so is the pace. Learning something new is easier to keep up when there is somewhere to go next
-and a small win at the end of each stretch, so the notes became quests, the ideas became runes you collect,
+The game part is on purpose, and so is the pace. Learning something new is easier to keep up when there is
+somewhere to go next and a small win at the end of each stretch, so the notes became quests, the ideas became runes you collect,
 and the finished regions became badges. It's not a game with stakes. Nobody loses, and nothing is graded.
 The fun is meant to get you to the next note, which is the part that teaches.
 

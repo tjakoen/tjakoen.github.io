@@ -21,7 +21,7 @@ const STILL = '/media/notes/learn-tour-map.png';
 const move = (from, to) => `/media/notes/learn-tour-${STOPS[from].key}-to-${STOPS[to].key}.gif`;
 
 export function mountRegions(host) {
-  host.innerHTML = `<div class="regions" data-regions tabindex="0" aria-label="A tour of the map, one stop at a time. Use the arrow keys, or the Previous and Next buttons.">
+  host.innerHTML = `<div class="regions" data-regions role="group" tabindex="0" aria-label="A tour of the map, one stop at a time. Use the arrow keys, or the Previous and Next buttons.">
     <div class="regions__view">
       <img class="regions__img" data-regions-img src="${STILL}" width="800" height="472" alt="" data-lightbox>
       <p class="regions__cap" data-regions-cap aria-live="polite"></p>
