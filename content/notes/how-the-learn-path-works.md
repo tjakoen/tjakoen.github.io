@@ -23,7 +23,7 @@ social: |
 
   It's a starting point for students and juniors, and I'm still learning too. Here is how it works:
 socialImage: "/media/notes/how-the-learn-path-works-social.gif"
-socialImageAlt: "A six second recording of the whole Learn path map held still: a pixel-art island with six regions, the Harbor in the bottom left and the Summit in the top right, with snow drifting and boats moving on the water."
+socialImageAlt: "A six second recording of the Learn path map on a first visit, held still: a pixel-art island with six regions, snow drifting and boats moving on the water, with the Learn AI with me panel, the search bar, the filter tabs and the map controls around it."
 ---
 
 I learned most of what I know about AI by building things and writing down what happened. The notes are

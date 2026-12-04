@@ -3,7 +3,7 @@
 //
 // The real /learn page is driven, not redrawn, so the GIF shows the map the way a visitor sees it. The camera stays
 // on the whole island and does not move: only the map's own life does, the snow, the boats and the water. The map's
-// panel and controls are hidden so the island fills the frame. The page's clock is replaced with a fake one and
+// panel, search, filters and controls stay in the frame, as a visitor sees them on a first visit. The page's clock is replaced with a fake one and
 // advanced by hand, one frame at a time, so the frames come out evenly spaced however long a screenshot takes. CSS
 // transitions are switched off in the frame, because the fake clock does not drive them.
 import { chromium } from "@playwright/test";
@@ -33,16 +33,10 @@ try {
   if (!frame) throw new Error("The map frame did not load");
   await frame.evaluate(() => (window as unknown as { qmReady: Promise<void> }).qmReady);
   await frame.addStyleTag({
-    content: "*{transition:none !important} .col,.chipsbar,.topright,.ctl,.zbar,.attrib2,.lvl,.route,.wherelbl,.pclose,.mnav{display:none !important}",
+    content: "*{transition:none !important}",
   });
   await page.clock.runFor(800);
 
-  // The panel is hidden, so zero its padding and put the whole island back in the middle of the frame.
-  await frame.evaluate(() => {
-    const w = window as unknown as { pads: () => { l: number; b: number }; flyTo(x: number, y: number, z: number): void };
-    w.pads = () => ({ l: 0, b: 0 });
-    w.flyTo(104, 84, 2);
-  });
   await page.clock.runFor(1200);
   for (let f = 0; f < FRAMES; f++) {
     await page.screenshot({ path: join(dir, `f${String(f).padStart(3, "0")}.png`), clip: { x: 0, y: 0, width: W, height: H } });
