@@ -21,7 +21,7 @@ social: |
 
   If you're a student or a junior working out how to use AI, here is how it works and why I built it:
 socialImage: "/media/notes/how-the-learn-path-works-social.png"
-socialImageAlt: "A card titled A map you can walk through, listing what the Learn path holds: 27 quests, 55 runes and 6 badges, as of December 4."
+socialImageAlt: "A card titled A map you can walk through, above a colorful pixel-art island map of the Learn path with its six regions, the Harbor at the bottom left and the Summit at the top right, and the line 27 quests, 55 runes and 6 badges."
 ---
 
 I have a lot of notes, and I noticed something about the way I read other people's. I nod along, I agree
