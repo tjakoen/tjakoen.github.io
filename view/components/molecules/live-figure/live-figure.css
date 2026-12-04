@@ -874,9 +874,8 @@
 @media (max-width: 40rem) { .lessons { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .lessons__item { transition: none; } }
 
-/* The Learn path's six regions (scripts/figure-regions.js): a recording of the map flying in on the left, one
-   button per region on the right. The caption fades in after the flight lands, so the details arrive once the
-   region does. On a narrow screen the buttons drop under the picture. */
+/* The Learn path map tour (scripts/figure-regions.js): a recording of the camera moving between stops, with Previous
+   and Next under it. The caption fades in after the move lands, so the details arrive once the stop does. */
 .live-fig--regions { max-width: 100%; }
 .regions, .regions-static { width: 100%; }
 .regions { display: flex; flex-direction: column; gap: var(--space-3);
@@ -888,14 +887,16 @@
   background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--text-sm); border-radius: var(--radius-sm); opacity: 0; }
 .regions__cap.is-in { animation: regions-in .5s ease 1s forwards; }
 .regions__what { margin: 0; min-height: 1.5em; }
-.regions__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
-.regions__btn { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-height: 44px; padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: transparent; color: var(--ink); font: inherit; font-size: var(--text-sm); cursor: pointer; }
-.regions__btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.regions__q { font-family: var(--font-mono); font-size: var(--text-xs); opacity: .75; }
+.regions__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.regions__step { min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border: 1px solid var(--ink); border-radius: 999px; background: transparent;
+  color: var(--ink); font: inherit; cursor: pointer; }
+.regions__step:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.regions__step:disabled { opacity: .35; cursor: default; }
+.regions__count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); text-align: center; }
+.regions-static__img { display: block; width: 100%; height: auto; margin-bottom: var(--space-3); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); image-rendering: pixelated; }
 .regions-static { border-collapse: collapse; font-size: var(--text-sm); }
 .regions-static caption { text-align: left; padding-bottom: var(--space-2); color: var(--ink-muted); }
 .regions-static th, .regions-static td { border: 1px solid var(--line-soft); padding: var(--space-1) var(--space-2); text-align: left; vertical-align: top; }
 @keyframes regions-in { to { opacity: 1; } }
-@media (max-width: 720px) { .regions__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .regions__cap.is-in { animation: none; opacity: 1; } }
+@media (max-width: 480px) { .regions__count { font-size: 11px; } }

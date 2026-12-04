@@ -7,22 +7,21 @@ author: "Tjakoen Stolk"
 status: DRAFT
 type: note
 date: 2026-12-03
-readingTime: "~8 min"
+readingTime: "~9 min"
 tags: [ai, teaching, learn]
 summary: >
-  I wanted learning AI to feel like playing a game, so I turned the notes I wrote while learning it into a
-  map. You pick a quest, read it or listen to it, try one small thing, and collect runes (one idea each)
-  and a badge for every region you finish. It follows the order I learned things in. Everything stays in
-  your browser, and nothing checks your work.
+  If you're a student or a junior who wants to learn to work with AI at your own pace, this is a place to
+  start. I turned the notes I wrote while learning it into a game map: pick a quest, read it or listen to
+  it, try one small thing, and collect runes (one idea each) and a badge for every region you finish.
+  It follows the order I learned things in. Everything stays in your browser.
 social: |
-  I learned AI by building things and writing down what happened. Notes are flat, though, so I made a
-  game out of them.
+  Want to learn to work with AI, at your own pace, with no deadline and no account?
 
-  There's a map. You pick a quest, read it or listen to it, try one small thing, and collect runes (one
-  idea each) and a badge for every region you finish. It goes in the order I learned it, and I'm still
-  learning.
+  I learned it by building things and writing down what happened. Notes are flat, so I turned them into a
+  game map: pick a quest, read it or listen to it, try one small thing, and collect runes (one idea each)
+  and a badge for every region you finish.
 
-  If you're a student or a junior working out how to use AI, here is how it works:
+  It's a starting point for students and juniors, and I'm still learning too. Here is how it works:
 socialImage: "/media/notes/how-the-learn-path-works-social.gif"
 socialImageAlt: "A six second recording of the Learn path map. A pixel-art island with six regions sits beside a panel that reads Learn AI with me, then the view flies in turn to the Harbor, Loop Forest, Model Mines, Guild Hall, GRAIN Keep and the Summit, the panel changing to describe each, before zooming back out."
 ---
@@ -38,6 +37,10 @@ through it, trying small things, and picking up ideas as you go. The result is a
 it holds 27 quests across 6 regions, about five hours of reading in total, and you can walk through it in
 whatever order you like.
 
+It is meant as a starting point for students and juniors who want to learn to work with AI at their own
+pace and in their own time. There is no schedule and no account. You can do one quest on a train, leave it for
+a week, and pick it up again, and your progress will be where you left it, in the same browser.
+
 ## Who made it, and why it is a game
 
 I'm a teacher, and what I like making most is notes. I'm not a professional course maker and I'm not an AI
@@ -45,18 +48,12 @@ expert. I've been working with AI every day for about six months, and I wanted a
 journey while I'm still on it. It's for students and juniors, which is the version of me from not long
 ago, and probably you.
 
-The game part is on purpose. Learning something new is easier to keep up when there is somewhere to go next
+The game part is on purpose, and so is the pace. Learning something new is easier to keep up when there is somewhere to go next
 and a small win at the end of each stretch, so the notes became quests, the ideas became runes you collect,
 and the finished regions became badges. It's not a game with stakes. Nobody loses, and nothing is graded.
 The fun is meant to get you to the next note, which is the part that teaches.
 
 ## A map you can wander
-
-<figure class="shot">
-  <img class="shot__img" src="/media/notes/learn-map-fresh.gif" width="960" height="566" loading="lazy" data-lightbox
-       alt="The Learn path map on a first visit, held still: a pixel-art island with six regions, the Harbor in the bottom left and the Summit in the top right, snow drifting and boats moving, and a panel on the left that reads Learn AI with me.">
-  <figcaption class="shot__cap">The map on a first visit. The Harbor is where you start, and the Summit is where it ends.</figcaption>
-</figure>
 
 Each region is a stretch of the path. The Harbor covers the basics, Loop Forest is about working in loops,
 Model Mines is about choosing and reading models, Guild Hall is about putting a team on AI work, GRAIN
@@ -64,8 +61,10 @@ Keep is about designing for an AI to operate, and the Summit holds the two argum
 A small figure marks where you are, and a green tick marks a region you have finished.
 
 <div class="live-fig live-fig--regions" data-live-figure="regions" data-surface="figure:regions">
+<img class="regions-static__img" src="/media/notes/learn-tour-map.png" width="960" height="566" loading="lazy" data-lightbox
+alt="The whole Learn path map: a pixel-art island with six regions, the Harbor in the bottom left, the Summit in the top right and a tiny figure standing near the Harbor.">
 <table class="regions-static">
-<caption>The six regions of the map, in the order the path visits them.</caption>
+<caption>The map and its six regions, in the order the path visits them.</caption>
 <thead><tr><th scope="col">Region</th><th scope="col">What it covers</th><th scope="col">Quests</th></tr></thead>
 <tbody>
 <tr><th scope="row">The Harbor</th><td>The basics. Where you start, and the longest stretch of the path.</td><td>1 to 13 (13 in all)</td></tr>
@@ -78,7 +77,7 @@ A small figure marks where you are, and a green tick marks a region you have fin
 </table>
 </div>
 
-*Pick a region to watch the map fly in to it. Each is a stop on the path, and the numbers are the quests inside it.*
+*A tour of the map. Press Next to zoom in to the Harbor and follow the path region by region, and Previous to go back. The numbers are the quests inside each region.*
 
 You can wander, or you can press Start at the Harbor and follow the order I would read them in, which is
 close to the order I ran into the ideas myself. Both are fine. On a first visit, press Start.
@@ -192,8 +191,17 @@ that needs real learners and I haven't asked them. I've checked it at phone widt
 spread of real phones. The counts here are a snapshot of December 4, and they will grow. If something looks
 broken or reads wrong to you, tell me, because that's how it gets better.
 
-I asked myself what I wanted you to leave with. Not a finished map. A few ideas you can say in your own
-words, and one small thing you built because of them.
+## Your turn
+
+Here is the challenge, and it is a small one. Open the map, press Start at the Harbor, and do the first
+quest. Read it or listen to it, and then try the one small thing it ends with. That is all. Don't plan a
+course or promise yourself a week of study. Do one quest, collect the first rune, and see whether you want
+the next one.
+
+I didn't learn AI in a straight line, and you don't have to either. Take the quests at the speed that suits
+you, skip the ones that don't, and come back when you're ready. What I want you to leave with is not a
+finished map. It is a few ideas you can say in your own words, and one small thing you built because of
+them. The path starts at the Harbor, so go and take the first step.
 
 ---
 
