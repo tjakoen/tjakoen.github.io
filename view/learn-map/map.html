@@ -398,6 +398,16 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
   .bk__transport button, .bk__stop-nav > button, .bk__stop-nav .route-picker summary { min-height:44px; }
   .bk__stop-nav > button { width:44px; }
   .bk__pg { display:flex; grid-column:1 / -1; } .bk__ctl button, .bk__pg button, .bk .tb span, .bk__tools button { min-height:44px; } .bk__tools button { width:44px; } .bk__bar { grid-template-columns:minmax(0,1fr); } .bk__tools, .bk .tb.bk__tabs, .bk__leafguide { grid-column:1; } .bk__tools { justify-content:flex-start; } .bk[data-page="note"] .bk__tabs { display:none; } .bk__crumb { padding-bottom:.3rem; } .bk__sheet::before { display:none; }
+  /* On a phone the bar is two rows: the crumb and Close above, then Note and Lesson with the text size and reading controls beside them. */
+  .bk__bar { grid-template-columns:minmax(0,1fr) 44px 44px 44px; gap:.35rem; padding:.45rem .5rem .5rem; align-items:center; }
+  .bk__tools { display:contents; }
+  .bk__tools output, .bk__tools [data-expand] { display:none; }
+  .bk__crumb { grid-area:1 / 1 / 2 / 4; padding:0 .2rem 0 0; line-height:1.35; }
+  .bk__tools .bk__x { grid-area:1 / 4; }
+  .bk__pg { grid-area:2 / 1; display:grid; grid-template-columns:1fr 1fr; gap:.35rem; }
+  .bk__pg button { font-size:.8rem; }
+  .bk[data-page="note"] .bk__pg [data-page="note"], .bk[data-page="guide"] .bk__pg [data-page="guide"] { background:var(--q-accent); color:var(--q-accent-ink); font-weight:700; }
+  .bk__tools [data-size="-1"] { grid-area:2 / 2; } .bk__tools [data-size="1"] { grid-area:2 / 3; } .bk__tools [data-bionic] { grid-area:2 / 4; }
   .bk[data-page="note"] .bk__leafguide { display:none; } .bk[data-page="guide"] .bk__leafnote { display:none; } .bk--solo .bk__leafnote { display:flex !important; } }
 @media (prefers-reduced-motion: reduce) { .bk * { transition:none !important; animation:none !important; } }
 /* 7. lesson card on a note */

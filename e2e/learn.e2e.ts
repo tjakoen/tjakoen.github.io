@@ -1777,3 +1777,39 @@ test("the book can tell a student that the stop they just finished completed a r
   expect(result.before).toBe("");
   expect(result.after).toBe("Harbor");
 });
+
+test("on a phone the book's controls sit in two rows, each a full touch target inside the screen, and the open page is marked", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  await frame.evaluate(() => selectQuest("start-here"));
+  await frame.locator('[data-act="begin"]').click();
+  const book = frame.locator(".bk");
+  await expect(book.locator(".bk__sheet")).toHaveAttribute("aria-busy", "false");
+  const boxes: Record<string, { x: number; y: number; width: number; height: number }> = {};
+  for (const [name, locator] of [
+    ["close", book.getByRole("button", { name: "Back to map" })],
+    ["note", book.locator('.bk__pg [data-page="note"]')],
+    ["lesson", book.locator('.bk__pg [data-page="guide"]')],
+    ["smaller", book.getByRole("button", { name: "Decrease text size" })],
+    ["larger", book.getByRole("button", { name: "Increase text size" })],
+    ["bionic", book.getByRole("button", { name: "Bionic" })],
+  ] as const) {
+    await expect(locator).toBeVisible();
+    boxes[name] = (await locator.boundingBox())!;
+    expect(boxes[name]!.height).toBeGreaterThanOrEqual(43);
+    expect(boxes[name]!.x + boxes[name]!.width).toBeLessThanOrEqual(375);
+  }
+  // the close button is alone on the top row, and the rest share the second row
+  expect(boxes.close!.y).toBeLessThan(boxes.note!.y);
+  for (const name of ["lesson", "smaller", "larger", "bionic"]) expect(Math.abs(boxes[name]!.y - boxes.note!.y)).toBeLessThanOrEqual(2);
+  expect(boxes.note!.x + boxes.note!.width).toBeLessThanOrEqual(boxes.lesson!.x);
+  expect(boxes.lesson!.x + boxes.lesson!.width).toBeLessThanOrEqual(boxes.smaller!.x);
+  // the page that is open is marked in the segmented pair
+  const mark = (name: string) => book.locator(`.bk__pg [data-page="${name}"]`).evaluate((el) => getComputedStyle(el).backgroundColor);
+  await book.locator('.bk__pg [data-page="note"]').click();
+  const noteOn = await mark("note");
+  expect(noteOn).not.toBe(await mark("guide"));
+  await book.locator('.bk__pg [data-page="guide"]').click();
+  expect(await mark("guide")).toBe(noteOn);
+});
