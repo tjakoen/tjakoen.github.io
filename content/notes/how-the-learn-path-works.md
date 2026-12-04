@@ -4,9 +4,9 @@ audience: [learn]
 level: intro
 subtitle: "A quest map with runes to collect and badges to earn, made from the notes I wrote while learning AI myself."
 author: "Tjakoen Stolk"
-status: DRAFT
+status: PUBLISHED
 type: note
-date: 2026-12-03
+date: 2026-12-04
 readingTime: "~9 min"
 tags: [ai, teaching, learn]
 summary: >

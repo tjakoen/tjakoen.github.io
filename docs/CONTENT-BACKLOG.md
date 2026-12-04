@@ -9,6 +9,15 @@
 > the repo is **public**. The events-platform exit is told **neutrally, no names, lessons-forward**.
 > Company name is **Career Team**. People name-drops = public professional info + LinkedIn only.
 
+## The Learn path note (published 2026-12-04)
+
+[how-the-learn-path-works](../content/notes/how-the-learn-path-works.md), **PUBLISHED**. The note that
+introduces the Learn AI with me questbook as a game map, built from how Tjakoen learned AI, for students and
+juniors who want to learn at their own pace. It carries a tour of the map (Previous and Next play recorded
+camera moves between the whole map and the six regions), screenshots of the book, a rune and a badge page,
+and ends on a small challenge: do the first quest. The social post is a six second GIF of the whole map with
+the panel open and the camera fixed.
+
 ## The Desk View note (published 2026-12-02)
 
 [close-the-window-find-a-room](../content/notes/close-the-window-find-a-room.md), **PUBLISHED**. The
