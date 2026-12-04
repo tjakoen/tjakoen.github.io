@@ -14,7 +14,7 @@ declare function selectRegion(n: number): void;
 declare function selectQuest(id: string): void;
 declare function selectStop(id: string, i: number): void;
 declare function persist(): void;
-declare const Guild: { xp(): number; codeOf(b: unknown): string; bundle(): { objectives: Record<string, number[]> }; parseBundle(text: string): unknown; applyBundle(bd: unknown): void; shortBadgeCode(r: unknown, bd: unknown): Promise<string>; badgeFromShort(code: string): Promise<{ r?: unknown; bd?: { progress: Record<string, number[]>; runes: Record<string, number>; earned: Record<string, string> }; why?: string }> };
+declare const Guild: { finishedRegion(questId: string): string; xp(): number; codeOf(b: unknown): string; bundle(): { objectives: Record<string, number[]> }; parseBundle(text: string): unknown; applyBundle(bd: unknown): void; shortBadgeCode(r: unknown, bd: unknown): Promise<string>; badgeFromShort(code: string): Promise<{ r?: unknown; bd?: { progress: Record<string, number[]>; runes: Record<string, number>; earned: Record<string, string> }; why?: string }> };
 
 const frameOf = async (page: Page) => {
   const handle = await page.locator("#learn-frame").elementHandle();
@@ -540,7 +540,7 @@ test("Begin quest opens the book over the map: the note on the left, the Guide o
   await expect(book.locator(".bk__script [aria-current]")).toHaveCount(1);
   await book.getByRole("tab", { name: "Guide" }).click();
   const takeaways = book.locator(".bk__takeaways");
-  await expect(takeaways.getByRole("heading", { name: "Chapter takeaways" })).toBeVisible();
+  await expect(takeaways.getByRole("heading", { name: "Stop takeaways" })).toBeVisible();
   await expect(takeaways.getByRole("listitem").first()).toBeVisible();
   const objectives = book.locator(".bk__objectives");
   await expect(objectives).toHaveJSProperty("open", false);
@@ -1260,7 +1260,7 @@ test("when a chapter ends playback can reset and the footer can advance", async 
   for (let i = 0; i < 12; i++) { if ((await play.textContent()) === "Reset") break; await nextLine(book); }
   await expect(play).toHaveText("↻");
   // covering every line ticks the trial by itself, so the chapter is complete without a click
-  await expect(book.locator(".bk__finish p")).toHaveText("Chapter complete.");
+  await expect(book.locator(".bk__finish p")).toHaveText("Stop complete.");
   await expect(play).not.toHaveClass(/primary/);
   const trial = book.locator(".bk__trial");
   await expect(trial).toBeInViewport();
@@ -1310,7 +1310,7 @@ test("covering the rune line checks its objective and celebrates the first unloc
   await next.click();
   await next.click();
   await expect(reward).toBeHidden();
-  await expect(book.locator(".bk__finish")).toContainText("Chapter complete");
+  await expect(book.locator(".bk__finish")).toContainText("Stop complete");
 });
 
 test("the reading actions share the right footer and the bar ends at the right edge", async ({ page }) => {
@@ -1374,7 +1374,7 @@ test("a rune explains what it means, not just the phrase, and reopens from the R
   await expect(reward).toContainText("What it means");
   await expect(reward.locator(".bk__reward-means")).toContainText("Architect and bricklayer");
   await expect(reward.locator("blockquote")).toHaveText("You can hand the bricklaying to an AI.");
-  await expect(reward.locator(".bk__reward-where")).toContainText("Chapter 1 · Before you set off");
+  await expect(reward.locator(".bk__reward-where")).toContainText("Stop 1 · Before you set off");
   await reward.getByRole("button", { name: "Continue" }).click();
   await expect(reward).toBeHidden();
   await book.getByRole("tab", { name: "Runes" }).click();
@@ -1420,7 +1420,7 @@ test("finishing a region shows the badge overlay with what it stands for", async
   await expect(won.getByRole("heading")).toHaveText("Walks the GRAIN Keep");
   await expect(won).toContainText("What it means");
   await expect(won).toContainText("you can design a surface an AI can operate");
-  await expect(won).toContainText("5 of 5 chapters finished");
+  await expect(won).toContainText("5 of 5 stops finished");
   await expect(won.locator(".gc__steps")).toHaveText(/^\d+ of \d+ steps read$/);
   await expect(won.getByRole("button", { name: "View badge" })).toBeVisible();
   expect(await again.evaluate(() => JSON.parse(localStorage.getItem("learn.badges.v1") || "{}")["5"])).toBe(1);
@@ -1443,7 +1443,7 @@ test("the badge page says what the badge means, and goes back to the guild card"
   await expect(badge).toContainText("What it takes");
   await expect(badge).toContainText("Every stop and its trial in the 4 Loop Forest quests");
   await expect(badge.locator(".gc__steps")).toHaveText(/^\d+ of \d+ steps read$/);
-  await expect(badge).toContainText("0 of 15 chapters finished");
+  await expect(badge).toContainText("0 of 15 stops finished");
   await badge.getByRole("button", { name: "Back to guild card" }).click();
   await expect(card).toBeVisible();
   await expect(badge).toBeHidden();
@@ -1594,7 +1594,8 @@ test("All regions pins Start and Continue in the panel footer", async ({ page })
   const start = footer.getByRole("button", { name: /Start at the Harbor/ });
   const resume = footer.getByRole("button", { name: "Continue" });
   await expect(start).toBeInViewport();
-  await expect(resume).toBeInViewport();
+  // a fresh profile has nothing to continue, so Start stands alone
+  await expect(resume).toHaveCount(0);
   const top = (await footer.boundingBox())!.y;
   await panel.evaluate((el) => { el.scrollTop = Math.round(el.scrollHeight / 2); });
   expect(Math.abs((await footer.boundingBox())!.y - top)).toBeLessThanOrEqual(1);
@@ -1607,7 +1608,9 @@ test("All regions pins Start and Continue in the panel footer", async ({ page })
   await regions.locator("summary").click();
   await regions.getByRole("button", { name: /Harbor/ }).click();
   await expect(regions.locator("summary")).toHaveText("Harbor · 1 of 6");
+  await frame.evaluate(() => { PROG["start-here"]!.add(0); });
   await panel.getByRole("button", { name: "All regions" }).click();
+  await expect(resume).toBeInViewport();
   await resume.click();
   await expect(panel.getByRole("button", { name: "Begin this stop" })).toBeVisible();
 });
@@ -1755,7 +1758,22 @@ test("clicking Next line through the stop does not earn it: a line counts only a
   const next = book.getByRole("button", { name: "Next line", exact: true });
   await expect(book.locator(".bk__objectives summary")).toHaveText("Objectives 0 of 7");
   for (let i = 0; i < 7; i++) await next.click();
-  await expect(book.locator(".bk__finish p")).not.toHaveText("Chapter complete.");
+  await expect(book.locator(".bk__finish p")).not.toHaveText("Stop complete.");
   await expect(book.locator(".bk__objectives summary")).not.toHaveText("Objectives 7 of 7");
   await expect(book.locator(".bk__trial").getByRole("checkbox")).not.toBeChecked();
+});
+
+test("the book can tell a student that the stop they just finished completed a region", async ({ page }) => {
+  await page.goto("/learn");
+  const frame = await frameOf(page);
+  const result = await frame.evaluate(() => {
+    const quests = QUESTS.filter((q) => (q as unknown as { region: number }).region === 1);
+    const last = quests.at(-1)!;
+    for (const q of quests) q.stops.forEach((_, i) => { if (!(q === last && i === q.stops.length - 1)) PROG[q.id]!.add(i); });
+    const before = Guild.finishedRegion(last.id);
+    PROG[last.id]!.add(last.stops.length - 1);
+    return { before, after: Guild.finishedRegion(last.id) };
+  });
+  expect(result.before).toBe("");
+  expect(result.after).toBe("Harbor");
 });

@@ -256,7 +256,7 @@
         <div class="gc__badge gc__bhead"><canvas width="64" height="64" aria-hidden="true"></canvas><div style="display:grid;gap:.25rem"><h3>Walks the ${esc(r.name)}</h3>
           <small>${earned ? 'Earned' : 'Not earned yet'} · ${who}${when ? ' · ' + when : ''}</small></div></div>
         <dl class="gc__stats">
-          <div><dt>Chapters</dt><dd>${m.done} of ${m.stops} <span>chapters finished</span></dd></div>
+          <div><dt>Stops</dt><dd>${m.done} of ${m.stops} <span>stops finished</span></dd></div>
           <div><dt>Lines</dt><dd><span class="gc__steps">counting steps…</span></dd></div>
           <div><dt>Runes</dt><dd><span class="gc__rcount">…</span> <span>runes collected</span></dd></div>
         </dl>
@@ -330,8 +330,8 @@
       <div class="gc__won-medal"><canvas width="64" height="64" aria-hidden="true"></canvas><span>Badge earned</span></div>
       <div><small>Region finished</small><h3 id="gc-won-h">Walks the ${esc(r.name)}</h3>
         <p><strong>What it means.</strong> ${m.means}</p>
-        <p><strong>What you did.</strong> <span class="gc__steps">counting steps…</span> · ${m.done} of ${m.stops} chapters finished.</p>
-        <p><strong>What you carry.</strong> ${runes ? `${runes} rune${runes === 1 ? '' : 's'} collected on the way, one for each idea this badge stands for.` : 'No runes collected yet on the way. They collect as you play each chapter line.'}</p>
+        <p><strong>What you did.</strong> <span class="gc__steps">counting steps…</span> · ${m.done} of ${m.stops} stops finished.</p>
+        <p><strong>What you carry.</strong> ${runes ? `${runes} rune${runes === 1 ? '' : 's'} collected on the way, one for each idea this badge stands for.` : 'No runes collected yet on the way. They collect as you play each line of a stop.'}</p>
         <div class="gc__row"><button type="button" data-do="view">View badge</button><button type="button" class="primary" data-do="continue">Continue</button></div></div></div>`;
     document.body.append(won);
     drawMedal(won.querySelector('canvas'), HUES[(r.n - 1) % HUES.length], true);
@@ -511,7 +511,9 @@
   }
   addEventListener('hashchange', applyHash);
 
-  window.Guild = { xp: () => xpOf(stateNow()), level: () => levelOf(xpOf(stateNow())), bundle, codeOf, bundleFromCode, parseBundle, applyBundle, shortBadgeCode, badgeFromShort, open: openCard, LEVELS };
+  /* The name of a region that this quest has just finished and whose badge has not been awarded yet, so the book can say so while it is open. */
+  const finishedRegion = (questId) => { const st = stateNow(); const r = badgeRegions().find((x) => !seal[x.n] && regionQuests(x.n).some((q) => q.id === questId) && regionDone(x.n, st)); return r ? r.name : ''; };
+  window.Guild = { finishedRegion, xp: () => xpOf(stateNow()), level: () => levelOf(xpOf(stateNow())), bundle, codeOf, bundleFromCode, parseBundle, applyBundle, shortBadgeCode, badgeFromShort, open: openCard, LEVELS };
   if (!G.lv) { G.lv = levelOf(xpOf(stateNow())).n; write(GUILD_KEY, G); }
   refreshHud(); setInterval(tick, 700);
   (window.qmReady || Promise.resolve()).then(applyHash);

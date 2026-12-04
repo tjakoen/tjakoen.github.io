@@ -1626,7 +1626,7 @@ const panelNavIcon=key=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${
 const pickerArrow=(icon,label,attribute,id)=>`<button type="button" class="step" ${id!=null?`${attribute}="${id}"`:'disabled'} aria-label="${label}" title="${label}">${panelNavIcon(icon)}</button>`;
 function footer(){
   if(q.trim()) return '';
-  if(sel.t==='none') return '<div class="pfoot pfoot--start" role="group" aria-label="Start the learning path"><button class="primary" data-act="start">&#9654; Start at the Harbor</button><button data-act="cont">Continue</button></div>';
+  if(sel.t==='none') return `<div class="pfoot pfoot--start" role="group" aria-label="Start the learning path"><button class="primary" data-act="start">&#9654; Start at the Harbor</button>${Object.values(PROG).some(done=>done.size)?'<button data-act="cont">Continue</button>':''}</div>`;
   return sel.t==='region'?regionFooter():routeFooter();
 }
 function regionFooter(){

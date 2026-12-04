@@ -247,9 +247,9 @@
       const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
       renderTrial(); renderReadActions(); renderDots(); renderReadCount();
       if (onTrial) ui.guide.querySelector('.bk__trial input')?.focus({ preventScroll: true });   // a re-render must not drop focus, or Escape stops closing the book
-      if (objectivesDone() && !S.playing && !S.ended && !justDone) toast('Every line of this chapter is covered.');
+      if (objectivesDone() && !S.playing && !S.ended && !justDone) toast('Every line of this stop is covered.');
     } else if (savedCovered(si).size === stop.beats.length && !justDone) {
-      toast(`Every line of chapter ${questOf(si).local + 1} is covered.`);
+      toast(`Every line of stop ${questOf(si).local + 1} is covered.`);
     }
   }
   function marginRune(runeId) {
@@ -741,7 +741,8 @@
     const q = questOf(si), set = PROG[q.id];
     if (!set || set.has(q.local)) return;
     set.add(q.local); persist();
-    toast('+100 XP · Chapter complete');
+    const region = window.Guild?.finishedRegion?.(q.id);
+    toast(region ? `+100 XP · Stop complete · ${region} finished, your badge is on the map` : '+100 XP · Stop complete');
     if (si !== S.stop) return;
     const onTrial = document.activeElement?.closest?.('.bk__trial') && document.activeElement.matches('input');
     renderTrial(); renderReadActions(); renderDots();
@@ -767,14 +768,14 @@
     const L = S.lesson; if (!L) { ui.alt.innerHTML = ''; return; }
     const have = read(RUNE_KEY);
     if (t === 'script') {
-      ui.alt.innerHTML = `<h4>Chapter ${S.stop + 1} · Script</h4><ol class="bk__script">${stopOf().beats.map((beat) => `<li>${readingText(beat.text)}</li>`).join('')}</ol>`;
+      ui.alt.innerHTML = `<h4>Stop ${S.stop + 1} · Script</h4><ol class="bk__script">${stopOf().beats.map((beat) => `<li>${readingText(beat.text)}</li>`).join('')}</ol>`;
       markScriptLine();
     } else if (t === 'runes') {
-      ui.alt.innerHTML = '<div class="mini"><h3>Runes</h3><div class="runes"></div><small>A rune is one idea from a chapter, collected the first time its line is played or read in the note. Open one to read it again.</small></div>';
+      ui.alt.innerHTML = '<div class="mini"><h3>Runes</h3><div class="runes"></div><small>A rune is one idea from a stop, collected the first time its line is played or read in the note. Open one to read it again.</small></div>';
       const grid = ui.alt.querySelector('.runes');
       L.stops.forEach((stop, i) => stop.runes.forEach((r) => {
         const got = have[`${L.id}:${r.id}`];
-        const b = h('button', 'rn' + (got ? '' : ' off'), `<canvas width="7" height="7" aria-hidden="true"></canvas><div>${esc(r.id.replace(/-/g, ' '))}<small>${got ? esc(r.quote) : `not learned yet · chapter ${i + 1}`}</small></div>`);
+        const b = h('button', 'rn' + (got ? '' : ' off'), `<canvas width="7" height="7" aria-hidden="true"></canvas><div>${esc(r.id.replace(/-/g, ' '))}<small>${got ? esc(r.quote) : `not learned yet · stop ${i + 1}`}</small></div>`);
         b.type = 'button';
         b.setAttribute('aria-label', `${got ? 'Rune' : 'Rune not learned yet'}: ${r.id.replace(/-/g, ' ')}`);
         if (!got) b.disabled = true;
@@ -907,7 +908,7 @@
     card.querySelector('strong').textContent = rune.id.replace(/-/g, ' ');
     card.querySelector('.bk__reward-means').textContent = rune.means || beat?.text || rune.quote;
     card.querySelector('blockquote').textContent = rune.quote;
-    card.querySelector('.bk__reward-where').textContent = `Chapter ${questOf(chapterIndex).local + 1} · ${stop.title}`;
+    card.querySelector('.bk__reward-where').textContent = `Stop ${questOf(chapterIndex).local + 1} · ${stop.title}`;
     card.querySelector('.bk__reward-xp').textContent = earned ? '+25 XP' : 'Play or read its line to collect it';
     card.dataset.earned = String(earned);
     rewardReturn = returnFocus;
@@ -938,8 +939,8 @@
     const stopNumber = qq ? q.local + 1 : S.stop + 1;
     const stopCount = qq ? qq.stops.length : S.lesson.stops.length;
     ui.crumb.textContent = (r ? r.name + ' · ' : '') + (qq ? 'Quest ' + qq.order + ' · ' : '') + 'Stop ' + stopNumber + ' of ' + stopCount + ' · ' + s.title;
-    ui.guide.innerHTML = `<div class="dlg"><div class="portrait"><canvas width="24" height="24" aria-hidden="true"></canvas><small class="aivoice" hidden>AI Voice</small><button type="button" class="voicebtn" data-do="voice" aria-pressed="false" hidden></button></div><div><h4>Chapter ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
-      <section class="bk__takeaways"><h4>Chapter takeaways</h4><ul>${s.digest.map((point) => `<li>${readingText(point)}</li>`).join('')}</ul></section>
+    ui.guide.innerHTML = `<div class="dlg"><div class="portrait"><canvas width="24" height="24" aria-hidden="true"></canvas><small class="aivoice" hidden>AI Voice</small><button type="button" class="voicebtn" data-do="voice" aria-pressed="false" hidden></button></div><div><h4>Stop ${S.stop + 1} · The Guide speaks</h4><div class="plate">Tjakoen, the Guide</div><div class="say"></div></div></div>
+      <section class="bk__takeaways"><h4>Stop takeaways</h4><ul>${s.digest.map((point) => `<li>${readingText(point)}</li>`).join('')}</ul></section>
       <section class="trial bk__trial"></section>`;
     covered = readCovered();
     ui.objectives.open = false;
@@ -1096,7 +1097,7 @@
   function renderChapterFinish() {
     const objectives = objectivesDone(), done = objectives && doneStop(S.stop);
     ui.finish.hidden = false;
-    ui.finish.querySelector('p').textContent = done ? 'Chapter complete.' :
+    ui.finish.querySelector('p').textContent = done ? 'Stop complete.' :
       objectives ? 'Objectives complete. Do the trial and mark it done before moving on.' :
         'Some objectives are still open. Finish those lines, then do the trial.';
     const review = ui.finish.querySelector('[data-do="review"]');
@@ -1109,9 +1110,9 @@
   function endStop() {
     stopVoice(); S.playing = false; S.ended = true; clearMarks();
     ui.playBtn.textContent = '↻';
-    ui.playBtn.setAttribute('aria-label', 'Reset this chapter');
+    ui.playBtn.setAttribute('aria-label', 'Reset this stop');
     ui.playBtn.classList.remove('primary');
-    ui.guide.querySelector('.say').innerHTML = esc(lastStop() ? "That's the last chapter." : "That's the chapter.");
+    ui.guide.querySelector('.say').innerHTML = esc(lastStop() ? "That's the last stop." : "That's the stop.");
     renderChapterFinish();
     if (objectivesDone()) {
       ui.objectives.open = false;
