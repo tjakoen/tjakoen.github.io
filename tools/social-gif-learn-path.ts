@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const ORIGIN = process.env.LEARN_ORIGIN ?? "http://localhost:3001";
-const OUT = join(import.meta.dir, "..", "content", "media", "notes", "how-the-learn-path-works-social.gif");
+const OUT = join(import.meta.dir, "..", "content", "media", "notes", "how-the-learn-path-works-social-map.gif");
 const W = 1200;
 const H = 708;
 const FPS = 15;

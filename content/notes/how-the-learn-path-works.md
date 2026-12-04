@@ -22,7 +22,7 @@ social: |
   and a badge for every region you finish.
 
   It's a starting point for students and juniors, and I'm still learning too. Here is how it works:
-socialImage: "/media/notes/how-the-learn-path-works-social.gif"
+socialImage: "/media/notes/how-the-learn-path-works-social-map.gif"
 socialImageAlt: "A six second recording of the Learn path map on a first visit, held still: a pixel-art island with six regions, snow drifting and boats moving on the water, with the Learn AI with me panel, the search bar, the filter tabs and the map controls around it."
 ---
 
