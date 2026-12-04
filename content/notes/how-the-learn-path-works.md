@@ -26,6 +26,8 @@ socialImage: "/media/notes/how-the-learn-path-works-social.gif"
 socialImageAlt: "A six second recording of the Learn path map on a first visit, held still: a pixel-art island with six regions, snow drifting and boats moving on the water, with the Learn AI with me panel, the search bar, the filter tabs and the map controls around it."
 ---
 
+<a class="learn-quest" href="/learn"><svg class="learn-quest__icon" viewBox="0 0 9 8" width="45" height="40" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M8 0h1v1H8zM7 1h1v1H7zM6 2h1v1H6zM5 3h1v1H5zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM3 5h1v1H3zM2 6h1v1H2zM1 7h1v1H1z"/></svg><span class="learn-quest__text"><strong>Learn AI with me</strong><small>Open the quest map and walk this path as an adventure</small></span><span class="learn-quest__go" aria-hidden="true">&#9654;</span></a>
+
 I learned most of what I know about AI by building things and writing down what happened. The notes are
 an honest record, and they are also flat. You read them, you nod, and a week later you couldn't tell me one
 thing you took away.
