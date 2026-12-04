@@ -53,7 +53,8 @@ test("learn is public: indexable, in the sitemap and in search, and still opens 
   await page.goto("/");
   await expect(page.locator(".console__cmd")).toBeAttached();
   await page.keyboard.press("Control+`");
-  await expect(page.getByRole("link", { name: /learn/i })).toHaveCount(0);
+  // The terminal offers no learn link. The sidebar dock does list Learn under About, so the check is scoped to the console.
+  await expect(page.locator('[data-surface="console"]').getByRole("link", { name: /learn/i })).toHaveCount(0);
   await page.locator('.console__cmd').fill("help");
   await page.locator('.console__cmd').press("Enter");
   await expect(page.locator('[data-surface="console"]')).not.toContainText("open the learning map");
