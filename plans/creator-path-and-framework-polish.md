@@ -56,10 +56,12 @@ Three areas came up. This plan names them and does not start them.
       because GRAIN sizes boxes from text width and has no grid. Run on the real renderers, it finds 4 slanted
       edges among the 5 flows of the Avero DFD, and none in a straight chain or a small ERD. The test pins
       that count as a ceiling, so borrow 2 has a number to lower. Not pushed, and grain has not been released.
-- [ ] Borrow 2, orthogonal routing. Two of GRAIN's renderers, the DFD and the layered flows, draw a straight
-      line from edgePoint. Replace that with explicit bend points and ports fanned along a box edge, with a
-      small hop at a crossing. This is the change a reader would see, and the riskiest one. The ERD
-      renderer was not checked.
+- [x] Borrow 2, orthogonal routing. Done on 2026-12-05 in the grain repo as commit f22e243: a new
+      diagram-route.ts picks a side of each box, fans the ports along it and joins them in right angles, and
+      the DFD and layered renderers use it. The Avero DFD went from 4 slanted flows to none, the checker
+      ceiling is now zero, and a branching flowchart reads as a flowchart. Left alone: the ERD still draws one
+      line per relation, a diamond with two edges on one side still shares a point, a wide label can still
+      cover the whole run of a short edge, and nothing here has been released or pushed.
 - [ ] Borrow 3, a budget and a focal rule. Write down a limit of about nine nodes and twelve edges per
       diagram, and one or two focal elements. GRAIN's palette is already closed, so this is a rule in the
       diagram doc and in FIGURES, and a warning in the checker.
