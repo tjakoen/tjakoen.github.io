@@ -50,9 +50,12 @@ Three areas came up. This plan names them and does not start them.
       comparison used the README and GRAIN's module header only.
       The borrow list below came from reading drawio-design's SKILL.md and layout budget, and GRAIN's
       diagram module and doc. The checker script itself is still unread.
-- [ ] Borrow 1, a checker for GRAIN diagrams. Extend the diagram tests so a drawn diagram fails on a
-      diagonal edge, two edges sharing one port, a label covering a box, and a box off the grid. This is
-      mechanical, it fits the gates the repo already runs, and it makes borrow 2 safe to attempt.
+- [x] Borrow 1, a checker for GRAIN diagrams. Done on 2026-12-05 in the grain repo as commit 1df5db2: the
+      diagram organism gained diagram-check.ts, which fails a slanted edge, two edges sharing a port, a label
+      on a box and overlapping boxes, and warns past nine nodes or twelve edges. The grid rule was left out,
+      because GRAIN sizes boxes from text width and has no grid. Run on the real renderers, it finds 4 slanted
+      edges among the 5 flows of the Avero DFD, and none in a straight chain or a small ERD. The test pins
+      that count as a ceiling, so borrow 2 has a number to lower. Not pushed, and grain has not been released.
 - [ ] Borrow 2, orthogonal routing. Two of GRAIN's renderers, the DFD and the layered flows, draw a straight
       line from edgePoint. Replace that with explicit bend points and ports fanned along a box edge, with a
       small hop at a crossing. This is the change a reader would see, and the riskiest one. The ERD
