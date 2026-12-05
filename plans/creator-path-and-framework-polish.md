@@ -1,0 +1,70 @@
+---
+id: creator-path-and-framework-polish
+status: todo
+track: next
+depends: []
+touches: []
+owner: human
+---
+
+# The creator path, and a fix list for GRAIN diagrams, the framework docs and the builder
+
+Written on 2026-12-05 after a long chat about what comes after six months of tuning the loop. The loop is
+efficient now, and efficiency does not say where to point it. This plan holds the two decisions that came
+out of that chat so the next session starts from them and not from a blank page.
+
+## The decision about direction
+
+Freeze loop tuning for 90 days. No new hooks, model routing or standards unless something breaks. The goal
+for that stretch sits outside the machinery and has a number: three conversations with people who run an
+engineering team or a program, by the end of January 2027. Those conversations test whether the Build the
+Floor and voice file work is worth paying for, and the questions people ask become the next project.
+
+Content follows the same goal, and it keeps a human in it. AI drafts, draws, voices and builds cards. The
+author supplies the claim, one first-person story per piece, a face or a voice, and the final yes. A clip
+is a trailer for a note and shows something that really happened, because generated shortform is
+everywhere and the receipts are the edge.
+
+The 12 week rhythm:
+
+- Weeks 1 and 2: pick the weekly slot, read aloud and publish the first two Harbor notes, and put a workshop
+  link on each.
+- Weeks 3 to 6: one Harbor note a week, one clip cut from it, one social card, and one short first-person
+  story each week.
+- Weeks 7 to 9: one build-log note from a real work session where the AI was wrong and the author caught it.
+- Week 10: review by one number, the inbound conversations the content produced. Change the angle before
+  adding output.
+- Weeks 11 and 12: drop the weakest format, double the strongest, and make the first workshop offer.
+
+## The fix list for the portfolio
+
+Three areas came up. This plan names them and does not start them.
+
+- [ ] GRAIN diagrams. The component draws four notations as server-side SVG: crow's-foot ERD, Gane and
+      Sarson DFD, C4, and a flowchart. Its edge geometry takes a straight line from box centre to box edge, so
+      edges can run diagonal. drawio-design by Mitchell Stares, itself a port of diagram-design by Cathryn
+      Lavery, makes the opposite choice: explicit bend points, ports fanned along a box edge, and a checker
+      that fails diagonals and shared ports. It also puts the accent on one or two focal elements, has 52
+      types against four, and renders a preview and looks at it before it ships. Decide which of those four
+      ideas GRAIN borrows, then write the plan for it. Read the checker's code first, because this
+      comparison used the README and GRAIN's module header only.
+- [ ] Framework pages and docs. Review the GRAIN, BATCH and MILL pages and docs as a stranger would, from the
+      landing page to the first working result. Record what a new reader cannot do in ten minutes.
+- [ ] The builder. A first look at /grain/builder on 2026-12-05 shows an empty canvas, five block types, a
+      large model download before the AI part does anything, and the reliability evidence folded away. Earlier
+      measurements put the small on-device model at 7 of 15 on the test prompts. Decide whether the fix is
+      more blocks, a better first minute without the download, or a stronger model path.
+
+## Credit
+
+If the diagram work is written up, credit both Mitchell Stares for drawio-design and Cathryn Lavery for
+diagram-design, with links to each repository and its MIT license. Any post to Mitchell Stares on LinkedIn
+is a draft for the author to send. No session sends it.
+
+## Open items for the author
+
+- [ ] Name five people who run a team or a program and have said AI is hard for them.
+- [ ] Choose the weekly slot, a day and a format.
+- [ ] Record one 60 second clip over a real screen recording with no AI voice.
+- [ ] Read aloud the Harbor note make-it-check-its-own-work.
+- [ ] Decide which of the three fix-list areas goes first.
