@@ -62,9 +62,11 @@ Three areas came up. This plan names them and does not start them.
       ceiling is now zero, and a branching flowchart reads as a flowchart. Left alone: the ERD still draws one
       line per relation, a diamond with two edges on one side still shares a point, a wide label can still
       cover the whole run of a short edge, and nothing here has been released or pushed.
-- [ ] Borrow 3, a budget and a focal rule. Write down a limit of about nine nodes and twelve edges per
-      diagram, and one or two focal elements. GRAIN's palette is already closed, so this is a rule in the
-      diagram doc and in FIGURES, and a warning in the checker.
+- [x] Borrow 3, a budget and a focal rule. Done on 2026-12-05. FIGURES already held the focal rule, stricter
+      than drawio-design's: exactly one emphasis. The budget was the gap, so FIGURES gained a Hold the budget
+      line in its flow non-negotiables, at about nine nodes and twelve edges. The grain checker now also warns
+      on a second emphasised flow. The when line for figures is still stale per WHEN-CHECK, and re-reading it
+      needs a model pass that was not run.
 - [ ] Borrow 4, render and look. Screenshot each catalog diagram in the end-to-end run and read the image
       for clipped text and labels away from their edge, the step drawio-design puts before every delivery.
 - [ ] Not now: more diagram types such as swimlane, sequence and state machine, and an export to editable

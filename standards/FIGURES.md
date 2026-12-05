@@ -233,6 +233,10 @@ it, used for label halos and for text on a filled node), `--color-line` (node bo
 - **One emphasis node.** Exactly one node is ink-filled (`fill:var(--color-fg)`, label in
   `--color-bg`), the flow's payoff. If two nodes are "the point," neither is. This is the flow's
   equivalent of the data-viz single accent.
+- **Hold the budget.** About nine nodes and twelve edges is the most a reader holds in one flow. Past that,
+  split the figure at a natural seam and let each half carry one payoff. The limit comes from
+  drawio-design by Mitchell Stares, a port of diagram-design by Cathryn Lavery, and GRAIN's diagram checker
+  warns above it. A figure that needs more is two figures, or it was never one idea.
 - **One arrowhead marker per figure, id `fl-<slug><n>`.** Marker ids are document-global, so a page
   with several flows needs distinct ids or they cross-reference. Slug from the note.
 - **Edge labels get a `--color-bg` halo** (`stroke:var(--color-bg);paint-order:stroke`) so an arrow
