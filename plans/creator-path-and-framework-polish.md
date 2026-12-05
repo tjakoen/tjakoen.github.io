@@ -48,6 +48,22 @@ Three areas came up. This plan names them and does not start them.
       types against four, and renders a preview and looks at it before it ships. Decide which of those four
       ideas GRAIN borrows, then write the plan for it. Read the checker's code first, because this
       comparison used the README and GRAIN's module header only.
+      The borrow list below came from reading drawio-design's SKILL.md and layout budget, and GRAIN's
+      diagram module and doc. The checker script itself is still unread.
+- [ ] Borrow 1, a checker for GRAIN diagrams. Extend the diagram tests so a drawn diagram fails on a
+      diagonal edge, two edges sharing one port, a label covering a box, and a box off the grid. This is
+      mechanical, it fits the gates the repo already runs, and it makes borrow 2 safe to attempt.
+- [ ] Borrow 2, orthogonal routing. Two of GRAIN's renderers, the DFD and the layered flows, draw a straight
+      line from edgePoint. Replace that with explicit bend points and ports fanned along a box edge, with a
+      small hop at a crossing. This is the change a reader would see, and the riskiest one. The ERD
+      renderer was not checked.
+- [ ] Borrow 3, a budget and a focal rule. Write down a limit of about nine nodes and twelve edges per
+      diagram, and one or two focal elements. GRAIN's palette is already closed, so this is a rule in the
+      diagram doc and in FIGURES, and a warning in the checker.
+- [ ] Borrow 4, render and look. Screenshot each catalog diagram in the end-to-end run and read the image
+      for clipped text and labels away from their edge, the step drawio-design puts before every delivery.
+- [ ] Not now: more diagram types such as swimlane, sequence and state machine, and an export to editable
+      draw.io files. Both are large, and nobody has asked for either.
 - [ ] Framework pages and docs. Review the GRAIN, BATCH and MILL pages and docs as a stranger would, from the
       landing page to the first working result. Record what a new reader cannot do in ten minutes.
 - [ ] The builder. A first look at /grain/builder on 2026-12-05 shows an empty canvas, five block types, a
