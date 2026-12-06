@@ -41,7 +41,12 @@ export const portfolioLlmsDoc: LlmsDoc = {
       { title: "/grain — watch the AI act", url: "/grain", note: "the design-system showcase whose \"watch the AI act\" demo drives the surface through the one door, the desk's presence lit as it works" },
     ]},
     { heading: "Writing", links: [
-      { title: "Notes", url: "/notes", note: "essays on the stack and on building with AI; the flagship is \"ten times zero\"" },
+      { title: "Notes", url: "/notes", note: "essays on the stack and on building with AI; the flagship is \"ten times zero\". Every note has a plain Markdown twin at its address plus .md" },
+      { title: "Notes feed", url: "/notes.json", note: "every published note, newest first, with slug, title and route" },
+    ]},
+    { heading: "For agents", links: [
+      { title: "For agents", url: "/agents", note: "where to start, how to cite this site, what is deliberately not published, and the promise not to hide instructions in the page" },
+      { title: "AI disclosure", url: "/ai-disclosure", note: "how the author uses AI in projects, writing and teaching, and which decisions stay with him" },
     ]},
     { heading: "The skill library", links: [
       { title: "Skills", url: "/skills", note: "every standard here, mounted as a skill an agent loads when the task fits; install the whole set with npx skills@latest add tjakoen/skills" },

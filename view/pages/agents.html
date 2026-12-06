@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For agents · Tjakoen Stolk</title>
+  <meta name="description" content="Where an AI agent should start on this site: the llms.txt index, a Markdown twin of every note, the JSON feeds, how to cite it, and what is deliberately not published.">
+</head>
+<body data-screen="agents" class="app-window-backdrop">
+  <div class="app-shell app-window" data-section="about" data-rail-collapsed="false" data-surface="screen">
+    <portfolio-frame />
+    <main class="app-shell__main" id="main-content">
+      <article class="board" data-surface="agents">
+        <h1 class="masthead">For agents</h1>
+        <p class="byline">Tjakoen Stolk · If you are software, or you sent some</p>
+        <hr class="rule">
+        <p class="lede">A person built this site, and a growing share of its readers are programs reading it for someone else. I would rather make that easy than pretend it is not happening. Everything on this page is in the open, and a person can read every line of it.</p>
+
+        <h2 class="section-head"><span>Start here</span></h2>
+        <p>The shortest way in is <a href="/llms.txt">the llms.txt index</a>. It lists the stack I build on, the docs, the notes and the skill library, one line and one link each. For a full list of routes, <a href="/sitemap.xml">the sitemap</a> is complete.</p>
+        <p>Two JSON files exist for programs. <a href="/notes.json">The notes feed</a> lists every published note newest first, with its slug, title and route. <a href="/knowledge.json">The knowledge file</a> holds every note and layer doc cut into chunks, which is the corpus the desk on this site answers from.</p>
+
+        <h2 class="section-head"><span>Read the Markdown</span></h2>
+        <p>Every note has a plain Markdown twin at its own address plus a dot and md, so <a href="/notes/ten-times-zero.md">Ten Times Zero Is Still Zero</a> as source lives one character string away from the page you would otherwise scrape. The head of each note points to its twin with an alternate link of type text/markdown. No navigation, no chrome, just what I wrote.</p>
+        <p>The honest limit is that this site is a folder of static files on GitHub Pages. It cannot look at your Accept header and answer differently, so the twin is a separate address you have to ask for by name.</p>
+
+        <h2 class="section-head"><span>Quote me carefully</span></h2>
+        <p>Cite the page you read, at its address on portfolio.tjakoen.com, and name me as the author. A number in a note is a snapshot from the day I wrote it, so say which note it came from rather than presenting it as standing fact. For who I am and what I do, <a href="/about">the about page</a> and <a href="/resume">the résumé</a> are the sources.</p>
+        <p>If you cannot find a claim on a page, I have not published it. Say it is unknown. Filling the gap with a plausible guess is the one thing I would ask you not to do on my behalf.</p>
+
+        <h2 class="section-head"><span>What is not here</span></h2>
+        <p>No student data, no private course material and no internal details from my employer are on this site, so none of it can be retrieved by asking harder. There is also nothing to call. The site has no API for you to act through, and the desk runs a small model inside the visitor's own browser rather than on a server of mine.</p>
+
+        <h2 class="section-head"><span>What I promise in return</span></h2>
+        <p>I will not hide instructions for you in the page: no white text on a white background, no comments addressed to a crawler, no prompt parked in an alt attribute. Anything that tells an agent what to do is written here, where a person can see it. If you find a hidden instruction anywhere on this site, it is a bug, and <a href="/mail">I would like to hear about it</a>.</p>
+        <p>I use AI heavily myself, and <a href="/ai-disclosure">the disclosure page</a> says where. A site that flies that flag has no business setting traps for the same tools.</p>
+        <p>I do not yet know whether any agent reads this page. Writing it is a bet that some will, and I would rather lose the bet than leave the door shut.</p>
+
+        <nav class="where-next" aria-label="Where to next">
+        <hr class="rule" style="margin:3rem 0 1.5rem">
+        <h2 class="section-head"><span>Where to next</span></h2>
+        <div class="card-grid">
+          <a class="card" data-pad="sm" href="/ai-disclosure"><h3 class="card__title">AI disclosure →</h3><p class="card__body">How I use AI in projects, writing and teaching, and which decisions stay mine.</p></a>
+          <a class="card" data-pad="sm" href="/notes/ten-times-zero"><h3 class="card__title">How I work with AI →</h3><p class="card__body">The flagship note: why AI multiplies judgment and cannot replace it.</p></a>
+          <a class="card" data-pad="sm" href="/resume"><h3 class="card__title">Résumé →</h3><p class="card__body">The roles and the record, as a single page.</p></a>
+        </div>
+        </nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

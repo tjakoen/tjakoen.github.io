@@ -10,7 +10,7 @@ import { renderNoteNext } from "./content.ts";
 const ROOT = join(import.meta.dir, "..");
 const PAGES = join(ROOT, "view", "pages");
 const READ_TO_THE_END = [
-  "about.html", "ai-disclosure.html", "people.html", "reading.html", "resume.html",
+  "about.html", "agents.html", "ai-disclosure.html", "people.html", "reading.html", "resume.html",
   "badges/index.html", "batch/index.html", "bread/index.html", "crumb/index.html", "docs/index.html",
   "grain/index.html", "greenroom/index.html", "leading/index.html", "mill/index.html",
   "native-github-classroom/index.html", "pantry/index.html", "projects/index.html", "proof/index.html",

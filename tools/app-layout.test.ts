@@ -12,6 +12,7 @@ const VIEW = join(import.meta.dir, "..", "view");
 const DOCUMENT_PAGES = new Set([
   "pages/404.html",
   "pages/about.html",
+  "pages/agents.html",
   "pages/ai-disclosure.html",
   "pages/badges/index.html",
   "pages/batch/index.html",
