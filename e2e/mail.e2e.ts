@@ -132,6 +132,30 @@ test.describe("the /mail mailbox (JS on)", () => {
     await expect(btn).toHaveAttribute("title", /Pinned/);
   });
 
+  test("the top bar searches the open folder and the Unread chip keeps only unread rows", async ({ page }) => {
+    const total = folderCount("inbox");
+    const rows = page.locator(".mailbox__item:not([hidden])");
+    await expect(rows).toHaveCount(total);
+    await page.locator("[data-mail-query]").fill("bread ci");
+    await expect(rows).toHaveCount(mailbox.messages.filter((m) => m.folder === "inbox" && m.from === "BREAD CI").length);
+    await expect(page.locator("[data-mailbox-folder-count]")).toContainText(`of ${total}`);
+    await page.locator("[data-mail-query]").fill("");
+    await page.locator('a.mailbox__item[href="#msg-shipped"]').click();   // reading one clears its unread dot
+    await page.locator('[data-filter="unread"]').click();
+    await expect(page.locator('[data-filter="unread"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('a.mailbox__item[href="#msg-welcome"]')).toBeVisible();
+    await page.locator('[data-filter="all"]').click();
+    await expect(rows).toHaveCount(total);
+  });
+
+  test("the sticky foot carries the browser-only note and the way out", async ({ page }) => {
+    const foot = page.locator(".mailfoot");
+    await expect(foot).toContainText("Unread and Archive live in your browser");
+    await expect(foot.locator('a[href="/about#contact"]')).toBeVisible();
+    const box = await foot.boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  });
+
   test("a folder filters the message list", async ({ page }) => {
     const folderNav = page.locator("[data-mailbox-folders]");
     await folderNav.locator('a[data-folder="archive"]').click();

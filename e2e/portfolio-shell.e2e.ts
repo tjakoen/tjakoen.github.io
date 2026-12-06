@@ -41,4 +41,17 @@ test.describe("the portfolio workspace shell (BREAD frame, on /)", () => {
     await page.locator("[data-toggle-scheme]").click();
     await expect(html).toHaveAttribute("data-color-scheme", /^(light|dark)$/);
   });
+
+  test("open tab labels never pick up a close glyph as the strip redraws", async ({ page }) => {
+    // The strip names a tab from the first rail link with that address. The phone menu's links sit
+    // first in the rail and used to have no label of their own, so once the tree stamped a close
+    // button into them, a redraw read "Contact×" as the name.
+    for (const path of ["/about", "/mail", "/calendar"]) await page.goto(path);
+    await page.evaluate(() => (window as unknown as { grain: { tabs: { refresh(): void } } }).grain.tabs.refresh());
+    await page.evaluate(() => (window as unknown as { grain: { tabs: { refresh(): void } } }).grain.tabs.refresh());
+    const labels = await page.locator("[data-open-tabs] a:not([data-pinned]) > span:first-child").allTextContents();
+    expect(labels.length).toBeGreaterThanOrEqual(3);
+    for (const label of labels) expect(label).not.toContain("×");
+    expect(labels).toEqual(expect.arrayContaining(["About", "Contact", "Calendar"]));
+  });
 });

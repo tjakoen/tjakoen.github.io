@@ -13,13 +13,25 @@
       <div class="board">
         <h1 class="mailbox__heading">Mail</h1>
         <div class="mailbox" data-mailbox>
+          <!-- the top bar: who this mailbox belongs to, a search box and an unread filter. The search and
+               the filter only work with the island, so they ship hidden and the island reveals them. -->
+          <header class="mailbar">
+            <span class="mailbar__brand"><svg class="mailbar__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>TJ's Mailbox</span></span>
+            <form class="mailbar__search" role="search" data-mail-search hidden onsubmit="return false">
+              <svg class="mailbar__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input class="mailbar__input" type="search" name="q" aria-label="Search mail" placeholder="Search mail" autocomplete="off" data-mail-query>
+            </form>
+            <div class="mailbar__filter" role="group" aria-label="Show" data-mail-filter hidden>
+              <button type="button" class="mailbar__chip" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="mailbar__chip" data-filter="unread" aria-pressed="false">Unread</button>
+            </div>
+          </header>
+
           <div class="mailbox__rail">
             <a class="btn mailbox__compose" href="#compose" data-open-compose>✎ Compose</a>
             <nav class="mailbox__folders" data-mailbox-folders aria-label="Folders">
               <mail-folder each="mailFolders"></mail-folder>
             </nav>
-            <p class="mailbox__note muted">Unread and Archive live in your browser. Nothing here reports back.
-            Reach me elsewhere from the <a href="/about#contact">about page</a>.</p>
           </div>
 
           <section class="mailbox__list" id="mailbox-list" data-mailbox-list aria-label="Messages">
@@ -75,6 +87,12 @@
               </form>
             </div>
           </section>
+
+          <!-- the sticky foot: what is real here, always on screen, like a status line -->
+          <footer class="mailfoot">
+            <span class="mailfoot__text">Unread and Archive live in your browser. Nothing here reports back.</span>
+            <a class="mailfoot__link" href="/about#contact">Reach me elsewhere</a>
+          </footer>
         </div>
 
       </div>
@@ -228,12 +246,26 @@
       }
 
       var currentFolder = 'inbox';   // tracked so an archive action can re-apply whichever folder is showing
+      var queryEl = document.querySelector('[data-mail-query]');
+      var filterWrap = document.querySelector('[data-mail-filter]');
+      var searchForm = document.querySelector('[data-mail-search]');
+      var unreadOnly = false;
+      if (searchForm) searchForm.hidden = false;   // search and the unread filter need this script, so they only appear with it
+      if (filterWrap) filterWrap.hidden = false;
+      function passesFilters(it) {
+        if (unreadOnly && !it.classList.contains('is-unread')) return false;
+        var q = queryEl ? queryEl.value.trim().toLowerCase() : '';
+        return !q || it.textContent.toLowerCase().indexOf(q) !== -1;
+      }
       function filterFolder(name) {
         currentFolder = name;
         var shown = 0;
+        var inFolder = 0;
         items.forEach(function (it) {
-          var match = it.getAttribute('data-folder') === name;
+          var inThis = it.getAttribute('data-folder') === name;
+          var match = inThis && passesFilters(it);
           it.hidden = !match;
+          if (inThis) inFolder++;
           if (match) shown++;
         });
         var active = null;
@@ -246,7 +278,11 @@
           var label = active.querySelector('.mailbox__folder-label');
           folderLabelEl.textContent = label ? label.textContent : name;
         }
-        if (folderCountEl) folderCountEl.textContent = shown === 1 ? '1 message' : shown + ' messages';
+        if (folderCountEl) {
+          folderCountEl.textContent = shown === inFolder
+            ? (shown === 1 ? '1 message' : shown + ' messages')
+            : shown + ' of ' + inFolder;
+        }
       }
 
       // ---- the Archive click handler: move the letter, persist it, and re-settle everything that
@@ -301,6 +337,18 @@
         showReader(link.getAttribute('href').slice(1));
         selectItem(link);
         markRead(link);
+      });
+
+      // ---- search narrows the list as you type; the Unread chip keeps only rows still marked unread ----
+      if (queryEl) queryEl.addEventListener('input', function () { filterFolder(currentFolder); });
+      if (filterWrap) filterWrap.addEventListener('click', function (ev) {
+        var chip = ev.target.closest('[data-filter]');
+        if (!chip) return;
+        unreadOnly = chip.getAttribute('data-filter') === 'unread';
+        Array.prototype.forEach.call(filterWrap.querySelectorAll('[data-filter]'), function (c) {
+          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+        });
+        filterFolder(currentFolder);
       });
 
       // ---- clicking a folder filters the list (the anchor jump to #mailbox-list is harmless) ----
