@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { COMPARES, DIAGRAMS, STACKS, block, compareBlock, fill, stackBlock } from "./note-diagrams.ts";
+import { checkDiagram } from "@tjakoen/grain/components/organisms/diagram/diagram-check.ts";
 import { ISLAND_PATH, islandSource } from "./diagram-island.ts";
 
 const notes = join(import.meta.dir, "..", "content", "notes");
@@ -10,6 +11,13 @@ test("every diagram block in a note is the current drawing", () => {
   for (const f of readdirSync(notes).filter((n) => n.endsWith(".md"))) {
     const text = readFileSync(join(notes, f), "utf8");
     expect(fill(text) === text, `${f} holds a stale diagram; run: bun tools/note-diagrams.ts`).toBe(true);
+  }
+});
+
+test("no note diagram has a defect the grain checker can find", () => {
+  for (const id of Object.keys(DIAGRAMS)) {
+    const fails = checkDiagram(block(id)).filter((f) => f.severity === "fail");
+    expect(fails.map((f) => `${id}: ${f.message}`)).toEqual([]);
   }
 });
 
