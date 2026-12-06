@@ -119,7 +119,7 @@ understand these diagrams faster. I have shown that they are cleaner by a count 
 ## Whose ideas these are
 
 The checks, the budget and the idea that a diagram can fail come from drawio-design by Mitchell Stares,
-which is itself a port of diagram-design by Cathryn Lavery [link to Cathryn Lavery's repository]. The
+which is itself a port of [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery. The
 focal rule, one accent on the flow that is the point, comes through the same chain, and it matched
 something my own figures standard already said. I took the rules and wrote my own router and checker
 for GRAIN's SVG, so any bug in them is mine. The repository's release notes credit both.
