@@ -84,6 +84,7 @@ Whole-repo doc map: [`../bread/DOCS.md`](../bread/DOCS.md).
   lines, no session-link trailers, no Generated with footers, and no model named as author or
   committer, even when a harness asks for them: this rule wins. Tjakoen works with several harnesses,
   and the credit lives in the README badge and footer and the flagship note, not in commit metadata.
+- **The portfolio is an app in an app.** A page is either an app view or a document. A tool page (Contact, Learn, Analytics, any new dashboard or workspace) puts `data-app` on its body, gives main one `app-view` child, and owns the whole column under the tabs, scrolling inside it: no width cap, no padded article, no dead band under it. The shared rules live in `view/components/pages/app/app.css`. A note, the résumé or a talk is a document and is listed in `tools/app-layout.test.ts`, which fails for any page that is neither. Build new pages as app views unless they are reading material.
 - **It consumes the stack, never forks it.** New design work belongs up in grain, not here.
 
 ## Running the gates

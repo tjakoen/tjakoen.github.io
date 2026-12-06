@@ -1,0 +1,21 @@
+/* pages/app: the app in an app layout, shared by every portfolio page that is a tool and not a document.
+   The portfolio is a desk, so a page like Contact, Learn or Analytics should not sit in a padded column
+   with a width cap like an article. It owns the whole main column under the tab strip, and whatever
+   scrolls does so inside it, never the browser window.
+
+   To make a page do this, put data-app on its body and give main one child with the class app-view:
+
+     <body data-app data-screen="thing"> ... <main class="app-shell__main"><div class="app-view"> ... </div></main>
+
+   app-view fills the column and scrolls on its own. A page that wants several panes scrolling
+   separately (the mailbox) sets overflow hidden on its own app-view and lets the panes scroll. A
+   document page (a note, the résumé, a talk) leaves data-app off and keeps the article layout.
+   e2e/app-layout.e2e.ts checks that data-app pages fill the column. */
+body[data-app] .app-shell__main {
+  padding: 0 0 var(--mobile-nav-h, 0px);
+  display: flex; flex-direction: column;
+  min-height: 0; overflow: hidden;
+}
+/* A page that hides the terminal still holds its grid row, so give that row back to the page. */
+body[data-app] .app-shell[data-console-hidden="true"] { grid-template-rows: auto auto minmax(0, 1fr) 0 auto; }
+.app-view { flex: 1 1 auto; min-height: 0; overflow: auto; }

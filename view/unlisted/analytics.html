@@ -6,8 +6,9 @@
   <title>Analytics · Tjakoen Stolk</title>
   <meta name="description" content="What readers open, try and ask about on this site. A working page for the owner.">
   <style>
-    .an { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.5rem; }
-    .an__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .an { padding: 0 1rem 1.5rem; display: grid; gap: 1rem; align-content: start; }
+    .an__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1rem; }
+    .an__head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: .7rem 1rem; margin: 0 -1rem; background: var(--paper); border-bottom: 1px solid var(--line-soft); }
     .an h1 { margin: 0; font-size: 1.5rem; }
     .an h2 { margin: 0; font-size: .95rem; letter-spacing: .02em; }
     .an__asof { margin: 0; font-size: .8rem; color: var(--ink-muted); }
@@ -44,29 +45,30 @@
     .an__step { display: grid; grid-template-columns: 9.5rem 1fr 3.2rem 3.2rem; gap: .6rem; align-items: center; font-size: .9rem; }
     .an__step em, .an__step u { font-style: normal; text-decoration: none; text-align: right; font-variant-numeric: tabular-nums; }
     .an__step u { color: var(--ink-muted); font-size: .8rem; }
-    .an__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
-    .an__empty { margin: 0; font-size: .88rem; color: var(--ink-muted); }
-    @media (max-width: 40rem) { .an__step { grid-template-columns: 6.5rem 1fr 2.6rem 2.6rem; } .an__cols { grid-template-columns: 1fr; } }
+        .an__empty { margin: 0; font-size: .88rem; color: var(--ink-muted); }
+    @media (max-width: 40rem) { .an__step { grid-template-columns: 6.5rem 1fr 2.6rem 2.6rem; } }
   </style>
 </head>
-<body data-screen="analytics" class="app-window-backdrop">
+<body data-app data-screen="analytics" class="app-window-backdrop">
   <div class="app-shell app-window" data-section="analytics" data-rail-collapsed="true" data-aside-hidden="true" data-console-hidden="true" data-surface="screen">
     <portfolio-frame />
     <main class="app-shell__main" id="main-content">
-      <div class="an" data-analytics>
+      <div class="an app-view" data-analytics>
         <header class="an__head">
           <h1>What works, what does not</h1>
           <p class="an__asof" data-lede>Reading the latest snapshot.</p>
         </header>
         <section aria-label="Totals"><div class="an__cards" data-cards></div></section>
+        <div class="an__row">
         <section class="an__panel" aria-label="What to look at"><header><h2>What stands out</h2><span>from this snapshot</span></header><ul class="an__find" data-insights></ul></section>
         <section class="an__panel" aria-label="Events per day"><header><h2>Events per day</h2><span data-trend-range></span></header><div data-trend></div></section>
-        <div class="an__cols">
+        </div>
+        <div class="an__row">
           <section class="an__panel" aria-label="Path to inquiry"><header><h2>The path to a message</h2><span>share of the step before</span></header><div data-funnel style="display:grid;gap:.5rem"></div></section>
           <section class="an__panel" aria-label="Where events came from"><header><h2>Where events came from</h2><span>?from tags</span></header><div data-sources></div></section>
         </div>
         <section class="an__panel" aria-label="Features"><header><h2>Things people try</h2><span>sorted by the last 7 days</span></header><div data-features></div></section>
-        <div class="an__cols">
+        <div class="an__row">
           <section class="an__panel" aria-label="Most read"><header><h2>Most read</h2><span>page views</span></header><div data-top></div></section>
           <section class="an__panel" aria-label="Least read"><header><h2>Least read notes</h2><span>page views</span></header><div data-bottom></div></section>
         </div>
