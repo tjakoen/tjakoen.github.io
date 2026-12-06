@@ -34,8 +34,8 @@
       "links": []
     },
     {
-      "id": "shipped",
-      "folder": "inbox",
+      "id": "shipped-november",
+      "folder": "archive",
       "from": "The Desk",
       "subject": "What shipped recently",
       "snippet": "Badges, final projects, a sharper builder, and a desk that can start your message for you.",
@@ -45,6 +45,20 @@
         { "href": "/badges", "label": "The course badges" },
         { "href": "/calendar", "label": "The calendar" },
         { "href": "/about", "label": "About" }
+      ]
+    },
+    {
+      "id": "shipped",
+      "folder": "inbox",
+      "from": "The Desk",
+      "subject": "What shipped recently",
+      "snippet": "A questbook, notes that read in order, a request you can walk through, and this inbox answering the door.",
+      "date": "2026-12-06",
+      "body": "The November version of this letter is in the Archive now. It stayed at the top for a month while the site kept changing underneath it, so I wrote a small check that says when a page like this has fallen behind the work. It ran on its first day and flagged this letter, the desk feed and a handful of plans.\n\nHere is what shipped since. Learn is the big one: a map of the notes you can walk in order, a questbook whose lessons play in a recorded voice, runes you earn by actually reading, and badge pages that show which runes you collected. The notes split into Start here and Deep dive, and gained tabs, series and a button that copies a note as a prompt for your own AI. You can walk a request through the model layer one step at a time, and the desk now asks before it downloads a model instead of just doing it. There is also a small ant in the status bar. I will not say more about that.\n\nThe newest piece is this panel. The first letter in the inbox is an invitation: pick a reason and Compose opens already started. The panel fills the window the way Learn does, and Mail in the sidebar is Contact now, which is what it was for all along.",
+      "links": [
+        { "href": "/learn", "label": "Learn AI with me" },
+        { "href": "/notes", "label": "The notes" },
+        { "href": "/badges", "label": "The course badges" }
       ]
     },
     {

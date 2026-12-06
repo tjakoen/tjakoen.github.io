@@ -53,5 +53,60 @@
     "links": [{ "href": "/proof", "label": "Open PROOF" }],
     "link": "/proof",
     "icon": "📋"
+  },
+  {
+    "id": "notes-in-order",
+    "date": "2026-11-13",
+    "kind": "shipped",
+    "title": "Notes that read in an order",
+    "body": "The notes page now splits into Start here and Deep dive, with reader tabs and a clear button on the tag row. A series groups the notes that belong together.",
+    "tags": ["notes", "reading"],
+    "links": [{ "href": "/notes", "label": "Open the notes" }],
+    "link": "/notes",
+    "icon": "📚"
+  },
+  {
+    "id": "model-layer-walk",
+    "date": "2026-11-24",
+    "kind": "shipped",
+    "title": "Walk a request through the model layer",
+    "body": "A reader can send one request through the model layer and watch the router decide, instead of reading the whole stack at once. The desk also asks before it downloads a model, and remembers a saved copy.",
+    "tags": ["ai", "notes", "desk"],
+    "links": [{ "href": "/notes", "label": "Open the notes" }],
+    "link": "/notes",
+    "icon": "🧭"
+  },
+  {
+    "id": "learn-live",
+    "date": "2026-12-02",
+    "kind": "shipped",
+    "title": "Learn AI with me",
+    "body": "A map of the notes you can walk in order, with a questbook whose lessons play in a recorded voice. You earn runes by reading, and the map remembers where you stopped.",
+    "tags": ["learn", "notes", "ai"],
+    "links": [{ "href": "/learn", "label": "Open Learn" }],
+    "link": "/learn",
+    "icon": "🗺️"
+  },
+  {
+    "id": "badge-runes",
+    "date": "2026-12-04",
+    "kind": "shipped",
+    "title": "Badge pages that show the runes",
+    "body": "Each badge now lists the runes behind it, grouped by quest, with the month earned and a short checked code you can copy for a visitor.",
+    "tags": ["badges", "learn"],
+    "links": [{ "href": "/badges", "label": "See the badges" }],
+    "link": "/badges",
+    "icon": "🏅"
+  },
+  {
+    "id": "mail-invitation",
+    "date": "2026-12-06",
+    "kind": "shipped",
+    "title": "A letter that starts your message",
+    "body": "The first letter in the mail panel is an invitation. Pick a reason and Compose opens already started, in a window that floats over the inbox. Mail in the sidebar is Contact now.",
+    "tags": ["desk", "contact"],
+    "links": [{ "href": "/mail", "label": "Open Contact" }],
+    "link": "/mail",
+    "icon": "✉️"
   }
 ]
