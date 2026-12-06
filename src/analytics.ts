@@ -26,7 +26,63 @@ export type AnalyticsData = {
   visits: number;                      // site-wide, Cloudflare's "visits" (entries from elsewhere)
   paths: Record<string, number>;       // canonical path → page views
   pulledAt: string;                    // ISO date the pull ran, for the docs/debugging
+  events?: EventRow[];                 // custom usage events from the events Worker, when it is deployed
 };
+
+// One grouped row of usage events: how many times `name` fired with this label on this path from this
+// ?from tag on this day. The Worker (workers/events) writes the points, tools/analytics-pull.ts
+// groups them by day, and the /analytics page sums them however the question needs.
+export type EventRow = { name: string; label: string; path: string; from: string; day: string; n: number };
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+// A row that does not fit the shape is dropped, never repaired: a half-read event table is worse than a
+// shorter one.
+export function parseEventRows(value: unknown): EventRow[] {
+  if (!Array.isArray(value)) return [];
+  const out: EventRow[] = [];
+  for (const r of value) {
+    if (typeof r !== "object" || r === null) continue;
+    const { name, label, path, from, day, n } = r as Record<string, unknown>;
+    if (typeof name !== "string" || typeof day !== "string" || !DAY.test(day)) continue;
+    if (typeof label !== "string" || typeof path !== "string" || typeof from !== "string") continue;
+    if (typeof n !== "number" || !Number.isFinite(n) || n <= 0) continue;
+    out.push({ name, label, path, from, day, n });
+  }
+  return out;
+}
+
+export type EventSummary = {
+  name: string;
+  total: number;
+  last7: number;
+  labels: { label: string; n: number }[];   // most used first
+  sources: { from: string; n: number }[];   // the ?from tags, most used first
+  days: number[];                           // the last 30 days, oldest first, for a sparkline
+};
+
+const topN = (m: Map<string, number>, key: "label" | "from", cap = 8) =>
+  [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, cap).map(([k, n]) => ({ [key]: k, n }));
+
+// Fold the grouped rows into one summary per event name, busiest first. `today` is a parameter so the
+// 7 and 30 day windows are testable.
+export function summarizeEvents(rows: EventRow[], today: string = new Date().toISOString().slice(0, 10)): EventSummary[] {
+  const t0 = Date.parse(today + "T00:00:00Z");
+  const by = new Map<string, EventSummary & { _l: Map<string, number>; _f: Map<string, number> }>();
+  for (const r of rows) {
+    let e = by.get(r.name);
+    if (!e) { e = { name: r.name, total: 0, last7: 0, labels: [], sources: [], days: new Array(30).fill(0), _l: new Map(), _f: new Map() }; by.set(r.name, e); }
+    e.total += r.n;
+    const age = Math.round((t0 - Date.parse(r.day + "T00:00:00Z")) / 86_400_000);
+    if (age >= 0 && age < 7) e.last7 += r.n;
+    if (age >= 0 && age < 30) e.days[29 - age] += r.n;
+    if (r.label) e._l.set(r.label, (e._l.get(r.label) ?? 0) + r.n);
+    if (r.from) e._f.set(r.from, (e._f.get(r.from) ?? 0) + r.n);
+  }
+  return [...by.values()]
+    .map(({ _l, _f, ...e }) => ({ ...e, labels: topN(_l, "label") as EventSummary["labels"], sources: topN(_f, "from") as EventSummary["sources"] }))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+}
 
 export const ANALYTICS_CACHE = join(HERE, "..", ".cache", "analytics.json");
 
@@ -37,6 +93,8 @@ export function parseAnalytics(value: unknown): AnalyticsData | null {
   const data = value as AnalyticsData | null;
   if (typeof data?.visits !== "number") return null;
   if (typeof data?.paths !== "object" || data.paths === null || Array.isArray(data.paths)) return null;
+  // Events are optional and independent of the counts: a bad block is dropped, the counts still stand.
+  if (data.events !== undefined) data.events = parseEventRows(data.events);
   return data;
 }
 

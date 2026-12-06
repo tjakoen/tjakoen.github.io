@@ -98,6 +98,14 @@ import { learnTarget } from "./learn-command.js";
     return undefined;
   }});
 
+  // analytics: the owner's page of what readers open and try. Hidden like learn: nothing links to it,
+  // it is noindex, and it is not in the sitemap or the explorer.
+  t.register({ name: "analytics", args: "", help: "open the analytics page", hidden: true, run(ctx) {
+    ctx.print("→ opening the analytics page");
+    location.assign("/analytics");
+    return undefined;
+  }});
+
   // ── whoami: the short version ───────────────────────────────────────────────────────────────────
   t.register({ name: "whoami", args: "", help: "who built this", run(ctx) {
     ctx.print("Tjakoen Stolk — I teach software engineering and build AI-first interfaces.");

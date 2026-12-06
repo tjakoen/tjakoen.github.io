@@ -1608,6 +1608,7 @@ stage.addEventListener('click',e=>{ if(performance.now()-lastPinch<350){ e.stopP
 stage.addEventListener('wheel',e=>{
   if(!e.deltaY) return; e.preventDefault(); if(pinch||drag) return;
   if(!wheelZoom) wheelZoom=startZoom(e.clientX,e.clientY);
+  if(!window.__zoomTracked){ window.__zoomTracked=true; window.track?.('map_zoom','wheel'); }
   const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?stage.clientHeight:1);
   /* one notch of a wheel moves a fifth, never a third, so a scroll cannot jump a whole level */
   const step=Math.max(.82,Math.min(1.22,Math.exp(-delta*.0035)));
@@ -1737,6 +1738,7 @@ panel.addEventListener('click',e=>{ const b=e.target.closest('[data-q],[data-r],
    the reader on to /notes/<slug> once it publishes, so a link to it never has to change by hand. */
 const noteHref=qq=>(qq.draft?'/drafts/':'/notes/')+qq.id;
 function openQuest(id,lesson,stop,opener,task){ const qq=QUESTS.find(x=>x.id===id);
+  window.track?.('quest_open',id);
   if(qq.lesson){ let j=stop>=0?stop:0; if(stop<0){ while(j<qq.stops.length-1&&PROG[qq.id].has(j)) j++; if(PROG[qq.id].has(j)) j=0; /* every stop done: begin again from the first */ } /* a note whose lesson is cut in two parts names each stop's lesson and place in ls */ const at=qq.ls?qq.ls[j]:[qq.lesson,qq.li[j]]; Book.open({lesson:at[0],stop:at[1],reader:!lesson,opener,task}); return; }
   if(lesson) toast('This note has no lesson yet. Opening the note.');
   Book.open({quest:id,solo:true,opener,task}); }

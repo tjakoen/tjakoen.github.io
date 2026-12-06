@@ -138,3 +138,19 @@ describe("publishedSnapshot", () => {
     }
   });
 });
+
+import { foldEvents, EVENTS_SQL } from "./analytics-pull.ts";
+describe("foldEvents", () => {
+  test("maps the SQL API rows, coercing string counts and dropping junk", () => {
+    const rows = foldEvents({ data: [
+      { name: "ant_open", label: "", path: "/", src: "", day: "2026-12-06", n: "7" },
+      { name: "x", day: "bad", n: 1 },
+    ] });
+    expect(rows).toEqual([{ name: "ant_open", label: "", path: "/", from: "", day: "2026-12-06", n: 7 }]);
+    expect(foldEvents({ nope: 1 })).toEqual([]);
+  });
+  test("counts with the sample interval, never COUNT", () => {
+    expect(EVENTS_SQL).toContain("SUM(_sample_interval)");
+    expect(EVENTS_SQL).not.toMatch(/COUNT\(/i);
+  });
+});

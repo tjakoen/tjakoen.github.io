@@ -1,0 +1,13 @@
+# The usage-events Worker. Deploy with `bunx wrangler deploy` from this folder; see README.md.
+name = "portfolio-events"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Where the site is allowed to post from. Add a host here when the site moves.
+[vars]
+ALLOWED_ORIGINS = "https://portfolio.tjakoen.com,https://tjakoen.github.io"
+
+# Workers Analytics Engine. The dataset is created on first write.
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "portfolio_events"

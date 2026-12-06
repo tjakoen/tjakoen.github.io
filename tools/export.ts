@@ -155,10 +155,11 @@ async function pageRoutes(): Promise<string[]> {
   // A published note's old draft address stays alive as a stub with the note's own card, so a draft
   // link shared before publishing unfurls as the published note and lands on it (server.ts).
   const publishedDrafts = await listPublishedDraftRedirectRoutes();
+  // "/analytics" is the owner's analytics page: unlisted like /learn, frozen here by name and left out of the sitemap.
   // "/learn" is the learning map. Its page lives in view/unlisted, outside the pages tree, so it is listed
   // in the sitemap by hand (server.ts) and frozen here by name. The map files go out through assetMounts
   // below and keep their own noindex header.
-  const all = new Set([...pages, ...content, ...decks, ...plans, ...folded, ...drafts, ...publishedDrafts, ...badgeShortlinkRoutes(), "/catalog", "/reference", "/cv", "/kickstart", "/learn"]);
+  const all = new Set([...pages, ...content, ...decks, ...plans, ...folded, ...drafts, ...publishedDrafts, ...badgeShortlinkRoutes(), "/catalog", "/reference", "/cv", "/kickstart", "/learn", "/analytics"]);
   return [...all].filter((r) => !OPERABLE.has(r) && !REVIEW_ONLY.has(r)).toSorted();
 }
 

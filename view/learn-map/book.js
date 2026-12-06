@@ -741,6 +741,7 @@
     const q = questOf(si), set = PROG[q.id];
     if (!set || set.has(q.local)) return;
     set.add(q.local); persist();
+    window.track?.('quest_stop', q.id + ':' + q.local);
     const region = window.Guild?.finishedRegion?.(q.id);
     toast(region ? `+100 XP · Stop complete · ${region} finished, your badge is on the map` : '+100 XP · Stop complete');
     if (si !== S.stop) return;

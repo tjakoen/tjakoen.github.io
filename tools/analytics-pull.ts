@@ -27,7 +27,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hasCounts, parseAnalytics, type AnalyticsData } from "../src/analytics.ts";
+import { hasCounts, parseAnalytics, parseEventRows, type AnalyticsData, type EventRow } from "../src/analytics.ts";
 import { canonicalPath, SITE } from "../src/seo.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -202,6 +202,43 @@ export function foldPaths(rows: { count: number; dimensions?: { requestPath?: st
   return out;
 }
 
+// ── usage events ─────────────────────────────────────────────────────────────────────────────────
+// The events Worker (workers/events) writes one Analytics Engine data point per event. They are read
+// back with the SQL API, grouped by day so the /analytics page can draw a trend. Analytics Engine
+// samples under load, so a count is SUM(_sample_interval), never COUNT(*). The dataset name matches
+// workers/events/wrangler.toml. Reading needs the same token to carry Account Analytics: Read, and
+// the dataset has to exist, which it does after the Worker has taken its first event.
+export const EVENTS_DATASET = "portfolio_events";
+const EVENT_DAYS = 90;
+const EVENT_ROW_CAP = 2000;
+
+export const EVENTS_SQL = `SELECT blob1 AS name, blob2 AS label, blob3 AS path, blob4 AS src,
+  formatDateTime(timestamp, '%Y-%m-%d') AS day, SUM(_sample_interval) AS n
+FROM ${EVENTS_DATASET}
+WHERE timestamp > NOW() - INTERVAL '${EVENT_DAYS}' DAY
+GROUP BY name, label, path, src, day
+ORDER BY day DESC
+LIMIT ${EVENT_ROW_CAP}
+FORMAT JSON`;
+
+// The SQL API answers { data: [{ name, label, path, src, day, n }] }; n can arrive as a string.
+export function foldEvents(body: unknown): EventRow[] {
+  const data = (body as { data?: unknown })?.data;
+  if (!Array.isArray(data)) return [];
+  return parseEventRows(data.map((r: any) => ({ name: r?.name, label: r?.label ?? "", path: r?.path ?? "", from: r?.src ?? "", day: r?.day, n: Number(r?.n) })));
+}
+
+async function pullEvents(): Promise<EventRow[]> {
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/analytics_engine/sql`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${TOKEN}` },
+    body: EVENTS_SQL,
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`events HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return foldEvents(await res.json());
+}
+
 function write(data: AnalyticsData) {
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(data, null, 2));
@@ -333,6 +370,16 @@ if (import.meta.main) {
   } else {
     try {
       const data = await pullWithRetry();
+      // Events ride along but never decide the run: a missing dataset (no Worker yet) or a token
+      // without the scope keeps the previous events, and the counts still write.
+      try {
+        data.events = await pullEvents();
+        console.log(`[analytics] ${data.events.length} event rows`);
+      } catch (err) {
+        const kept = localSnapshot()?.events ?? (await publishedSnapshot())?.events;
+        if (kept?.length) data.events = kept;
+        console.log(`[analytics] events not pulled (${(err as Error).message}); ${kept?.length ? "keeping the previous rows" : "none yet"}`);
+      }
       write(data);
       console.log(`[analytics] ${data.visits} visits, ${Object.keys(data.paths).length} paths → ${OUT}`);
     } catch (err) {

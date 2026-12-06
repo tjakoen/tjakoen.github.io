@@ -100,7 +100,7 @@ function shortlinkPage(certSlug: string, origin: string): string {
 }
 import { portfolioLlmsDoc } from "./llms.ts";   // /llms.txt content (the llmstxt.org AI-facing index)
 import { enrichHead, rewriteLegacySiteLinks } from "./seo.ts";          // per-page canonical + Open Graph + Twitter + JSON-LD
-import { injectViews } from "./analytics.ts";   // the status bar's view counts, baked in at build time
+import { analytics, injectViews } from "./analytics.ts";   // the status bar's view counts, baked in at build time
 // --- PROOF mount: portfolio serves its OWN plans/ as a rendered board at /plans (proof = a layer) ---
 import { createProofRoutes } from "@tjakoen/proof/routes.ts";
 import { PLANS_DIR, PLANS_PREFIX, listPlanRoutes } from "./plans.ts";
@@ -149,7 +149,7 @@ const PAGE_HEAD = `<script>(function(){var m=document.cookie.match(/(?:^|; )desk
 // it was, instead of linking a script that would 404.
 const HAS_DESK_STAGE = existsSync(join(config.grainDir, "scripts", "desk-stage.js"));
 const DESK_STAGE_SCRIPT = HAS_DESK_STAGE ? '<script src="/scripts/desk-stage.js" defer></script>' : "";
-const PAGE_ASSETS = `${CATALOG_ASSETS}<script src="/scripts/shell.js" defer></script>${DESK_STAGE_SCRIPT}<script src="/scripts/catalog-peek.js" defer></script><script type="module" src="/scripts/ai-dispatch.js"></script><script type="module" src="/scripts/terminal.js"></script><script type="module" src="/scripts/xray.js"></script><script type="module" src="/modules/portfolio/ai/xray-panel.js"></script><script type="module" src="/scripts/notepad.js"></script><script type="module" src="/site/desk-commands.js"></script><script type="module" src="/site/page-islands.js"></script><script type="module" src="/crumb-live.js"></script>`;
+const PAGE_ASSETS = `${CATALOG_ASSETS}<script src="/scripts/shell.js" defer></script><script src="/site/events.js" defer></script>${DESK_STAGE_SCRIPT}<script src="/scripts/catalog-peek.js" defer></script><script type="module" src="/scripts/ai-dispatch.js"></script><script type="module" src="/scripts/terminal.js"></script><script type="module" src="/scripts/xray.js"></script><script type="module" src="/modules/portfolio/ai/xray-panel.js"></script><script type="module" src="/scripts/notepad.js"></script><script type="module" src="/site/desk-commands.js"></script><script type="module" src="/site/page-islands.js"></script><script type="module" src="/crumb-live.js"></script>`;
 // ONE page server now — the portfolio IS the app (composition root folded in). Every page
 // composes with LIVE data (the welcome page's Recent = the newest notes from MILL frontmatter);
 // the static export freezes what this renders (§18 — projection, not re-render). The /about demo
@@ -1126,6 +1126,14 @@ Bun.serve({
       const learn = await serveUnlisted("/learn");
       if (learn.status === 200) return finalizePage(req, learn);
     }
+    // The owner's analytics page, reached by typing `analytics` in the terminal. Unlisted like /learn:
+    // noindex, out of the sitemap and the explorer. It reads the same snapshot the status bar uses.
+    if (p === "/analytics" || p === "/analytics/") {
+      const page = await serveUnlisted("/analytics");
+      if (page.status === 200) return finalizePage(req, page);
+    }
+    // In production the export writes this file; a dev run serves the snapshot it loaded at boot.
+    if (p === "/analytics.json" && analytics) return Response.json(analytics, { headers: { "Cache-Control": "no-store" } });
     if (p.startsWith("/learn-map/")) return serveLearnMap(p, req);
     // --- the unlisted drafts: /drafts and /drafts/<slug>, for notes whose status is DRAFT ---
     const fromDrafts = await serveDrafts(p);

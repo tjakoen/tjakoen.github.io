@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics · Tjakoen Stolk</title>
+  <meta name="description" content="What readers open, try and ask about on this site. A working page for the owner.">
+  <style>
+    .an { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.75rem; }
+    .an h1 { margin: 0; font-size: 1.5rem; }
+    .an h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
+    .an__lede { margin: .25rem 0 0; color: var(--ink-muted); max-width: 46rem; }
+    .an__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .75rem; }
+    .an__card { border: 1px solid var(--line-soft); border-radius: .5rem; padding: .75rem .9rem; background: var(--paper); }
+    .an__card b { display: block; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .an__card span { font-size: .8rem; color: var(--ink-muted); }
+    .an table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .an th, .an td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .an td.n, .an th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    .an__bar { display: block; height: .5rem; border-radius: .25rem; background: var(--color-accent); min-width: 2px; }
+    .an__spark { display: block; width: 7.5rem; height: 1.5rem; }
+    .an__spark polyline { fill: none; stroke: var(--color-accent); stroke-width: 1.5; }
+    .an__note { border-left: 3px solid var(--color-accent); padding: .5rem .8rem; font-size: .9rem; background: var(--color-accent-soft); }
+    .an__funnel { display: grid; gap: .4rem; }
+    .an__step { display: grid; grid-template-columns: 12rem 1fr 4rem; gap: .6rem; align-items: center; font-size: .9rem; }
+    .an__step em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+    .an__two { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+    @media (max-width: 40rem) { .an__step { grid-template-columns: 8rem 1fr 3rem; } }
+  </style>
+</head>
+<body data-screen="analytics" class="app-window-backdrop">
+  <div class="app-shell app-window" data-section="analytics" data-rail-collapsed="true" data-aside-hidden="true" data-console-hidden="true" data-surface="screen">
+    <portfolio-frame />
+    <main class="app-shell__main" id="main-content">
+      <div class="an" data-analytics>
+        <header>
+          <h1>What works, what does not</h1>
+          <p class="an__lede" data-lede>Reading the latest snapshot.</p>
+        </header>
+        <section aria-label="Totals"><div class="an__cards" data-cards></div></section>
+        <div class="an__note" data-events-note hidden></div>
+        <section aria-label="Path to inquiry"><h2>The path to a message</h2><div class="an__funnel" data-funnel></div></section>
+        <section aria-label="Features"><h2>Things people try</h2><div data-features></div></section>
+        <div class="an__two">
+          <section aria-label="Most read"><h2>Most read</h2><div data-top></div></section>
+          <section aria-label="Least read"><h2>Least read notes</h2><div data-bottom></div></section>
+        </div>
+        <section aria-label="Where readers came from"><h2>Where the events came from</h2><div data-sources></div></section>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { buildReport } from "/site/analytics-report.js";
+    const $ = (s) => document.querySelector(s);
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const fmt = (n) => n.toLocaleString("en-US");
+
+    function table(rows, cols) {
+      const t = el("table"); const h = el("tr");
+      for (const c of cols) h.append(el("th", c.num ? "n" : "", c.head));
+      t.append(h);
+      for (const r of rows) { const tr = el("tr"); for (const c of cols) tr.append(c.cell(r)); t.append(tr); }
+      return t;
+    }
+    const txt = (v, num) => { const td = el("td", num ? "n" : "", String(v)); return td; };
+    function spark(days) {
+      const max = Math.max(1, ...days), w = 120, h = 24;
+      const pts = days.map((v, i) => `${(i / (days.length - 1)) * w},${h - 2 - (v / max) * (h - 4)}`).join(" ");
+      const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.setAttribute("class", "an__spark"); svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", `Last 30 days, ${days.reduce((a, b) => a + b, 0)} total`);
+      const pl = document.createElementNS(ns, "polyline"); pl.setAttribute("points", pts); svg.append(pl); return svg;
+    }
+    function bars(rows, max) {
+      return table(rows, [
+        { head: "Page", cell: (r) => { const td = el("td"); const a = el("a", "", r.path); a.href = r.path; td.append(a); return td; } },
+        { head: "", cell: (r) => { const td = el("td"); const b = el("i", "an__bar"); b.style.width = `${Math.max(2, (r.n / max) * 100)}%`; td.append(b); return td; } },
+        { head: "Views", num: true, cell: (r) => txt(fmt(r.n), true) },
+      ]);
+    }
+
+    try {
+      const res = await fetch("/analytics.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      const r = buildReport(await res.json());
+      $("[data-lede]").textContent = `Snapshot of ${r.asOf}. Page views come from Cloudflare Web Analytics and refresh at each deploy. Events come from the events Worker.`;
+      const cards = $("[data-cards]");
+      for (const [n, label] of r.cards) { const c = el("div", "an__card"); c.append(el("b", "", fmt(n)), el("span", "", label)); cards.append(c); }
+      if (!r.hasEvents) {
+        const note = $("[data-events-note]"); note.hidden = false;
+        note.textContent = "No usage events yet. Page views are live, but the ant game, the Learn map, the résumé and the contact steps only show up here once the events Worker is deployed (workers/events/README.md).";
+      }
+      const funnel = $("[data-funnel]");
+      for (const s of r.funnel) {
+        const row = el("div", "an__step"); const bar = el("span"); const b = el("i", "an__bar"); b.style.width = `${Math.max(1, s.pct)}%`; bar.append(b);
+        row.append(el("span", "", s.label), bar, el("em", "", fmt(s.n))); funnel.append(row);
+      }
+      const f = $("[data-features]");
+      f.append(r.features.length ? table(r.features, [
+        { head: "Event", cell: (e) => { const td = el("td"); td.append(el("strong", "", e.title)); if (e.detail) td.append(el("br"), el("small", "", e.detail)); return td; } },
+        { head: "Last 30 days", cell: (e) => { const td = el("td"); td.append(spark(e.days)); return td; } },
+        { head: "7 days", num: true, cell: (e) => txt(fmt(e.last7), true) },
+        { head: "All", num: true, cell: (e) => txt(fmt(e.total), true) },
+      ]) : el("p", "an__lede", "Nothing recorded yet."));
+      $("[data-top]").append(bars(r.top, r.top[0]?.n || 1));
+      $("[data-bottom]").append(r.bottom.length ? bars(r.bottom, r.top[0]?.n || 1) : el("p", "an__lede", "Not enough pages with views to rank."));
+      $("[data-sources]").append(r.sources.length ? table(r.sources, [
+        { head: "?from tag", cell: (s) => txt(s.from) }, { head: "Events", num: true, cell: (s) => txt(fmt(s.n), true) },
+      ]) : el("p", "an__lede", "No tagged links yet. Add ?from=linkedin (or any short tag) to a link you share, and its events will show here."));
+    } catch (err) {
+      $("[data-lede]").textContent = "No snapshot is published yet. It appears after the next deploy with the Cloudflare token set.";
+    }
+  </script>
+</body>
+</html>

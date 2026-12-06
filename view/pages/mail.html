@@ -115,6 +115,7 @@
         e.preventDefault();
         var subject = form.querySelector('[name="subject"]').value.trim() || 'Hello from portfolio.tjakoen.com';
         var body = form.querySelector('[name="body"]').value;
+        if (window.track) window.track('contact_send');
         window.location.href = 'mailto:' + to +
           '?subject=' + encodeURIComponent(subject) +
           '&body=' + encodeURIComponent(body);
@@ -399,6 +400,7 @@
       function composeTopic(id) {
         var t = TOPICS[id];
         if (!t) return false;
+        if (window.track) window.track('contact_reason', id);
         var s = composePanel.querySelector('#compose-subject');
         var b = composePanel.querySelector('#compose-body');
         if (s && !s.value) s.value = t.subject;

@@ -182,3 +182,22 @@ describe("load", () => {
     expect(load(p)).toBeNull();
   });
 });
+
+import { parseEventRows, summarizeEvents } from "./analytics.ts";
+describe("usage events", () => {
+  const rows = parseEventRows([
+    { name: "ant_open", label: "", path: "/", from: "", day: "2026-12-06", n: 3 },
+    { name: "ant_open", label: "", path: "/notes/x", from: "linkedin", day: "2026-11-20", n: 2 },
+    { name: "contact_reason", label: "hiring", path: "/mail", from: "", day: "2026-12-05", n: 4 },
+    { name: "bad", day: "nope", n: 1 },
+    { name: "zero", label: "", path: "", from: "", day: "2026-12-01", n: 0 },
+  ]);
+  test("parseEventRows drops malformed and empty rows", () => expect(rows).toHaveLength(3));
+  test("summarizeEvents totals, windows and ranks", () => {
+    const [first, second] = summarizeEvents(rows, "2026-12-06");
+    expect(first).toMatchObject({ name: "ant_open", total: 5, last7: 3 });
+    expect(first.days[29]).toBe(3);
+    expect(first.sources).toEqual([{ from: "linkedin", n: 2 }]);
+    expect(second).toMatchObject({ name: "contact_reason", total: 4, labels: [{ label: "hiring", n: 4 }] });
+  });
+});

@@ -484,6 +484,7 @@ import {
 
   const start = () => {
   cancelStray();
+  window.track?.("ant_open");
   // ================================ the panel ================================
   antBtn.setAttribute("aria-pressed", "true"); antBtn.setAttribute("aria-label", "Close the Nest");
   document.documentElement.setAttribute("data-nest-open", ""); // note figures pause while the colony runs
