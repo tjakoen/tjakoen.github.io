@@ -67,18 +67,18 @@ Three areas came up. This plan names them and does not start them.
       line in its flow non-negotiables, at about nine nodes and twelve edges. The grain checker now also warns
       on a second emphasised flow. The when line for figures is still stale per WHEN-CHECK, and re-reading it
       needs a model pass that was not run.
-- [ ] Found on 2026-12-07 when the router met the notes. Grain 0.1.47 was published by another session on
-      2026-12-06 and already carries the checker and the router. The portfolio still pins 0.1.46. Bumping the
-      pin makes the note-diagrams test fail, as designed, because the six drawings in the model-layer notes
-      are committed HTML. Regenerating them and reading the renders showed the router is mixed on real
-      flowcharts: the straight and Z-shaped runs are cleaner, but a decision with two exits forks from one
-      vertex with crowded labels, and an edge that skips a row still runs straight through the box in
-      between. The checker names the first problem: 7 shared ports across the six drawings, plus 3 over the
-      budget. The pin bump and the regenerated notes were reverted and nothing was committed. Next: send a
-      decision's exits out of its left and right vertices, detect and route around a box in the way, make the
-      note drawings pass the checker in the portfolio test, and only then bump the pin.
-- [ ] Borrow 4, render and look. Held until the router fix above, because a screenshot only helps once
-      something checks it. The cheaper gate is a portfolio test that runs the checker over every note drawing.
+- [x] The router fix, found on 2026-12-07 when the router met the notes. Grain 0.1.47 carried the checker and
+      the router, and the portfolio's six drawings in the model-layer notes showed the router was mixed on
+      real flowcharts: a decision's two exits forked from one vertex, and an edge that skipped a row ran
+      straight through the box between. Fixed the same day in grain: a decision sends exits out of its left
+      and right vertices, an edge goes around a box in its way, and the checker gained an edge-through-box
+      rule and a parallel-close rule. Released as grain 0.1.49, because 0.1.48 had shipped from another
+      session without the work. The portfolio pins 0.1.49, the six drawings are regenerated, and all of them
+      pass the checker with three budget warnings and one fork warning. One crossing remains in the delegate
+      drawing, and a label sits on a line in the work drawing.
+- [x] Borrow 4, a gate on the note drawings. Done on 2026-12-07 as the cheaper form: a portfolio test runs
+      the grain checker over every note drawing and fails on any defect. A rendered screenshot in the test
+      run is still not built, because nothing yet needs it.
 - [ ] Not now: more diagram types such as swimlane, sequence and state machine, and an export to editable
       draw.io files. Both are large, and nobody has asked for either.
 - [ ] Framework pages and docs. Review the GRAIN, BATCH and MILL pages and docs as a stranger would, from the
