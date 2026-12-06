@@ -156,6 +156,7 @@
       // one live control's own live control: clicking Archive on an inbox reader moves that letter's
       // row + reader to data-folder="archive" for the rest of this visit. ----
       var ARCHIVE_KEY = 'tj.mail.archived';
+      var PINNED_ID = 'msg-write';   // the Write to me letter: never archivable, even from a stored list or a typed request
       function archivedList() { try { return JSON.parse(sessionStorage.getItem(ARCHIVE_KEY) || '[]') || []; } catch (e) { return []; } }
       var archived = archivedList();
       function bareId(item) { return (item.getAttribute('href') || '').replace(/^#msg-/, ''); }   // "welcome", not "msg-welcome"
@@ -179,16 +180,20 @@
         archiveButtons.forEach(function (btn) {
           var reader = btn.closest('.mailbox__reader');
           var inbox = !!reader && reader.getAttribute('data-folder') === 'inbox';
-          btn.disabled = !inbox;
-          btn.title = inbox
-            ? 'Moves this letter to the Archive folder, for this visit only.'
-            : 'Set dressing. Compose is the one live control.';
+          var pinned = !!reader && reader.id === PINNED_ID;   // the invitation stays where visitors will look for it
+          btn.disabled = !inbox || pinned;
+          btn.title = pinned
+            ? 'Pinned. This letter stays in the inbox.'
+            : inbox
+              ? 'Moves this letter to the Archive folder, for this visit only.'
+              : 'Set dressing. Compose is the one live control.';
         });
       }
 
       // ---- apply any letters archived earlier in this tab before anything else paints ----
       function applyArchived() {
         archived.forEach(function (id) {
+          if ('msg-' + id === PINNED_ID) return;
           var row = itemById(id);
           var reader = readerById(id);
           if (row) row.setAttribute('data-folder', 'archive');
@@ -253,6 +258,7 @@
       // ---- the Archive click handler: move the letter, persist it, and re-settle everything that
       // depends on where it lives (rail counts, the current folder's filter, and the reader pane). ----
       function archiveMessage(id) {
+        if ('msg-' + id === PINNED_ID) return;
         var row = itemById(id);
         var reader = readerById(id);
         if (row) row.setAttribute('data-folder', 'archive');

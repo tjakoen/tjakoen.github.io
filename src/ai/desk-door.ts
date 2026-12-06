@@ -395,6 +395,10 @@ const mailItemsFrom = (sender: string): { id: string; subject: string; surface: 
     if (from !== sender) continue;
     const id = (row.getAttribute("href") ?? "").replace(/^#msg-/, "");
     if (!id) continue;
+    // a letter whose own Archive control is disabled (the pinned one) is not the desk's to move
+    const btn = (globalThis as unknown as { document?: { getElementById(i: string): { querySelector(s: string): { disabled?: boolean } | null } | null } })
+      .document?.getElementById(`msg-${id}`)?.querySelector("[data-mail-archive]");
+    if (btn?.disabled) continue;
     const subject = row.querySelector(".mailbox__item-subject")?.textContent?.trim() ?? "";
     const surface = row.getAttribute("data-surface") ?? `item:mail-${id}`;
     out.push({ id, subject, surface });

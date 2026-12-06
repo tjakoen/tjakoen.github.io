@@ -13,10 +13,11 @@
     <h2 class="mailbox__reader-subject" data-field="subject"></h2>
   </div>
   <p class="mailbox__reader-meta" data-field="metaLabel"></p>
-  <div class="mailbox__reader-tools">
-    <button class="btn" data-variant="soft" data-mail-reply disabled title="Set dressing. Compose is the one live control.">Reply</button>
-    <button class="btn" data-variant="soft" disabled title="Set dressing. Compose is the one live control.">Forward</button>
-    <button class="btn" data-variant="soft" data-mail-archive disabled title="Set dressing. Compose is the one live control.">Archive</button>
+  <div class="mailbox__reader-tools" role="toolbar" aria-label="Message actions">
+    <button class="mailbox__tool" type="button" data-mail-reply disabled title="Set dressing. Compose is the one live control."><svg class="mailbox__tool-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6v1"/></svg><span>Reply</span></button>
+    <button class="mailbox__tool" type="button" disabled title="Set dressing. Compose is the one live control."><svg class="mailbox__tool-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 7 5 5-5 5"/><path d="M20 12h-9a6 6 0 0 0-6 6v1"/></svg><span>Forward</span></button>
+    <span class="mailbox__tool-gap" role="separator" aria-hidden="true"></span>
+    <button class="mailbox__tool" type="button" data-mail-archive disabled title="Set dressing. Compose is the one live control."><svg class="mailbox__tool-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M5 8.5V19h14V8.5"/><path d="M10 13h4"/></svg><span>Archive</span></button>
   </div>
   <div class="mailbox__reader-body" data-field="body"></div>
   <ul class="mailbox__reader-links"><mail-related each="links"></mail-related></ul>

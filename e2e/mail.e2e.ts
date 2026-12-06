@@ -68,7 +68,7 @@ test.describe("the /mail mailbox (JS on)", () => {
   });
 
   test("Forward is disabled everywhere and Reply only works on the pinned letter; Archive is live only on inbox readers", async ({ page }) => {
-    const replyForward = page.locator(".mailbox__reader-tools .btn:not([data-mail-archive])");
+    const replyForward = page.locator(".mailbox__reader-tools .mailbox__tool:not([data-mail-archive])");
     expect(await replyForward.count()).toBe(TOTAL * 2);
     for (let i = 0; i < (await replyForward.count()); i++) {
       const btn = replyForward.nth(i);
@@ -81,7 +81,7 @@ test.describe("the /mail mailbox (JS on)", () => {
     await expect(archiveButtons).toHaveCount(TOTAL);
     for (const m of mailbox.messages) {
       const archiveBtn = page.locator(`#msg-${m.id} [data-mail-archive]`);
-      if (m.folder === "inbox") {
+      if (m.folder === "inbox" && m.id !== "write") {
         await expect(archiveBtn).toBeEnabled();
       } else {
         await expect(archiveBtn).toBeDisabled();
@@ -119,6 +119,17 @@ test.describe("the /mail mailbox (JS on)", () => {
     await expect(page.locator(`#msg-${ciMessage.id}`)).toHaveAttribute("data-folder", "archive");
     await expect(page.locator('[data-mailbox-folders] [data-folder="inbox"] .mailbox__folder-count')).toHaveText(String(inboxBefore - 1));
     await expect(page.locator('[data-mailbox-folders] [data-folder="archive"] .mailbox__folder-count')).toHaveText(String(archiveBefore + 1));
+  });
+
+  test("the pinned Write to me letter cannot be archived, by hand or from storage", async ({ page }) => {
+    await page.evaluate(() => sessionStorage.setItem("tj.mail.archived", JSON.stringify(["write"])));
+    await page.reload();
+    const row = page.locator('a.mailbox__item[href="#msg-write"]');
+    await expect(row).toHaveAttribute("data-folder", "inbox");
+    await row.click();
+    const btn = page.locator("#msg-write [data-mail-archive]");
+    await expect(btn).toBeDisabled();
+    await expect(btn).toHaveAttribute("title", /Pinned/);
   });
 
   test("a folder filters the message list", async ({ page }) => {
