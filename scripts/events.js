@@ -10,7 +10,7 @@
   "use strict";
   if (window.track) return;
   // Set this to the deployed Worker URL, for example https://portfolio-events.<account>.workers.dev/e
-  const ENDPOINT = window.__EVENTS_ENDPOINT__ || "";
+  const ENDPOINT = window.__EVENTS_ENDPOINT__ || "https://portfolio-events.tjakoen-s.workers.dev/e";
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(location.hostname);
   const NAME = /^[a-z][a-z0-9_]{1,31}$/;
   const from = new URLSearchParams(location.search).get("from") || "";
