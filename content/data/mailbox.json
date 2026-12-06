@@ -28,9 +28,9 @@
       "folder": "inbox",
       "from": "The Desk",
       "subject": "About this mailbox",
-      "snippet": "What's real here, what isn't, and where the one live control is.",
-      "date": "2026-07-14",
-      "body": "A panel on the desk, dressed as a mailbox: folders, a message list, and the letter itself. Almost none of it is real. Every letter here was written by me ahead of time, and the folder chrome doesn't do anything but sort them.\n\nThe one live control is Compose: write a message there and it opens in your own mail app, already addressed to me. That's the real contact form. Everything else is honest set dressing.\n\nSo read this like a letters page, not a live inbox. The letters are real things I actually did. The inbox around them is the costume.",
+      "snippet": "What's real here, what isn't, and which controls work.",
+      "date": "2026-12-06",
+      "body": "A panel on the desk, dressed as a mailbox: folders, a message list, and the letter itself. Most of it is costume. Every letter here was written by me ahead of time, and the folder chrome doesn't do anything but sort them.\n\nThree things are real. Compose, and the Reply on the pinned letter, open a message in your own mail app, already addressed to me. That's the contact form. Archive moves a letter for this visit only, and the pinned one stays put on purpose.\n\nSo read this like a letters page, not a live inbox. The letters are real things I actually did. The inbox around them is the costume.",
       "links": []
     },
     {
@@ -68,7 +68,7 @@
       "subject": "How this site sends mail",
       "snippet": "There's no server behind this site that could receive a message, so send had to mean something else.",
       "date": "2026-07-12",
-      "body": "There's no server behind this site that could receive a message, so send had to mean something else here.\n\nThe Compose form below builds a mailto link out of whatever you type, then hands your browser to your own mail app with the subject and body already filled in. You press send from your own inbox, which means you also keep a copy in your own sent folder, a small honest side effect I like more than I expected to.\n\nThe address itself doesn't sit in the page as plain text either. It's assembled from two pieces once the page loads, mostly to keep the simplest scrapers from finding it. If JavaScript is off, the address won't assemble that way, so there's a plain mailto link right in the form's hint text instead. Either path reaches the same inbox.",
+      "body": "There's no server behind this site that could receive a message, so send had to mean something else here.\n\nThe compose window builds a mailto link out of whatever you type, then hands your browser to your own mail app with the subject and body already filled in. You press send from your own inbox, which means you also keep a copy in your own sent folder, a small honest side effect I like more than I expected to.",
       "links": []
     },
     {
@@ -77,7 +77,7 @@
       "from": "BREAD CI",
       "subject": "grain build passed",
       "snippet": "A routine build notification, dressed the same as everything else in this mailbox.",
-      "date": "2026-11-05",
+      "date": "2026-12-05",
       "body": "grain's build ran and came back clean: typecheck, lint, and the component tests, all green, in that order.\n\nThis inbox doesn't actually watch a pipeline. I wrote this letter the same way I wrote the rest of them, ahead of time, standing in for the kind of mail a real CI system would send. If you want the actual build logs, they live in grain's own repo, not here.",
       "links": []
     },
@@ -87,7 +87,7 @@
       "from": "BREAD CI",
       "subject": "Pages deploy succeeded",
       "snippet": "The site's latest deploy went out clean. No drama, just a push, a build, and a swap.",
-      "date": "2026-11-05",
+      "date": "2026-12-06",
       "body": "The Pages deploy for this site finished and went live. A push to main, a build, a swap, the same three steps every deploy takes here.\n\nNothing on this page is watching that pipeline in real time. This letter is set dressing, same as the rest of the mailbox, written to fill out what a notifications folder usually looks like.",
       "links": []
     },
@@ -97,7 +97,7 @@
       "from": "BREAD CI",
       "subject": "batch nightly, all green",
       "snippet": "batch's nightly test run finished with nothing to report, which is the goal.",
-      "date": "2026-11-04",
+      "date": "2026-12-05",
       "body": "batch's nightly run finished clean: every binding test and every snapshot passed, nothing flaky to chase down this time.\n\nA quiet night like this one doesn't really deserve a letter, but the folder needed a third message from a sender other than The Desk, so here it is anyway.",
       "links": []
     },

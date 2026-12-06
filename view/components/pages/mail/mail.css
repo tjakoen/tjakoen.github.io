@@ -138,20 +138,29 @@
 [data-screen="mail"] .mailbox__pane > * { max-width: 46rem; }
 [data-screen="mail"] .mailbox__reader-subject { font-size: var(--text-xl, 1.5rem); }
 [data-screen="mail"] .mailbox__reader-body { font-size: var(--text-base); max-width: 40rem; }
-[data-screen="mail"] .mailbox__pane .mailbox__note { margin: var(--space-8, 2.5rem) 0 var(--space-3); }
-[data-screen="mail"] .mailbox__pane .page-foot { margin-top: var(--space-4); }
 /* the window floats over the whole app area now, anchored to the reader side */
 [data-screen="mail"] .mailbox.is-live .compose-panel { right: var(--space-5); bottom: var(--space-5); }
 [data-screen="mail"] .mailbox.is-live .compose { max-height: calc(100% - var(--space-5)); }
 
-@container shell-frame (max-width: 900px) {
-  /* narrower than a three-pane app can use: folders become a toolbar again, list and reader stack */
+/* The layout answers to the width of the MAIN column, not the window: opening the desk's chat panel
+   takes a third of it, and a three-pane mailbox squeezed into what is left leaves the reader narrower
+   than its own toolbar. Wide: folders | list | reader. Medium: folders become a row, list | reader.
+   Narrow: everything stacks. */
+[data-screen="mail"] .app-shell__main { container: mailmain / inline-size; }
+[data-screen="mail"] .mailbox__rail .mailbox__note { margin: auto 0 0; padding-top: var(--space-4);
+  border-top: 1px solid var(--line-soft); font-size: var(--text-xs); line-height: var(--leading-relaxed); }
+@container mailmain (max-width: 1040px) {
+  [data-screen="mail"] .mailbox { grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "rail rail" "list pane"; }
+  [data-screen="mail"] .mailbox__rail { flex-direction: row; flex-wrap: wrap; align-items: center; border-right: 0;
+    border-bottom: 1px solid var(--line-soft); padding: var(--space-3) var(--space-4); overflow: visible; }
+  [data-screen="mail"] .mailbox__folders { flex-direction: row; flex-wrap: wrap; }
+  [data-screen="mail"] .mailbox__rail .mailbox__note { flex: 1 1 100%; margin: 0; padding-top: 0; border-top: 0; }   /* no foot to sit in, so it runs under the folder row */
+}
+@container mailmain (max-width: 640px) {
   [data-screen="mail"] .app-shell__main { overflow-y: auto; }
   [data-screen="mail"] .mailbox { grid-template-columns: 1fr; grid-template-rows: auto auto auto;
     grid-template-areas: "rail" "list" "pane"; }
-  [data-screen="mail"] .mailbox__rail { flex-direction: row; flex-wrap: wrap; align-items: center; border-right: 0;
-    border-bottom: 1px solid var(--line-soft); }
-  [data-screen="mail"] .mailbox__folders { flex-direction: row; flex-wrap: wrap; }
   [data-screen="mail"] .mailbox__list { border-right: 0; border-bottom: 1px solid var(--line-soft); }
   [data-screen="mail"] .mailbox__rows { max-height: 18rem; }
   [data-screen="mail"] .mailbox.is-live .compose-panel { position: fixed; right: var(--space-3); bottom: var(--space-3); }

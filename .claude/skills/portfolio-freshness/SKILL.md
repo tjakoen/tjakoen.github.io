@@ -33,6 +33,9 @@ Load `Skill(voice)` before writing a word of prose. Everything below carries Tja
   reads. Rename the old one to `shipped-<its date>` and move it to the `archive` folder, then write the
   new `shipped` letter dated today. Say what shipped since the old letter, in plain sentences, and keep
   the letter's honest tone: it is a real letter inside a costume. Do not touch the pinned `write` letter.
+  The `welcome` letter ("About this mailbox") says what the panel can do, so reread it against the
+  panel whenever the mail page changed, and update its text and date. The CI letters are declared
+  costume: roll their dates forward with the deploy, and say nothing a real run did not do.
 - **Calendar** (`content/events/*.md`). Events are things that happened, so do not invent one. Ask
   Tjakoen what happened since the newest event (a talk, a cohort, a launch), then add one file per event
   in the existing frontmatter shape, with `date:`, `kind`, `location`, `tags`, `summary`.

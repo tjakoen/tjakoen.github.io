@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const PAGES = [
   "/about", "/batch", "/bread", "/calendar", "/crumb", "/docs", "/grain/builder",
-  "/greenroom", "/mail", "/mill", "/native-github-classroom/docs",
+  "/greenroom", "/mill", "/native-github-classroom/docs",
   "/native-github-classroom", "/pantry", "/projects", "/proof", "/resume",
 ];
 

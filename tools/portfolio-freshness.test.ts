@@ -37,7 +37,14 @@ describe("surfaces", () => {
   });
   test("mailbox reads the 'shipped' letter's date", () => {
     const r = repo({ "content/data/mailbox.json": JSON.stringify({ messages: [{ id: "shipped", date: "2026-11-06" }] }) });
-    expect(run(ctx(r, feat("2026-12-01", 5))).find((f) => f.surface === "mailbox")?.state).toBe("stale");
+    expect(run(ctx(r, feat("2026-12-01", 5))).some((f) => f.surface === "mailbox" && f.state === "stale")).toBe(true);
+  });
+  test("mailbox: the About letter is behind once the mail page changed after it", async () => {
+    const r = repo({ "content/data/mailbox.json": JSON.stringify({ messages: [{ id: "shipped", date: "2026-12-06" }, { id: "welcome", date: "2026-07-14" }] }) });
+    const behind = run(ctx(r, [], { "view/pages/mail.html": "2026-12-06" })).filter((f) => f.surface === "mailbox");
+    expect(behind.some((f) => f.state === "stale" && f.detail.includes("About this mailbox"))).toBe(true);
+    const current = run(ctx(r, [], { "view/pages/mail.html": "2026-07-01" })).filter((f) => f.surface === "mailbox");
+    expect(current.every((f) => f.state !== "stale")).toBe(true);
   });
   test("calendar goes stale on the clock rule", () => {
     const r = repo({ "content/events/a.md": "---\ndate: 2026-09-01\n---\n" });

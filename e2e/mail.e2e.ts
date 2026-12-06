@@ -43,7 +43,7 @@ test.describe("the /mail mailbox (JS on)", () => {
   test("the phone view explains the mailbox dressing and keeps the real contact action in view", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.locator("#msg-welcome")).toContainText("Every letter here was written by me ahead of time");
-    await expect(page.locator("#msg-welcome")).toContainText("The one live control is Compose");
+    await expect(page.locator("#msg-welcome")).toContainText("Three things are real");
     await expect(page.locator("[data-open-compose]")).toBeVisible();
 
     const width = await page.locator(".app-shell__main").evaluate((element) => ({
@@ -169,10 +169,12 @@ test.describe("the /mail mailbox (JS on)", () => {
   });
 
   test("dated rows relativize against the frozen clock; undated rows keep their literal label", async ({ page }) => {
-    // welcome is Jul 14; frozen now is Jul 16 → two days ago, absolute preserved in title
-    const welcomeWhen = page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when');
-    await expect(welcomeWhen).toHaveText("2 days ago");
-    await expect(welcomeWhen).toHaveAttribute("title", "Jul 14, 2026");
+    // howsend is Jul 12; frozen now is Jul 16 → four days ago, absolute preserved in title
+    const when = page.locator('a.mailbox__item[href="#msg-howsend"] .mailbox__item-when');
+    await expect(when).toHaveText("4 days ago");
+    await expect(when).toHaveAttribute("title", "Jul 12, 2026");
+    // anything dated after the frozen clock stays absolute rather than reading as a negative age
+    await expect(page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when')).toHaveText("Dec 6");
     // the Sent preview has no date → the island leaves its literal label alone
     await expect(page.locator('a.mailbox__item[href="#msg-sent-preview"] .mailbox__item-when')).toHaveText("Not sent");
   });
@@ -243,7 +245,7 @@ test.describe("the /mail mailbox (no JS)", () => {
 
     // no read-tracking claim without JS: zero unread dots, and dates stay absolute (never relativized)
     await expect(page.locator(".mailbox__item.is-unread")).toHaveCount(0);
-    await expect(page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when')).toHaveText("Jul 14");
+    await expect(page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when')).toHaveText("Dec 6");
 
     await expect(page.locator("#compose")).toBeVisible();
     await expect(page.locator("[data-compose]")).toBeVisible();

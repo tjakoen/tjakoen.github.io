@@ -126,7 +126,21 @@ export const SURFACES: Surface[] = [
       const box = readJson<{ messages: Array<{ id: string; date?: string }> }>(join(ctx.repo, "content/data/mailbox.json"));
       const shipped = box?.messages.find((m) => m.id === "shipped");
       if (!shipped?.date) return [{ surface: "mailbox", state: "skip", detail: "no dated 'shipped' letter", fix: "" }];
+      // The About letter describes what the panel can do, so it is behind the moment the panel's own
+      // page changed after the letter's date. The CI letters are costume and say so; they are not judged.
+      const about = box?.messages.find((m) => m.id === "welcome");
+      const pageChanged = ctx.lastTouched("view/pages/mail.html");
+      const aboutBehind = !!about?.date && !!pageChanged && pageChanged > about.date;
+      const aboutFinding: Finding = about?.date
+        ? {
+            surface: "mailbox",
+            state: aboutBehind ? "stale" : "fresh",
+            detail: `'About this mailbox' letter is dated ${about.date}; the mail page last changed ${pageChanged || "never"}`,
+            fix: aboutBehind ? "skill portfolio-freshness: reread the 'welcome' letter against what the panel does now, then update its text and date" : "",
+          }
+        : { surface: "mailbox", state: "skip", detail: "no dated 'welcome' letter", fix: "" };
       return [
+        aboutFinding,
         shippedFinding("mailbox", shipped.date, ctx, "'What shipped recently' letter", "skill portfolio-freshness: rewrite the 'shipped' letter in content/data/mailbox.json, archive the old one"),
       ];
     },
