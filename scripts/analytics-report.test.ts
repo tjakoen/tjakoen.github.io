@@ -14,10 +14,13 @@ const data = {
 test("the report carries cards, a funnel from Contact views, features and the least read notes", () => {
   const r = buildReport(data, "2026-12-06");
   expect(r.hasEvents).toBe(true);
-  expect(r.cards[2]).toEqual([6, "ant game opens"]);
+  expect(r.cards[3]).toMatchObject({ label: "Ant game opens", value: "6", change: null });
   expect(r.funnel.map((s) => s.n)).toEqual([20, 4, 1]);
+  expect(r.funnel.map((s) => s.rate)).toEqual([null, 20, 25]);
+  expect(r.insights.some((i) => i.kind === "good" && i.text.includes("20%"))).toBe(true);
+  expect(r.trend.days[28]).toBe(6);
   expect(r.features[0]).toMatchObject({ name: "ant_open", last7: 6, total: 6 });
-  expect(r.features[1].detail).toBe("hiring 4");
+  expect(r.features[1].detail).toBe("hiring (4)");
   expect(r.bottom[0].path).toBe("/notes/g/");
   expect(r.sources).toEqual([{ from: "linkedin", n: 6 }]);
 });

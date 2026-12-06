@@ -6,26 +6,47 @@
   <title>Analytics · Tjakoen Stolk</title>
   <meta name="description" content="What readers open, try and ask about on this site. A working page for the owner.">
   <style>
-    .an { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.75rem; }
+    .an { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.5rem; }
+    .an__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
     .an h1 { margin: 0; font-size: 1.5rem; }
-    .an h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
-    .an__lede { margin: .25rem 0 0; color: var(--ink-muted); max-width: 46rem; }
-    .an__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .75rem; }
-    .an__card { border: 1px solid var(--line-soft); border-radius: .5rem; padding: .75rem .9rem; background: var(--paper); }
-    .an__card b { display: block; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-    .an__card span { font-size: .8rem; color: var(--ink-muted); }
-    .an table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    .an th, .an td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .an h2 { margin: 0; font-size: .95rem; letter-spacing: .02em; }
+    .an__asof { margin: 0; font-size: .8rem; color: var(--ink-muted); }
+    .an__panel { border: 1px solid var(--line-soft); border-radius: var(--radius-md, .5rem); padding: 1rem 1.1rem; background: var(--paper); display: grid; gap: .8rem; align-content: start; }
+    .an__panel > header { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+    .an__panel > header span { font-size: .78rem; color: var(--ink-muted); }
+    .an__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr)); gap: .75rem; }
+    .an__card { border: 1px solid var(--line-soft); border-radius: var(--radius-md, .5rem); padding: .8rem .9rem; background: var(--paper); display: grid; gap: .1rem; }
+    .an__card small { font-size: .78rem; color: var(--ink-muted); }
+    .an__card b { font-size: 1.75rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .an__card span { font-size: .78rem; color: var(--ink-muted); }
+    .an__chg { font-weight: 600; }
+    .an__chg[data-dir="up"] { color: #2f6b3a; }
+    .an__chg[data-dir="down"] { color: #a1362b; }
+    .an__find { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+    .an__find li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .5rem; font-size: .92rem; align-items: start; }
+    .an__find li::before { content: "•"; font-weight: 700; text-align: center; }
+    .an__find li[data-kind="good"]::before { content: "▲"; color: #2f6b3a; }
+    .an__find li[data-kind="warn"]::before { content: "▼"; color: #a1362b; }
+    .an__find li[data-kind="info"]::before { content: "i"; color: var(--ink-muted); font-style: italic; }
+    .an table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .an th { font-size: .74rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; }
+    .an th, .an td { text-align: left; padding: .4rem .4rem; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .an tr:last-child td { border-bottom: 0; }
     .an td.n, .an th.n { text-align: right; font-variant-numeric: tabular-nums; }
-    .an__bar { display: block; height: .5rem; border-radius: .25rem; background: var(--color-accent); min-width: 2px; }
-    .an__spark { display: block; width: 7.5rem; height: 1.5rem; }
+    .an td small { color: var(--ink-muted); }
+    .an__bar { display: block; height: .55rem; border-radius: .3rem; background: var(--color-accent); min-width: 2px; }
+    .an__spark { display: block; width: 6.5rem; height: 1.5rem; }
     .an__spark polyline { fill: none; stroke: var(--color-accent); stroke-width: 1.5; }
-    .an__note { border-left: 3px solid var(--color-accent); padding: .5rem .8rem; font-size: .9rem; background: var(--color-accent-soft); }
-    .an__funnel { display: grid; gap: .4rem; }
-    .an__step { display: grid; grid-template-columns: 12rem 1fr 4rem; gap: .6rem; align-items: center; font-size: .9rem; }
-    .an__step em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
-    .an__two { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
-    @media (max-width: 40rem) { .an__step { grid-template-columns: 8rem 1fr 3rem; } }
+    .an__chart { width: 100%; height: 9rem; display: block; }
+    .an__chart rect { fill: var(--color-accent); }
+    .an__chart text { fill: var(--ink-muted); font-size: 9px; }
+    .an__chart line { stroke: var(--line-soft); }
+    .an__step { display: grid; grid-template-columns: 9.5rem 1fr 3.2rem 3.2rem; gap: .6rem; align-items: center; font-size: .9rem; }
+    .an__step em, .an__step u { font-style: normal; text-decoration: none; text-align: right; font-variant-numeric: tabular-nums; }
+    .an__step u { color: var(--ink-muted); font-size: .8rem; }
+    .an__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
+    .an__empty { margin: 0; font-size: .88rem; color: var(--ink-muted); }
+    @media (max-width: 40rem) { .an__step { grid-template-columns: 6.5rem 1fr 2.6rem 2.6rem; } .an__cols { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body data-screen="analytics" class="app-window-backdrop">
@@ -33,19 +54,22 @@
     <portfolio-frame />
     <main class="app-shell__main" id="main-content">
       <div class="an" data-analytics>
-        <header>
+        <header class="an__head">
           <h1>What works, what does not</h1>
-          <p class="an__lede" data-lede>Reading the latest snapshot.</p>
+          <p class="an__asof" data-lede>Reading the latest snapshot.</p>
         </header>
         <section aria-label="Totals"><div class="an__cards" data-cards></div></section>
-        <div class="an__note" data-events-note hidden></div>
-        <section aria-label="Path to inquiry"><h2>The path to a message</h2><div class="an__funnel" data-funnel></div></section>
-        <section aria-label="Features"><h2>Things people try</h2><div data-features></div></section>
-        <div class="an__two">
-          <section aria-label="Most read"><h2>Most read</h2><div data-top></div></section>
-          <section aria-label="Least read"><h2>Least read notes</h2><div data-bottom></div></section>
+        <section class="an__panel" aria-label="What to look at"><header><h2>What stands out</h2><span>from this snapshot</span></header><ul class="an__find" data-insights></ul></section>
+        <section class="an__panel" aria-label="Events per day"><header><h2>Events per day</h2><span data-trend-range></span></header><div data-trend></div></section>
+        <div class="an__cols">
+          <section class="an__panel" aria-label="Path to inquiry"><header><h2>The path to a message</h2><span>share of the step before</span></header><div data-funnel style="display:grid;gap:.5rem"></div></section>
+          <section class="an__panel" aria-label="Where events came from"><header><h2>Where events came from</h2><span>?from tags</span></header><div data-sources></div></section>
         </div>
-        <section aria-label="Where readers came from"><h2>Where the events came from</h2><div data-sources></div></section>
+        <section class="an__panel" aria-label="Features"><header><h2>Things people try</h2><span>sorted by the last 7 days</span></header><div data-features></div></section>
+        <div class="an__cols">
+          <section class="an__panel" aria-label="Most read"><header><h2>Most read</h2><span>page views</span></header><div data-top></div></section>
+          <section class="an__panel" aria-label="Least read"><header><h2>Least read notes</h2><span>page views</span></header><div data-bottom></div></section>
+        </div>
       </div>
     </main>
   </div>
@@ -54,6 +78,8 @@
     const $ = (s) => document.querySelector(s);
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
     const fmt = (n) => n.toLocaleString("en-US");
+    const NS = "http://www.w3.org/2000/svg";
+    const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 
     function table(rows, cols) {
       const t = el("table"); const h = el("tr");
@@ -62,19 +88,28 @@
       for (const r of rows) { const tr = el("tr"); for (const c of cols) tr.append(c.cell(r)); t.append(tr); }
       return t;
     }
-    const txt = (v, num) => { const td = el("td", num ? "n" : "", String(v)); return td; };
+    const txt = (v, num) => el("td", num ? "n" : "", String(v));
+    const change = (c) => { if (c === null) return null; const s = el("span", "an__chg", `${c >= 0 ? "▲" : "▼"} ${Math.abs(c)}%`); s.dataset.dir = c >= 0 ? "up" : "down"; return s; };
     function spark(days) {
       const max = Math.max(1, ...days), w = 120, h = 24;
-      const pts = days.map((v, i) => `${(i / (days.length - 1)) * w},${h - 2 - (v / max) * (h - 4)}`).join(" ");
-      const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.setAttribute("class", "an__spark"); svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", `Last 30 days, ${days.reduce((a, b) => a + b, 0)} total`);
-      const pl = document.createElementNS(ns, "polyline"); pl.setAttribute("points", pts); svg.append(pl); return svg;
+      const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, class: "an__spark", role: "img", "aria-label": `Last 30 days, ${days.reduce((a, b) => a + b, 0)} total` });
+      svg.append(svgEl("polyline", { points: days.map((v, i) => `${(i / (days.length - 1)) * w},${h - 2 - (v / max) * (h - 4)}`).join(" ") }));
+      return svg;
     }
-    function bars(rows, max) {
+    function chart(days, from, to) {
+      const w = 600, h = 130, pad = 14, max = Math.max(1, ...days), bw = (w - pad * 2) / days.length;
+      const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h + 16}`, class: "an__chart", role: "img", "aria-label": `Events per day from ${from} to ${to}, ${days.reduce((a, b) => a + b, 0)} in total, busiest day ${max}` });
+      svg.append(svgEl("line", { x1: pad, x2: w - pad, y1: h, y2: h }));
+      days.forEach((v, i) => { if (v) { const bh = Math.max(2, (v / max) * (h - 14)); svg.append(svgEl("rect", { x: pad + i * bw + 1, y: h - bh, width: Math.max(2, bw - 2), height: bh, rx: 1.5 })); } });
+      const t1 = svgEl("text", { x: pad, y: h + 12 }); t1.textContent = from.slice(5);
+      const t2 = svgEl("text", { x: w - pad, y: h + 12, "text-anchor": "end" }); t2.textContent = to.slice(5);
+      const t3 = svgEl("text", { x: w - pad, y: 9, "text-anchor": "end" }); t3.textContent = `busiest day: ${max}`;
+      svg.append(t1, t2, t3); return svg;
+    }
+    function pages(rows, max) {
       return table(rows, [
         { head: "Page", cell: (r) => { const td = el("td"); const a = el("a", "", r.path); a.href = r.path; td.append(a); return td; } },
-        { head: "", cell: (r) => { const td = el("td"); const b = el("i", "an__bar"); b.style.width = `${Math.max(2, (r.n / max) * 100)}%`; td.append(b); return td; } },
+        { head: "", cell: (r) => { const td = el("td"); td.style.width = "35%"; const b = el("i", "an__bar"); b.style.width = `${Math.max(2, (r.n / max) * 100)}%`; td.append(b); return td; } },
         { head: "Views", num: true, cell: (r) => txt(fmt(r.n), true) },
       ]);
     }
@@ -83,30 +118,30 @@
       const res = await fetch("/analytics.json", { cache: "no-store" });
       if (!res.ok) throw new Error(String(res.status));
       const r = buildReport(await res.json());
-      $("[data-lede]").textContent = `Snapshot of ${r.asOf}. Page views come from Cloudflare Web Analytics and refresh at each deploy. Events come from the events Worker.`;
-      const cards = $("[data-cards]");
-      for (const [n, label] of r.cards) { const c = el("div", "an__card"); c.append(el("b", "", fmt(n)), el("span", "", label)); cards.append(c); }
-      if (!r.hasEvents) {
-        const note = $("[data-events-note]"); note.hidden = false;
-        note.textContent = "No usage events yet. Page views are live, but the ant game, the Learn map, the résumé and the contact steps only show up here once the events Worker is deployed (workers/events/README.md).";
+      $("[data-lede]").textContent = `Snapshot of ${r.asOf}. Page views from Cloudflare, events from the events Worker. Refreshes at each deploy.`;
+      for (const c of r.cards) {
+        const card = el("div", "an__card"); const sub = el("span", "", c.sub); const ch = change(c.change);
+        const foot = el("span"); if (ch) foot.append(ch, " vs the week before · "); foot.append(c.sub);
+        card.append(el("small", "", c.label), el("b", "", c.value), foot); $("[data-cards]").append(card);
       }
-      const funnel = $("[data-funnel]");
+      for (const i of r.insights) { const li = el("li", "", i.text); li.dataset.kind = i.kind; $("[data-insights]").append(li); }
+      $("[data-trend-range]").textContent = `${r.trend.from} to ${r.trend.to}`;
+      $("[data-trend]").append(r.hasEvents ? chart(r.trend.days, r.trend.from, r.trend.to) : el("p", "an__empty", "Nothing recorded yet."));
       for (const s of r.funnel) {
         const row = el("div", "an__step"); const bar = el("span"); const b = el("i", "an__bar"); b.style.width = `${Math.max(1, s.pct)}%`; bar.append(b);
-        row.append(el("span", "", s.label), bar, el("em", "", fmt(s.n))); funnel.append(row);
+        row.append(el("span", "", s.label), bar, el("em", "", fmt(s.n)), el("u", "", s.rate === null ? "" : `${s.rate}%`)); $("[data-funnel]").append(row);
       }
-      const f = $("[data-features]");
-      f.append(r.features.length ? table(r.features, [
+      $("[data-features]").append(r.features.length ? table(r.features, [
         { head: "Event", cell: (e) => { const td = el("td"); td.append(el("strong", "", e.title)); if (e.detail) td.append(el("br"), el("small", "", e.detail)); return td; } },
-        { head: "Last 30 days", cell: (e) => { const td = el("td"); td.append(spark(e.days)); return td; } },
-        { head: "7 days", num: true, cell: (e) => txt(fmt(e.last7), true) },
+        { head: "30 days", cell: (e) => { const td = el("td"); td.append(spark(e.days)); return td; } },
+        { head: "7 days", num: true, cell: (e) => { const td = el("td", "n", String(e.last7)); const c = change(e.change); if (c) { td.append(el("br"), c); } return td; } },
         { head: "All", num: true, cell: (e) => txt(fmt(e.total), true) },
-      ]) : el("p", "an__lede", "Nothing recorded yet."));
-      $("[data-top]").append(bars(r.top, r.top[0]?.n || 1));
-      $("[data-bottom]").append(r.bottom.length ? bars(r.bottom, r.top[0]?.n || 1) : el("p", "an__lede", "Not enough pages with views to rank."));
+      ]) : el("p", "an__empty", "Nothing recorded yet."));
+      $("[data-top]").append(pages(r.top, r.top[0]?.n || 1));
+      $("[data-bottom]").append(r.bottom.length ? pages(r.bottom, r.top[0]?.n || 1) : el("p", "an__empty", "Not enough pages with views to rank."));
       $("[data-sources]").append(r.sources.length ? table(r.sources, [
-        { head: "?from tag", cell: (s) => txt(s.from) }, { head: "Events", num: true, cell: (s) => txt(fmt(s.n), true) },
-      ]) : el("p", "an__lede", "No tagged links yet. Add ?from=linkedin (or any short tag) to a link you share, and its events will show here."));
+        { head: "Tag", cell: (s) => txt(s.from) }, { head: "Events", num: true, cell: (s) => txt(fmt(s.n), true) },
+      ]) : el("p", "an__empty", "No tagged links yet. Add ?from=linkedin (or any short tag) to a link you share and its events show here."));
     } catch (err) {
       $("[data-lede]").textContent = "No snapshot is published yet. It appears after the next deploy with the Cloudflare token set.";
     }

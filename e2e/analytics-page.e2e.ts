@@ -20,17 +20,17 @@ test("the analytics page draws totals, the path to a message, features and the l
   await expect(page.locator("[data-cards]")).toContainText("1,200");
   await expect(page.locator("[data-funnel]")).toContainText("Picked a reason");
   await expect(page.locator("[data-features]")).toContainText("Ant game opened");
-  await expect(page.locator("[data-features]")).toContainText("hiring 7");
+  await expect(page.locator("[data-features]")).toContainText("hiring (7)");
   await expect(page.locator("[data-bottom]")).toContainText("/notes/g/");
   await expect(page.locator("[data-sources]")).toContainText("linkedin");
-  await expect(page.locator("[data-events-note]")).toBeHidden();
+  await expect(page.locator("[data-insights]")).toContainText("most read page");
+  await expect(page.locator("[data-trend] svg")).toBeVisible();
 });
 
 test("without events the page says the Worker is not deployed yet", async ({ page }) => {
   await page.route("**/analytics.json", (r) => r.fulfill({ json: { visits: 5, pulledAt: "2026-12-06", paths: { "/": 5 } } }));
   await page.goto("/analytics");
-  await expect(page.locator("[data-events-note]")).toBeVisible();
-  await expect(page.locator("[data-events-note]")).toContainText("events Worker");
+  await expect(page.locator("[data-insights]")).toContainText("No usage events yet");
 });
 
 test("the page is noindex and the terminal opens it", async ({ page }) => {
