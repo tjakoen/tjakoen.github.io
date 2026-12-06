@@ -67,11 +67,14 @@ test.describe("the /mail mailbox (JS on)", () => {
     await expect(page.locator(`a.mailbox__item[href="#msg-${firstInbox.id}"]`)).not.toHaveAttribute("aria-current", "page");
   });
 
-  test("Reply and Forward are disabled on every reader; Archive is live only on inbox readers", async ({ page }) => {
+  test("Forward is disabled everywhere and Reply only works on the pinned letter; Archive is live only on inbox readers", async ({ page }) => {
     const replyForward = page.locator(".mailbox__reader-tools .btn:not([data-mail-archive])");
     expect(await replyForward.count()).toBe(TOTAL * 2);
     for (let i = 0; i < (await replyForward.count()); i++) {
-      await expect(replyForward.nth(i)).toBeDisabled();
+      const btn = replyForward.nth(i);
+      const live = (await btn.getAttribute("data-mail-reply")) !== null && (await btn.evaluate((el) => !!el.closest("#msg-write")));
+      if (live) await expect(btn).toBeEnabled();
+      else await expect(btn).toBeDisabled();
     }
 
     const archiveButtons = page.locator(".mailbox__reader-tools [data-mail-archive]");
@@ -169,6 +172,29 @@ test.describe("the /mail mailbox (JS on)", () => {
 
     await expect(page.locator("#compose")).toBeVisible();
     await expect(page.locator("#compose-subject")).toBeFocused();
+  });
+
+  test("the pinned letter's quick replies start a message and never overwrite a draft", async ({ page }) => {
+    await page.locator('a.mailbox__item[href="#msg-write"]').click();
+    await page.locator('#msg-write a[href="#compose-hiring"]').click();
+    await expect(page.locator("#compose")).toBeVisible();
+    await expect(page.locator("#compose-subject")).toHaveValue("Hiring: ");
+    await expect(page.locator("#compose-body")).toHaveValue(/I am hiring for $/);
+    // a half-written draft survives a second quick reply
+    await page.locator("#compose-body").fill("my own words");
+    await page.locator('#msg-write a[href="#compose-hello"]').scrollIntoViewIfNeeded();
+    await page.locator('#msg-write a[href="#compose-hello"]').click();
+    await expect(page.locator("#compose-body")).toHaveValue("my own words");
+    // the letter stays readable behind the floating window, and Close puts it away
+    await expect(page.locator("#msg-write")).toBeVisible();
+    await page.locator("[data-close-compose]").click();
+    await expect(page.locator("#compose")).toBeHidden();
+  });
+
+  test("a deep link to a reason opens the floating compose already started", async ({ page }) => {
+    await page.goto("/mail?from=test#compose-teaching");
+    await expect(page.locator("#compose")).toBeVisible();
+    await expect(page.locator("#compose-subject")).toHaveValue("Teaching or a talk: ");
   });
 
   test("the mailto address assembles after JS runs", async ({ page }) => {

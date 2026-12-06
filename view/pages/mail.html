@@ -39,9 +39,7 @@
               <form class="compose" data-compose>
                 <div class="compose__bar">
                   <span class="compose__title">New message</span>
-                  <span class="compose__dots" aria-hidden="true">
-                    <span class="compose__dot"></span><span class="compose__dot"></span><span class="compose__dot"></span>
-                  </span>
+                  <button class="compose__close" type="button" data-close-compose aria-label="Close message" title="Close">×</button>
                 </div>
 
                 <div class="compose__row">
@@ -212,6 +210,7 @@
           var days = Math.round((today - then) / 86400000);
           if (days < 0) return;                                   // a future date: leave the absolute
           if (!el.getAttribute('title')) el.setAttribute('title', el.textContent);
+          if (days >= 14) return;                                 // older than two weeks reads better as the date ("Jul 14") than as "145 days ago"
           el.textContent = days === 0 ? 'Today' : days === 1 ? 'Yesterday' : days + ' days ago';
         });
       }
@@ -324,12 +323,59 @@
       // own href is #compose, but until now only the click handler ever unhid it, so arriving on that
       // fragment from outside (a pasted link, a bookmark, a tour step that names the field surface as
       // its target) landed on a hidden panel and read as a dead link. ----
+      // Compose is a floating window over the mailbox, like a real client's: the open letter stays
+      // readable behind it, so the invitation and the form are on screen together.
+      var mailbox = document.querySelector('[data-mailbox]');
+      if (mailbox) mailbox.classList.add('is-live');
       function revealCompose() {
-        readers.forEach(function (r) { r.hidden = true; });   // Compose takes over the reader pane
-        items.forEach(function (it) { it.removeAttribute('aria-current'); });
         composePanel.hidden = false;
-        composePanel.scrollIntoView({ block: 'nearest' });
+        if (mailbox) mailbox.classList.add('has-compose');   // the pane scrolls clear of the window
       }
+      function closeCompose() {
+        composePanel.hidden = true;
+        if (mailbox) mailbox.classList.remove('has-compose');
+        if (composeLink) composeLink.focus({ preventScroll: true });
+      }
+
+      // The pinned letter's quick replies each start a message: a subject stem and an opening line
+      // the visitor finishes. Fields are only filled while empty, so a half-written draft is never
+      // overwritten by a second click. Send stays the visitor's alone.
+      var TOPICS = {
+        hiring:   { subject: 'Hiring: ',             body: 'Hi Tjakoen,\n\nI am hiring for ' },
+        build:    { subject: 'Working together: ',   body: 'Hi Tjakoen,\n\nI am building ' },
+        teaching: { subject: 'Teaching or a talk: ', body: 'Hi Tjakoen,\n\nI would like to ask you about ' },
+        note:     { subject: 'About your note: ',    body: 'Hi Tjakoen,\n\nI read your note and ' },
+        hello:    { subject: 'Hello',                body: 'Hi Tjakoen,\n\n' }
+      };
+      function composeTopic(id) {
+        var t = TOPICS[id];
+        if (!t) return false;
+        var s = composePanel.querySelector('#compose-subject');
+        var b = composePanel.querySelector('#compose-body');
+        if (s && !s.value) s.value = t.subject;
+        if (b && !b.value) b.value = t.body;
+        revealCompose();
+        if (b) { b.focus({ preventScroll: true }); b.setSelectionRange(b.value.length, b.value.length); }
+        return true;
+      }
+      function topicFromHash() { var m = /^#compose-(\w+)$/.exec(location.hash); return m ? m[1] : null; }
+      readersWrap.addEventListener('click', function (ev) {
+        var a = ev.target.closest('a[href^="#compose-"]');
+        if (!a) return;
+        ev.preventDefault();
+        composeTopic(a.getAttribute('href').slice('#compose-'.length));
+      });
+      // Reply is live on the pinned letter only; every other Reply stays set dressing.
+      Array.prototype.forEach.call(readersWrap.querySelectorAll('[data-mail-reply]'), function (btn) {
+        var reader = btn.closest('.mailbox__reader');
+        if (!reader || reader.id !== 'msg-write') return;
+        btn.disabled = false;
+        btn.title = 'Starts a message to me.';
+        btn.addEventListener('click', function () { composeTopic('hello'); });
+      });
+      var closeBtn = composePanel && composePanel.querySelector('[data-close-compose]');
+      if (closeBtn) closeBtn.addEventListener('click', closeCompose);
+      if (composePanel) composePanel.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeCompose(); });
 
       // preventDefault + a manual scrollIntoView, rather than the native anchor jump: the browser's
       // own fragment-navigation also tries to move focus to the target element, and it runs AFTER
@@ -347,6 +393,7 @@
           if (subjectField) subjectField.focus({ preventScroll: true });
         });
         if (location.hash === '#compose') revealCompose();
+        else if (topicFromHash()) composeTopic(topicFromHash());
       }
     })();
   </script>

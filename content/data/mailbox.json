@@ -7,6 +7,23 @@
   ],
   "messages": [
     {
+      "id": "write",
+      "folder": "inbox",
+      "from": "Tjakoen Stolk",
+      "subject": "Write to me",
+      "snippet": "Hiring, a project, a class, or a question about a note. Pick one and it starts the message.",
+      "date": "",
+      "whenLabel": "Pinned",
+      "body": "This is the one real letter in the box. Pick the closest reason below and a message opens, already started. Send hands it to your own mail app, so you keep a copy.\n\nI read everything and answer within about three working days.",
+      "links": [
+        { "href": "#compose-hiring", "label": "I'm hiring" },
+        { "href": "#compose-build", "label": "Let's build something" },
+        { "href": "#compose-teaching", "label": "Teaching or a talk" },
+        { "href": "#compose-note", "label": "About a note" },
+        { "href": "#compose-hello", "label": "Just hello" }
+      ]
+    },
+    {
       "id": "welcome",
       "folder": "inbox",
       "from": "The Desk",

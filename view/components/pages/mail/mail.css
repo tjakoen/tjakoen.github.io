@@ -87,3 +87,30 @@
   padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line-soft); background: var(--paper-2); }
 [data-screen="mail"] .compose__hint { font-size: var(--text-xs); color: var(--ink-muted); flex: 1; min-width: 12rem; }
 [data-screen="mail"] .compose__hint a { color: var(--ink-muted); }
+
+/* --- the live island makes Compose a floating window, like a real mail client's: it sits over the
+   bottom-right of the app window and the open letter stays readable behind it. Without JS the panel
+   keeps its stacked, in-flow form (the class below is only added by the island). --- */
+[data-screen="mail"] .mailbox.is-live { position: relative; }
+[data-screen="mail"] .mailbox.is-live .compose-panel { position: absolute; z-index: 30;
+  right: var(--space-4); bottom: 6.5rem; width: min(30rem, calc(100% - var(--space-6))); }
+[data-screen="mail"] .mailbox.is-live .compose { box-shadow: 0 .75rem 2.25rem rgb(0 0 0 / .22);
+  border-color: var(--ink); max-height: calc(100% - 6.5rem - var(--space-4)); overflow-y: auto; }
+[data-screen="mail"] .mailbox.is-live .compose__bar { background: var(--ink); color: var(--paper); }
+[data-screen="mail"] .mailbox.is-live .compose__title { color: var(--paper); }
+[data-screen="mail"] .mailbox.is-live .compose__textarea { min-height: 9rem; }
+[data-screen="mail"] .compose__close { margin-left: auto; border: 0; background: transparent; color: inherit;
+  font-size: var(--text-lg); line-height: 1; cursor: pointer; padding: 0 var(--space-1); }
+[data-screen="mail"] .compose__close:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* --- the pinned letter: its row wears a START HERE tag, and its reason links read as quick replies --- */
+[data-screen="mail"] .mailbox__item[data-surface="item:mail-write"] .mailbox__item-subject::after {
+  content: "START HERE"; margin-left: var(--space-2); padding: 1px var(--space-2); background: var(--color-accent);
+  color: var(--paper); font-family: var(--font-mono); font-size: .6rem; letter-spacing: .06em; vertical-align: middle; }
+[data-screen="mail"] #msg-write .mailbox__reader-links { display: flex; flex-wrap: wrap; gap: var(--space-2);
+  list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+[data-screen="mail"] #msg-write .mailbox__reader-link { display: inline-block; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-accent); color: var(--color-accent); text-decoration: none; background: var(--paper); }
+[data-screen="mail"] #msg-write .mailbox__reader-link:hover { background: var(--color-accent); color: var(--paper); }
+/* with the window open, the reading pane gains room to scroll the letter's reason links above it */
+[data-screen="mail"] .mailbox.has-compose .mailbox__pane { padding-bottom: 24rem; }

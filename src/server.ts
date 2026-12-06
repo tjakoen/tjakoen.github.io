@@ -247,7 +247,7 @@ const mailMessages = mailbox.messages.map((m) => {
     whenText: m.date ? monthDayLabel(m.date, false) : (m.whenLabel ?? ""),   // list column: short "Jul 14" or the literal label
     whenDate: m.date,                                                   // "" for undated → binding omits data-date (no relativize)
     whenTitle: m.date ? whenFull : "",                                  // absolute stays in title when the list span relativizes
-    metaLabel: `The Desk → You · ${whenFull}`,                          // reader meta line (always absolute)
+    metaLabel: `${m.from} → You · ${whenFull}`,                          // reader meta line (always absolute)
   };
 });
 
