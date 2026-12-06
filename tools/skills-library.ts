@@ -135,7 +135,7 @@ const GROUPS: Group[] = [
     name: "Writing",
     caption: "How anything under my byline reads, from a note to a commit message.",
     best: "anything published",
-    skills: ["voice", "note-standard", "figures", "readme-standard", "commit-standard", "tour-standard"],
+    skills: ["voice", "note-standard", "figures", "readme-standard", "commit-standard", "build-test", "tour-standard"],
     figure: figWriting,
   },
   {
