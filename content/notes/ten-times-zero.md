@@ -19,7 +19,7 @@ summary: >
   How I actually work with AI, and why it holds up. AI is a multiplier, not an addend; it
   multiplies what you already are, and ten times zero is still zero, so I made sure I wasn't zero
   first. Then the receipt, pulled from this portfolio's own git history: a snapshot on 2026-11-12
-  counted 1,147 commits, each co-authored with an AI. Professional vibe coding is the human
+  counted 1,147 commits, each written with an AI. Professional vibe coding is the human
   writing the rails and the AI writing much of the code inside them. Includes the playbook, the
   context and loop engineering underneath it, what to check before anything counts as done, and
   where to start if you are early.

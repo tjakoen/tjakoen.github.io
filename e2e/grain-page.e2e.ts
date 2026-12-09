@@ -11,9 +11,10 @@ test.describe("portfolio umbrella", () => {
     await page.goto("/");
     await expect(page.locator(".welcome__title")).toContainText("TJ's Desk");
     await expect(page.locator(".start .start__item").first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Explore selected work" })).toHaveAttribute("href", "/projects");
+    await expect(page.getByRole("link", { name: "Start learning" })).toHaveAttribute("href", "/learn");
     await expect(page.locator(".welcome__sub")).toContainText("I lead teams, build tools");
-    await expect(page.locator('[data-surface="welcome-start"] a[href="/projects"]')).toHaveCount(0);
+    await expect(page.locator('[data-surface="welcome-start"] a[href="/projects"]')).toHaveCount(1);
+    await expect(page.locator('[data-surface="welcome-start"] a[href="/learn"]')).toHaveCount(0);
     // Recent is fed LIVE from MILL frontmatter: real note or calendar links, not hand-typed rows
     const welcomeRecent = '[data-surface="welcome-recent"]';
     await expect(page.locator(`${welcomeRecent} .recent__item[href^="/notes/"], ${welcomeRecent} .recent__item[href^="/calendar/"]`).first()).toBeVisible();

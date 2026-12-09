@@ -441,7 +441,7 @@ test.describe("the colony panel", () => {
     await expect(sound).toHaveClass(/nest-sound-hint/);
     await sound.hover();
     await expect(sound).not.toHaveClass(/nest-sound-hint/);
-    const link = main.getByRole("link", { name: "Explore selected work" });
+    const link = main.getByRole("link", { name: "See selected work" });
     const fileLink = page.locator('.file-tree__file[href="/resume"]');
     const links = panel.getByRole("button", { name: /Links/ });
     await expect(links).toContainText("Links locked");
