@@ -954,6 +954,14 @@ async function serveDeskArt(rel: string): Promise<Response> {
   return new Response(file, { headers: { "Cache-Control": "public, max-age=31536000, immutable" } });
 }
 
+// /analytics.json in dev: the boot snapshot, or 204 when none exists, so the page's own empty state is
+// the only thing a visitor and the console see. The static export still has no file until a deploy.
+function analyticsJsonReply(p: string): Response | null {
+  if (p !== "/analytics.json") return null;
+  if (analytics) return Response.json(analytics, { headers: { "Cache-Control": "no-store" } });
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
 // Guarded so a test can import this module (for withinRoot, the traversal guard) without opening a
 // port: the server boots only when this file is the entrypoint (bun src/server.ts), not on import.
 if (import.meta.main) {
@@ -1150,10 +1158,8 @@ Bun.serve({
       if (page.status === 200) return finalizePage(req, page);
     }
     // In production the export writes this file; a dev run serves the snapshot it loaded at boot.
-    if (p === "/analytics.json" && analytics) return Response.json(analytics, { headers: { "Cache-Control": "no-store" } });
-    // No snapshot yet: answer "nothing here" without an error, so the page's own empty state is the
-    // only thing a visitor and the console see. The static export still has no file until a deploy.
-    if (p === "/analytics.json") return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    const analyticsReply = analyticsJsonReply(p);
+    if (analyticsReply) return analyticsReply;
     if (p.startsWith("/learn-map/")) return serveLearnMap(p, req);
     // --- the unlisted drafts: /drafts and /drafts/<slug>, for notes whose status is DRAFT ---
     const fromDrafts = await serveDrafts(p);
