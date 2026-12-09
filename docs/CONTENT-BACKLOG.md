@@ -1,6 +1,6 @@
 # Portfolio — content backlog
 
-> Status: **captured, not written.** The list of *content pieces* to author for the portfolio
+> Status: this file logs the content pieces that are written, in flight and still to write. It is the list of *content pieces* to author for the portfolio
 > (companion to [PLAN.md](architecture/PLAN.md) = the *how* and [FEATURES.md](architecture/FEATURES.md) = the *what*).
 > These are writing/asset tasks, not code. All content is authored as **Markdown + images** and
 > rendered by the CMS (see memory `portfolio-cms-separate-project`); pages are trailheads.
@@ -8,6 +8,10 @@
 > **Guardrails (read before writing any of this — memory `portfolio-content-backlog-guardrails`):**
 > the repo is **public**. The events-platform exit is told **neutrally, no names, lessons-forward**.
 > Company name is **Career Team**. People name-drops = public professional info + LinkedIn only.
+
+## Guardrail: named recipients and the teaching institution
+
+On 2026-12-09 the owner decided that badge recipient names, the student-project pages and the notes about student projects are a deliberate exception to the rule that no student data appears on the site. Those recipients are named by design, because a badge is a credential that only means something when it carries the name of the person who earned it. The teaching institution is also named in published copy. What stays off every server, this one included, is student grading data: scores, rosters, submissions and any record kept to mark a student's work.
 
 ## The Learn path note (published 2026-12-04)
 

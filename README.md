@@ -36,6 +36,9 @@ Then visit:
 | `/bread` | the stack directory: every layer, one card shape |
 | `/notes` | the blog and the whitepaper, rendered through MILL |
 | `/catalog` | the live GRAIN component catalog |
+| `/learn` | the questbook: a game map of the notes and lessons on how I learned to build with AI |
+| `/resume` | the résumé, a document page that also prints |
+| `/badges` | the course badge credentials, one verifiable page per recipient |
 
 The checks this repo holds itself to, all runnable locally:
 

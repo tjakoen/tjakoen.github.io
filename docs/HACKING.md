@@ -41,7 +41,7 @@ you know where to edit.
 | `/mill` | `view/pages/mill/index.html` (MILL page) |
 | `/proof` | `view/pages/proof/index.html` (PROOF page) |
 | `/pantry` | `view/pages/pantry/index.html` (PANTRY page) |
-| `/docs` | `view/pages/docs/index.html` (developer-docs hub — plan in [`../DEV-DOCS.md`](../../bread/DEV-DOCS.md)) |
+| `/docs` | `view/pages/docs/index.html` (developer-docs hub — plan in [`../../bread/DEV-DOCS.md`](../../bread/DEV-DOCS.md)) |
 | `/teaching` | `view/pages/teaching/index.html` (the teaching record: courses, assessment, the classroom) |
 | `/reading` | `view/pages/reading.html` (the people I learn from, each linked to the notes where their idea shows up) |
 
@@ -99,7 +99,7 @@ you know where to edit.
 | **Edit / add a note or blog post** | `content/notes/<slug>.md` | Markdown + frontmatter; see [`standards/NOTE-STANDARD.md`](../standards/NOTE-STANDARD.md). A new file = a new `/notes/<slug>` route automatically |
 | **Change a color / the theme** | `grain/packages/grain/styles/variables.css` (**only** here) | never hardcode a color in a component — override the token. Themes: `grain/packages/grain/styles/themes/*.css` |
 | **Change how a component looks** | `grain/packages/grain/components/<layer>/<name>/<name>.css` | one component owns its styling; edit its `.css`, not the page |
-| **Change a component's markup** | `grain/packages/grain/components/<layer>/<name>/<name>.html` | some layout components are CSS-only (no `.html`) — see [`../batch/docs/CONVENTIONS.md`](batch/CONVENTIONS.md) §4 |
+| **Change a component's markup** | `grain/packages/grain/components/<layer>/<name>/<name>.html` | some layout components are CSS-only (no `.html`) — see [`batch/CONVENTIONS.md`](batch/CONVENTIONS.md) §4 |
 | **Add a whole new page** | a new `view/pages/<name>/index.html` (or `view/pages/<name>.html`) | it's live at `/<name>` on the next refresh; add it to the sitemap? — it's derived, so no |
 | **Change the global page shell** (head, scripts) | the `PAGE_HEAD` / `PAGE_ASSETS` constants in [`src/server.ts`](../src/server.ts) | one place, injected into every page — don't hand-list assets in a page's `<head>` |
 | **Add a usage event** (what readers try, shown on /analytics) | call `window.track("name", "label")` or add `data-track="name:label"` ([`scripts/events.js`](../scripts/events.js)); the Worker and its deploy steps are in [`workers/events`](../workers/events/README.md), the page in [`view/unlisted/analytics.html`](../view/unlisted/analytics.html) |
@@ -109,7 +109,7 @@ you know where to edit.
 | **Change the visitor's DESK behavior** | src/ai/desk-reasoner.ts and src/ai/desk-door.ts | deterministic actions and browser-local grounded answers share the client door; dev:stub deliberately uses scripted responses |
 | **Change Builder generation or editing** | src/ai/builder-canvas.ts, src/ai/block-composer.ts | the model proposes registered structure; code reconciles the request and derives copy from supplied phrases before visitor review |
 | **Change a scripted framework demo** | grain/packages/grain/ai/reasoner.ts | choreography remains useful for demos and deterministic tests; it is distinct from the live DESK and Builder models |
-| **Add / change an AI verb or surface** | `grain/packages/grain/ai/contract.ts` first, then walk the alignment row in [`../CLAUDE.md`](../../bread/CLAUDE.md) | this is *not* a minor edit — it ripples into tests + docs |
+| **Add / change an AI verb or surface** | `grain/packages/grain/ai/contract.ts` first, then walk the alignment row in [`../../bread/CLAUDE.md`](../../bread/CLAUDE.md) | this is *not* a minor edit — it ripples into tests + docs |
 
 ## The dev loop
 

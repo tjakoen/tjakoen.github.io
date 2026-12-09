@@ -27,3 +27,7 @@ After publishing and verifying the certificate and PNG links, the course platfor
 Historical participation certificates display a reconciliation notice and label their JSON as legacy award metadata. The page does not present the current achievement criteria as something those legacy recipients have met. Their existing files and images remain unchanged until the instructor decides how to reconcile them.
 
 Certificates describe the activities completed and show the 75% award threshold. Class pages describe the same activities without recipient-specific evidence. Legacy participation pages retain their historical distinction and do not acquire these current achievement claims.
+
+## Guardrail: named recipients
+
+On 2026-12-09 the owner decided that badge recipient names, the student-project pages and the notes about student projects are a deliberate exception to the rule that no student data appears on the site. The recipients are named by design, because a badge is a credential that only means something when it carries the name of the person who earned it. The teaching institution is also named on the badges. Student grading data stays off every server: the roster and the scores live in the private course platform, and this repository never holds them.
