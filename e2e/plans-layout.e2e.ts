@@ -28,10 +28,10 @@ test.describe("the plans board keeps every status reachable", () => {
     await expect(page.locator(".proof-facts")).toContainText("done");
   });
 
-  test("a narrow desktop can scroll the final status fully into view", async ({ page }) => {
-    // At 1050px the settled board now fits all four columns, so 900px is the width where it still
-    // has to scroll. The shell animates its sidebars closed for about 300ms after load; measuring
-    // before that ends read a board that was still changing width, and failed at random.
+  test("a narrow desktop wraps the statuses so the final one is on screen without scrolling", async ({ page }) => {
+    // At 900px the assistant column leaves the board too narrow for four across, so it wraps to two
+    // across instead of running the last column off the edge. The shell animates its sidebars closed
+    // for about 300ms after load; measuring before that read a board still changing width.
     await page.setViewportSize({ width: 900, height: 850 });
     await page.goto("/plans");
 
@@ -42,11 +42,8 @@ test.describe("the plans board keeps every status reachable", () => {
       await page.waitForTimeout(150);
       return before === await board.evaluate((el) => el.clientWidth);
     }).toBe(true);
-    expect(await board.evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
-    const scrollableWidth = await board.evaluate((el) => el.scrollWidth - el.clientWidth);
-    expect(scrollableWidth).toBeGreaterThan(0);
+    expect(await board.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 
-    await board.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
     const boardBox = await board.boundingBox();
     const finalColumn = await board.locator('.proof-col[data-status="blocked"]').boundingBox();
     expect(boardBox).not.toBeNull();

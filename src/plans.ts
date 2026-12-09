@@ -25,3 +25,27 @@ export async function listPlanRoutes(): Promise<string[]> {
   const { plans } = await loadPlans(PLANS_DIR);
   return [PLANS_PREFIX, ...plans.map((lp) => `${PLANS_PREFIX}/plan/${lp.plan.id}`)];
 }
+
+/** The one-line head over the board: what waits on the owner, what is moving, what is done. It reads the
+ *  numbers off the rendered columns, so it can never disagree with the board beneath it. */
+export function planStateLine(boardHtml: string): string | null {
+  const cols = [...boardHtml.matchAll(/<section class="proof-col" data-status="([a-z-]+)">([\s\S]*?)<\/section>/g)];
+  if (!cols.length) return null;
+  let waiting = 0, moving = 0, done = 0;
+  for (const [, status, inner] of cols) {
+    const cards = (inner!.match(/class="proof-card__owner" data-owner="[a-z]+"/g) ?? []);
+    if (status === "done") done += cards.length;
+    else {
+      waiting += cards.filter((c) => c.includes('data-owner="human"')).length;
+      if (status === "doing") moving += cards.length;
+    }
+  }
+  return `${waiting} waiting on you, ${moving} moving, ${done} done`;
+}
+
+/** Put the state line under the lede on the board index. */
+export function withPlanStateLine(boardHtml: string): string {
+  const line = planStateLine(boardHtml);
+  if (!line || boardHtml.includes("proof-state")) return boardHtml;
+  return boardHtml.replace(/(<p class="proof-lede">[\s\S]*?<\/p>)/, `$1\n  <p class="proof-state" data-plan-state>${line}</p>`);
+}

@@ -103,7 +103,7 @@ import { enrichHead, rewriteLegacySiteLinks } from "./seo.ts";          // per-p
 import { analytics, injectViews } from "./analytics.ts";   // the status bar's view counts, baked in at build time
 // --- PROOF mount: portfolio serves its OWN plans/ as a rendered board at /plans (proof = a layer) ---
 import { createProofRoutes } from "@tjakoen/proof/routes.ts";
-import { PLANS_DIR, PLANS_PREFIX, listPlanRoutes } from "./plans.ts";
+import { PLANS_DIR, PLANS_PREFIX, listPlanRoutes, withPlanStateLine } from "./plans.ts";
 import { createPlanDates } from "./plan-dates.ts";
 import { fileURLToPath } from "node:url";
 // --- CRUMB mount: the guided-tour layer. Serves tour DATA (tours/*.md → JSON) under /crumb; the
@@ -563,6 +563,18 @@ body[data-screen="plans"] .app-shell__aside { border-left: 0; overflow: hidden; 
    instead of letting them spread. Drop the cap here so the board uses the full main width. */
 body[data-screen="plans"] .board { max-width: none; }
 
+/* The assistant column leaves the board about 590px at 1280, and four columns need about 880: the DONE
+   column ran off the edge with its scrollbar below the fold. When the board is too narrow for four
+   across, wrap to two across (one across when narrower still) so every column is on screen. */
+body[data-screen="plans"] .board { container: plansboard / inline-size; }
+.proof-state { margin: 0 0 var(--space-4, 1rem); font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ink-muted); }
+@container plansboard (max-width: 56rem) {
+  .proof-board { grid-auto-flow: row; grid-auto-columns: unset; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible; }
+}
+@container plansboard (max-width: 28rem) {
+  .proof-board { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* a visible scroll cue (a plain native scrollbar, not just an implicit overflow) + a smaller
    column floor so more of the board fits before anything needs to scroll at all. */
 .proof-board {
@@ -598,7 +610,7 @@ const proofRoutes = createProofRoutes({
     description: proofDescription(title, body),
     screen: "plans",
     section: ` data-section="docs"`,
-    board: body,
+    board: title === "Plans" ? withPlanStateLine(body) : body,
     inject: PAGE_ASSETS,
     injectHead: `${PAGE_HEAD}<link rel="stylesheet" href="/proof.css">`,
   })),
