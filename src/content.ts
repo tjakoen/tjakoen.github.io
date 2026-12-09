@@ -30,6 +30,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { buildKnowledge, type KnowledgeSource } from "./ai/knowledge.ts";
 import { createKnowledgeCache } from "./ai/knowledge-cache.ts";
 import { SITE } from "./seo.ts";
+import { readOptionalJson } from "./read-optional-json.ts";
 import { FACTS_ROUTE, type Knowledge } from "./ai/retrieval.ts";
 import { renderBadgeEntry } from "./badge-page.ts";
 import { parsePhotos, type EventPhoto } from "./photos.ts";
@@ -956,12 +957,11 @@ export const NOTE_AUDIENCES: ReadonlyArray<{ id: string; label: string }> = [
 export function learnPathSection(entries: NoteFeedEntry[]): { html: string; count: number } {
   type Region = { n: number; name: string };
   type Quest = { id: string; region: number; level?: string };
-  let regions: Region[] = [], quests: Quest[] = [];
-  try {
-    const dir = join(import.meta.dir, "..", "content", "quests");
-    regions = (JSON.parse(readFileSync(join(dir, "regions.json"), "utf8")) as { regions: Region[] }).regions;
-    quests = (JSON.parse(readFileSync(join(dir, "index.json"), "utf8")) as { quests: Quest[] }).quests;
-  } catch { return { html: "", count: 0 }; }
+  // A missing file means no learning map yet and renders an empty tab. A corrupt one throws with its path.
+  const dir = join(import.meta.dir, "..", "content", "quests");
+  const regions = readOptionalJson<{ regions: Region[] }>(join(dir, "regions.json"))?.regions;
+  const quests = readOptionalJson<{ quests: Quest[] }>(join(dir, "index.json"))?.quests;
+  if (!regions || !quests) return { html: "", count: 0 };
   const bySlug = new Map(entries.map((e) => [e.slug, e]));
   const ordered = regions.flatMap((r) => quests.filter((q) => q.region === r.n).map((q) => ({ q, r })));
   let count = 0;
