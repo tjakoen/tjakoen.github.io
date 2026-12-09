@@ -1,7 +1,7 @@
 ---
 title: "A Catalog You Can Turn the Knobs On"
 audience: [build]
-level: intro
+level: intermediate
 subtitle: "GRAIN's catalog showed every component and let you copy its code, but you could not change anything and watch it respond. I borrowed the part of Storybook that matters and kept the catalog a single page with no dependencies."
 author: "Tjakoen Stolk"
 status: DRAFT

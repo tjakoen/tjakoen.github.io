@@ -1,7 +1,7 @@
 ---
 title: "Four of Fourteen: Borrowing Brad Frost's Skills for GRAIN"
 audience: [build, learn]
-level: intro
+level: intermediate
 subtitle: "Someone whose book shaped how I build just published his skills for AI agents. I took four, left ten, and wrote down why for each one."
 author: "Tjakoen Stolk"
 status: DRAFT

@@ -1,7 +1,7 @@
 ---
 title: "Write for the Person Who Has to Read It"
 audience: [lead, learn]
-level: intro
+level: intermediate
 subtitle: "AI says a lot. Your reader still has to find the point. Give it examples of words you would actually use."
 author: "Tjakoen Stolk"
 status: PUBLISHED

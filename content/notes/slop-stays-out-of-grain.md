@@ -1,7 +1,7 @@
 ---
 title: "Keeping the Slop Out While the Agent Builds"
 audience: [build]
-level: intro
+level: intermediate
 subtitle: "An agent that builds with GRAIN can still reach for the hero, the eyebrow and the sign-up block every model reaches for. A post about a skill called Hallmark showed me how to check for that while the agent works, and it made me change GRAIN's own masthead."
 author: "Tjakoen Stolk"
 status: DRAFT

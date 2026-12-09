@@ -1,7 +1,7 @@
 ---
 title: "I Built a Command Center and Then Forgot to Turn It On"
 audience: [build]
-level: intro
+level: intermediate
 subtitle: "PANTRY was supposed to be where my AI sessions and I agreed on what to do next. For two months it sat in a folder, waiting for me to start it by hand. This is how it became an app that sits beside the work instead."
 author: "Tjakoen Stolk"
 status: DRAFT

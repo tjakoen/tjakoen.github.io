@@ -1,7 +1,7 @@
 ---
 title: "My AI Loop Runs on Vectorless RAG and I Didn't Call It That"
 audience: [build]
-level: intro
+level: intermediate
 subtitle: "I build with an AI loop, and the loop only works if a session that remembers nothing can find the right file by itself. That finding step is retrieval. Mine reads a table of contents instead of a vector index, and it is why the loop runs on so little effort from me."
 author: "Tjakoen Stolk"
 status: PUBLISHED

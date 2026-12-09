@@ -1,7 +1,7 @@
 ---
 title: "Dashboards That Say What They Compare Against"
 audience: [build]
-level: intro
+level: intermediate
 subtitle: "Most of what I build on GRAIN turns into a dashboard, and every one of them reinvented its own grid, its own delta and its own empty state. A post about a dashboard skill for coding agents gave me the rules to stop doing that."
 author: "Tjakoen Stolk"
 status: DRAFT

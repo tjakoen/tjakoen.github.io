@@ -1,7 +1,7 @@
 ---
 title: "Close the Window and There Is a Room Behind It"
 audience: [build]
-level: intro
+level: intermediate
 subtitle: "On vacation I decided my portfolio needed a 3D room, on a static site, with no framework and no 3D engine. It took three days, three coding models, four renderers and eleven pictures. The fourth renderer was the one the first model told me could not work."
 author: "Tjakoen Stolk"
 status: PUBLISHED

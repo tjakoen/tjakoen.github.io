@@ -1,7 +1,7 @@
 ---
 title: "I Built a Real Course Platform and Then Parked It"
 audience: [build, teach]
-level: intro
+level: intermediate
 subtitle: "I spent weeks building a proper second course platform with a database, logins and row-level security, so it could one day be a product. Most of it rebuilt what my GitHub-based setup already did. This is why I parked it, and what runs my sections now."
 author: "Tjakoen Stolk"
 status: DRAFT

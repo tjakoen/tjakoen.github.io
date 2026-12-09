@@ -1,7 +1,7 @@
 ---
 title: "Rethinking the GRAIN Builder as a Playground"
 audience: [build]
-level: intro
+level: intermediate
 subtitle: "My builder lets an AI pick from a menu of five blocks and calls that building a page. An A2UI playground showed me what it looks like when the model writes the page and you watch it happen."
 author: "Tjakoen Stolk"
 status: DRAFT

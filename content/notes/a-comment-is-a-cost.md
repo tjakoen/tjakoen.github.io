@@ -1,7 +1,7 @@
 ---
 title: "Eight Things a Review Comment Owes the Person Reading It"
 audience: [lead, build]
-level: intro
+level: intermediate
 subtitle: "For my team, now that half of you are building your own AI reviewers. Our reviews were mostly right. They still blocked on nits, said things twice and left out the reason, and those are fundamentals, not automation."
 author: "Tjakoen Stolk"
 status: DRAFT
