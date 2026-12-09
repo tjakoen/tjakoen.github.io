@@ -27,3 +27,16 @@ test("the head names what waits on the owner", async ({ page }) => {
   await page.goto("/plans");
   await expect(page.locator("[data-plan-state]")).toContainText(/^\d+ waiting on you, \d+ moving, \d+ done$/);
 });
+
+// Deleting the plan-dates wiring in src/server.ts sends every /plans request back to one git call per
+// plan file (3 s idle, 33 s under load). Once the first request has warmed it, the next two must stay
+// well under the 1 s budget, which the uncached path cannot meet.
+test("the plans index answers from the plan-dates cache, not from git per plan", async ({ request }) => {
+  await request.get("/plans");
+  for (let i = 0; i < 2; i++) {
+    const t0 = Date.now();
+    const res = await request.get("/plans");
+    expect(res.status()).toBe(200);
+    expect(Date.now() - t0, "warm /plans").toBeLessThan(1000);
+  }
+});

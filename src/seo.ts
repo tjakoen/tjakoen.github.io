@@ -196,6 +196,14 @@ export function analyticsBeacon(
 
 // Inject canonical + Open Graph + Twitter Card + JSON-LD + the analytics beacon before </head>.
 // Idempotent; no-op on fragments (no </head>) and on any document that already carries a canonical.
+// The four Redaction faces every shell page paints with. They are declared font-display: swap over a
+// Times New Roman fallback, which is wider, so a face that arrives after the first paint re-wraps the hero
+// and moves everything under it (0.10 to 0.13 on /grain in a warm-cache serial run). Preloading puts the
+// request in the first flight, so the face is ready before first paint and nothing swaps.
+export const FONT_PRELOADS = ["redaction-400", "redaction-35-400", "redaction-50-400", "redaction-70-400"].map(
+  (f) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${f}.woff2" crossorigin>`,
+);
+
 export function enrichHead(html: string, pathname: string, origin: string): string {
   const at = html.indexOf("</head>");
   if (at === -1) return html;
@@ -220,6 +228,7 @@ export function enrichHead(html: string, pathname: string, origin: string): stri
   const ogType = isArticle(path) ? "article" : "website";
 
   const tags = [
+    ...FONT_PRELOADS,
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:type" content="${ogType}">`,
     `<meta property="og:site_name" content="${escapeHtml(SITE.name)}">`,
