@@ -70,17 +70,17 @@ Each is a conviction, not a preference. We hold them until the code proves one w
   [DESIGN-SYSTEM.md](grain/DESIGN-SYSTEM.md)
 - **Tokens only.** No hardcoded colors, ever. Components read semantic `var(--token)`s; re-skinning
   repoints tokens in one place, never edits a component. → [CONVENTIONS §5](batch/CONVENTIONS.md)
-- **Atomic design, credited.** Components compose bottom-up as atoms → molecules → organisms — the
+- **Atomic design, credited.** Components compose bottom-up as atoms → molecules → organisms, the
   method **Brad Frost** named ([*Atomic Design*, 2013](https://atomicdesign.bradfrost.com/)). We use
   the taxonomy deliberately; the atomic layer lives in GRAIN. → [ARCHITECTURE §2](batch/ARCHITECTURE.md) ·
   [DESIGN-SYSTEM.md](grain/DESIGN-SYSTEM.md)
-- **Layers point inward; seams are ports.** `batch` imports nothing outward; `grain` imports nothing
-  from `batch` except the `OpChannel` port; consumers wire the rest. Reach across a layer → add a
+- **Layers point inward; seams are ports.** batch imports nothing outward; grain imports nothing
+  from batch except the OpChannel port; consumers wire the rest. Reach across a layer → add a
   port, don't reach. → [CONVENTIONS §1](batch/CONVENTIONS.md), [§10](batch/CONVENTIONS.md)
-- **Tests are part of the work.** Three tiers — unit / integration / e2e — written as you build, not
+- **Tests are part of the work.** Three tiers, unit / integration / e2e, written as you build, not
   after. → [CONVENTIONS §6](batch/CONVENTIONS.md)
-- **Content is Markdown; pages are a projection of it.** Human-authored content lives as `.md` +
-  images and is rendered to GRAIN pages by **MILL** — one content source, many consumers (human page,
+- **Content is Markdown; pages are a projection of it.** Human-authored content lives as .md +
+  images and is rendered to GRAIN pages by **MILL**, one content source, many consumers (human page,
   RAG corpus, published docs). → [mill/PLAN.md](https://github.com/tjakoen/grain/blob/main/packages/mill/PLAN.md)
 
 ## What we reject
@@ -89,8 +89,8 @@ Each is a conviction, not a preference. We hold them until the code proves one w
 - A privileged AI back channel, or any hidden AI action (grain always shows).
 - Hardcoded styling in components; per-component theme overrides.
 - Framework/library reached for before standards and native APIs are exhausted.
-- Skeuomorphic chrome and generic template polish (see `tjakoen.github.io/docs/architecture/FEATURES.md` anti-features).
-- Unbounded model trust — the AI is grounded (RAG) and acts only through the closed vocabulary.
+- Skeuomorphic chrome and generic template polish (see tjakoen.github.io/docs/architecture/FEATURES.md anti-features).
+- Unbounded model trust, the AI is grounded (RAG) and acts only through the closed vocabulary.
 
 ## The four concerns (one direction of dependency)
 
@@ -102,7 +102,7 @@ batch/   BATCH — the substrate (Bun · Addressable · TypeScript · CSS · htm
        └─ tjakoen.github.io/   the personal site (a custom BATCH+GRAIN app that *uses* MILL for content)
 ```
 
-`project/`, `mill/`, and `tjakoen.github.io/` are independent consumers of `grain` + `batch`.
+project/, mill/, and tjakoen.github.io/ are independent consumers of grain + batch.
 → canonical diagram + rules: [CLAUDE.md](../../bread/CLAUDE.md) · [CONVENTIONS §1](batch/CONVENTIONS.md)
 
 ## Where each truth lives (so nothing forks)
@@ -116,7 +116,7 @@ batch/   BATCH — the substrate (Bun · Addressable · TypeScript · CSS · htm
 | visual identity / grade-as-signal | [DESIGN-SYSTEM.md](grain/DESIGN-SYSTEM.md) |
 | the design system overview | [GRAIN.md](grain/GRAIN.md) |
 | the CMS | [mill/PLAN.md](https://github.com/tjakoen/grain/blob/main/packages/mill/PLAN.md) |
-| the operable SSOT (types) | `grain/packages/grain/ai/contract.ts` |
+| the operable SSOT (types) | grain/packages/grain/ai/contract.ts |
 
-Showcase pages (`/grain`, `/batch`) and the whitepaper are **projections** of these docs —
+Showcase pages (/grain, /batch) and the whitepaper are **projections** of these docs:
 teasers that link back, never forks.

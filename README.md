@@ -5,16 +5,16 @@
 [![Code: Apache 2.0](https://img.shields.io/badge/code-Apache_2.0-blue)](LICENSE)
 [![Content: all rights reserved](https://img.shields.io/badge/content-all_rights_reserved-lightgrey)](NOTICE)
 
-Tjakoen's personal site (`portfolio.tjakoen.com`), a **custom BATCH + GRAIN app** that doubles as the
+Tjakoen's personal site (portfolio.tjakoen.com), a **custom BATCH + GRAIN app** that doubles as the
 strongest possible proof the stack works: AI-first design, served as plain static files, with a
 lightweight AI demo that runs entirely in the visitor's browser.
 
-> **Status: live and running.** THE EDITOR shell (the whole site as one VS-Code-style window),
-> the `/grain` and `/batch` showcases, the hero desk on `/` (watch the AI act), the `/catalog`, and the
-> notes + rendered layer docs (through MILL) are all built and served today by [`server.ts`](src/server.ts),
-> and the zero-ops GitHub Pages deploy is live (`batch/export` via
-> [`.github/workflows/pages.yml`](.github/workflows/pages.yml)). The productivity views (Notes,
-> Calendar, Mail, and About) are all live. New here and want to make a small edit? →
+> **Status: live and running.** The whole site is one editor-style window, THE EDITOR shell, served by
+> [server.ts](src/server.ts) and exported as static files to GitHub Pages
+> ([pages.yml](.github/workflows/pages.yml)). The hero desk on the home page lets you watch the AI act.
+> Notes, the learning questbook, the calendar, the mailbox, the résumé, the talks, the teaching and
+> leading pages, the badge credentials and the skills library are all built and live, and the notes and
+> the layer docs render through MILL. New here and want to make a small edit? →
 > **[HACKING.md](docs/HACKING.md)** (route → source map + "which file do I open").
 
 ## Quick start
@@ -32,13 +32,13 @@ Then visit:
 
 | Route | What |
 |---|---|
-| `/` | the hero desk: watch the AI drive the real surfaces |
-| `/bread` | the stack directory: every layer, one card shape |
-| `/notes` | the blog and the whitepaper, rendered through MILL |
-| `/catalog` | the live GRAIN component catalog |
-| `/learn` | the questbook: a game map of the notes and lessons on how I learned to build with AI |
-| `/resume` | the résumé, a document page that also prints |
-| `/badges` | the course badge credentials, one verifiable page per recipient |
+| / | the hero desk: watch the AI drive the real surfaces |
+| /bread | the stack directory: every layer, one card shape |
+| /notes | the blog and the whitepaper, rendered through MILL |
+| /catalog | the live GRAIN component catalog |
+| /learn | the questbook: a game map of the notes and lessons on how I learned to build with AI |
+| /resume | the résumé, a document page that also prints |
+| /badges | the course badge credentials, one verifiable page per recipient |
 
 The checks this repo holds itself to, all runnable locally:
 
@@ -55,14 +55,14 @@ bun run export           # the static build GitHub Pages publishes
   (the notes/blog + the rendered BATCH/GRAIN docs). MILL does **not** build the site: the bespoke
   surfaces (hero desk, calendar, mail) are the portfolio's own work.
 - Organizing concept: a **populated productivity app** (Notes · Calendar · Mail · About) with the AI
-  **desk** as an assistant that operates them. Not the "Project" product in `project/`.
+  **desk** as an assistant that operates them. Not the "Project" product.
 
 ## Read next
 
 - **[PLAN.md](docs/architecture/PLAN.md)**, the execution plan: export → Pages, in-browser AI demo, the build pieces.
 - **[FEATURES.md](docs/architecture/FEATURES.md)**, the feature menu (north star, the desk, anti-features, reuse table).
 - **[CONTENT-BACKLOG.md](docs/CONTENT-BACKLOG.md)**, the content to author (guardrails: public repo, neutral).
-- **[GRAIN-PAGE.md](view/pages/grain/GRAIN-PAGE.md)** · **[BATCH-PAGE.md](view/pages/batch/BATCH-PAGE.md)**, the `/grain` and `/batch` showcase plans.
+- **[GRAIN-PAGE.md](view/pages/grain/GRAIN-PAGE.md)** · **[BATCH-PAGE.md](view/pages/batch/BATCH-PAGE.md)**, the plans for the /grain and /batch pages.
 - **[PHILOSOPHY.md](docs/PHILOSOPHY.md)**, the beliefs the site proves.
 
 ---
