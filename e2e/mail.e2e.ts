@@ -42,8 +42,11 @@ test.describe("the /mail mailbox (JS on)", () => {
 
   test("the phone view explains the mailbox dressing and keeps the real contact action in view", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
+    // the phone shows the list first; a message opens on its own screen with a Back control
+    await page.locator('a.mailbox__item[href="#msg-welcome"]').click();
     await expect(page.locator("#msg-welcome")).toContainText("Every letter here was written by me ahead of time");
     await expect(page.locator("#msg-welcome")).toContainText("Three things are real");
+    await page.locator("[data-mail-back]").click();
     await expect(page.locator("[data-open-compose]")).toBeVisible();
 
     const width = await page.locator(".app-shell__main").evaluate((element) => ({

@@ -153,6 +153,7 @@
     border-bottom: 1px solid var(--line-soft); padding: var(--space-3) var(--space-4); overflow: visible; }
   [data-screen="mail"] .mailbox__folders { flex-direction: row; flex-wrap: wrap; }
 }
+[data-screen="mail"] .mailbox__back { display: none; }   /* only the narrow layout below has a list to go back to */
 @container mailmain (max-width: 640px) {
   [data-screen="mail"] .app-shell__main { overflow-y: auto; }
   [data-screen="mail"] .mailbox { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto auto;
@@ -162,6 +163,25 @@
   [data-screen="mail"] .mailbar__search { flex: 1 1 8rem; min-width: 0; }
   [data-screen="mail"] .mailbar__filter { margin-left: 0; }
   [data-screen="mail"] .mailbox__list { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  /* list or reader, never both: the island sets data-view, and with no script the panes just stack. The
+     list takes the whole screen, a message takes it with a Back control, and the browser-only note
+     waits behind the reader instead of cutting into it. */
+  [data-screen="mail"] .mailbox__back { display: block; margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-3);
+    font: inherit; font-size: var(--text-sm); color: var(--ink); background: transparent; border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm); cursor: pointer; }
+  [data-screen="mail"] .mailbox__back[hidden] { display: none; }
+  [data-screen="mail"] .mailbox[data-view="list"] .mailbox__pane { display: none; }
+  [data-screen="mail"] .mailbox[data-view="list"] .mailbox__rows { max-height: none; }
+  [data-screen="mail"] .mailbox[data-view="read"] .mailbar,
+  [data-screen="mail"] .mailbox[data-view="read"] .mailbox__rail,
+  [data-screen="mail"] .mailbox[data-view="read"] .mailbox__list,
+  [data-screen="mail"] .mailbox[data-view="read"] .mailfoot { display: none; }
+  [data-screen="mail"] .mailbox[data-view="read"] { grid-template-rows: auto; grid-template-areas: "pane"; }
+  [data-screen="mail"] .mailbox__pane { padding: var(--space-4); }
+  /* the invitation puts its reasons first, so "I'm hiring" is on screen without scrolling the letter */
+  [data-screen="mail"] .mailbox[data-view="read"] #msg-write { display: flex; flex-direction: column; }
+  [data-screen="mail"] .mailbox[data-view="read"] #msg-write .mailbox__reader-links { order: 1; margin-bottom: var(--space-5); }
+  [data-screen="mail"] .mailbox[data-view="read"] #msg-write .mailbox__reader-body { order: 2; }
   [data-screen="mail"] .mailbox__rows { max-height: 18rem; }
   [data-screen="mail"] .mailbox.is-live .compose-panel { position: fixed; right: var(--space-3); bottom: var(--space-3); }
 }

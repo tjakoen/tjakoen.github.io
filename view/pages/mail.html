@@ -45,6 +45,7 @@
           </section>
 
           <section class="mailbox__pane" aria-label="Reader">
+            <button class="mailbox__back" type="button" data-mail-back hidden>‹ Back to messages</button>
             <div class="mailbox__readers" data-mailbox-readers>
               <mail-reader each="mailMessages"></mail-reader>
             </div>
@@ -322,6 +323,14 @@
       paintUnread();
       relativize();
 
+      // ---- on a narrow screen the mailbox shows the list or the reader, never both: data-view says which.
+      // CSS only acts on it below 640px, so a wide window still shows the panes side by side. ----
+      var box = document.querySelector('[data-mailbox]');
+      var backBtn = document.querySelector('[data-mail-back]');
+      function setView(v) { if (box) box.setAttribute('data-view', v); if (v === 'read' && readersWrap.parentElement) readersWrap.parentElement.scrollTop = 0; }
+      if (backBtn) { backBtn.hidden = false; backBtn.addEventListener('click', function () { setView('list'); }); }
+      setView('list');
+
       // ---- collapse to the reading pane: one reader visible, its row marked current. Auto-showing
       // the first message does NOT mark it read — only an explicit click does. ----
       var initial = items[0];
@@ -338,6 +347,7 @@
         showReader(link.getAttribute('href').slice(1));
         selectItem(link);
         markRead(link);
+        setView('read');
       });
 
       // ---- search narrows the list as you type; the Unread chip keeps only rows still marked unread ----
@@ -379,6 +389,7 @@
       if (mailbox) mailbox.classList.add('is-live');
       function revealCompose() {
         composePanel.hidden = false;
+        setView('read');   // the form lives in the reader pane, which a phone hides while it shows the list
         if (mailbox) mailbox.classList.add('has-compose');   // the pane scrolls clear of the window
       }
       function closeCompose() {
