@@ -147,11 +147,15 @@ const SCOPE = [
   "src/**/*.ts",
 ];
 
+import { PUBLISHED_DOCS, isDatedRecord } from "./voice-scope.ts";
+
 const args = Bun.argv.slice(2);
+// The default run also names PUBLISHED_DOCS outright, so they stay covered if the globs change, and it
+// leaves dated audit reports out: they are records of a day's findings, not published prose.
 const targets = args.length
   ? args
-  : SCOPE.flatMap((g) => Array.from(new Glob(g).scanSync(".")))
-      .filter((f) => !f.endsWith(".test.ts"))
+  : [...new Set([...SCOPE.flatMap((g) => Array.from(new Glob(g).scanSync("."))), ...PUBLISHED_DOCS])]
+      .filter((f) => !f.endsWith(".test.ts") && !isDatedRecord(f))
       .toSorted();
 
 if (!targets.length) { console.log("voice-lint: no files to check."); process.exit(0); }

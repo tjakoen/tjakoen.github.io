@@ -25,6 +25,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { PUBLISHED_DOCS } from "./voice-scope.ts";
 import { colorCounts } from "./color-lint.ts";
 import { complexityCounts } from "./complexity-lint.ts";
 
@@ -93,6 +94,12 @@ function voiceCounts(): Counts {
       const key = `voice:${m[1]}`;
       counts[key] = (counts[key] ?? 0) + 1;
       parsedTotal++;
+      // The published docs also get a baseline of their own, so a flag in the README cannot hide
+      // behind a larger drop elsewhere in the aggregate.
+      const file = line.slice(0, line.indexOf(":"));
+      if ((PUBLISHED_DOCS as readonly string[]).includes(file)) {
+        counts[`voice-file:${file}`] = (counts[`voice-file:${file}`] ?? 0) + 1;
+      }
     }
   }
   if (parsedTotal !== Number(summary[1])) {

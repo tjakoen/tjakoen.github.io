@@ -67,11 +67,15 @@
     "oxlint:unicorn(prefer-array-find)": 3,
     "oxlint:unicorn(prefer-set-has)": 1,
     "oxlint:unicorn(prefer-string-starts-ends-with)": 1,
-    "voice:backtick": 3797,
+    "voice-file:README.md": 2,
+    "voice-file:docs/CONTENT-BACKLOG.md": 2,
+    "voice-file:docs/HACKING.md": 2,
+    "voice-file:docs/PHILOSOPHY.md": 21,
+    "voice:backtick": 2309,
     "voice:corporate-verb": 5,
     "voice:eager-signoff": 2,
-    "voice:em-dash": 1158,
-    "voice:emoji": 72,
+    "voice:em-dash": 1027,
+    "voice:emoji": 61,
     "voice:faux-insight": 2,
     "voice:ing-clause": 3,
     "voice:metadiscourse": 2,
@@ -79,6 +83,6 @@
     "voice:not-just-x": 14,
     "voice:puffery": 3,
     "voice:throat-clearing": 3,
-    "voice:word-tell": 57
+    "voice:word-tell": 48
   }
 }

@@ -32,9 +32,9 @@ output into the report verbatim.
 | G2 | `bun run check` | exit 0, no output |
 | G3 | `bun test` | `0 fail` in the summary |
 | G4 | `bun run lint` | exit 0 |
-| G5 | `bun tools/lint-gate.ts` | no line beginning `oxlint:` or `voice:` with `regressed`, or a regression deliberately accepted with `bun run lint:baseline --accept` |
+| G5 | `bun tools/lint-gate.ts` | `lint gate: level`. A `regressed` line for any key (`oxlint:`, `voice:`, `voice-file:`, `color:`, `fn-lines:` or `fn-branches:`) is a finding, unless the rise is accepted with `bun run lint:baseline --accept` and explained in the same commit. |
 | G6 | `bun run lint:links` | `no dead relative links` |
-| G7 | `bun run lint:runs` | `0 problems` |
+| G7 | `bun run lint:runs` | `0 problems`. A report dated 2026-12-10 or later also owes the evidence the pantry doctor checks: a Gate output section with a fenced block, a diffstat, an unpushed count (with a reason when it is not 0), a doctor line, and a touched list inside its scope. |
 | G8 | `bun run standards:index --check` | `standards/INDEX.json is current` |
 | G9 | `bun tools/note-diagrams.ts --check` | exit 0, no stale block |
 | G10 | `bun run diagrams:check` | `every diagram fence in served content is named and has a committed SVG` |
@@ -49,17 +49,19 @@ acceptance is written down in the same commit.
 
 ## 2. Code alignment
 
-A1 checks the commit record, A2 to A5 check rules the code is expected to keep, and A6 is the
-capability check that keeps the docs from drifting away from what ships.
+A1 checks the commit record, A2 to A5 check rules the code is expected to keep, A6 is the
+capability check that keeps the docs from drifting away from what ships, and A7 keeps any one
+function from growing into a module.
 
 | ID | Command | Pass bar |
 |---|---|---|
 | A1 | `git log -n 200 --format='%B' \| grep -iE 'co-authored-by\|generated with'` | no output. AI use is disclosed by the README badge and footer, never by commit metadata. |
 | A2 | `grep -rn 'portfolio\.tjakoen\.com' src --include=*.ts \| grep -v '\.test\.ts'` | every hit is `src/seo.ts` (the origin constant) or a prose title, never a second URL a link is built from. Links take `SITE.origin`. |
-| A3 | `grep -rnE '#[0-9a-fA-F]{3,8}\b' view src --include=*.css --include=*.ts \| grep -v '\.test\.ts' \| grep -vE '&#[0-9]+;\|var\(--[a-z-]+, #[0-9a-fA-F]+\)'` | hits only in two named blocks: the ATS print sheet in `view/components/pages/resume/resume.css`, and the two ant colours in `view/components/molecules/live-figure/live-figure.css`. A new file or block here is a finding, because a token exists or should; a `var()` fallback and an HTML entity are not colours. Per-course hues are data (`content/data/course-hues.json`), not CSS. |
+| A3 | `bun tools/lint-gate.ts` and read the `color:` lines; to list the hits, `grep -rnE '#[0-9a-fA-F]{3,8}\b' view src scripts --include='*.css' --include='*.ts' --include='*.html' --include='*.js' \| grep -v '\.test\.' \| grep -vE '&#[0-9]+;\|var\(--[a-z-]+, #[0-9a-fA-F]+\)'` | no `color:` line has regressed. `tools/color-lint.ts` counts raw hex per file in `.css`, `.ts`, `.html` and `.js` under `view/`, `src/` and `scripts/`, and the gate ratchets each file against `tools/lint-baseline.json`: a new file with a hex, or a higher count in an old one, fails, and a lower count is free. The baseline holds known debt (the ATS print sheet in `resume.css`, the two ant colours in `live-figure.css`, and the learn map, talks, analytics page, calendar and nest game, which the old CSS-and-TS grep never read). A `var()` fallback and an HTML entity are not colours. Per-course hues are data (`content/data/course-hues.json`), not CSS. Lower the baseline whenever a file moves to tokens. |
 | A4 | `grep -rn 'from "\.\./\.\./' src --include=*.ts \| grep -v '\.test\.ts'` | no output. The app imports the stack by package name and its own modules by relative path inside `src/`. |
 | A5 | `grep -rnE '\b(TODO\|FIXME\|XXX)\b' src tools --include=*.ts \| grep -v '\.test\.ts'` | no unexplained hit. A comment that names a defect is not a fix; promote it or file it. |
 | A6 | Read [`docs/grain/GRAIN.md`](docs/grain/GRAIN.md) and [`docs/batch/ARCHITECTURE.md`](docs/batch/ARCHITECTURE.md) capabilities lists against `src/` and [`docs/HACKING.md`](docs/HACKING.md) | every route in HACKING resolves to a file, every claimed capability exists, and nothing shipped is missing from the list. A one-way check is half a check. |
+| A7 | `bun tools/lint-gate.ts` and read the `fn-lines:` and `fn-branches:` lines | none regressed. `tools/complexity-lint.ts` measures every function in `src/` and `tools/`: over 120 lines or over 30 branches is baselined by name, a new one or a grown one fails. Splitting a giant lowers its number; the baseline is a high water mark. |
 
 ## 3. Content alignment (the notes are the product)
 
@@ -91,6 +93,9 @@ note with no figure, so nothing catches either except this pass.
 | D4 | Read `plans/README.md`, then every plan with `owner: ai` or a `blocked:` line | the status matches the evidence, a ticked task has a `done:` reference, and a blocked plan names what would unblock it. |
 | D5 | `git status --porcelain` after the pass | empty. The report and its fixes are committed together. |
 | D6 | `bun tools/skills-library.ts --publish ../skills && git -C ../skills status --porcelain` | empty output: the published library at `tjakoen/skills` matches canon. A non-empty list is drift; commit it in the same change as the standard that caused it. Skip with a note when the sibling checkout is absent. |
+| D7 | `bun tools/lint-gate.ts` and read the `voice-file:` lines | none regressed. `README.md`, `docs/CONTENT-BACKLOG.md`, `docs/HACKING.md` and `docs/PHILOSOPHY.md` (the list in `tools/voice-scope.ts`) each keep a voice baseline of their own, so a flag added there cannot hide behind a drop elsewhere. The README is clean apart from its two required emoji. |
+
+Dated reports (`docs/AUDIT-*.md` and the `docs/audit-*/` folders) are records of what a pass found on that day, and they quote the text they judged. They are exempt from `lint:voice`, because rewriting a record falsifies it. Everything else under `docs/` is published prose and is held to VOICE.
 
 ## 5. The report
 
