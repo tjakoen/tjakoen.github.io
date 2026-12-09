@@ -71,3 +71,20 @@ Containerised gate (`docker compose --profile gates run --rm gates-batch` from t
 ## Not done
 
 Nothing pushed, nothing published. The portfolio commit touched only `docs/batch/ARCHITECTURE.md`; other staged changes there belong to other sessions and were left alone. Human eyes: the ARCHITECTURE wording in sections 1.3 and 7, and the 429/400 behavior of the stream.
+
+## Containerised gate (completed)
+
+`docker compose --profile gates run --rm gates-batch`, exit 0. Last lines verbatim:
+
+```
+ 91 pass
+ 1 skip
+ 0 fail
+ 213 expect() calls
+Ran 92 tests across 10 files. [500.00ms]
+$ oxlint
+Found 0 warnings and 0 errors.
+Finished in 32ms on 26 files with 137 rules using 8 threads.
+```
+
+The one skip is `audit measures a local page and probes endpoints`: the container has no chromium, so the real-browser path is unproven there and was proven on the host only.
