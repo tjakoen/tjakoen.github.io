@@ -102,7 +102,10 @@ surfaces) is mostly request→render→swap.
 **Why a custom composition engine instead of a templating library — and is it a
 maintenance trap?** Measured, not assumed: the entire engine is **~180 non-blank
 lines** with **zero runtime dependencies** (only Node-builtin `fs`/`path` plus
-native globals: `HTMLRewriter`, `Response`, `Bun.file`). Crucially, the one part
+native globals: `HTMLRewriter`, `Response`, `Bun.file`). The one exception sits
+outside the engine: the optional `audit/` subpath drives Chromium, so it needs
+`@playwright/test`, which the package declares as an optional peer dependency.
+Install it only if you import `audit/`. Crucially, the one part
 that is genuinely dangerous to own — **HTML escaping** — is *delegated to the
 native parser* (`setInnerContent`), not hand-rolled; verified that a
 `<img onerror>` payload in data renders inert. So the "native-first to minimize
@@ -220,11 +223,14 @@ inside the erasable subset:
 
 ### 1.3 The platform port (the runtime seam)
 
-Only these files name Bun: `server.ts` (calls `Bun.serve`),
-`framework/platform/bun-runtime.ts`, `framework/platform/watch.ts`, and
-`framework/render/render.ts` (which uses `HTMLRewriter`). Everything else is
-runtime-blind. Serving uses Bun's native router directly (§11); the port covers
-file access, which the static handler needs.
+BATCH is a Bun framework. It does not pretend otherwise. The port below is
+narrow on purpose: it abstracts the two file operations the static handler and the
+style bundle need (`readFile`, `fileExists`), so tests can hand them an in-memory
+runtime. It does not isolate the platform. Several modules call Bun or Node
+directly: `render/render.ts` uses `HTMLRewriter` and `Bun.file`, `http/modules.ts`
+uses `Bun.Transpiler`, and `render/render.ts`, `http/sitemap.ts` and
+`assets/style-bundle.ts` read directories with `node:fs`. Serving uses Bun's
+native router directly (§11).
 
 ```typescript
 // /framework/platform/runtime.ts  — the port (interface)
@@ -244,9 +250,11 @@ export const bunRuntime: Runtime = {
 };
 ```
 
-To move off Bun later you write one `node-runtime.ts`, swap `Bun.serve` for the
-new runtime's server in `server.ts`, and swap `HTMLRewriter` in `render.ts` for a
-vendored parser. A handful of files — not a rewrite.
+Moving off Bun is therefore more than a new `node-runtime.ts`: the composition
+engine would need a replacement for `HTMLRewriter`, the module server one for
+`Bun.Transpiler`, and the direct directory reads would have to move behind the
+port first. That is a real project, not a swap, and nothing in BATCH is built to
+make it cheap.
 
 ---
 
@@ -902,8 +910,8 @@ export const apiDtoToItem = (d: ItemApiDto): Item => ({
 ## 7. Platform adapters (runtime seam)
 
 Platform holds only **runtime** adapters now — there is no database here by
-design (storage is a `ItemRepository` you choose, §6.3). The Bun-specific calls
-live in one file.
+design (storage is a `ItemRepository` you choose, §6.3). The port covers file
+reads and existence checks only; §1.3 lists the Bun and Node calls that bypass it.
 
 ```typescript
 // /framework/platform/runtime.ts  — the port
