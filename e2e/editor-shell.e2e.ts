@@ -104,10 +104,14 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     const box = page.locator("[data-scheme-auto-checkbox]");
     const button = page.locator("[data-scheme-cycle]").first();
     const scheme = () => page.evaluate(() => document.documentElement.getAttribute("data-color-scheme"));
-    // a first visit is pinned to light (scripts/theme-default.js), so the box starts unticked
+    // a first visit follows the system (scripts/theme-default.js writes no scheme), so the box starts ticked
+    expect(await scheme()).toBeNull();
+    await expect(box).toBeChecked();
+    await expect(button.locator("[data-scheme-name]")).toHaveText("system");
+    // the scheme button moves match your device → light → dark → match your device; the box follows the live state
+    await button.click();
     expect(await scheme()).toBe("light");
     await expect(box).not.toBeChecked();
-    // the scheme button moves light → dark → match your device; the box follows the live state
     await button.click();
     expect(await scheme()).toBe("dark");
     await expect(box).not.toBeChecked();
@@ -126,11 +130,24 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     expect(await scheme()).not.toBeNull();
   });
 
-  test("a first visit opens in brioche light and keeps a later choice of the default flavor", async ({ page }) => {
+  test("a first visit follows the operating system's colour scheme", async ({ page }) => {
+    const paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveAttribute("data-color-scheme", /.+/);
+    const dark = await paper();
+    await page.evaluate(() => localStorage.clear());
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveAttribute("data-color-scheme", /.+/);
+    expect(await paper(), "a light OS and a dark OS paint different pages on a first visit").not.toBe(dark);
+  });
+
+  test("a first visit opens in brioche and keeps a later choice of the default flavor", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
     await expect(html).toHaveAttribute("data-theme", "brioche");
-    await expect(html).toHaveAttribute("data-color-scheme", "light");
+    await expect(html).not.toHaveAttribute("data-color-scheme", /.+/);
     // picking sourdough (the bare default, which clears GRAIN's key) must survive a reload
     await page.locator("[data-cycle-theme]").first().click();
     await expect(page.locator("[data-theme-name]").first()).toHaveText("sourdough");
@@ -198,8 +215,8 @@ test.describe("THE EDITOR — one window around the whole site", () => {
     await page.mouse.move(700, 400);
 
     const font = await page.locator(".status-bar").evaluate((el) => getComputedStyle(el).fontFamily);
-    await expect(page.locator('[data-scheme-icon="light"]')).toBeVisible();
-    await expect(page.locator("[data-scheme-name]")).toHaveText("day");
+    await expect(page.locator('[data-scheme-icon="auto"]')).toBeVisible();
+    await expect(page.locator("[data-scheme-name]")).toHaveText("system");
     await expect(page.locator("[data-viewport-label]")).toHaveText("desktop");
     const terminal = page.locator(".status-bar__terminal");
     await expect(terminal.locator(".ctl-label")).toHaveCSS("opacity", "0");
