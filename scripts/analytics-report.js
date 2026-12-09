@@ -23,10 +23,10 @@ export function buildReport(data, today = new Date().toISOString().slice(0, 10))
   const rows = Array.isArray(data.events) ? data.events : [];
   const t0 = day(today);
   const by = new Map();
-  const daily = new Array(30).fill(0);
+  const daily = Array.from({ length: 30 }, () => 0);
   for (const r of rows) {
     let e = by.get(r.name);
-    if (!e) by.set(r.name, (e = { name: r.name, total: 0, last7: 0, prev7: 0, days: new Array(30).fill(0), labels: new Map() }));
+    if (!e) by.set(r.name, (e = { name: r.name, total: 0, last7: 0, prev7: 0, days: Array.from({ length: 30 }, () => 0), labels: new Map() }));
     e.total += r.n;
     const age = Math.round((t0 - day(r.day)) / DAY_MS);
     if (age >= 0 && age < 7) e.last7 += r.n;

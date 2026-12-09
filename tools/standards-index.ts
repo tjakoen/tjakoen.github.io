@@ -404,7 +404,7 @@ if (import.meta.main) {
       const fresh = render(buildIndex(readStandards()));
       if (cmd === "--check") {
         let current = "";
-        try { current = readFileSync(INDEX_PATH, "utf8"); } catch {}
+        try { current = readFileSync(INDEX_PATH, "utf8"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
         if (current !== fresh) {
           console.error("standards/INDEX.json is stale: run bun run standards:index");
           process.exit(1);

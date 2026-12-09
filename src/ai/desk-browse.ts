@@ -1,3 +1,4 @@
+// Browse mode for the Desk: the phone and no-model path that lists sections as tiles instead of running the local model.
 const MODE_KEY = "desk-mode";
 
 export function isMobileDevice(): boolean {

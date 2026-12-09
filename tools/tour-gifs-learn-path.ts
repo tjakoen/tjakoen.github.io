@@ -23,9 +23,6 @@ const FPS = 12;
 const HOLD_START = 2; // frames resting on the stop the move leaves
 const MOVE = 11; // frames the camera is moving (the longest flight is 640 ms, about 8 frames, plus slack)
 const HOLD_END = 3; // frames resting on the stop the move arrives at
-const ZOOM_REGION = 6;
-const ZOOM_MAP = 2;
-const MAP_CENTER: [number, number] = [104, 84];
 const STOPS = ["map", "harbor", "loop-forest", "model-mines", "guild-hall", "grain-keep", "summit"];
 
 type Camera = { flyTo(x: number, y: number, z: number): void };

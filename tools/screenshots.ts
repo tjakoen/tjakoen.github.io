@@ -1,6 +1,7 @@
 // portfolio/tools/screenshots.ts — visual review for headless/remote work.
 import { join } from "node:path";
 import { parsePort, waitForServer } from "./_server.ts";
+import { escapeHtml } from "@tjakoen/mill/core/engine.ts";
 //
 // Boots the app, drives a real browser (Playwright + chromium), and captures the key
 // screens AND the interesting *states* you can't see from a page load — the desk mid-act
@@ -158,10 +159,6 @@ const SHOTS: Shot[] = [
     },
   },
 ];
-
-function escapeHtml(s: string) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
 
 
 console.log(`[shots] starting server on ${PORT}…`);

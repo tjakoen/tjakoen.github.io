@@ -106,7 +106,6 @@ const scriptScaffold = (id: string, y: { title?: string; stops: { title?: string
   ...y.stops.flatMap((s, i) => [`## Stop ${i + 1}: ${s.title || "TODO the stop's title in my words"}`, "", `From section ${s.from} to ${s.to}${s.words ? `, about ${s.words} words` : ""}. Write the beats here.`, ""]),
 ].join("\n");
 
-const firstSentence = (s: string) => (squash(s).match(/^.{20,140}?[.!?](?=\s|$)/)?.[0] ?? squash(s).slice(0, 120));
 
 /** Everything the run would write, and what is left. Nothing is written here: the caller applies `writes` (null deletes). */
 export function convert(slug: string, opts: Opts = {}, root = ROOT): Result {

@@ -1,3 +1,4 @@
+// Syntax highlighting for fenced code blocks in notes: a small explicit language set, escaped fallback.
 import hljs from "highlight.js/lib/core";
 import type { BlockHandlers } from "@tjakoen/mill/core/types.ts";
 import { escapeHtml } from "@tjakoen/mill/core/engine.ts";

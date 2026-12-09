@@ -1566,20 +1566,24 @@ const PAGES_DIR = join(import.meta.dir, "..", "view", "pages");
 
 export type CreditEntry = { id: string; label: string; detail: string };
 
+let peopleCache: Map<string, CreditEntry> | null = null;
 export function peopleEntries(): Map<string, CreditEntry> {
+  if (peopleCache) return peopleCache;
   const out = new Map<string, CreditEntry>();
   const html = readFileSync(join(PAGES_DIR, "people.html"), "utf8");
   const re = /<li class="post" id="([a-z0-9-]+)">[\s\S]*?class="post__name"[^>]*>([^<]+)<\/a><span class="post__handle">([^<]*)<\/span>/g;
   for (const m of html.matchAll(re)) out.set(m[1], { id: m[1], label: m[2], detail: m[3] });
-  return out;
+  return (peopleCache = out);
 }
 
+let readingCache: Map<string, CreditEntry> | null = null;
 export function readingEntries(): Map<string, CreditEntry> {
+  if (readingCache) return readingCache;
   const out = new Map<string, CreditEntry>();
   const html = readFileSync(join(PAGES_DIR, "reading.html"), "utf8");
   const re = /<article class="book-card" id="([a-z0-9-]+)"[^>]*>\s*<p class="book-card__meta">([\s\S]*?)<\/p>\s*<h3 class="book-card__title">([^<]+)<\/h3>/g;
   for (const m of html.matchAll(re)) out.set(m[1], { id: m[1], label: m[3], detail: m[2].replace(/<[^>]+>/g, "") });
-  return out;
+  return (readingCache = out);
 }
 
 /** The "Where to next" block that closes a note: the next older published note (the oldest wraps

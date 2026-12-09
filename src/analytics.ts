@@ -71,7 +71,7 @@ export function summarizeEvents(rows: EventRow[], today: string = new Date().toI
   const by = new Map<string, EventSummary & { _l: Map<string, number>; _f: Map<string, number> }>();
   for (const r of rows) {
     let e = by.get(r.name);
-    if (!e) { e = { name: r.name, total: 0, last7: 0, labels: [], sources: [], days: new Array(30).fill(0), _l: new Map(), _f: new Map() }; by.set(r.name, e); }
+    if (!e) { e = { name: r.name, total: 0, last7: 0, labels: [], sources: [], days: Array.from({ length: 30 }, () => 0), _l: new Map(), _f: new Map() }; by.set(r.name, e); }
     e.total += r.n;
     const age = Math.round((t0 - Date.parse(r.day + "T00:00:00Z")) / 86_400_000);
     if (age >= 0 && age < 7) e.last7 += r.n;

@@ -1,3 +1,4 @@
+// The note series a frontmatter can join (series and seriesOrder), and the reader that validates them.
 export const NOTE_SERIES: Readonly<Record<string, { title: string; blurb: string }>> = {
   harbor: {
     title: "The Harbor",

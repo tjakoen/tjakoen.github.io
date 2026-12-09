@@ -21,7 +21,6 @@ import { makeDeskReasoner, suggestChipsHtml, NAV_GLIDE_MS, MAIL_ARCHIVE_BEAT_MS,
 // targeting is never a model pick). The message itself arrives ALREADY drafted in the stash.
 import { CONTACT_FIELD_SURFACE, CONTACT_SUBJECT_SURFACE, draftSubject } from "./contact-draft.ts";
 import { buildCatalog, stripSlash, joinPhrases, type NavDest } from "./catalog.ts";
-import type { Knowledge } from "./retrieval.ts";
 import { createKnowledgeCache } from "./knowledge-cache.ts";
 import { isDeskNotesJson, isKnowledgeJson } from "./artifact-shape.ts";
 import { browserSavedCopyEnv, hasSavedCopy, rememberSavedCopy } from "./model-saved.ts";
