@@ -46,6 +46,14 @@
     .an__step em, .an__step u { font-style: normal; text-decoration: none; text-align: right; font-variant-numeric: tabular-nums; }
     .an__step u { color: var(--ink-muted); font-size: .8rem; }
         .an__empty { margin: 0; font-size: .88rem; color: var(--ink-muted); }
+    /* The head reserves its two lines, and the panels stay out of the page until a snapshot arrives, so
+       the data landing does not push anything the visitor can already see. */
+    .an__head { min-height: 4.4rem; align-content: center; }
+    .an[data-state="loading"] > :not(.an__head), .an[data-state="empty"] > :not(.an__head):not(.an__none) { display: none; }
+    .an[data-state="ready"] > .an__none, .an[data-state="loading"] > .an__none { display: none; }
+    .an__none { border: 1px dashed var(--line-soft); border-radius: var(--radius-md, .5rem); padding: 1.5rem 1.25rem; display: grid; gap: .4rem; }
+    .an__none b { font-size: 1rem; }
+    .an__none span { font-size: .88rem; color: var(--ink-muted); }
     @media (max-width: 40rem) { .an__step { grid-template-columns: 6.5rem 1fr 2.6rem 2.6rem; } }
   </style>
 </head>
@@ -53,11 +61,12 @@
   <div class="app-shell app-window" data-section="analytics" data-rail-collapsed="true" data-aside-hidden="true" data-console-hidden="true" data-surface="screen">
     <portfolio-frame />
     <main class="app-shell__main" id="main-content">
-      <div class="an app-view" data-analytics>
+      <div class="an app-view" data-analytics data-state="loading">
         <header class="an__head">
           <h1>What works, what does not</h1>
           <p class="an__asof" data-lede>Reading the latest snapshot.</p>
         </header>
+        <section class="an__none" aria-label="No snapshot yet"><b>No snapshot yet.</b><span>It publishes after the next deploy with the Cloudflare token set. Until then there is nothing to chart, so no panel is drawn.</span></section>
         <section aria-label="Totals"><div class="an__cards" data-cards></div></section>
         <div class="an__row">
         <section class="an__panel" aria-label="What to look at"><header><h2>What stands out</h2><span>from this snapshot</span></header><ul class="an__find" data-insights></ul></section>
@@ -118,8 +127,9 @@
 
     try {
       const res = await fetch("/analytics.json", { cache: "no-store" });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok || res.status === 204) throw new Error(String(res.status));
       const r = buildReport(await res.json());
+      $("[data-analytics]").dataset.state = "ready";
       $("[data-lede]").textContent = `Snapshot of ${r.asOf}. Page views from Cloudflare, events from the events Worker. Refreshes at each deploy.`;
       for (const c of r.cards) {
         const card = el("div", "an__card"); const sub = el("span", "", c.sub); const ch = change(c.change);
@@ -145,7 +155,8 @@
         { head: "Tag", cell: (s) => txt(s.from) }, { head: "Events", num: true, cell: (s) => txt(fmt(s.n), true) },
       ]) : el("p", "an__empty", "No tagged links yet. Add ?from=linkedin (or any short tag) to a link you share and its events show here."));
     } catch (err) {
-      $("[data-lede]").textContent = "No snapshot is published yet. It appears after the next deploy with the Cloudflare token set.";
+      $("[data-analytics]").dataset.state = "empty";
+      $("[data-lede]").textContent = "No snapshot is published yet.";
     }
   </script>
 </body>

@@ -438,7 +438,13 @@ function withPeekRoot(html: string): string {
 // Menu drawer and plain taps on the page, raising a catalog the phone layout otherwise hides.
 // The /grain showcase keeps its own root, where tapping a component to see its entry is the point.
 const SHELL_STATE_SCRIPT = `<script>(function(s){try{var g=function(k){return localStorage.getItem("grain.shell."+k)==="1"};` +
-  `if(g("rail-collapsed"))s.setAttribute("data-rail-collapsed","true");` +
+  // The rail takes the width rule scripts/site.js applies later (collapsed on a tablet, open on a
+  // desktop) unless the visitor chose or the page arrives collapsed on purpose, so the first paint
+  // is the final one and nothing shifts when site.js runs.
+  `var rc=localStorage.getItem("grain.shell.rail-collapsed");` +
+  `if(rc==="1")s.setAttribute("data-rail-collapsed","true");` +
+  `else if(!s.hasAttribute("data-rail-arrival")){var bw=document.body.getBoundingClientRect().width;` +
+  `s.setAttribute("data-rail-collapsed",rc===null&&bw>768&&bw<=1100?"true":"false")}` +
   `var ah=localStorage.getItem("grain.shell.aside-hidden");` +
   `if(ah==="1"||(ah===null&&innerWidth>640&&innerWidth<1280))s.setAttribute("data-aside-hidden","true");` +
   `if(g("console-hidden"))s.setAttribute("data-console-hidden","true");` +
@@ -1133,6 +1139,9 @@ Bun.serve({
     }
     // In production the export writes this file; a dev run serves the snapshot it loaded at boot.
     if (p === "/analytics.json" && analytics) return Response.json(analytics, { headers: { "Cache-Control": "no-store" } });
+    // No snapshot yet: answer "nothing here" without an error, so the page's own empty state is the
+    // only thing a visitor and the console see. The static export still has no file until a deploy.
+    if (p === "/analytics.json") return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
     if (p.startsWith("/learn-map/")) return serveLearnMap(p, req);
     // --- the unlisted drafts: /drafts and /drafts/<slug>, for notes whose status is DRAFT ---
     const fromDrafts = await serveDrafts(p);
