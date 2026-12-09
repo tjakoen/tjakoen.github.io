@@ -62,7 +62,7 @@ The letters are real. Each one is the actual glyph, in its actual font and color
 <div class="live-fig live-fig--nest" data-live-figure="nest" data-nest-mode="theft" data-surface="figure:nest-theft">
 </div>
 
-<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-theft-light.webp" alt="Still of the scout figure: an ant carries a stolen letter up a dotted trail to its mound." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-theft-dark.webp" alt="" loading="lazy"></p>
+<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-theft-light.webp" width="1282" height="432" alt="Still of the scout figure: an ant carries a stolen letter up a dotted trail to its mound." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-theft-dark.webp" width="1282" height="432" alt="" loading="lazy"></p>
 
 *A scout finds letters; workers carry them home and the stores rise.*
 
@@ -75,7 +75,7 @@ The main mound is the front door to a real nest underneath: tunnels, a queen's c
 <div class="live-fig live-fig--nest" data-live-figure="nest" data-nest-mode="colony" data-surface="figure:nest-rooms">
 </div>
 
-<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-rooms-light.webp" alt="Still of the builder figure: workers carry letters toward a new mini mound." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-rooms-dark.webp" alt="" loading="lazy"></p>
+<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-rooms-light.webp" width="1282" height="432" alt="Still of the builder figure: workers carry letters toward a new mini mound." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-rooms-dark.webp" width="1282" height="432" alt="" loading="lazy"></p>
 
 *Workers feed the stores, then a builder raises a new mini mound.*
 
@@ -83,7 +83,7 @@ Workers haul letters down to the larder, turn them into meals, and carry those t
 
 <div class="live-fig live-fig--nest live-fig--colony" data-live-figure="colony" data-surface="figure:nest-colony-loop" role="img" aria-label="Inside the colony: ants carry food through the nest to the queen, stores and nursery."></div>
 
-<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-colony-loop-light.webp" alt="Still of the nest cutaway: tunnels joining the queen, the nursery, the larder and the stores." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-colony-loop-dark.webp" alt="" loading="lazy"></p>
+<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-colony-loop-light.webp" width="1282" height="854" alt="Still of the nest cutaway: tunnels joining the queen, the nursery, the larder and the stores." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-colony-loop-dark.webp" width="1282" height="854" alt="" loading="lazy"></p>
 
 *Inside the nest, workers feed the queen, fill the stores and tend the nursery.*
 
@@ -94,7 +94,7 @@ At twenty stolen letters, then fifty, then ninety, the queen climbs out of the n
 <div class="live-fig live-fig--nest" data-live-figure="nest" data-nest-mode="worship" data-surface="figure:nest-worship">
 </div>
 
-<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-worship-light.webp" alt="Still of the worship figure: the queen out of the mound with her colony gathering." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-worship-dark.webp" alt="" loading="lazy"></p>
+<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-worship-light.webp" width="1282" height="430" alt="Still of the worship figure: the queen out of the mound with her colony gathering." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-worship-dark.webp" width="1282" height="430" alt="" loading="lazy"></p>
 
 *The queen leaves the mound; the colony gathers, circles, and returns with full stores.*
 
@@ -107,7 +107,7 @@ After the second dance, a rival colony shows up. Nobody controls it, including m
 <div class="live-fig live-fig--nest" data-live-figure="nest" data-nest-mode="rival" data-surface="figure:nest-rival">
 </div>
 
-<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-rival-light.webp" alt="Still of the rival figure: the home colony and a red rival colony each carrying letters home." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-rival-dark.webp" alt="" loading="lazy"></p>
+<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-rival-light.webp" width="1282" height="432" alt="Still of the rival figure: the home colony and a red rival colony each carrying letters home." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-rival-dark.webp" width="1282" height="432" alt="" loading="lazy"></p>
 
 *The main colony forages while the rival mound takes shape. Once the mound is ready, rival workers follow the red trail and carry letters home while a guard patrols.*
 
@@ -120,14 +120,14 @@ Your colony is the home team, but not by much.
 <div class="live-fig live-fig--nest" data-live-figure="nest" data-nest-mode="fight" data-surface="figure:nest-fight">
 </div>
 
-<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-fight-light.webp" alt="Still of the fight figure: ants from the two colonies meeting in a duel." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-fight-dark.webp" alt="" loading="lazy"></p>
+<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-fight-light.webp" width="1282" height="432" alt="Still of the fight figure: ants from the two colonies meeting in a duel." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-fight-dark.webp" width="1282" height="432" alt="" loading="lazy"></p>
 
 *Four encounters repeat in turn. The guard and flyer duels roll for a winner each time. In the other two, the ants close enough to join the fight can overpower a lone defender.*
 
 <div class="live-fig live-fig--nest" data-live-figure="nest" data-nest-mode="castes" data-surface="figure:nest-castes">
 </div>
 
-<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-castes-light.webp" alt="Still of the castes figure: a worker, a soldier, a flyer, the queen and a rival guard." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-castes-dark.webp" alt="" loading="lazy"></p>
+<p class="nest-still"><img class="nest-still__img nest-still__img--light" src="/media/notes/nest-castes-light.webp" width="1282" height="430" alt="Still of the castes figure: a worker, a soldier, a flyer, the queen and a rival guard." loading="lazy"><img class="nest-still__img nest-still__img--dark" src="/media/notes/nest-castes-dark.webp" width="1282" height="430" alt="" loading="lazy"></p>
 
 *From left to right, a worker, a soldier, a flyer, the queen and a red rival guard.*
 

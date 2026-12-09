@@ -159,7 +159,7 @@ async function pageRoutes(): Promise<string[]> {
   // "/learn" is the learning map. Its page lives in view/unlisted, outside the pages tree, so it is listed
   // in the sitemap by hand (server.ts) and frozen here by name. The map files go out through assetMounts
   // below and keep their own noindex header.
-  const all = new Set([...pages, ...content, ...decks, ...plans, ...folded, ...drafts, ...publishedDrafts, ...badgeShortlinkRoutes(), "/catalog", "/reference", "/cv", "/kickstart", "/learn", "/analytics"]);
+  const all = new Set([...pages, ...content, ...decks, ...plans, ...folded, ...drafts, ...publishedDrafts, ...badgeShortlinkRoutes(), "/catalog", "/reference", "/cv", "/kickstart", "/contact", "/learn", "/analytics"]);
   return [...all].filter((r) => !OPERABLE.has(r) && !REVIEW_ONLY.has(r)).toSorted();
 }
 

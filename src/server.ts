@@ -722,8 +722,17 @@ const catalogPage = async (req: Request) => {
     /<figure class="panel">[\s\S]*?<\/figure>/g,
     (panel) => panel.replaceAll("<h1", '<div role="presentation"').replaceAll("</h1>", "</div>"),
   ).replace(
+    /<img (class="cv-photo" )?src="(\/assets\/figure-sample\.svg|\/media\/feed\/gdg-hau-ai-hack-nameplate\.jpg)"([^>]*?)>/g,
+    // Give each catalog image its intrinsic size so the page does not shift as they load, and defer
+    // the ones that have no loading hint yet.
+    (_m, cls, src, rest) => {
+      const size = src.endsWith(".svg") ? 'width="640" height="360"' : 'width="1600" height="1200"';
+      const lazy = rest.includes("loading=") ? "" : ' loading="lazy" decoding="async"';
+      return `<img ${cls ?? ""}src="${src}" ${size}${rest}${lazy}>`;
+    },
+  ).replace(
     "</style>",
-    '.cat-nav__title { font-size: var(--text-lg); margin: 0 0 var(--space-3); }\n.cat-page-title { font-size: var(--text-3xl); margin: 0 0 var(--space-6); }\n</style>',
+    'pre, code { overflow-x: auto; max-width: 100%; }\n.cat-nav__title { font-size: var(--text-lg); margin: 0 0 var(--space-3); }\n.cat-page-title { font-size: var(--text-3xl); margin: 0 0 var(--space-6); }\n</style>',
   );
   const described = html.replace("</head>",
     '<meta name="description" content="Browse GRAIN components, their documented controls, live examples, and the actions available to people and AI."></head>');
@@ -1016,6 +1025,13 @@ Bun.serve({
       if (!hit) return new Response("Not found", { status: 404 });
       return finalizePage(new Request(new URL("/standards/kickstart", req.url), req), hit);
     },
+    // /contact — the Contact tab lives at /mail; a guessed or printed /contact lands there. A rendered
+    // redirect page, not a 301, so the static export freezes the same body.
+    "/contact": async () => new Response(
+      `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Contact</title>
+<link rel="canonical" href="/mail"><meta http-equiv="refresh" content="0; url=/mail"><meta name="robots" content="noindex"></head>
+<body><p>The contact page is at <a href="/mail">/mail</a>.</p></body></html>`,
+      { headers: { "Content-Type": "text/html; charset=utf-8" } }),
     "/search.json": async () => {
       const titleOf = (p: string) => { const s = p === "/" ? "home" : p.replace(/^\//, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
       // the sitemap lists routes alphabetically; substitute the notes/ block for the SAME
