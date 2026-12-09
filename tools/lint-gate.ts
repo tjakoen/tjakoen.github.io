@@ -25,11 +25,17 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { colorCounts } from "./color-lint.ts";
+import { complexityCounts } from "./complexity-lint.ts";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const baselinePath = join(root, "tools", "lint-baseline.json");
 
 type Counts = Record<string, number>;
+
+// Node's default 1 MiB spawn buffer is smaller than voice-lint's report (several thousand flag lines),
+// and an overflow surfaces as a failed run, never as a partial count.
+const MAX_BUFFER = 256 * 1024 * 1024;
 
 // oxlint's own JSON reporter gives one diagnostic object per finding with a `code` field shaped like
 // `unicorn(no-array-sort)` — that code IS the rule name, so it's the natural per-lint key. Prefixed
@@ -40,7 +46,7 @@ function oxlintCounts(): Counts {
   // or as an improvement worth lowering the baseline to. A linter that could not run must fail loud,
   // never quietly report clean, or the gate this file exists to be is defeated by its own input.
   if (!existsSync(bin)) throw new Error(`lint gate: oxlint binary not found at ${bin} — run bun install`);
-  const res = spawnSync(bin, ["--format", "json"], { cwd: root, encoding: "utf8" });
+  const res = spawnSync(bin, ["--format", "json"], { cwd: root, encoding: "utf8", maxBuffer: MAX_BUFFER });
   // oxlint writes its JSON to stdout and exits nonzero when it found anything — that's expected, not
   // a failure of this script, so the exit code is never checked. A spawn error or empty stdout is a
   // different thing: it means oxlint never produced a report, and that must not read as clean.
@@ -68,7 +74,7 @@ function oxlintCounts(): Counts {
 // which is the SCOPE list at the foot of that file, so this stays in step automatically when the
 // scope changes again (it has twice: standards/ in August, then docs/ and src/ page copy).
 function voiceCounts(): Counts {
-  const res = spawnSync("bun", ["tools/voice-lint.ts"], { cwd: root, encoding: "utf8" });
+  const res = spawnSync("bun", ["tools/voice-lint.ts"], { cwd: root, encoding: "utf8", maxBuffer: MAX_BUFFER });
   // voice-lint exits 1 whenever it finds a tell, and so does a crash, so the exit code cannot tell a
   // finished run from a broken one. Its closing summary line can: every completed run prints it,
   // with the total it counted. No summary, or a total that disagrees with the lines parsed here,
@@ -95,8 +101,13 @@ function voiceCounts(): Counts {
   return counts;
 }
 
+// Two more ratchets share the same baseline. `color:<file>` counts raw hex colours per file under
+// view, src and scripts in .css, .ts, .html and .js (tools/color-lint.ts, AUDIT.md A3). `fn-lines:` and
+// `fn-branches:` key one function each that is over the length or branching limit
+// (tools/complexity-lint.ts). A new file with a hex, a new oversized function, or a bigger one is a
+// rise from the baseline and gets named like any other regression.
 function currentCounts(): Counts {
-  return { ...oxlintCounts(), ...voiceCounts() };
+  return { ...oxlintCounts(), ...voiceCounts(), ...colorCounts(), ...complexityCounts() };
 }
 
 function loadBaseline(): { generated: string; counts: Counts } | undefined {
@@ -199,7 +210,7 @@ function report(): void {
 
   if (regressions.length === 0) {
     console.log(
-      `lint gate: level. ${totalNow} flag(s) total (oxlint + voice-lint), matching or under the ` +
+      `lint gate: level. ${totalNow} flag(s) total (oxlint, voice-lint, colour, complexity), matching or under the ` +
         `${totalBase} in tools/lint-baseline.json (generated ${baseline.generated}).`,
     );
     return;

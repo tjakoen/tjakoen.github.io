@@ -51,3 +51,11 @@ test("mixed movement: only the climbers survive, still ranked", () => {
     { key: "up2", base: 0, now: 1 },
   ]);
 });
+
+test("a new file with a raw colour, or a new oversized function, fails the ratchet", () => {
+  const base = { "color:view/a.html": 4, "fn-lines:src/a.ts:boot": 977 };
+  expect(risingCounts(base, { ...base, "color:view/new.html": 1 })).toEqual([{ key: "color:view/new.html", base: 0, now: 1 }]);
+  expect(risingCounts(base, { ...base, "fn-lines:src/b.ts:fresh": 130 })).toEqual([{ key: "fn-lines:src/b.ts:fresh", base: 0, now: 130 }]);
+  expect(risingCounts(base, { ...base, "fn-lines:src/a.ts:boot": 978 })).toEqual([{ key: "fn-lines:src/a.ts:boot", base: 977, now: 978 }]);
+  expect(risingCounts(base, { "color:view/a.html": 3, "fn-lines:src/a.ts:boot": 900 })).toEqual([]);
+});
