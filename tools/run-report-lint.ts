@@ -24,6 +24,14 @@ import { slugifyHeading } from "@tjakoen/mill/core/slug.ts";
 /** The first day a run report owes the field. Reports before it are grandfathered. */
 export const CONSULTED_SINCE = "2026-11-17";
 
+/**
+ * The first day a run report owes the evidence the pantry doctor checks: a Gate output section with a
+ * verbatim block, a diffstat, an unpushed count, a doctor line and a touched list inside its scope.
+ * Reports before it are grandfathered, because 47 of them predate the rule and a gate that starts red
+ * gets muted (LOOP section 7).
+ */
+export const EVIDENCE_SINCE = "2026-12-10";
+
 const RUNS_DIR = "artifacts/runs";
 const STANDARDS_DIR = "standards";
 
@@ -93,8 +101,96 @@ export function reportDate(file: string, fields: Record<string, unknown>): strin
 
 export type Standards = Map<string, Set<string>>;
 
+const asList = (value: unknown): string[] =>
+  Array.isArray(value) ? value.map(String) : typeof value === "string" && value ? [value] : [];
+
+const normalizePath = (p: string) =>
+  p.trim().toLowerCase().replace(/^(\.\/|\/)+/, "").replace(/\/+$/, "").replace(/^\.$/, "");
+
+/** Heading text as the doctor matches it: lowercase words only. */
+const plainHeading = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+const GATE_HEADINGS = ["gate output", "gate results", "gates", "gate evidence"];
+
+/** The text under the first Gate output heading, or null when the report has none. Fence-aware. */
+function gateSection(body: string): string | null {
+  const lines = body.split(/\r\n?|\n/);
+  let fenced = false;
+  let start = -1;
+  let level = 0;
+  for (const [i, line] of lines.entries()) {
+    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    if (fenced) continue;
+    const heading = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!heading) continue;
+    if (start === -1) {
+      const h = plainHeading(heading[2]);
+      if (!GATE_HEADINGS.some((a) => h === a || h.startsWith(`${a} `))) continue;
+      start = i + 1;
+      level = heading[1].length;
+    } else if (heading[1].length <= level) {
+      return lines.slice(start, i).join("\n");
+    }
+  }
+  return start === -1 ? null : lines.slice(start).join("\n");
+}
+
+/** A fenced block with at least one non-blank line inside: the shape verbatim output takes. */
+function hasVerbatimBlock(section: string): boolean {
+  let fenced = false;
+  for (const line of section.split(/\r\n?|\n/)) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced && line.trim()) return true;
+  }
+  return false;
+}
+
+/**
+ * The evidence gaps the pantry doctor flags, for a report dated EVIDENCE_SINCE or later: no verbatim
+ * Gate output section, no diffstat, an unpushed field that is not a count (or a nonzero count with no
+ * reason), no doctor line, no scope, and touched paths outside the declared scope. This mirrors
+ * pantry's evidenceGaps on purpose; PANTRY is unpublished, so the rules are held here and the two
+ * are kept level by the doctor line in the audit report rather than by an import.
+ */
+export function evidenceProblems(file: string, text: string): string[] {
+  const fields = frontmatter(text);
+  if (!fields) return [];
+  const date = reportDate(file, fields);
+  if (date === null || date < EVIDENCE_SINCE) return [];
+  const body = text.slice(text.indexOf("\n---", 3) + 4);
+  const problems: string[] = [];
+  const gate = gateSection(body);
+  if (gate === null) problems.push(`${file}: no Gate output section`);
+  else if (!hasVerbatimBlock(gate)) problems.push(`${file}: Gate output is not a verbatim fenced block`);
+  if (!fields.diffstat) problems.push(`${file}: no diffstat`);
+  const unpushed = fields.unpushed === undefined ? "" : String(fields.unpushed);
+  const bar = unpushed.indexOf("|");
+  const label = (bar === -1 ? unpushed : unpushed.slice(0, bar)).trim();
+  const detail = bar === -1 ? "" : unpushed.slice(bar + 1).trim();
+  if (!unpushed) problems.push(`${file}: no unpushed count (write 0 when there are none)`);
+  else if (!/^\d+$/.test(label)) problems.push(`${file}: unpushed "${label}" is not a count, write the number`);
+  else if (label !== "0" && !detail) problems.push(`${file}: unpushed commits counted with no reason given (use "N | reason")`);
+  if (!fields.doctor) problems.push(`${file}: no doctor line, name the flags fixed or carried`);
+  const scope = asList(fields.scope).map(normalizePath);
+  if (scope.length === 0) problems.push(`${file}: no scope list, the declared envelope is missing`);
+  else if (!scope.includes("")) {
+    const outside = asList(fields.touched)
+      .map(normalizePath)
+      .filter(Boolean)
+      .filter((t) => !scope.some((s) => t === s || t.startsWith(`${s}/`)));
+    if (outside.length) problems.push(`${file}: touched outside the declared scope: ${outside.join(", ")}`);
+  }
+  return problems;
+}
+
 /** Lint one report's text. Returns the problems, empty when it is clean. */
 export function lintReport(file: string, text: string, standards: Standards): string[] {
+  return [...lintConsulted(file, text, standards), ...evidenceProblems(file, text)];
+}
+
+function lintConsulted(file: string, text: string, standards: Standards): string[] {
   const fields = frontmatter(text);
   const date = reportDate(file, fields ?? {});
   if (!fields) {
