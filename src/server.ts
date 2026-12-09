@@ -104,6 +104,7 @@ import { analytics, injectViews } from "./analytics.ts";   // the status bar's v
 // --- PROOF mount: portfolio serves its OWN plans/ as a rendered board at /plans (proof = a layer) ---
 import { createProofRoutes } from "@tjakoen/proof/routes.ts";
 import { PLANS_DIR, PLANS_PREFIX, listPlanRoutes } from "./plans.ts";
+import { createPlanDates } from "./plan-dates.ts";
 import { fileURLToPath } from "node:url";
 // --- CRUMB mount: the guided-tour layer. Serves tour DATA (tours/*.md → JSON) under /crumb; the
 // client crumb-live.js drives grain's passthrough lamp + a <dialog> popover + real navigation. ---
@@ -579,27 +580,9 @@ body[data-screen="plans"] .board { max-width: none; }
   .proof-facts dd { overflow-wrap: anywhere; }
 }
 `;
-// PROOF asks each plan file when it last changed, and its default answer is one `git log` per file.
-// On this board that is forty-plus subprocesses per request, measured at 2.9s for /plans against 8ms
-// for the rest of the site, and it is why the canonical-route sweep ran out of its 180s budget.
-// The dates do not move between requests, so memoise them for thirty seconds: one request pays the
-// git cost, the rest read the map. On a miss the mtime is the fallback PROOF itself uses.
-const planDateCache = new Map<string, { at: number; value: string | null }>();
-const cachedPlanDate = async (file: string): Promise<string | null> => {
-  const hit = planDateCache.get(file);
-  if (hit && Date.now() - hit.at < 30_000) return hit.value;
-  let value: string | null = null;
-  try {
-    const p = Bun.spawn(["git", "log", "-1", "--format=%cI", "--", file], { stdout: "pipe", stderr: "ignore" });
-    const out = (await new Response(p.stdout).text()).trim();
-    if ((await p.exited) === 0 && out !== "") value = out;
-  } catch { /* not a git repo, or git absent — fall through to mtime */ }
-  if (value === null) {
-    try { value = (await stat(file)).mtime.toISOString(); } catch { value = null; }
-  }
-  planDateCache.set(file, { at: Date.now(), value });
-  return value;
-};
+// PROOF asks each plan file when it last changed. plan-dates.ts answers all of them from one git pass
+// kept until a plan file or the repository HEAD changes (no clock), so /plans never re-spawns git.
+const cachedPlanDate = createPlanDates(PLANS_DIR);
 const proofRoutes = createProofRoutes({
   plansDir: PLANS_DIR,
   prefix: PLANS_PREFIX,
@@ -1197,14 +1180,8 @@ Bun.serve({
   },
 });
 
-// Warm the plan dates once at boot, so the first visitor to /plans never pays forty git calls.
-void (async () => {
-  try {
-    for (const file of await readdir(PLANS_DIR)) {
-      if (file.endsWith(".md")) await cachedPlanDate(join(PLANS_DIR, file));
-    }
-  } catch { /* an unreadable plans dir is the board's own empty state, not a boot failure */ }
-})();
+// Warm the plan dates once at boot, so the first visitor to /plans does not pay the git pass.
+void cachedPlanDate(join(PLANS_DIR, "README.md")).catch(() => {});
 
 console.log(`Running on http://localhost:${config.port} (${config.isDev ? "dev" : "prod"})`);
 }
