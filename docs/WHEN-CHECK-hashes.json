@@ -15,6 +15,10 @@
     "hash": "ad7dc79ed24a496097f3aa38ead846ac2f74a5454315ac13618ac10ba88b0b00",
     "when": "Read this BEFORE writing anything addressed to Tjakoen rather than to the code: a chat reply, a run report, an audit, a PANTRY plan or task note, a handoff prompt, a decision request, a review or ticket reply. It owns the shape of the message; DECISIONS owns which surface it goes on, SESSION-LOOP owns what a handoff carries, VOICE owns anything published in his name. Don't skip because the model is a light one or the reply feels short - the shape is what carries the clarity a small model cannot, and a brief he has to ask about has already cost more than it saved."
   },
+  "build-test": {
+    "hash": "42d4ca4c4e12a807208828cba07a293d9a461eaf742dac6a290b76b3152996df",
+    "when": "Read this BEFORE building, adding or fixing something that needs tests, or before writing tests for existing code, in any repo that already has a test runner. It owns the order of work and what the report must say; each repo owns its own commands. Don't skip because the change is small - a test that never failed proves nothing, and a partial run reported as a pass is the failure this exists to stop."
+  },
   "claude.starter": {
     "hash": "2b1b76c344d8ab7ce01cf4f4c1f0094cba9c42bfcf28fa5774e0d729772e887e",
     "when": "Read this BEFORE writing the CLAUDE.md for a new repo, and the first time an existing repo is wired into these standards. It is a template to copy and fill, not prose to summarize: keep the pointers to the published standards and never fork a standard's content into the new file. Don't skip because the repo is small, private, or \"just a prototype\" - the wiring costs one file, and it is the thing that makes every later session in that repo cheap."
@@ -40,7 +44,7 @@
     "when": "Read this BEFORE adding a table, a column, a policy, a screen, a data flow or an integration, before choosing between two options for a project, and before writing or reviewing a plan in a project that has a design folder: ERD, data dictionary, DFD, C4, architecture diagram, user flow, wireframe, ADR, requirement, traceability, RLS test, Supabase schema, migration. Don't skip because the change is small - a new column with no dictionary entry is exactly how the design folder stops being true."
   },
   "figures": {
-    "hash": "3a20df833124a927551946ec0191f2e7d384cc529a91e3e568245f418008ca5c",
+    "hash": "a4ccf5eca79b4295f648b9d8131d5136484c53571bd3967c3d4eadf82530a823",
     "when": "Read this BEFORE drawing the first shape of any figure that will ship: a chart, a graph, a timeline, a ratio, an architecture diagram, a flow, a loop, a pipeline. It gives the two inline-SVG scaffolds to copy, the token palette, the type scale, and the rule that no figure publishes without an accessible name. Don't skip because it is \"just a quick diagram\" or because a mermaid fence is faster to type - a freehanded figure will not match the family, and a mermaid fence without a label is refused and degrades to a code block rather than rendering."
   },
   "glossary": {
