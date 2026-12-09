@@ -2,7 +2,19 @@
 //
 // It renders the `social:`, `socialImage:` and `socialImageAlt:` frontmatter as a folded <details>,
 // so the page and the post it becomes cannot drift. Split out of content.ts; it reads no collection.
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { escapeHtml } from "@tjakoen/mill/core/engine.ts";
+
+const MEDIA_ROOT = fileURLToPath(new URL("../content/media", import.meta.url));
+
+/** The muted looping MP4 that sits beside an animated GIF share image, when one was made. The GIF stays
+ *  the download (LinkedIn takes a GIF); the page shows the MP4, which is about thirty times lighter. */
+export function videoSibling(src: string, root: string = MEDIA_ROOT): string | null {
+  if (!/^\/media\/[\w./-]+\.gif$/i.test(src) || src.includes("..")) return null;
+  const mp4 = src.replace(/\.gif$/i, ".mp4");
+  return existsSync(root + mp4.slice("/media".length)) ? mp4 : null;
+}
 
 // The event page's share block (molecules/share-block): the ready-to-post copy for LinkedIn and the
 // canonical link back, straight off the entry's own `social:` frontmatter — one source of truth, so
@@ -32,8 +44,12 @@ export function renderShareBlock(social: unknown, url: string, image?: unknown, 
     const label = many ? `Download image ${i + 1} of ${images.length}` : "Download image";
     const size = typeof sizes[i] === "string" ? /^([1-9]\d{0,4})x([1-9]\d{0,4})$/.exec(sizes[i]) : null;
     const dimensions = size ? ` width="${size[1]}" height="${size[2]}"` : /\.gif$/i.test(src) ? "" : ' width="1200" height="1200"';
+    const mp4 = videoSibling(src);
+    const media = mp4
+      ? `<video class="share-block__image" autoplay muted loop playsinline preload="metadata" role="img" aria-label="${alt}"${dimensions}><source src="${escapeHtml(mp4)}" type="video/mp4"></video>`
+      : `<img class="share-block__image" src="${imageHref}" alt="${alt}"${dimensions} loading="lazy">`;
     return `<figure class="share-block__figure">
-    <img class="share-block__image" src="${imageHref}" alt="${alt}"${dimensions} loading="lazy">
+    ${media}
     <figcaption class="share-block__caption"><a class="share-block__download" href="${imageHref}" download>${label}</a></figcaption>
   </figure>`;
   }).join("\n  ");
