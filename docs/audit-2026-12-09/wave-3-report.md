@@ -44,7 +44,7 @@ Full Playwright run: 815 passed, 3 skipped, 2 failed (12.8 min). Both failures p
 
 - `learn.e2e.ts` "what stacks under the search bar keeps a gap from it": passed alone.
 - `layout-shift.e2e.ts` "/grain at 1280px shifts under 0.1": failed once alone at 0.1028 and passed in the two re-runs after it. `/grain` sits near the 0.1 line in some runs (typically 0.010). This is a real, unresolved flake; its remaining source is not isolated.
-- The wcag spec passed inside the full run (all parts, light and dark, and the Nest).
+- The wcag spec passed inside the full run (all parts, light and dark, and the Nest). A separate standalone run of the whole spec, started while other runs shared the machine, failed light part 7 and dark part 3 (16 passed, 2 failed); both parts passed on an isolated re-run (2 passed, 47 s). I read that as load, but I did not find the cause.
 
 Last lines of each gate, verbatim:
 
