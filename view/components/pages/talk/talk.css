@@ -294,4 +294,14 @@ body[data-deck-only] > .presentation { height: 100dvh; }
 [data-screen="talk"] .read { font-size: calc(var(--u) * 1.7); color: var(--color-muted); margin-top: calc(var(--u) * 2.5); }
 [data-screen="talk"] .read a { color: inherit; }
 /* A figure shares its slide with a headline, beats and a read line, so it yields height first. */
-[data-screen="talk"] [data-channel="hcd"] svg.fig { max-height: 32vh; }
+[data-screen="talk"] [data-channel="hcd"] svg.fig { max-height: 46vh; }
+
+/* Photos and labelled sketches on the design deck. Height is capped so a slide never scrolls. */
+[data-screen="talk"] [data-channel="hcd"] .shot { margin: calc(var(--u) * 3) 0 0; }
+[data-screen="talk"] [data-channel="hcd"] .shot img { display: block; max-width: 100%; max-height: 38vh; border-radius: 6px; }
+[data-screen="talk"] [data-channel="hcd"] .shot figcaption { font-size: calc(var(--u) * 1.6); color: var(--color-muted); margin-top: var(--u); }
+[data-screen="talk"] [data-channel="hcd"] [data-title="Title"] .shot img { max-height: 28vh; }
+[data-screen="talk"] [data-channel="hcd"] .twohands { align-items: center; }
+[data-screen="talk"] [data-channel="hcd"] .twohands .shot { margin-top: 0; }
+[data-screen="talk"] [data-channel="hcd"] .twohands svg.fig { max-height: 54vh; margin: 0; }
+[data-screen="talk"] [data-channel="hcd"] .twohands { width: 100%; grid-template-columns: 2fr 3fr; }
