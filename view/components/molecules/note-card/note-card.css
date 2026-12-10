@@ -275,7 +275,7 @@
 .learn-quest__icon { flex: 0 0 auto; color: var(--color-accent); image-rendering: pixelated; }
 .learn-quest__text { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
 .learn-quest__text strong { font-size: var(--text-lg); letter-spacing: 0.04em; text-transform: uppercase; }
-.learn-quest__text small { color: var(--color-muted); font-size: var(--text-xs); }
+.learn-quest__text small { color: var(--color-fg); font-size: var(--text-xs); }
 .learn-quest__go { flex: 0 0 auto; font-size: var(--text-sm); }
 .learn-quest:hover, .learn-quest:focus-visible { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--color-fg); }
 .learn-quest:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }

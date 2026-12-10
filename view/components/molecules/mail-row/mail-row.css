@@ -11,6 +11,8 @@
 [data-screen="mail"] .mailbox__item:last-child { border-bottom: 0; }
 [data-screen="mail"] .mailbox__item:hover { background: var(--paper-2); }
 [data-screen="mail"] .mailbox__item[aria-current="page"] { background: var(--color-accent-soft); }
+/* muted ink falls under 4.5:1 on the accent tint in dark, so the open row reads in full ink */
+[data-screen="mail"] .mailbox__item[aria-current="page"] :is(.mailbox__item-from, .mailbox__item-when, .mailbox__item-snippet) { color: var(--ink); }
 [data-screen="mail"] .mailbox__item[hidden] { display: none; }
 
 /* status dot: empty by default; the island paints it and bolds the subject when the row is unread
