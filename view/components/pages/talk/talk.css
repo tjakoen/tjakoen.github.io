@@ -289,3 +289,9 @@ body[data-deck-only] > .presentation { height: 100dvh; }
   margin: calc(var(--u) * 3) 0 0; padding-top: calc(var(--u) * 2);
   border-top: 1px solid var(--color-line); color: var(--color-muted); }
 [data-screen="talk"] .monday__rec b { color: var(--color-fg); font-weight: var(--font-weight-regular); }
+
+/* Where a slide's claim is written up. The room takes the link instead of notes. */
+[data-screen="talk"] .read { font-size: calc(var(--u) * 1.7); color: var(--color-muted); margin-top: calc(var(--u) * 2.5); }
+[data-screen="talk"] .read a { color: inherit; }
+/* A figure shares its slide with a headline, beats and a read line, so it yields height first. */
+[data-screen="talk"] [data-channel="hcd"] svg.fig { max-height: 32vh; }
