@@ -1146,7 +1146,6 @@ function buildWorld(skipPixels){
     else if((r===1||r===4||r===5)&&(h>>6)%10<1) add(bush,x,y);
     else if(r===3&&(h>>6)%10<1) add(bush,x,y); }
   
-  add(signSpr(),46,112);
   add(mountainSpr(20,.9),104,128); add(mountainSpr(15,.9),122,130); add(mountainSpr(13,.9),86,132);
   add(hallSpr(),146,96); add(houseSpr(),134,100); add(houseSpr(),158,102); add(houseSpr(),156,84);
   add(castleSpr(),92,56); add(peakSpr(),150,40); { const [lx,ly]=sceneM(1,16,90); add(lighthouseSpr(),Math.round(lx),Math.round(ly)); }
