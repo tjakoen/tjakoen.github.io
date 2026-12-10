@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI/UX and Human-Centered Design · the talk</title>
+  <meta name="description" content="A short talk for hackathon teams: UI, UX and human-centered design, who you are building for, and how to find out whether they can use it.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks: no app shell, `data-deck-only`, and the
+     deck is GRAIN's presentation organism. No live figures, so no talk script beyond it. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="20" data-channel="hcd">
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title">
+    <p class="slide-eyebrow settles">Hackathon guest talk · Tjakoen Stolk</p>
+    <h1 class="slide-head settles" data-size="xl">UI/UX Design and Human-Centered Design</h1>
+    <p class="slide-lede">Or: who is this for, and can they actually use it?</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, software engineering instructor</p>
+    <ul class="slide-notes" hidden>
+      <li>Hi, I'm Tjakoen. I run a team of developers at Career Team, which is mostly reading other people's code and finding the problems politely, and I teach software engineering. I have about eighteen minutes, you have a thing to build, so I'll keep to what you can use today.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="My own menu">
+    <p class="slide-eyebrow settles">A confession</p>
+    <h2 class="slide-head settles" data-size="sm">My own site's menu could not be reached with a keyboard.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">It looked right.</li>
+      <li class="frag">The code looked right.</li>
+      <li class="frag">The automated accessibility check did not catch it.</li>
+      <li class="frag">Pressing Tab did.</li>
+    </ul>
+    <ul class="slide-notes" hidden>
+      <li>This is my portfolio, the thing I show people to prove I care about this stuff. One line of script was there to keep the active tab visible on screen. Helpful. It also moved the point where keyboard navigation starts, so if you used Tab instead of a mouse, you could not get to the main menu. At all.</li>
+      <li>Nothing flagged it. I could look at it all day and it was fine, because I use a mouse.</li>
+      <li>That is the whole talk. The person who builds a thing is the worst person to judge whether it works, because they are not the person using it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="Three words">
+    <p class="slide-eyebrow settles">Three words people mix up</p>
+    <h2 class="slide-head settles">Same product, three questions.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag"><b>UI.</b> What do they see and touch? Buttons, type, color, layout.</li>
+      <li class="frag"><b>UX.</b> What is it like to get the job done? Steps, waiting, errors, confusion, relief.</li>
+      <li class="frag"><b>Human-centered design.</b> How do we find out? A way of working that starts with real people and keeps going back to them.</li>
+    </ul>
+    <ul class="slide-notes" hidden>
+      <li>Think of enrolling online. UI is the buttons. UX is the part where you upload your form, the page refreshes, and your file is gone. A screen can be beautiful and still be a miserable afternoon.</li>
+      <li>Human-centered design is neither of those. It is the habit that gets you a good one of both. A rule for today: if you only have time for one, fix the experience before you polish the interface.</li>
+      <li>Ask the room: name an app that looks fine and annoys you anyway. Take two answers.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="The loop">
+    <p class="slide-eyebrow settles">Human-centered design, ISO 9241-210</p>
+    <h2 class="slide-head settles">It is a loop, not a phase.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag"><b>Understand</b> who uses it, and where, and doing what.</li>
+      <li class="frag"><b>Specify</b> what they need.</li>
+      <li class="frag"><b>Design</b> something that answers it.</li>
+      <li class="frag"><b>Evaluate</b> it with them. Then go around again.</li>
+    </ul>
+    <ul class="slide-notes" hidden>
+      <li>There is an actual international standard for this, which is more paperwork than any of us need this weekend. The part worth stealing is these four steps and the last half sentence: go around again.</li>
+      <li>In a hackathon you will not do it properly. Do it small. Ten minutes of understanding beats none. One person testing beats zero. A tiny loop run twice beats a perfect plan run once.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="Who is it for">
+    <p class="slide-eyebrow settles">Understand</p>
+    <p class="quote settles">Who did you build this for, and can you point at them?</p>
+    <p class="slide-lede frag">"Students" is a crowd. "A working student enrolling on a phone, on mobile data, at 11pm" is a person.</p>
+    <ul class="slide-notes" hidden>
+      <li>Our platform at work serves people looking for jobs through state agencies and universities: veterans, people with disabilities, people coming out of incarceration, people without stable housing. You cannot design for them by imagining yourself with a good laptop and fast internet.</li>
+      <li>Do this now, thirty seconds: turn to your team and describe one specific user in one sentence. Name, place, device, what they are trying to finish. If your team disagrees, good. You just found it on Monday and not at the demo.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="Go where they are">
+    <p class="slide-eyebrow settles">A team I judged at UP Los Baños</p>
+    <h2 class="slide-head settles">Go where the people already are.</h2>
+    <p class="slide-lede frag"><b>ACTS</b>, by team CodeBlooded. Residents report an incident by chatting or posting on the Facebook page their local government already runs. Responders get it classified and on a map.</p>
+    <p class="slide-lede frag">No new app to install. No new account to forget.</p>
+    <ul class="slide-notes" hidden>
+      <li>Earlier this year, at a hackathon run by YSES, we gave a special prize, and the question was the one on the last slide. It was not whose demo held together best.</li>
+      <li>The hackathon reflex is a new app. This team did the unglamorous thing: the new app was for the government side, and the public kept using the page they already knew. That is human-centered design with no pretty screen required.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="The city forgot">
+    <p class="slide-eyebrow settles">The other one</p>
+    <h2 class="slide-head settles">Design for the person your city forgot.</h2>
+    <p class="slide-lede frag"><b>Pathag</b>, by team Iterate. Walking routes for people with visual or mobility impairments, using computer vision and reports from the community. It talks you through the route.</p>
+    <p class="slide-lede frag">The same data shows the local government where the pavement is broken.</p>
+    <ul class="slide-notes" hidden>
+      <li>Most tools help you cope with a broken city. This one also writes down the breakage and hands you an argument.</li>
+      <li>The honest part: these were hackathon demos. Whether either one survives a real user with a white cane is a question the weekend could not answer, and neither can I. That is the evaluate step, and it is still owed. It will be owed on your project too, so say so in your pitch. Judges can tell.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="Draw it first">
+    <p class="slide-eyebrow settles">Design</p>
+    <h2 class="slide-head settles">Draw it before you build it.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag"><b>Who does what.</b> One user, the three things they can do. Stick figures are fine.</li>
+      <li class="frag"><b>Wireframe.</b> Gray boxes. What is on each screen, and where.</li>
+      <li class="frag"><b>The one path.</b> Open, do the thing, know it worked. Count the taps.</li>
+    </ul>
+    <ul class="slide-notes" hidden>
+      <li>The most expensive sentence in a team is "that's not what I meant," usually said after four hundred lines. Paper is cheap and nobody gets attached to it.</li>
+      <li>Wireframe in gray on purpose, so nobody spends an hour arguing about blue. Then walk the one path with your finger. Every place you have to explain something out loud is a design bug, because you will not be there to explain it.</li>
+      <li>If AI is writing your code, give it the drawing, not just a sentence. Ask it what is missing before it builds.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="One button">
+    <p class="slide-eyebrow settles">Build</p>
+    <h2 class="slide-head settles">One button, used everywhere.</h2>
+    <p class="slide-lede frag">Atoms, molecules, organisms, templates, pages. (Brad Frost, <i>Atomic Design</i>.)</p>
+    <p class="slide-lede frag">A label, a field and a button make a search form. Make each once.</p>
+    <ul class="slide-notes" hidden>
+      <li>You do not need a design system this weekend. You need to decide on one button, one text field, one heading style and two colors, and then refuse to invent more. Your app looks finished, and your teammate's screen matches yours. Ask an AI for a button ten times and you will own ten buttons.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="The floor">
+    <p class="slide-eyebrow settles">The floor, five minutes</p>
+    <h2 class="slide-head settles">Check these before anyone calls it done.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">Use it with Tab and Enter only.</li>
+      <li class="frag">Text contrast at least 4.5 to 1.</li>
+      <li class="frag">Every field has a visible label, not only a placeholder.</li>
+      <li class="frag">Tap targets at least 24 by 24 pixels. Bigger is kinder.</li>
+      <li class="frag">Open it on a real phone.</li>
+      <li class="frag">Errors say what happened and what to do next.</li>
+    </ul>
+    <ul class="slide-notes" hidden>
+      <li>This is the slide to photograph. The numbers come from the web accessibility guidelines, WCAG, and they are minimums, not goals.</li>
+      <li>Run the browser's automated check too, it is free. Just remember my menu: a green check means the machine found nothing, not that a person can use it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="Hand them the phone">
+    <p class="slide-eyebrow settles">Evaluate</p>
+    <h2 class="slide-head settles">Hand them the phone. Then stop talking.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">Give a task, not a tour: "Report a broken streetlight."</li>
+      <li class="frag">Watch where they pause, guess or go back.</li>
+      <li class="frag">Do not help. Do not defend.</li>
+      <li class="frag">Fix the worst thing. Hand it to the next person.</li>
+    </ul>
+    <ul class="slide-notes" hidden>
+      <li>This is the hardest step and the cheapest. You will want to say "no, you just tap the thing on top." Bite your tongue. That sentence is the bug report.</li>
+      <li>The usability researcher Jakob Nielsen's rule of thumb is that about five users surface most of the problems. It is an estimate, not a law. This weekend, even one person from another team is worth more than another feature.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="The AI">
+    <p class="slide-eyebrow settles">About the AI in the room</p>
+    <h2 class="slide-head settles" data-size="sm">It can draw the screen. It has never been confused by one.</h2>
+    <p class="slide-lede frag">Let it type. You still choose the person, watch them struggle and decide what to fix.</p>
+    <ul class="slide-notes" hidden>
+      <li>I use AI every day and I'm not shy about it. Use it. It will give you a decent looking interface in minutes, which means a decent looking interface will not set your team apart. Knowing who it is for, and having watched one of them use it, will.</li>
+      <li>Ten times zero is still zero. It multiplies the judgment you bring.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="Your weekend">
+    <p class="slide-eyebrow settles">Your weekend, in order</p>
+    <h2 class="slide-head settles">One person. One path. One test.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">Write the user in one sentence.</li>
+      <li class="frag">Sketch the one path.</li>
+      <li class="frag">Build that path first.</li>
+      <li class="frag">Watch someone use it, and fix what hurt.</li>
+      <li class="frag">In the pitch, say what you have not tested.</li>
+    </ul>
+    <ul class="slide-notes" hidden>
+      <li>If you cut features to finish, cut around the path, never through it. One thing a person can finish beats six things they can start.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-title="Press Tab">
+    <p class="slide-eyebrow settles">Before you go back to your keyboard</p>
+    <h2 class="slide-head settles">Open your project. Press Tab.</h2>
+    <p class="slide-lede">Thank you.</p>
+    <p class="end__url"><a href="/notes">portfolio.tjakoen.com/notes</a></p>
+    <p class="slide-sig"><b>The judgment is human. The typing, by design, is not.</b></p>
+    <ul class="slide-notes" hidden>
+      <li>I teach this stuff, and I still shipped a menu you could not reach. So don't trust that you got it right. Go and find out. Good luck, and have fun.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 14</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 14</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+</body>
+</html>
