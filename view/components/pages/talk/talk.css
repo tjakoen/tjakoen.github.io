@@ -307,4 +307,4 @@ body[data-deck-only] > .presentation { height: 100dvh; }
 [data-screen="talk"] [data-channel="hcd"] .twohands { width: 100%; grid-template-columns: 2fr 3fr; }
 
 /* the atomic ladder is wide and flat: let it take the slide width */
-[data-screen="talk"] [data-channel="hcd"] svg.fig.atomic { width: 100%; max-width: 100%; max-height: 52vh; }
+[data-screen="talk"] [data-channel="hcd"] svg.fig.atomic { width: 100%; max-width: 100%; max-height: 50vh; }
