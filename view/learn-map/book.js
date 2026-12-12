@@ -345,7 +345,7 @@
         <div class="bk__tools" role="group" aria-label="Reading controls">
           <button data-size="-1" aria-label="Decrease text size" title="Decrease text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6')}</button><output aria-live="polite">100%</output>
           <button data-size="1" aria-label="Increase text size" title="Increase text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6m-3-3v6')}</button>
-          <button data-talk hidden aria-pressed="false" aria-label="Show the talk version" title="Show the talk version">${icon('M3 5h18v12H3zM9 21h6M12 17v4')}<span>Talk</span></button>
+          <button data-talk hidden aria-pressed="false" aria-label="Show the talk version" title="Show the talk version">${icon('M3 5h18v12H3zM9 21h6M12 17v4')}</button>
           <button data-bionic aria-label="Bionic" title="Bionic reading" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           <button data-expand aria-label="Expand questbook" title="Expand questbook" aria-pressed="false">${icon('M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}${icon('M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5')}</button>
           <button class="bk__x" aria-label="Back to map" title="Back to map">${icon('m6 6 12 12M18 6 6 18')}</button></div>
@@ -981,6 +981,7 @@
      The deck is /talks/<slug>?embed in an iframe. Each slide names the note sections it comes from (data-sections), so a lesson beat
      that lights a section in the Note tab moves the deck to that section's slide in the Talk tab. A section with several beats walks
      through its slides in order. */
+  const MONITOR_ICON = 'M3 5h18v12H3zM9 21h6M12 17v4', BOOK_ICON = 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M19 17H6';
   const talk = { slug: '', view: 'note', slides: [], loaded: '', full: null };
   function talkSlugIn(box) { const a = box && box.querySelector('[data-note-talk-link]'); return a ? a.getAttribute('href').replace(/^\/talks\//, '') : ''; }
   function setLeftTabs(slug) {
@@ -992,7 +993,7 @@
   function showLeft(view) {
     talk.view = view;
     const pane = root.querySelector('.bk__talk'), frame = pane.querySelector('iframe'), btn = root.querySelector('[data-talk]');
-    btn.setAttribute('aria-pressed', String(view === 'talk')); btn.querySelector('span').textContent = view === 'talk' ? 'Note' : 'Talk';
+    btn.setAttribute('aria-pressed', String(view === 'talk')); btn.innerHTML = view === 'talk' ? icon(BOOK_ICON) : icon(MONITOR_ICON);
     btn.setAttribute('aria-label', view === 'talk' ? 'Show the note' : 'Show the talk version'); btn.title = btn.getAttribute('aria-label');
     /* The talk gets the whole page: the book expands for it and goes back to how the reader had it. */
     if (view === 'talk' && talk.full === null) { talk.full = root.classList.contains('bk--full'); if (!talk.full) setFull(true); }
