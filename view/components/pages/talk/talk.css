@@ -349,3 +349,11 @@ html[data-embed] .presentation .frag { opacity: 1; transform: none; transition: 
 }
 /* The book drives the embedded deck, so the theme and notes buttons are noise there. */
 html[data-embed] [data-ctl="notes"], html[data-embed] [data-toggle-scheme] { display: none; }
+
+/* The element a spoken line is about, while the book plays the lesson (scripts/talk-embed.js). Weight and an outline, not a hue. */
+.talk-lit { outline: 3px solid var(--color-fg); outline-offset: 6px; border-radius: 4px; background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+/* Back to the note, top right of the embedded deck. */
+.talk-back { position: absolute; top: 10px; right: 10px; z-index: 5; width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+  background: var(--color-bg); color: var(--color-fg); border: 1px solid var(--color-line); border-radius: var(--radius-sm); cursor: pointer; }
+.talk-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.talk-back:hover, .talk-back:focus-visible { border-color: var(--color-fg); }

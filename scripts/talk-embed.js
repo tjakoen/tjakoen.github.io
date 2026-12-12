@@ -6,7 +6,8 @@
  * the presentation:slide event and the dots it draws. Outside an iframe it does nothing.
  *
  *   parent -> talk   { type: "talk:goto", id: "<slide data-id>" } or { type: "talk:step", by: -1 | 1 }
- *   talk -> parent   { type: "talk:slide", id, index, total }
+ *   talk -> parent   { type: "talk:slide", id, index, total } and { type: "talk:back", id } from the back button
+ * goto may also carry the beat's quote or figure name, which lights the matching element (data-lit) on the slide.
  */
 const deck = document.querySelector('.presentation[data-deck]');
 /* A fragment is a bullet that lands on its own click, which is right for a presenter and wrong for someone reading a slide: next and
@@ -32,5 +33,27 @@ if (embedded) {
     const at = slides.findIndex((s) => s.dataset.id === e.data.id);
     const dot = at >= 0 && deck.querySelectorAll('[data-dots] .presentation__dot')[at];
     if (dot) dot.click();
+    light(at >= 0 ? slides[at] : null, e.data.quote, e.data.figure);
   });
+  /* The element the spoken line is about. A slide names the lines it carries with data-lit (a phrase from the line's quote); a line that
+     points at a figure finds it by its accessible name, the way the note does. Nothing matches, nothing lights: the slide itself is the cue. */
+  const squash = (t) => String(t || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+  function light(slide, quote, figure) {
+    deck.querySelectorAll('.talk-lit').forEach((n) => n.classList.remove('talk-lit'));
+    if (!slide) return;
+    const q = squash(quote), f = squash(figure);
+    let hit = null;
+    if (f) hit = [...slide.querySelectorAll('[aria-label]')].find((n) => squash(n.getAttribute('aria-label')).includes(f));
+    if (!hit && q) hit = [...slide.querySelectorAll('[data-lit]')].find((n) => { const k = squash(n.dataset.lit); return q.includes(k) || k.includes(q); });
+    if (hit) hit.classList.add('talk-lit');
+  }
+  /* The way back to the note, top right. The book moves the note to the section the slide on screen comes from. */
+  const back = document.createElement('button');
+  back.type = 'button'; back.className = 'talk-back'; back.setAttribute('aria-label', 'Back to the note'); back.title = 'Back to the note';
+  back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h4"/></svg>';
+  back.addEventListener('click', () => {
+    const cur = slides.find((s) => s.hasAttribute('data-current'));
+    parent.postMessage({ type: 'talk:back', id: cur?.dataset.id || '' }, location.origin);
+  });
+  deck.append(back);
 }

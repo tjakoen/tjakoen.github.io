@@ -991,7 +991,7 @@
      that lights a section in the Note tab moves the deck to that section's slide in the Talk tab. A section with several beats walks
      through its slides in order. */
   const MONITOR_ICON = 'M3 5h18v12H3zM9 21h6M12 17v4', NOTE_ICON = 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h4';
-  const talk = { slug: '', view: 'note', slides: [], loaded: '', full: null };
+  const talk = { slug: '', view: 'note', slides: [], loaded: '', full: null, current: '' };
   function talkSlugIn(box) { const a = box && box.querySelector('[data-note-talk-link]'); return a ? a.getAttribute('href').replace(/^\/talks\//, '') : ''; }
   function setLeftTabs(slug) {
     talk.slug = slug || ''; talk.view = 'note';
@@ -1020,13 +1020,25 @@
     else if (!S.solo && !S.reader && !S.ended && S.lesson) { const beat = beatOf(); light(beat.section, beat.quote, beat.figure); }
   }
   /* The slide for the current beat: the nth slide of its section, where n is how many earlier beats in this stop named the same section. */
+  /* The deck tells the book which slide is up, and its back button asks to return to the note at that slide's part of it. */
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === 'talk:slide') talk.current = e.data.id;
+    if (e.data.type !== 'talk:back') return;
+    const id = e.data.id || talk.current, sections = (talk.slides.find((s) => s.id === id) || {}).sections || [];
+    showLeft('note');
+    if (S.playing) return;                       // playing: the note is already lit at the line being spoken
+    clearMarks();
+    const at = sections[0], heading = !at || at === 'intro' ? null : ui.noteBody?.querySelector('[id="' + CSS.escape(at) + '"]');
+    if (heading) { headingHl = heading; heading.classList.add('hl'); scrollNote(heading); } else ui.note.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+  });
   function talkFollow() {
     if (talk.view !== 'talk' || !S.lesson || S.solo || S.reader || S.ended) return;
     const beat = beatOf(); if (!beat) return;
     const here = talk.slides.filter((s) => s.sections.includes(beat.section));
     if (!here.length) return;
     const nth = stopOf().beats.slice(0, S.beat).filter((b) => b.section === beat.section).length;
-    root.querySelector('.bk__talk iframe').contentWindow?.postMessage({ type: 'talk:goto', id: here[Math.min(nth, here.length - 1)].id }, location.origin);
+    root.querySelector('.bk__talk iframe').contentWindow?.postMessage({ type: 'talk:goto', id: here[Math.min(nth, here.length - 1)].id, quote: beat.quote, figure: beat.figure }, location.origin);
   }
   async function mountNote(slug, request) {
     diagramListeners?.abort();
