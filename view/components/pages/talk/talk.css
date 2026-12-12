@@ -329,3 +329,23 @@ html[data-embed] [data-ctl="presenter"],
 html[data-embed] [data-ctl="grid"] { display: none; }
 /* The book follows a lesson, not a presenter: show each slide whole instead of staging its fragments. */
 html[data-embed] .presentation .frag { opacity: 1; transform: none; transition: none; }
+
+/* Small screens and the questbook's narrow Talk frame. The deck sizes everything from --u0, which is tuned for a wide window,
+   so on a narrow or short frame the type shrinks until it is unreadable and the dots and controls sit on top of the slide.
+   Here the unit grows, the side padding shrinks, the bottom of each slide is kept clear for the controls, the dots give way
+   to the position counter, and the controls become one centred row of finger-sized buttons. */
+@media (max-width: 760px), (max-height: 520px) {
+  [data-screen="talk"] .presentation { --u0: min(1.7cqw, 1.5cqh); }
+  [data-screen="talk"] .presentation__slide { padding: calc(var(--u) * 7.5) calc(var(--u) * 4) calc(var(--u) * 12); }
+  [data-screen="talk"] .presentation__bar { left: calc(var(--u) * 4); right: calc(var(--u) * 4); top: calc(var(--u) * 1.8); }
+  [data-screen="talk"] .presentation__hint,
+  [data-screen="talk"] .presentation__dots,
+  [data-screen="talk"] [data-present-toggle],
+  [data-screen="talk"] [data-ctl="presenter"],
+  [data-screen="talk"] [data-ctl="grid"] { display: none; }
+  [data-screen="talk"] .presentation__controls { left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); justify-content: center; gap: 10px; }
+  [data-screen="talk"] .presentation__ctl { min-width: 44px; height: 44px; font-size: 1.1rem; }
+  [data-screen="talk"] .presentation__ctl[data-wide] { min-width: 4.5rem; font-size: .85rem; }
+}
+/* The book drives the embedded deck, so the theme and notes buttons are noise there. */
+html[data-embed] [data-ctl="notes"], html[data-embed] [data-toggle-scheme] { display: none; }
