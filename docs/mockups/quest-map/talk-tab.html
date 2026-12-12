@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questbook mockup · Note and Talk tabs on the left page</title>
+<style>
+/* GRAIN sourdough tokens, mirrored so the mockup runs standalone. */
+:root { --paper:#E2E0D8; --paper-2:#E8E6DF; --panel:#F1EFE8; --ink:#1C1B17; --muted:#5F5D55; --line:rgba(28,27,23,.2); --accent:#6a5aa8; --accent-ink:#fff; --amber:#f5b83d; --hl:#ffe08a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#1B1A16; --paper-2:#232219; --panel:#2a281f; --ink:#E4E1D8; --muted:#9A968B; --line:rgba(228,225,216,.2); --accent:#8f74c4; --hl:#5c4a12; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; padding: 20px; }
+h1.cap { font-size: 14px; margin: 0 0 4px; } p.cap { margin: 0 0 14px; color: var(--muted); font-size: 13px; max-width: 900px; }
+.state { display: flex; gap: 8px; margin-bottom: 14px; }
+.state button, .tb button { font: inherit; cursor: pointer; }
+.state button { padding: 6px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; }
+.state button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.book { display: grid; grid-template-columns: 1.15fr 1fr; border: 2px solid var(--ink); border-radius: 10px; background: var(--panel); height: 600px; overflow: hidden; max-width: 1280px; }
+.leaf { display: flex; flex-direction: column; min-width: 0; }
+.leaf + .leaf { border-left: 2px solid var(--ink); }
+.tb { display: flex; gap: 0; border-bottom: 2px solid var(--ink); background: var(--paper-2); }
+.tb button { border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--muted); padding: 9px 16px; font-size: 13px; font-weight: 600; }
+.tb button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+.tb .meta { margin-left: auto; align-self: center; padding: 0 12px; font-size: 12px; color: var(--muted); }
+.pane { flex: 1; overflow: auto; padding: 18px 22px; }
+.pane[hidden] { display: none; }
+/* Note tab */
+.note h3 { margin: 0 0 8px; font-size: 20px; } .note h4 { margin: 18px 0 4px; font-size: 15px; }
+.note p { margin: 0 0 10px; color: var(--ink); }
+mark.hl { background: var(--hl); color: inherit; padding: 1px 2px; border-radius: 2px; }
+.note .long { color: var(--muted); font-size: 12px; border-left: 3px solid var(--line); padding-left: 10px; margin-top: 14px; }
+/* Talk tab */
+.talk { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.slide { flex: 1; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); padding: 22px 26px; display: flex; flex-direction: column; position: relative; }
+.slide .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.slide h2 { margin: 6px 0 12px; font-size: 28px; line-height: 1.15; }
+.fig { flex: 1; display: grid; place-items: center; border: 2px dashed var(--line); border-radius: 6px; margin-bottom: 10px; outline-offset: 3px; }
+.fig.lit { outline: 3px solid var(--amber); border-style: solid; border-color: var(--ink); }
+.fig svg { width: 92%; height: auto; max-height: 100%; }
+.slide .read { font-size: 12px; color: var(--muted); }
+.slide .read a { color: var(--accent); }
+.deck-ctl { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.deck-ctl .dots { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.deck-ctl .dots i { width: 14px; height: 6px; background: var(--line); border-radius: 2px; } .deck-ctl .dots i.on { background: var(--accent); } .deck-ctl .dots i.cur { background: var(--amber); outline: 1px solid var(--ink); }
+.deck-ctl button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 5px; padding: 3px 9px; }
+/* Right page */
+.guide { display: flex; gap: 12px; align-items: flex-start; }
+.wiz { width: 44px; height: 56px; background: var(--accent); border-radius: 6px 6px 3px 3px; flex: none; position: relative; } .wiz::before { content: ""; position: absolute; left: 12px; top: -10px; width: 20px; height: 14px; background: var(--accent); clip-path: polygon(50% 0, 100% 100%, 0 100%); } .wiz::after { content: ""; position: absolute; left: 11px; top: 14px; width: 22px; height: 16px; background: #e8bf94; }
+.say { background: var(--paper); border: 2px solid var(--ink); border-radius: 8px; padding: 12px 14px; flex: 1; }
+.say small { display: block; color: var(--muted); margin-top: 8px; }
+.script .beat { padding: 8px 10px; border-left: 3px solid var(--line); margin-bottom: 8px; font-size: 14px; }
+.script .beat.now { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 18%, transparent); }
+.script code { display: block; font: 11px/1.4 ui-monospace, monospace; color: var(--muted); margin-bottom: 3px; }
+.foot { border-top: 2px solid var(--ink); background: var(--paper-2); padding: 8px 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.foot button { border: 1px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 5px; padding: 4px 11px; }
+.foot .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.foot .sp { margin-left: auto; color: var(--muted); }
+.notes { max-width: 1280px; margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 13px; }
+.notes div { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 10px 12px; } .notes b { display: block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<h1 class="cap">Questbook: Note and Talk tabs on the left page (mockup)</h1>
+<p class="cap">The left page gets the same tab strip as the right. The Note tab is today's full note. The Talk tab plays the lesson's deck. The same voiceover line lights a quote on the Note tab and moves the deck to a slide on the Talk tab. Click the tabs in the book, or the state buttons below.</p>
+<div class="state" role="group" aria-label="Mockup state">
+  <button data-s="note" aria-pressed="true">Note tab active</button>
+  <button data-s="talk" aria-pressed="false">Talk tab active</button>
+</div>
+
+<div class="book">
+  <!-- LEFT PAGE -->
+  <section class="leaf" aria-label="Left page">
+    <div class="tb" role="tablist" aria-label="Left page views">
+      <button role="tab" id="t-note" data-tab="note" aria-selected="true" aria-controls="p-note">Note</button>
+      <button role="tab" id="t-talk" data-tab="talk" aria-selected="false" aria-controls="p-talk">Talk <span style="font-weight:400">· 14 slides · 12 min</span></button>
+      <span class="meta" id="lmeta">Note · 3,203 words · 14 min read</span>
+    </div>
+    <div class="pane note" id="p-note" role="tabpanel" aria-labelledby="t-note" tabindex="0">
+      <h3>Set up the loop with one prompt</h3>
+      <p>The loop is five pieces: the front door, the plan, the checklist, the report and the human gate. <mark class="hl">The model is not in the contract. That is the point.</mark></p>
+      <h4>What the loop is</h4>
+      <p>Start with one short prompt and expect a small answer. If the answer does not fit on one screen, the prompt is doing too much, and the session will wander before it earns a check.</p>
+      <h4>Your standards are the contract you write</h4>
+      <p>A standard is a sentence a check can fail on. The standards are yours to write, because the loop only enforces what a person decided was worth enforcing.</p>
+      <h4>Step three: the checklist</h4>
+      <p>The checklist prints one verdict line when a session opens, so you know before the first edit whether the loop loaded.</p>
+      <p class="long">…2,600 more words below. This length is what the reviewer said was a lot, and it is why the Talk tab exists.</p>
+    </div>
+    <div class="pane talk" id="p-talk" role="tabpanel" aria-labelledby="t-talk" hidden>
+      <div class="slide" aria-live="polite">
+        <span class="eyebrow">Slide 2 of 14 · five pieces</span>
+        <h2>The loop is five pieces, and the model is not one of them</h2>
+        <div class="fig lit" role="img" aria-label="Five boxes in a row: front door, plan, checklist, report, human gate. The model sits outside the row.">
+          <svg viewBox="0 0 560 120" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="30" width="96" height="52" rx="6"/><rect x="116" y="30" width="96" height="52" rx="6"/><rect x="226" y="30" width="96" height="52" rx="6"/><rect x="336" y="30" width="96" height="52" rx="6"/><rect x="446" y="30" width="96" height="52" rx="6"/>
+              <rect x="226" y="96" width="96" height="20" rx="6" stroke-dasharray="5 4"/>
+            </g>
+            <g font-size="13" fill="currentColor" text-anchor="middle">
+              <text x="54" y="61">front door</text><text x="164" y="61">plan</text><text x="274" y="61">checklist</text><text x="384" y="61">report</text><text x="494" y="61">human gate</text><text x="274" y="110" font-size="11">the model</text>
+            </g>
+          </svg>
+        </div>
+        <span class="read">Read: <a href="#">Set up the loop with one prompt → What the loop is</a></span>
+      </div>
+      <div class="deck-ctl"><button aria-label="Previous slide">←</button><span class="dots" aria-hidden="true"><i class="on"></i><i class="cur"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button aria-label="Next slide">→</button></div>
+    </div>
+  </section>
+
+  <!-- RIGHT PAGE -->
+  <section class="leaf" aria-label="Right page">
+    <div class="tb" role="tablist" aria-label="Right page views">
+      <button role="tab" data-r="guide" aria-selected="true">Guide</button><button role="tab" data-r="script" aria-selected="false">Script</button><button role="tab" aria-selected="false">Runes</button><button role="tab" aria-selected="false">Pack</button>
+    </div>
+    <div class="pane" id="r-guide">
+      <div class="guide"><div class="wiz" aria-hidden="true"></div>
+        <div class="say"><b>Stop 1 · One prompt, five pieces</b><p style="margin:6px 0 0" id="say">The loop is five pieces. The model is not one of them, and that is the whole point of the contract.</p><small id="saysub">Lighting: the quote in the note.</small></div></div>
+    </div>
+    <div class="pane script" id="r-script" hidden>
+      <div class="beat now"><code id="c1">highlight: intro | The model is not in the contract.</code>The loop is five pieces. The model is not one of them.</div>
+      <div class="beat"><code>highlight: what-the-loop-is | Start with one short prompt</code>Start with one short prompt and expect a small answer.</div>
+      <div class="beat"><code>highlight: step-three-the-checklist | one verdict line</code>The checklist prints one verdict line.</div>
+    </div>
+    <div class="foot"><button>◀</button><button class="primary" aria-label="Play">▶ Play</button><button>▶▶</button><button>1.15×</button><span class="sp">Stop 1 of 3</span></div>
+  </section>
+</div>
+
+<div class="notes">
+  <div><b>Note tab</b>Unchanged from today: full note, quote highlight, bionic reading, text size.</div>
+  <div><b>Talk tab</b>The deck at /talks/loop-setup in embed mode. Same slide figures and speaker lines as the public talk.</div>
+  <div><b>Script highlighting</b>A beat gets an optional <code>slide:</code> line. The Script tab shows both targets, so you can check them.</div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+function setLeft(v) {
+  $$('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === v));
+  $('#p-note').hidden = v !== 'note'; $('#p-talk').hidden = v !== 'talk';
+  $('#lmeta').textContent = v === 'note' ? 'Note · 3,203 words · 14 min read' : 'Talk · slide 2 of 14';
+  $$('.state button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === v));
+  $('#saysub').textContent = v === 'note' ? 'Lighting: the quote in the note.' : 'Lighting: the five-piece figure on slide 2.';
+  $('#c1').textContent = v === 'note' ? 'highlight: intro | The model is not in the contract.' : 'slide: 2 | figure: five pieces';
+}
+$$('[data-tab]').forEach((b) => b.addEventListener('click', () => setLeft(b.dataset.tab)));
+$$('.state button').forEach((b) => b.addEventListener('click', () => setLeft(b.dataset.s)));
+$$('[data-r]').forEach((b) => b.addEventListener('click', () => {
+  $$('[data-r]').forEach((x) => x.setAttribute('aria-selected', x === b));
+  $('#r-guide').hidden = b.dataset.r !== 'guide'; $('#r-script').hidden = b.dataset.r !== 'script';
+}));
+</script>
+</body>
+</html>
