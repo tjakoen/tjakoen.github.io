@@ -221,6 +221,26 @@ not. Rather than cutting the plan, split:
 Both get full frontmatter and the footer. They cross-link each other. In the backlog they are logged
 as one entry, because they are one argument.
 
+## Every note has a talk
+
+A note is long on purpose, and a long note is a lot to ask of someone who only wants the shape. So every note
+ships with a talk version: a short deck of the same ideas, at the same address stem, so a reader can pick the
+form that fits the time they have. The note stays the source of truth. The talk is a cut of it, never a second
+argument.
+
+- **Where it lives.** view/pages/talks/<note-slug>.html, built to TALK-STANDARD, with the note's slug as the
+  deck's slug. A note without its talk is unfinished in the same way a note without its footer is.
+- **What it carries.** The note's own sections and figures, redrawn large enough for a projector. A slide
+  names the note section it comes from with data-sections, which is how the questbook moves the deck to the
+  right slide while a lesson plays.
+- **How it is shown.** In the Learn questbook the left page has a Note tab and a Talk tab, and the top of the
+  note says there is a talk and has a button that switches to it. On /talks it is listed under Talk versions of
+  notes, apart from the talks given to a room.
+- **What it never is.** A talk version is not an event. It carries no date, venue or audience. A talk given to
+  a room stays under Talks I have given, whether or not a note sits behind it.
+- **Draft with the note.** A note that is DRAFT has a DRAFT talk. Publishing the note publishes its talk in the
+  same commit.
+
 ## The footer (bottom of every note)
 
 The sign-off speaks only to the **content's authorship**, the same way a repo footer speaks to the

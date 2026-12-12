@@ -41,6 +41,7 @@ const DOCUMENT_PAGES = new Set([
   "pages/talks/every-time-it-was-wrong.html",
   "pages/talks/human-centered-design.html",
   "pages/talks/index.html",
+  "pages/talks/start-here.html",
   "pages/talks/ten-times-zero.html",
   "pages/teaching/index.html",
 ]);

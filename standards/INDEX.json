@@ -3343,7 +3343,7 @@
       "title": "NOTE-STANDARD.md — the note / blog-post standard",
       "summary": "How a note is put together - frontmatter, structure, the sign-off footer, plus a reusable drafting prompt.",
       "when": "Read this BEFORE creating or finishing any file under content/notes: a blog post, a note, the whitepaper. It owns the artifact (the frontmatter block, the stakes-first opener, the figure requirement, the exact sign-off footer, where the file lives); VOICE owns how the words read, so the two are read together, not instead of each other. Don't skip because the note is only a draft or because you already know the voice - a note missing its frontmatter, its figure, or its footer is unfinished no matter how well it reads.",
-      "lines": 307,
+      "lines": 327,
       "lead": {
         "lines": [
           14,
@@ -3471,11 +3471,22 @@
         },
         {
           "level": 2,
+          "heading": "Every note has a talk",
+          "anchor": "every-note-has-a-talk",
+          "lines": [
+            224,
+            242
+          ],
+          "summary": "A note is long on purpose, and a long note is a lot to ask of someone who only wants the shape.",
+          "refs": []
+        },
+        {
+          "level": 2,
           "heading": "The footer (bottom of every note)",
           "anchor": "the-footer-bottom-of-every-note",
           "lines": [
-            224,
-            244
+            244,
+            264
           ],
           "summary": "The sign-off speaks only to the content's authorship, the same way a repo footer speaks to the code's.",
           "refs": [
@@ -3489,8 +3500,8 @@
           "heading": "Guardrails (this repo is public)",
           "anchor": "guardrails-this-repo-is-public",
           "lines": [
-            246,
-            258
+            266,
+            278
           ],
           "summary": "Non-negotiable, and they precede voice, a specific being real doesn't make it publishable: No em-dashes, no backticks in prose.",
           "refs": [
@@ -3504,8 +3515,8 @@
           "heading": "The prompt (paste into Claude Code to draft or finish a note)",
           "anchor": "the-prompt-paste-into-claude-code-to-draft-or-finish-a-note",
           "lines": [
-            260,
-            307
+            280,
+            327
           ],
           "summary": "A projection of how these notes already get made.",
           "refs": []
