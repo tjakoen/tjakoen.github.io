@@ -421,6 +421,15 @@
       if (!button || button.disabled || button.hidden || !button.getClientRects().length) return;
       e.preventDefault(); button.click();
     });
+    /* With the talk showing, left and right turn its slides wherever focus is in the book. Inside the deck's own frame the deck
+       handles the arrows itself, so this only covers focus on the book's own controls and page. */
+    root.addEventListener('keydown', (e) => {
+      if (talk.view !== 'talk' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.isComposing || ui.reward.open || ui.confirm.open) return;
+      if (e.target.closest?.('input,textarea,select,[contenteditable],[role="tab"],summary,.route-picker')) return;
+      e.preventDefault();
+      root.querySelector('.bk__talk iframe').contentWindow?.postMessage({ type: 'talk:step', by: e.key === 'ArrowLeft' ? -1 : 1 }, location.origin);
+    });
     root.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (root.querySelector('figure.bk__fig-modal')) { e.stopPropagation(); toggleFigureModal(null); return; }
@@ -1004,10 +1013,10 @@
       talk.loaded = talk.slug; talk.slides = [];
       frame.addEventListener('load', () => {
         try { talk.slides = [...frame.contentDocument.querySelectorAll('.presentation__slide')].map((s) => ({ id: s.dataset.id || '', sections: (s.dataset.sections || '').split(/\s+/).filter(Boolean) })); } catch { talk.slides = []; }
-        talkFollow();
+        talkFollow(); try { frame.contentWindow.focus(); } catch { /* the frame is not ready: a click will focus it */ }
       }, { once: true });
       frame.src = '/talks/' + talk.slug + '?embed#1';
-    } else if (view === 'talk') talkFollow();
+    } else if (view === 'talk') { talkFollow(); try { frame.contentWindow.focus(); } catch { /* not ready */ } }
     else if (!S.solo && !S.reader && !S.ended && S.lesson) { const beat = beatOf(); light(beat.section, beat.quote, beat.figure); }
   }
   /* The slide for the current beat: the nth slide of its section, where n is how many earlier beats in this stop named the same section. */
