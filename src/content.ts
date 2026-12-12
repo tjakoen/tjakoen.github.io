@@ -26,7 +26,7 @@ import { servedDiagramRenderer } from "./diagrams.ts";
 import { highlightedCodeBlock } from "./content-code.ts";
 import { join, basename } from "node:path";
 import { readdir, lstat } from "node:fs/promises";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { buildKnowledge, type KnowledgeSource } from "./ai/knowledge.ts";
 import { createKnowledgeCache } from "./ai/knowledge-cache.ts";
 import { SITE } from "./seo.ts";
@@ -269,7 +269,7 @@ function shellChrome(inject: string, injectHead = ""): PageChrome {
     // spliced INTO the body after the note head rather than emitted before it, because it belongs
     // under the masthead and above the first section, not above the title.
     const contents = kind === "entry" && isNoteCollection(collection.prefix) && frontmatter
-      ? renderNoteContents(body, frontmatter) : "";
+      ? renderNoteContents(body, frontmatter) + (slug ? renderNoteTalk(slug) : "") : "";
     // A note may open with its own start button. That call to action belongs directly under the
     // subtitle, above the generated contents block, not below it.
     const leadingStart = body.match(/<p class="nest-start"(?: hidden)?>[\s\S]*?<\/p>/)?.[0] ?? "";
@@ -1416,6 +1416,23 @@ export const kindLabel = (kind: string): string =>
 const CONTENTS_MIN_SECTIONS = 2;
 
 const stripTags = (html: string) => html.replace(/<[^>]*>/g, "");
+/** Every note has a talk version (standards/NOTE-STANDARD.md, "Every note has a talk"). The link sits right under the
+ * summary and contents block. In the Learn questbook this same block is copied onto the left page, where a click on
+ * data-note-talk switches to the Talk tab instead of leaving the book. A note whose talk is not written yet shows nothing. */
+function renderNoteTalk(slug: string): string {
+  if (!/^[a-z0-9-]+$/.test(slug)) return "";
+  const deck = join(import.meta.dir, "..", "view", "pages", "talks", `${slug}.html`);
+  if (!existsSync(deck)) return "";
+  const html = readFileSync(deck, "utf8");
+  const slides = (html.match(/class="presentation__slide"/g) ?? []).length;
+  const minutes = html.match(/data-minutes="(\d+)"/)?.[1];
+  const facts = [slides ? `${slides} slides` : "", minutes ? `about ${minutes} minutes` : ""].filter(Boolean).join(", ");
+  return `\n<aside class="note-talk" data-note-talk aria-label="Talk version">
+  <p class="note-talk__text"><strong>Short on time? This note is also a talk.</strong> ${facts ? `${escapeHtml(facts)[0]!.toUpperCase()}${escapeHtml(facts).slice(1)}, ` : ""}the same ideas with the figures bigger.</p>
+  <a class="note-talk__go" href="/talks/${slug}" data-note-talk-link>Open the talk</a>
+</aside>`;
+}
+
 function renderNoteContents(body: string, frontmatter: Record<string, unknown> | undefined): string {
   const heads = [...body.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)]
     .map((m) => ({ id: m[1] ?? "", label: stripTags(m[2] ?? "").trim() }))

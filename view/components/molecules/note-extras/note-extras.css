@@ -21,3 +21,10 @@
 
 .note-share__link { margin: var(--space-2) 0 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-soft);
   border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; user-select: all; }
+
+/* The talk version link under a note's summary (renderNoteTalk in src/content.ts). */
+.note-talk { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 1rem 0; padding: .7rem 1rem;
+  border: 1px solid var(--color-line); border-left: 4px solid var(--color-accent, currentColor); border-radius: 6px; }
+.note-talk__text { margin: 0; flex: 1 1 18rem; font-size: .95em; }
+.note-talk__go { margin-left: auto; padding: .35rem .9rem; border: 1px solid currentColor; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.note-talk__go:hover, .note-talk__go:focus-visible { background: var(--color-fg); color: var(--color-bg); }

@@ -140,6 +140,7 @@
   }
   /* Lights the quote inside its section. If the quote is gone the heading is lit instead, which is still addressable (plans/quest-lessons.md, rule 7). */
   function light(sectionId, quote, figure) {
+    if (talk.view === 'talk') { talkFollow(); return true; }
     if (figure) return lightFigure(sectionId, figure);
     clearMarks();
     const nodes = sectionNodes(sectionId), want = squash(quote); let norm = ''; const map = [];
@@ -349,7 +350,7 @@
           <button class="bk__x" aria-label="Back to map" title="Back to map">${icon('m6 6 12 12M18 6 6 18')}</button></div>
         <div class="bk__pg"><button data-page="note">Note</button><button data-page="guide">Lesson</button></div></div>
       <div class="tb bk__tabs" role="tablist" aria-label="Questbook pages"><span id="bk-tab-book" data-tab="book" role="tab" aria-controls="bk-current">Guide</span><span id="bk-tab-script" data-tab="script" role="tab" aria-controls="bk-extra">Script</span><span id="bk-tab-runes" data-tab="runes" role="tab" aria-controls="bk-extra">Runes</span><span id="bk-tab-pack" data-tab="pack" role="tab" aria-controls="bk-extra">Pack</span></div>
-      <div class="leaf bk__leafnote"><div class="bk__note" tabindex="0" role="region" aria-label="Lesson note"></div></div>
+      <div class="leaf bk__leafnote"><div class="tb bk__ltabs" role="tablist" aria-label="Left page views" hidden><span id="bk-ltab-note" role="tab" data-ltab="note" tabindex="0" aria-controls="bk-note">Note</span><span id="bk-ltab-talk" role="tab" data-ltab="talk" tabindex="0" aria-controls="bk-talk">Talk</span></div><div class="bk__note" id="bk-note" tabindex="0" role="tabpanel" aria-label="Lesson note"></div><div class="bk__talk" id="bk-talk" role="tabpanel" aria-label="Talk version" hidden><iframe title="Talk version of the note" loading="lazy"></iframe></div></div>
       <div class="leaf bk__leafguide"><div class="bk__guide" id="bk-current" role="tabpanel" aria-labelledby="bk-tab-book"></div><div class="bk__alt" id="bk-extra" role="tabpanel" hidden></div>
         <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button><button data-do="nextquest" hidden>Next quest</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
@@ -397,6 +398,10 @@
         const beat = beatOf(); light(beat.section, beat.quote, beat.figure); markRunes(beat);
       }
     });
+    root.querySelector('.bk__ltabs').addEventListener('click', (e) => { const t = e.target.closest('[data-ltab]'); if (t) showLeft(t.dataset.ltab); });
+    root.querySelector('.bk__ltabs').addEventListener('keydown', (e) => { const t = e.target.closest('[data-ltab]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showLeft(t.dataset.ltab); } });
+    /* The talk link under a note's summary is the same block the note page shows; in the book it switches tabs instead of leaving. */
+    ui.note.addEventListener('click', (e) => { const a = e.target.closest('[data-note-talk-link]'); if (a) { e.preventDefault(); showLeft('talk'); root.querySelector('#bk-ltab-talk').focus(); } });
     const expand = root.querySelector('[data-expand]');
     expand.addEventListener('click', () => setFull(!root.classList.contains('bk--full')));
     document.addEventListener('click', (e) => { if (ui.stopPicker?.open && !ui.stopPicker.contains(e.target)) ui.stopPicker.open = false; }, true);
@@ -972,6 +977,41 @@
     const box = ui.note.getBoundingClientRect(), at = target.getBoundingClientRect();
     if (at.bottom < box.top || at.top > box.bottom) scrollNote(target);
   }
+  /* ---------- the Talk tab: the note's talk version beside the note (standards/NOTE-STANDARD.md, "Every note has a talk") ----------
+     The deck is /talks/<slug>?embed in an iframe. Each slide names the note sections it comes from (data-sections), so a lesson beat
+     that lights a section in the Note tab moves the deck to that section's slide in the Talk tab. A section with several beats walks
+     through its slides in order. */
+  const talk = { slug: '', view: 'note', slides: [], loaded: '' };
+  function talkSlugIn(box) { const a = box && box.querySelector('[data-note-talk-link]'); return a ? a.getAttribute('href').replace(/^\/talks\//, '') : ''; }
+  function setLeftTabs(slug) {
+    talk.slug = slug || ''; talk.view = 'note';
+    const tabs = root.querySelector('.bk__ltabs'); tabs.hidden = !talk.slug;
+    showLeft('note');
+  }
+  function showLeft(view) {
+    talk.view = view;
+    const tabs = root.querySelector('.bk__ltabs'), pane = root.querySelector('.bk__talk'), frame = pane.querySelector('iframe');
+    tabs.querySelectorAll('[data-ltab]').forEach((t) => { const on = t.dataset.ltab === view; t.toggleAttribute('data-on', on); t.setAttribute('aria-selected', String(on)); });
+    ui.note.hidden = view === 'talk'; pane.hidden = view !== 'talk';
+    if (view === 'talk' && talk.slug && talk.loaded !== talk.slug) {
+      talk.loaded = talk.slug; talk.slides = [];
+      frame.addEventListener('load', () => {
+        try { talk.slides = [...frame.contentDocument.querySelectorAll('.presentation__slide')].map((s) => ({ id: s.dataset.id || '', sections: (s.dataset.sections || '').split(/\s+/).filter(Boolean) })); } catch { talk.slides = []; }
+        talkFollow();
+      }, { once: true });
+      frame.src = '/talks/' + talk.slug + '?embed#1';
+    } else if (view === 'talk') talkFollow();
+    else if (!S.solo && !S.reader && !S.ended && S.lesson) { const beat = beatOf(); light(beat.section, beat.quote, beat.figure); }
+  }
+  /* The slide for the current beat: the nth slide of its section, where n is how many earlier beats in this stop named the same section. */
+  function talkFollow() {
+    if (talk.view !== 'talk' || !S.lesson || S.solo || S.reader || S.ended) return;
+    const beat = beatOf(); if (!beat) return;
+    const here = talk.slides.filter((s) => s.sections.includes(beat.section));
+    if (!here.length) return;
+    const nth = stopOf().beats.slice(0, S.beat).filter((b) => b.section === beat.section).length;
+    root.querySelector('.bk__talk iframe').contentWindow?.postMessage({ type: 'talk:goto', id: here[Math.min(nth, here.length - 1)].id }, location.origin);
+  }
   async function mountNote(slug, request) {
     diagramListeners?.abort();
     clearMarks(); ui.noteBody = null;
@@ -982,6 +1022,7 @@
       const box = note.cloneNode(true);
       if (root.classList.contains('bk--bionic')) setNoteBionic(box, true);
       ui.note.replaceChildren(box); ui.noteBody = box; ui.note.scrollTop = 0;
+      setLeftTabs(talkSlugIn(box));
       Promise.all([mountNoteDiagrams(box), mountNoteFigures(box)]).then(() => { if (request === navigation && ui.noteBody === box) keepPlace(); });
     }
     catch {

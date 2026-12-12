@@ -320,3 +320,12 @@ body[data-deck-only] > .presentation { height: 100dvh; }
 [data-screen="talk"] [data-channel="hcd"] .twohands.full svg.fig { position: absolute; right: 5vw; top: 2vh; height: 86vh; width: auto; max-height: none; max-width: 52vw; }
 [data-screen="talk"] [data-channel="hcd"] svg.fig.big { max-height: 58vh; width: 100%; }
 [data-screen="talk"] [data-channel="hcd"] .twohands.stack.tall svg.fig { max-height: 52vh; }
+
+/* Inside the questbook's Talk tab (scripts/talk-embed.js sets data-embed): the book owns the chrome, so the deck's own bar,
+   present, presenter and overview controls step aside and the slide gets the whole frame. */
+html[data-embed] .presentation__bar,
+html[data-embed] [data-present-toggle],
+html[data-embed] [data-ctl="presenter"],
+html[data-embed] [data-ctl="grid"] { display: none; }
+/* The book follows a lesson, not a presenter: show each slide whole instead of staging its fragments. */
+html[data-embed] .presentation .frag { opacity: 1; transform: none; transition: none; }

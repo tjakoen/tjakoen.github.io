@@ -27,6 +27,9 @@ h1.cap { font-size: 14px; margin: 0 0 4px; } p.cap { margin: 0 0 14px; color: va
 /* Note tab */
 .note h3 { margin: 0 0 8px; font-size: 20px; } .note h4 { margin: 18px 0 4px; font-size: 15px; }
 .note p { margin: 0 0 10px; color: var(--ink); }
+.talkbar { display: flex; gap: 10px; align-items: center; border: 2px solid var(--ink); border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); padding: 9px 12px; margin: 0 0 14px; font-size: 13px; }
+.talkbar .tk { font-size: 20px; color: var(--accent); } .talkbar b { display: block; }
+.talkbar button { margin-left: auto; flex: none; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
 mark.hl { background: var(--hl); color: inherit; padding: 1px 2px; border-radius: 2px; }
 .note .long { color: var(--muted); font-size: 12px; border-left: 3px solid var(--line); padding-left: 10px; margin-top: 14px; }
 /* Talk tab */
@@ -77,6 +80,11 @@ mark.hl { background: var(--hl); color: inherit; padding: 1px 2px; border-radius
     </div>
     <div class="pane note" id="p-note" role="tabpanel" aria-labelledby="t-note" tabindex="0">
       <h3>Set up the loop with one prompt</h3>
+      <aside class="talkbar" aria-label="Talk version">
+        <span class="tk" aria-hidden="true">▣</span>
+        <span><b>Short on time? This note is also a talk.</b> 14 slides, about 12 minutes, the same ideas with the figures bigger.</span>
+        <button type="button" data-jump="talk">Switch to the talk</button>
+      </aside>
       <p>The loop is five pieces: the front door, the plan, the checklist, the report and the human gate. <mark class="hl">The model is not in the contract. That is the point.</mark></p>
       <h4>What the loop is</h4>
       <p>Start with one short prompt and expect a small answer. If the answer does not fit on one screen, the prompt is doing too much, and the session will wander before it earns a check.</p>
@@ -141,6 +149,7 @@ function setLeft(v) {
   $('#saysub').textContent = v === 'note' ? 'Lighting: the quote in the note.' : 'Lighting: the five-piece figure on slide 2.';
   $('#c1').textContent = v === 'note' ? 'highlight: intro | The model is not in the contract.' : 'slide: 2 | figure: five pieces';
 }
+$$('[data-jump]').forEach((b) => b.addEventListener('click', () => { setLeft(b.dataset.jump); $('#t-talk').focus(); }));
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => setLeft(b.dataset.tab)));
 $$('.state button').forEach((b) => b.addEventListener('click', () => setLeft(b.dataset.s)));
 $$('[data-r]').forEach((b) => b.addEventListener('click', () => {
