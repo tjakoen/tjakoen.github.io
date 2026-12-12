@@ -350,8 +350,11 @@ html[data-embed] .presentation .frag { opacity: 1; transform: none; transition: 
 /* The book drives the embedded deck, so the theme and notes buttons are noise there. */
 html[data-embed] [data-ctl="notes"], html[data-embed] [data-toggle-scheme] { display: none; }
 
-/* The element a spoken line is about, while the book plays the lesson (scripts/talk-embed.js). Weight and an outline, not a hue. */
-.talk-lit { outline: 3px solid var(--color-fg); outline-offset: 6px; border-radius: 4px; background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+/* The element a spoken line is about, while the book plays the lesson (scripts/talk-embed.js). It is the questbook's own highlight, the same
+   accent outline the note gets on a quote (.hl) and the same outline with a soft halo on a figure (.hl-fig), so the note and the talk light up alike. */
+.talk-lit { outline: 2px solid var(--color-accent); outline-offset: 2px; background: transparent; }
+.talk-lit[role="img"], .talk-lit.fig { outline-width: 3px; outline-offset: 4px; box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .talk-lit { transition: box-shadow .25s, outline-color .25s; } }
 /* Back to the note, top right of the embedded deck. */
 .talk-back { position: absolute; top: 10px; right: 10px; z-index: 5; width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
   background: var(--color-bg); color: var(--color-fg); border: 1px solid var(--color-line); border-radius: var(--radius-sm); cursor: pointer; }
