@@ -981,7 +981,7 @@
      The deck is /talks/<slug>?embed in an iframe. Each slide names the note sections it comes from (data-sections), so a lesson beat
      that lights a section in the Note tab moves the deck to that section's slide in the Talk tab. A section with several beats walks
      through its slides in order. */
-  const MONITOR_ICON = 'M3 5h18v12H3zM9 21h6M12 17v4', BOOK_ICON = 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M19 17H6';
+  const MONITOR_ICON = 'M3 5h18v12H3zM9 21h6M12 17v4', NOTE_ICON = 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h4';
   const talk = { slug: '', view: 'note', slides: [], loaded: '', full: null };
   function talkSlugIn(box) { const a = box && box.querySelector('[data-note-talk-link]'); return a ? a.getAttribute('href').replace(/^\/talks\//, '') : ''; }
   function setLeftTabs(slug) {
@@ -993,7 +993,7 @@
   function showLeft(view) {
     talk.view = view;
     const pane = root.querySelector('.bk__talk'), frame = pane.querySelector('iframe'), btn = root.querySelector('[data-talk]');
-    btn.setAttribute('aria-pressed', String(view === 'talk')); btn.innerHTML = view === 'talk' ? icon(BOOK_ICON) : icon(MONITOR_ICON);
+    btn.setAttribute('aria-pressed', String(view === 'talk')); btn.innerHTML = view === 'talk' ? icon(NOTE_ICON) : icon(MONITOR_ICON);
     btn.setAttribute('aria-label', view === 'talk' ? 'Show the note' : 'Show the talk version'); btn.title = btn.getAttribute('aria-label');
     /* The talk gets the whole page: the book expands for it and goes back to how the reader had it. */
     if (view === 'talk' && talk.full === null) { talk.full = root.classList.contains('bk--full'); if (!talk.full) setFull(true); }
