@@ -294,7 +294,7 @@ body[data-deck-only] > .presentation { height: 100dvh; }
 [data-screen="talk"] .read { font-size: calc(var(--u) * 1.7); color: var(--color-muted); margin-top: calc(var(--u) * 2.5); }
 [data-screen="talk"] .read a { color: inherit; }
 /* A figure shares its slide with a headline, beats and a read line, so it yields height first. */
-[data-screen="talk"] [data-channel="hcd"] svg.fig { max-height: 52vh; }
+[data-screen="talk"] [data-channel="hcd"] svg.fig { max-height: 44vh; }
 
 /* Photos and labelled sketches on the design deck. Height is capped so a slide never scrolls. */
 [data-screen="talk"] [data-channel="hcd"] .shot { margin: calc(var(--u) * 3) 0 0; }
@@ -307,11 +307,11 @@ body[data-deck-only] > .presentation { height: 100dvh; }
 [data-screen="talk"] [data-channel="hcd"] .twohands { width: 100%; grid-template-columns: 2fr 5fr; gap: calc(var(--u) * 3); }
 
 /* the atomic ladder is wide and flat: let it take the slide width */
-[data-screen="talk"] [data-channel="hcd"] svg.fig.atomic { width: 100%; max-width: 100%; max-height: 56vh; }
+[data-screen="talk"] [data-channel="hcd"] svg.fig.atomic { width: 100%; max-width: 100%; max-height: 50vh; }
 
 /* A wide, short figure goes above its beats so it can use the full slide width. */
 [data-screen="talk"] [data-channel="hcd"] .twohands.stack { grid-template-columns: 1fr; gap: calc(var(--u) * 2); }
-[data-screen="talk"] [data-channel="hcd"] .twohands.stack svg.fig { order: -1; width: 100%; max-height: 40vh; }
+[data-screen="talk"] [data-channel="hcd"] .twohands.stack svg.fig { order: -1; width: 100%; max-height: 36vh; }
 [data-screen="talk"] [data-channel="hcd"] .twohands.stack .beats { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: calc(var(--u) * 2) calc(var(--u) * 3); }
 [data-screen="talk"] [data-channel="hcd"] .twohands.stack .beats li { font-size: calc(var(--u) * 2.2) !important; line-height: 1.3; }
 /* A portrait phone screen takes the right half of the slide at full height. */
@@ -319,8 +319,21 @@ body[data-deck-only] > .presentation { height: 100dvh; }
 [data-screen="talk"] [data-channel="hcd"] .twohands.full .beats { max-width: 36vw; }
 [data-screen="talk"] [data-channel="hcd"] .twohands.full svg.fig { position: absolute; right: 3vw; top: 2vh; height: 86vh; width: auto; max-height: none; max-width: 50vw; }
 [data-screen="talk"] [data-channel="hcd"] .presentation__slide:has(.twohands.full) .slide-head { max-width: 36vw; }
-[data-screen="talk"] [data-channel="hcd"] svg.fig.big { max-height: 58vh; width: 100%; }
-[data-screen="talk"] [data-channel="hcd"] .twohands.stack.tall svg.fig { max-height: 52vh; }
+/* On a narrow or portrait screen the phone cannot sit beside the text: it stacks under the headline and the beats follow. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  [data-screen="talk"] [data-channel="hcd"] .twohands.full { display: flex; flex-direction: column; }
+  [data-screen="talk"] [data-channel="hcd"] .twohands.full svg.fig { position: static; order: -1; height: auto; width: auto; max-width: 100%; max-height: 34vh; align-self: center; margin-bottom: calc(var(--u) * 2); }
+  [data-screen="talk"] [data-channel="hcd"] .twohands.full .beats { max-width: none; }
+  [data-screen="talk"] [data-channel="hcd"] .presentation__slide:has(.twohands.full) .slide-head { max-width: none; }
+}
+[data-screen="talk"] [data-channel="hcd"] svg.fig.big { max-height: 44vh; width: 100%; }
+/* Headlines here are short questions and read best on one line; the grain default breaks them at 26 characters. */
+[data-screen="talk"] [data-channel="hcd"] .slide-head[data-size="sm"] { max-width: 40ch; }
+/* The closing claim runs wide and short here: two lines read as one thought, three lines cost the figure its height. */
+[data-screen="talk"] [data-channel="hcd"] .claim { max-width: 58ch; margin-top: calc(var(--u) * 2.5); }
+/* A slide that carries a closing claim under its figure gives the figure less height, so the deck never has to shrink the type to fit. */
+[data-screen="talk"] [data-channel="hcd"] .presentation__slide:has(.claim) svg.fig:not(.atomic):not(.big) { max-height: 38vh; }
+[data-screen="talk"] [data-channel="hcd"] .twohands.stack.tall svg.fig { max-height: 46vh; }
 
 /* Inside the questbook's Talk tab (scripts/talk-embed.js sets data-embed): the book owns the chrome, so the deck's own bar,
    present, presenter and overview controls step aside and the slide gets the whole frame. */
@@ -348,6 +361,8 @@ html[data-embed] .presentation .frag { opacity: 1; transform: none; transition: 
   [data-screen="talk"] .presentation__ctl { min-width: 44px; height: 44px; font-size: 1.1rem; }
   [data-screen="talk"] .presentation__ctl[data-wide] { min-width: 4.5rem; font-size: .85rem; }
 }
+/* Between the phone breakpoint and a small laptop the dot row runs into the control cluster, so the counter carries position alone. */
+@media (max-width: 900px) { [data-screen="talk"] .presentation__dots { display: none; } }
 /* The book drives the embedded deck, so the theme and notes buttons are noise there. */
 html[data-embed] [data-ctl="notes"], html[data-embed] [data-toggle-scheme] { display: none; }
 
@@ -366,3 +381,7 @@ html[data-embed] [data-ctl="notes"], html[data-embed] [data-toggle-scheme] { dis
 [data-screen="talk"] [data-channel="hcd"] .trio svg.fig { width: 100%; max-height: 40vh; margin: 0; border: 1px solid var(--color-line); border-radius: 8px; }
 [data-screen="talk"] [data-channel="hcd"] .trio figcaption { font-size: calc(var(--u) * 2.1); line-height: 1.3; margin-top: calc(var(--u) * 1.5); }
 [data-screen="talk"] [data-channel="hcd"] .trio figcaption p { margin: 0 0 calc(var(--u) * 0.5); }
+
+/* The title slide's signature: the name on its own line and the roles under it, held to the width of the rule above so it reads as one block. */
+[data-screen="talk"] [data-channel="hcd"] [data-title="Title"] .slide-sig { max-width: 48ch; font-size: calc(var(--u) * 2.4); line-height: 1.3; }
+[data-screen="talk"] [data-channel="hcd"] [data-title="Title"] .slide-sig__role { display: block; margin-top: calc(var(--u) * 0.6); font-size: calc(var(--u) * 1.9); color: var(--color-muted); }
