@@ -332,7 +332,7 @@ body[data-deck-only] > .presentation { height: 100dvh; }
 /* The closing claim runs wide and short here: two lines read as one thought, three lines cost the figure its height. */
 [data-screen="talk"] [data-channel="hcd"] .claim { max-width: 58ch; margin-top: calc(var(--u) * 2.5); }
 /* A slide that carries a closing claim under its figure gives the figure less height, so the deck never has to shrink the type to fit. */
-[data-screen="talk"] [data-channel="hcd"] .presentation__slide:has(.claim) svg.fig:not(.atomic):not(.big) { max-height: 38vh; }
+[data-screen="talk"] [data-channel="hcd"] .presentation__slide:has(.claim) .presentation__body > svg.fig:not(.atomic):not(.big) { max-height: 38vh; }
 [data-screen="talk"] [data-channel="hcd"] .twohands.stack.tall svg.fig { max-height: 46vh; }
 
 /* Inside the questbook's Talk tab (scripts/talk-embed.js sets data-embed): the book owns the chrome, so the deck's own bar,
