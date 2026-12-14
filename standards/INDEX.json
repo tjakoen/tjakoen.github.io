@@ -1915,6 +1915,7 @@
         "brief",
         "dashboard",
         "readme",
+        "talk-standard",
         "voice",
         "which-skill"
       ]
@@ -3529,6 +3530,7 @@
       "refsIn": [
         "readme",
         "readme-standard",
+        "talk-standard",
         "voice",
         "which-skill"
       ]
@@ -3737,7 +3739,7 @@
       "title": "standards/ — how I build, write, and work with AI",
       "summary": "The index - one line per standard, so a reader loads one file, not nineteen.",
       "when": null,
-      "lines": 121,
+      "lines": 122,
       "lead": null,
       "sections": [
         {
@@ -3746,7 +3748,7 @@
           "anchor": "the-standards",
           "lines": [
             26,
-            58
+            59
           ],
           "summary": "A table: Read this when you're…, Standard, In one line.",
           "refs": [
@@ -3805,6 +3807,9 @@
               "to": "note-standard"
             },
             {
+              "to": "talk-standard"
+            },
+            {
               "to": "tour-standard"
             },
             {
@@ -3844,8 +3849,8 @@
           "heading": "How they fit together",
           "anchor": "how-they-fit-together",
           "lines": [
-            60,
-            112
+            61,
+            113
           ],
           "summary": "AI-DEVELOPMENT + SESSION-LOOP are the engineering pair: the first is the standards, the second is the session mechanics that run against them.",
           "refs": []
@@ -3855,8 +3860,8 @@
           "heading": "The one rule this folder lives by",
           "anchor": "the-one-rule-this-folder-lives-by",
           "lines": [
-            114,
-            121
+            115,
+            122
           ],
           "summary": "Single source of truth, everywhere.",
           "refs": []
@@ -3887,6 +3892,7 @@
         "prompt",
         "readme-standard",
         "session-loop",
+        "talk-standard",
         "tour-standard",
         "tree",
         "voice",
@@ -4055,6 +4061,136 @@
         "prompt",
         "readme",
         "which-skill"
+      ]
+    },
+    {
+      "slug": "talk-standard",
+      "file": "standards/TALK-STANDARD.md",
+      "url": "https://portfolio.tjakoen.com/standards/talk-standard",
+      "skill": "talk-standard",
+      "title": "TALK-STANDARD.md — the talk standard",
+      "summary": "How a talk deck is built here - the page contract, the shape of a talk version of a note, what a slide may carry, how every slide gets a figure, how the questbook follows it, and which of it a test enforces.",
+      "when": "Read this BEFORE building or editing any file under view/pages/talks: a talk version of a note, a talk given to a room, or the generator that cuts one from a note. It owns the artifact (the page contract, the slide anatomy, the figure rule, the wiring the Learn questbook follows, the index listing); NOTE-STANDARD owns the rule that every note has one, FIGURES owns how a figure is drawn, and VOICE owns how the words read. Don't skip because a deck already exists to copy - the decks differ on purpose in what they say, and the parts that must not differ are the ones this file lists.",
+      "lines": 154,
+      "lead": {
+        "lines": [
+          14,
+          28
+        ],
+        "summary": "A talk is a note cut down to the size of a projector."
+      },
+      "sections": [
+        {
+          "level": 2,
+          "heading": "The page contract",
+          "anchor": "the-page-contract",
+          "lines": [
+            30,
+            45
+          ],
+          "summary": "Every deck, of either kind, is one HTML file at view/pages/talks/.html and the slug is the address: /talks/.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "The shape of a talk version",
+          "anchor": "the-shape-of-a-talk-version",
+          "lines": [
+            47,
+            64
+          ],
+          "summary": "Length. Six to eighteen slides.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "Every slide has a picture",
+          "anchor": "every-slide-has-a-picture",
+          "lines": [
+            66,
+            81
+          ],
+          "summary": "The reason a talk exists is that a figure can carry what a paragraph cannot.",
+          "refs": [
+            {
+              "to": "figures"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "heading": "Words and type",
+          "anchor": "words-and-type",
+          "lines": [
+            83,
+            91
+          ],
+          "summary": "Headlines are a whole sentence and stay under ninety characters.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "Wiring to the questbook",
+          "anchor": "wiring-to-the-questbook",
+          "lines": [
+            93,
+            109
+          ],
+          "summary": "A talk version is played in an iframe on the left page of the Learn book while the lesson's script plays on the right.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "Small screens",
+          "anchor": "small-screens",
+          "lines": [
+            111,
+            115
+          ],
+          "summary": "A deck is read on a phone as often as on a projector, so the sizes never assume a wide window.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "The index",
+          "anchor": "the-index",
+          "lines": [
+            117,
+            122
+          ],
+          "summary": "The talks index has two lists with a heading each.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "Making one",
+          "anchor": "making-one",
+          "lines": [
+            124,
+            138
+          ],
+          "summary": "The generator cuts the deterministic part and the person does the rest.",
+          "refs": []
+        },
+        {
+          "level": 2,
+          "heading": "What is enforced and what is judged",
+          "anchor": "what-is-enforced-and-what-is-judged",
+          "lines": [
+            140,
+            154
+          ],
+          "summary": "A table: Rule, Enforced by.",
+          "refs": []
+        }
+      ],
+      "refsOut": [
+        "figures",
+        "note-standard",
+        "voice"
+      ],
+      "refsIn": [
+        "readme"
       ]
     },
     {
@@ -4608,6 +4744,7 @@
         "note-standard",
         "readme",
         "readme-standard",
+        "talk-standard",
         "which-skill"
       ]
     },
