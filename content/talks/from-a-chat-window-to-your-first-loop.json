@@ -1,0 +1,8 @@
+{
+  "slides": {
+    "what-changes-when-its-in-your-project": { "fig": { "kind": "flow", "labels": ["A harness opens in your project folder", "It reads, edits and runs commands", "The project becomes the memory"], "emph": 2 } },
+    "any-harness-works": { "fig": { "kind": "cards", "labels": ["Claude", "Codex", "DeepSeek"], "emph": 0, "name": "Three harnesses the same three files work in: Claude, Codex and DeepSeek." } },
+    "when-you-want-the-full-version": { "head": "A loop with five files you use beats one with twenty you don't.", "fig": { "kind": "cards", "labels": ["Five files you use", "Twenty you don't"], "emph": 0 } },
+    "your-turn": { "head": "In a fresh session, ask the AI to find the plan.", "fig": { "kind": "flow", "labels": ["Open a fresh session", "Ask it to find the plan", "It says where it found it"], "emph": 1 } }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "slides": {
+    "what-a-model-intelligence-layer-is": { "head": "It owns four decisions.", "fig": { "kind": "cards", "labels": ["Which model plays which role", "Whether that choice was obeyed", "What happens when the model runs out", "What the run cost and where the prompt went"], "emph": 2 } },
+    "the-registry-and-tiers-instead-of-models": { "fig": { "kind": "flow", "labels": ["Work names a tier", "The registry names today's model"], "emph": 1 } },
+    "the-guard-that-restarts-a-session-on-the-wrong-model": { "head": "A rule that lives in a document is a suggestion.", "fig": { "kind": "flow", "labels": ["A rule in a document: a suggestion", "A guard that restarts the session: enforced"], "emph": 1 } },
+    "hard-work-is-delegated-never-switched-to": { "head": "Hard work is delegated, never switched to.", "fig": { "kind": "flow", "labels": ["The main session stays on the main model", "Hand one piece to a subagent", "Pinned to the strong tier"], "emph": 1 } },
+    "the-paid-route-needs-my-typed-approval": { "fig": { "kind": "flow", "labels": ["Escalate to the paid route", "Leave a record: the reason, the source model, the role", "I type approve on a terminal"], "emph": 2 } },
+    "work-is-a-different-lane-enforced-three-ways": { "head": "Everything above is for my personal projects.", "fig": { "kind": "cards", "labels": ["An account check on every prompt", "The route check refuses in a work context", "An unidentified machine is refused"], "emph": 0 } },
+    "build-your-own": { "fig": { "kind": "cards", "labels": ["1  A registry", "2  Pins that check", "3  A main-model guard", "4  A route check", "5  A clearance answer per repository", "6  A cost order"], "emph": 0, "name": "What to build, in this order: a registry, pins that check, a main-model guard, a route check, a clearance answer per repository, and a cost order." } },
+    "the-turn": { "head": "The part I use most turned out to be the record.", "fig": { "kind": "flow", "labels": ["I built it to stop running out", "The part I use most is the record"], "emph": 1 } }
+  }
+}

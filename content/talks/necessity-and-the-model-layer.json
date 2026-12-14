@@ -1,0 +1,9 @@
+{
+  "slides": {
+    "the-night-i-went-looking-for-a-way-out": { "fig": { "kind": "flow", "labels": ["Run a model on my own machine", "An RTX 3050 with 8 GB of memory", "Small models only: a hobby, not a saving"], "emph": 2 } },
+    "what-a-model-intelligence-layer-does": { "head": "It owns four decisions.", "fig": { "kind": "cards", "labels": ["Which model plays which role", "Whether that choice was obeyed", "What happens when the model runs out", "What the run cost and where the prompt went"], "emph": 2 } },
+    "what-is-built-and-what-is-still-ahead": { "head": "It is built, I use it every day, and parts of it are still unproven.", "fig": { "kind": "cards", "labels": ["A paid call waits until I type approve", "No more than four agents at once", "A checkpoint when a session is cut off", "A scout researches, and never adds a model on its own"], "emph": 0 } },
+    "what-it-changed": { "head": "The next model is a lookup and not a decision.", "fig": { "kind": "flow", "labels": ["A route runs out", "The layer tries the next eligible route", "If all routes are spent, it stops and asks me"], "emph": 1 } },
+    "the-turn": { "head": "Now the next model is a lookup.", "fig": { "kind": "flow", "labels": ["I ran out with four hours left", "On a clock I could not argue with", "Now the next model is a lookup"], "emph": 2 } }
+  }
+}

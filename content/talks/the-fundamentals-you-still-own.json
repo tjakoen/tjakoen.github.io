@@ -1,0 +1,9 @@
+{
+  "slides": {
+    "reading-a-diff": { "head": "A diff is what an agent hands back, and the thing you're approving.", "fig": { "kind": "flow", "labels": ["The agent hands back a diff", "You read it", "You approve it"], "emph": 1 } },
+    "git-so-every-step-can-be-undone": { "fig": { "kind": "flow", "labels": ["Small commits", "A session goes badly", "Back to the last clean commit"], "emph": 2 } },
+    "code-a-stranger-can-follow": { "head": "The next reader of your code is a stranger.", "fig": { "kind": "cards", "labels": ["A teammate", "The AI in a fresh session", "You in three months"], "emph": 1 } },
+    "tests-so-done-means-something": { "head": "A diff tells you what changed. A test tells you whether it still works.", "fig": { "kind": "cards", "labels": ["A diff: what changed", "A test: does it still work"], "emph": 1 } },
+    "what-im-not-saying": { "fig": { "kind": "cards", "labels": ["Reading a diff", "Git", "Code a stranger can follow", "Tests"], "emph": 0, "name": "The four fundamentals you still own: reading a diff, git, code a stranger can follow, and tests." } }
+  }
+}

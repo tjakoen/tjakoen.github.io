@@ -1,0 +1,9 @@
+{
+  "slides": {
+    "why-drawing-matters-more-now": { "fig": { "kind": "flow", "labels": ["You type the code yourself", "You pick up the shape as you go", "The AI types it: you draw instead"], "emph": 2 } },
+    "six-drawings-one-question-each": { "head": "Six drawings, one question each.", "fig": { "kind": "cards", "labels": ["Use case diagram", "Data flow diagram", "ERD", "Wireframe", "Mockup", "Design system"], "emph": 0, "name": "The six drawings, each answering one question: use case diagram, data flow diagram, ERD, wireframe, mockup and design system." } },
+    "let-the-ai-hold-the-pen": { "fig": { "kind": "flow", "labels": ["Paste in the brief", "Ask for the drawing as Mermaid", "Read it, and correct it"], "emph": 2 } },
+    "make-the-teammate-ask-questions": { "fig": { "kind": "flow", "labels": ["Show it the diagram", "Ask what is missing", "It asks you five questions"], "emph": 2 } },
+    "your-turn": { "fig": { "kind": "flow", "labels": ["Ask for a use case diagram as Mermaid", "Fix one thing you disagree with", "Ask it what is missing"], "emph": 1 } }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "slides": {
+    "why-this-helps-when-an-ai-does-the-typing": { "fig": { "kind": "cards", "labels": ["Add a button: the AI invents a new one", "Use the existing button atom: the instruction has a place"], "emph": 1 } },
+    "what-it-looks-like-in-my-own-system": { "head": "GRAIN is built in the shape of Frost's words.", "fig": { "kind": "flow", "labels": ["Atoms", "Molecules", "Organisms", "Templates", "Pages"], "emph": 0, "name": "GRAIN sorts its components into folders named for Frost's five levels: atoms, molecules, organisms, templates and pages." } },
+    "you-dont-need-a-design-system-yet": { "head": "I'm not telling you to build one.", "fig": { "kind": "flow", "labels": ["Sketch the roadmap page", "Ask what the atoms are", "Make the entry once"], "emph": 1 } },
+    "your-turn": { "head": "Ask your AI to label your wireframe in Frost's five levels.", "fig": { "kind": "flow", "labels": ["Take the wireframe from the drawing note", "Ask your AI to label it in the five levels"], "emph": 1 } }
+  }
+}

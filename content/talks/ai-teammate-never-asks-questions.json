@@ -1,0 +1,7 @@
+{
+  "slides": {
+    "it-says-yes-to-everything": { "head": "It picks an interpretation and runs.", "fig": { "kind": "flow", "labels": ["You ask for a portfolio site", "It picks an interpretation", "You get choices that were not yours"], "emph": 1 } },
+    "it-forgets-everything": { "head": "A human teammate remembers yesterday. The AI doesn't.", "fig": { "kind": "flow", "labels": ["Close the session", "The next one starts blank", "So the brief lives in a file"], "emph": 2 } },
+    "your-turn": { "fig": { "kind": "flow", "labels": ["Write the three-part brief", "Give it to your AI", "Compare what you get with what you wrote"], "emph": 2 } }
+  }
+}

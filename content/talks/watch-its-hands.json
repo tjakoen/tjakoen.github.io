@@ -1,0 +1,5 @@
+{
+  "slides": {
+    "so-i-built-the-boring-version": { "head": "One door, one writer.", "fig": { "kind": "flow", "labels": ["Same object", "Same list", "One door, one writer"], "emph": 2 } }
+  }
+}

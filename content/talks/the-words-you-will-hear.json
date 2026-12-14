@@ -1,0 +1,6 @@
+{
+  "slides": {
+    "where-the-longer-list-lives": { "head": "Ask your agent to explain the term as if you were new.", "fig": { "kind": "flow", "labels": ["Hit a word that is not here", "Ask your agent to explain it", "Check where it shows up in your project"], "emph": 1 } },
+    "your-turn": { "head": "Pick the three words you would have the most trouble explaining.", "fig": { "kind": "flow", "labels": ["Pick three words", "Ask your AI to explain each with your portfolio", "Write your own one-line version"], "emph": 2 } }
+  }
+}

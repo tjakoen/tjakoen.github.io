@@ -1,0 +1,7 @@
+{
+  "slides": {
+    "matts-rule": { "fig": { "kind": "flow", "labels": ["Caught on a ticket: cheaper", "Caught in review: costs more"], "emph": 0, "name": "A wrong assumption caught on a ticket is cheaper than one caught in review." } },
+    "how-the-epic-checker-works": { "head": "It keeps an epic's code and tickets aligned with its architecture plan.", "fig": { "kind": "flow", "labels": ["The architecture plan is the source of truth", "The checker compares tickets and pull requests", "A conflict page for a person to decide"], "emph": 1 } },
+    "what-the-board-says-so-far": { "fig": { "kind": "cards", "labels": ["16 architecture plans read", "About 19 conflict pages opened", "7 conflicts already closed", "48 follow-up tickets drafted", "28 of those already done"], "emph": 1, "name": "The board on Nov 10: 16 architecture plans, about 19 conflict pages opened, 7 closed, 48 follow-up tickets drafted and 28 of those done." } }
+  }
+}

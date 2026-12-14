@@ -1,0 +1,10 @@
+{
+  "slides": {
+    "done-is-a-claim-not-a-result": { "fig": { "kind": "cards", "labels": ["The brief", "The drawing", "The plan"], "emph": 2, "name": "Three things you check against: the brief, the drawing and the plan." } },
+    "make-it-show-you-the-evidence": { "head": "For each done line, show me the evidence that it's true.", "fig": { "kind": "flow", "labels": ["A done line", "Ask for the evidence", "No evidence, back in the pile"], "emph": 1 } },
+    "run-it-yourself": { "fig": { "kind": "flow", "labels": ["Open your portfolio", "Scroll to the roadmap", "Click an evidence link", "Refresh"], "emph": 2 } },
+    "then-ask-a-fresh-pair-of-eyes": { "fig": { "kind": "flow", "labels": ["A brand new session", "Give it the brief, the plan and the changes", "Ask what is wrong or missing"], "emph": 0 } },
+    "write-down-what-it-keeps-missing": { "head": "Sooner or later you catch the same miss twice.", "fig": { "kind": "flow", "labels": ["Catch the same miss twice", "Write it as a line in the brief file", "The next session reads it"], "emph": 1 } },
+    "your-turn": { "head": "Ask for evidence for each done line and run it yourself.", "fig": { "kind": "flow", "labels": ["Ask for evidence", "Run it yourself", "Review in a new session", "Write down what it missed"], "emph": 3 } }
+  }
+}

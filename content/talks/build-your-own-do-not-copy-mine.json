@@ -1,0 +1,8 @@
+{
+  "slides": {
+    "why-copying-mine-goes-wrong": { "head": "If you copy my files, you get a setup that sounds like me.", "fig": { "kind": "cards", "labels": ["Rules for problems you don't have", "Nothing for the ones you do", "No way to explain why any of it is there"], "emph": 2 } },
+    "now-change-it": { "fig": { "kind": "cards", "labels": ["Rename the files", "Cut a rule you never use", "Add a rule for something that annoyed you", "Swap the plan format"], "emph": 1 } },
+    "the-road-splits-here": { "fig": { "kind": "cards", "labels": ["First half: for students and builders", "Second half: for people who lead teams"], "emph": 0 } },
+    "your-turn": { "head": "Read it as someone meeting you for the first time.", "fig": { "kind": "flow", "labels": ["Open your roadmap in a private window", "Follow one entry", "Add the public URL to your guild card"], "emph": 1 } }
+  }
+}

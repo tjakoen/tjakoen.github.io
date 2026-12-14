@@ -1,0 +1,8 @@
+{
+  "slides": {
+    "the-week-i-couldnt-explain-my-own-work": { "head": "It all worked. The tests were green.", "fig": { "kind": "flow", "labels": ["A week of shipping", "It all worked, the tests were green", "I could not explain half of it"], "emph": 2 } },
+    "first-an-honest-look-at-what-i-was-doing-wrong": { "fig": { "kind": "cards", "labels": ["Every repo worked a little differently", "One kept its plans in a document", "Another kept them in my head"], "emph": 0 } },
+    "the-first-thing-i-fixed-was-where-the-plan-lives": { "head": "I went the other way and took the plan out of the conversation entirely.", "fig": { "kind": "flow", "labels": ["One plan per markdown file", "In a plans folder", "The board writes nothing: a window, not a database"], "emph": 0 } },
+    "one-heartbeat-and-it-fires-while-im-already-working": { "head": "The fix is not discipline.", "fig": { "kind": "flow", "labels": ["One heartbeat fires", "The doctor surfaces what is overdue", "While I am already working"], "emph": 1 } }
+  }
+}

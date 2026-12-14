@@ -1,0 +1,10 @@
+{
+  "slides": {
+    "early-aug-why-not": { "head": "My name goes on every review.", "fig": { "kind": "flow", "labels": ["I read every word the company reviewer wrote", "My name goes on the result", "So I wanted to trust it for reasons I could show"], "emph": 2 } },
+    "aug-18-then-it-had-to-keep-score": { "head": "A reviewer does not get better by being prompted harder.", "fig": { "kind": "flow", "labels": ["Review a pull request", "Score the outcome", "Learn the one lesson in it"], "emph": 1 } },
+    "oct-13-then-it-had-to-earn-its-keep": { "head": "Model choices are made on results, not on taste.", "fig": { "kind": "flow", "labels": ["Change a lens or a model", "Run the trial", "Keep it only if the results say so"], "emph": 2 } },
+    "oct-14-then-it-had-to-prove-its-repairs-held": { "head": "A replayed miss is a receipt.", "fig": { "kind": "flow", "labels": ["A lens misses something", "The lens is repaired", "The miss is replayed against it"], "emph": 2 } },
+    "oct-30-then-it-let-one-through": { "head": "The reviewer had read that migration and said nothing.", "fig": { "kind": "flow", "labels": ["A data-fix migration passes review", "Production breaks", "The miss is scored and replayed"], "emph": 1 } },
+    "what-i-have-not-shown": { "head": "I have not shown that the kit makes the codebase better.", "fig": { "kind": "cards", "labels": ["Shown: findings get scored", "Shown: misses get replayed", "Not shown: a better codebase"], "emph": 2 } }
+  }
+}

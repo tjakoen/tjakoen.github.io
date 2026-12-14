@@ -1,0 +1,8 @@
+{
+  "slides": {
+    "abstract": { "head": "We describe the inverse of imitation.", "fig": { "kind": "flow", "labels": ["Today: the AI imitates a person on pixels", "Here: person and AI share one vocabulary", "The surface shows the AI's hand"], "emph": 1 } },
+    "2-the-approach-in-brief": { "head": "One door, one writer.", "fig": { "kind": "flow", "labels": ["A human click", "An AI decision", "The same Intent through one door"], "emph": 2 } },
+    "4-contribution": { "head": "We do not claim a new capability.", "fig": { "kind": "flow", "labels": ["Symmetry", "The single-writer door", "Provenance as grade"], "emph": 1 } },
+    "7-conclusion": { "head": "The prevailing answer is imitation under instruction.", "fig": { "kind": "cards", "labels": ["Prevailing: imitation under instruction", "Ours: one shared vocabulary"], "emph": 1 } }
+  }
+}

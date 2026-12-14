@@ -1,0 +1,12 @@
+{
+  "slides": {
+    "start-with-the-prompt": { "head": "The prompt is short.", "fig": { "kind": "flow", "labels": ["Paste it in a fresh session", "It points at this page", "The page carries the detail"], "emph": 0 } },
+    "what-the-loop-is": { "head": "The loop is five pieces.", "fig": { "kind": "flow", "labels": ["The front door", "The plan", "The checklist", "The report", "The human gate"], "emph": 4 } },
+    "step-one-the-front-door": { "fig": { "kind": "flow", "labels": ["One instruction file", "Linked to the standards", "Not a copy of them"], "emph": 1 } },
+    "step-two-the-plan-and-the-report": { "head": "The plan is a markdown file. The board is a window. The report is the receipt.", "fig": { "kind": "flow", "labels": ["The plan: a markdown file", "The board: a window", "The report: the receipt"], "emph": 2 } },
+    "step-three-the-checklist": { "head": "The checklist is the piece that tells you the loop loaded.", "fig": { "kind": "flow", "labels": ["A session starts", "One script runs", "It checks what has to be true"], "emph": 1 } },
+    "step-four-the-guards-when-they-earn-it": { "head": "Start with the guards as prose.", "fig": { "kind": "flow", "labels": ["Guards as prose", "The same mistake happens twice", "Move it to a hook"], "emph": 2 } },
+    "the-first-run": { "fig": { "kind": "flow", "labels": ["Open a fresh session", "Run the checklist", "Pick a task", "Give the report"], "emph": 1 } },
+    "the-turn": { "fig": { "kind": "flow", "labels": ["The model will change", "The loop is the part you keep"], "emph": 1 } }
+  }
+}

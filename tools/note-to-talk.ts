@@ -19,6 +19,8 @@ export const INDEX_FILE = join(TALKS_DIR, "index.html");
 export const VERSION_ATTR = "data-talk-version";
 export const GENERATED_ATTR = "data-generated";
 export const MIN_SLIDES = 6, MAX_SLIDES = 18;
+export const POLISH_DIR = join(ROOT, "content", "talks");
+export const POLISHED_ATTR = "data-polished";
 
 // ---------- text ----------
 const SENTENCE_END = /(?<=[.!?])["”’)]?\s+(?=["“‘(]?[A-Z0-9])/;
@@ -146,8 +148,9 @@ export function labelOf(item: string): string {
   const p = plain(item);
   let l = lead ? plain(lead[1]!) : (/^([^:.?!]{3,26})[:.]\s/.exec(p)?.[1] ?? words(p).slice(0, 3).join(" "));
   l = l.replace(/[.:,;!?]+$/, "").trim();
-  if (l.length > 26) l = words(l).slice(0, 3).join(" ");
-  return l.length > 26 ? l.slice(0, 26).replace(/\s\S*$/, "") : l;
+  const max = lead ? 34 : 26;
+  if (l.length > max) l = words(l).slice(0, 3).join(" ");
+  return l.length > max ? l.slice(0, max).replace(/\s\S*$/, "") : l;
 }
 const goodLabels = (items: string[]) => items.filter((i) => /^\s*(\*\*|__)/.test(i) || /^[^:.?!]{3,26}:\s/.test(plain(i))).length >= Math.ceil(items.length / 2);
 
@@ -245,9 +248,24 @@ const slugKey = (s: string) => {
   return (k.length <= 40 ? k : k.slice(0, 41).replace(/-[^-]*$/, "")) || "slide";
 };
 
+/** The line the author chose for this section. The first lesson beat for a section names a quote he picked as the point, so when it is a
+ *  sentence of the section that fits on a slide, it is the headline and the beat lights it. Otherwise the script's own pick stands. */
+export function chosenClaim(sec: Section, beats: Beat[]): string {
+  const q = beats.find((b) => b.section === sec.id && b.quote)?.quote;
+  if (q) {
+    const text = sec.blocks.map((b) => (b.k === "para" ? b.t : b.k === "quote" ? b.t : b.k === "list" ? b.items.map(plain).join(". ") : "")).join(" ");
+    const sent = sentences(text).find((t) => squash(t).includes(squash(q)));
+    const standing = (t: string) => t.length >= 24 && t.length <= 100 && words(t).length >= 4 && /^["“‘'(]?[A-Z0-9]/.test(t) && !ANAPHORA.test(t);
+    if (sent && standing(sent)) return sent;
+    const bare = plain(q);
+    if (standing(bare)) return /[.!?]$/.test(bare) ? bare : `${bare}.`;
+  }
+  return claimOf(sec);
+}
+
 /** The slides of one section. A list that has good labels becomes a figure, a table becomes cards or a flow, and so on. */
-export function sectionSlide(note: Note, sec: Section, at: number, heads: string[], uid: string): Slide {
-  const claim = claimOf(sec), p = sec.blocks.filter((b) => b.k === "para").map((b) => (b as Extract<Block, { k: "para" }>).t).join(" ");
+export function sectionSlide(note: Note, sec: Section, at: number, heads: string[], uid: string, beats: Beat[] = []): Slide {
+  const claim = chosenClaim(sec, beats), p = sec.blocks.filter((b) => b.k === "para").map((b) => (b as Extract<Block, { k: "para" }>).t).join(" ");
   const list = sec.blocks.find((b): b is Extract<Block, { k: "list" }> => b.k === "list" && b.items.length >= 2);
   const table = sec.blocks.find((b): b is Extract<Block, { k: "table" }> => b.k === "table");
   const slide: Slide = { id: slugKey(sec.id), title: shorten(sec.heading, 40).replace(/\.$/, ""), eyebrow: sec.heading, head: claim, headSize: "sm", sections: [sec.id], kind: "body", notes: [], lit: {} };
@@ -306,11 +324,11 @@ export function buildSlides(note: Note, beats: Beat[]): Slide[] {
   const after = note.title.includes(":") && main !== note.title ? note.title.slice(main.length + 1).trim() : "";
   const lede = shorten(note.subtitle || sentences(note.summary)[0] || "", 150);
   out.push({ id: "title", title: "Title", eyebrow: after || (note.series ? `The ${note.series[0]!.toUpperCase()}${note.series.slice(1)}, part ${note.order}` : "A talk version of the note"), head: main, headSize: main.length <= 30 ? "xl" : "", sections: ["intro"], kind: "title", lede, notes: [`This is the talk version of the note ${note.title}. The note has the detail; this has the shape.`, shorten(sentences(note.summary)[0] ?? lede, 240)], lit: {}, sig: "Tjakoen Stolk · development manager, tech lead, part-time software engineering teacher" });
-  const labels = heads.map((h) => words(h.replace(/^(the|a|an)\s+/i, "")).slice(0, 4).join(" "));
+  const labels = heads.map((h) => { const kept: string[] = []; for (const w of words(h.replace(/^(the|a|an)\s+/i, ""))) { if ([...kept, w].join(" ").length > 30) break; kept.push(w); } while (kept.length > 2 && /^(and|the|a|an|of|to|in|on|from|was|so|it|i|is|at|for|that|with|but)$/i.test(kept[kept.length - 1]!.replace(/[^A-Za-z]/g, ""))) kept.pop(); return kept.join(" ").replace(/[.,;:]+$/, ""); });
   const list = labels.length > 6 ? [...labels.slice(0, 5).map((l, i) => `${i + 1}  ${l}`), `and ${labels.length - 5} more`] : labels.map((l, i) => `${i + 1}  ${l}`);
   out.push({ id: "shape", title: "The shape", eyebrow: "What is in here", head: `${secs.length} parts, in the note's order.`, headSize: "sm", sections: ["intro"], kind: "agenda", fig: cardsFig("fl-a", list, 0, `The ${secs.length} parts of this talk, in order: ${joinNames(heads.slice(0, 6))}${heads.length > 6 ? ` and ${heads.length - 6} more` : ""}.`), notes: [`The note has ${secs.length} parts. This talk takes them one at a time: ${joinNames(heads.slice(0, 8))}.`], lit: {} });
   secs.forEach((s, i) => {
-    const sl = sectionSlide(note, s, i, heads, `fl-s${i}`);
+    const sl = sectionSlide(note, s, i, heads, `fl-s${i}`, beats);
     sl.sections.push(...(merged[s.id] ?? []));
     const ids = out.map((o) => o.id);
     while (ids.includes(sl.id)) sl.id += "-2";
@@ -320,8 +338,9 @@ export function buildSlides(note: Note, beats: Beat[]): Slide[] {
   });
   const sib = siblingOf(note);
   out.push({ id: "read", title: "Read the note", eyebrow: "The rest is in the note", head: "The note has the detail.", headSize: "sm", sections: [secs[secs.length - 1]!.id], kind: "end", notes: ["Point at the note. Everything here is cut from it, and the note says more.", ...(sib ? [`Next in the series: ${sib.title}.`] : [])], lit: {}, links: `<p class="slide-lede"><a data-note-link href="/${note.status === "PUBLISHED" ? "notes" : "drafts"}/${note.slug}">Read the note, ${note.readingTime || "a few minutes"}</a>${sib ? ` · <a href="/talks/${sib.slug}">Next: ${esc(sib.title)}</a>` : ""}</p>` });
-  assignBeats(out, beats);
-  return out;
+  const polished = loadPolish(note.slug), final = polished ? applyPolish(out, polished, heads, secs.map((x) => x.id)) : out;
+  assignBeats(final, beats);
+  return final;
 }
 
 function siblingOf(note: Note): { slug: string; title: string } | null {
@@ -333,6 +352,55 @@ function siblingOf(note: Note): { slug: string; title: string } | null {
     if (String(y.series ?? "") === note.series && Number(y.seriesOrder) === note.order + 1) return { slug: f.slice(0, -3), title: plain(String(y.title ?? f)) };
   }
   return null;
+}
+
+
+// ---------- the polish a reader adds ----------
+/** What a reader changed after reading a generated deck: content/talks/<slug>.json, applied on top of the cut, so a later run keeps it.
+ *  Each key is a slide id. A figure is described, never pasted: its kind, its labels and which one carries the ink, and the script draws it. */
+export type FigSpec = { kind: "flow" | "cards" | "stat" | "rail" | "none"; labels?: string[]; emph?: number; n?: string; label?: string; name?: string };
+export type SlideEdit = { head?: string; lede?: string; eyebrow?: string; title?: string; beats?: string[]; quote?: string; notes?: string[]; fig?: FigSpec; drop?: boolean };
+export type Polish = { slides?: Record<string, SlideEdit> };
+
+export function figFrom(spec: FigSpec, uid: string, heads: string[], at: number, claim: string): string | undefined {
+  const L = spec.labels ?? [], emph = spec.emph ?? emphasis(L, claim, 0), name = (d: string) => spec.name ?? d;
+  if (spec.kind === "none") return undefined;
+  if (spec.kind === "flow") return flowFig(uid, L, emph, name(`Steps in order: ${joinNames(L)}.`));
+  if (spec.kind === "cards") return cardsFig(uid, L, emph, name(`${L.length} things: ${joinNames(L)}.`));
+  if (spec.kind === "stat") return statFig(uid, { n: spec.n ?? "", label: spec.label ?? "" }, name(`One number: ${spec.n} ${spec.label}, the figure this slide is about.`));
+  return railFig(uid, heads, at);
+}
+
+export function applyPolish(slides: Slide[], polish: Polish, heads: string[], secIds: string[]): Slide[] {
+  const edits = polish.slides ?? {};
+  // Slide ids are cut at forty characters, so a key may be the full section slug: match either.
+  const keyOf = (id: string) => (id in edits ? id : Object.keys(edits).find((k) => k.startsWith(id) && id.length >= 20));
+  const used = new Set<string>();
+  for (const s of slides) { const k = keyOf(s.id); if (k) used.add(k); }
+  const lost = Object.keys(edits).filter((k) => !used.has(k));
+  if (lost.length) throw new Error(`polish file names slides that do not exist: ${lost.join(", ")}`);
+  return slides.flatMap((s, i) => {
+    const e = edits[keyOf(s.id) ?? ""];
+    if (!e) return [s];
+    if (e.drop) return [];
+    if (e.head) { s.head = e.head; if (s.kind === "quote") s.quote = e.head; }
+    if (e.quote && s.kind === "quote") { s.quote = e.quote; s.head = e.quote; }
+    if (e.lede !== undefined) s.lede = e.lede;
+    if (e.eyebrow) s.eyebrow = e.eyebrow;
+    if (e.title) s.title = e.title;
+    if (e.beats) s.beats = e.beats;
+    if (e.notes) s.notes = e.notes;
+    if (e.fig) {
+      const at = Math.max(0, secIds.findIndex((id) => s.sections.includes(id)));
+      s.fig = figFrom(e.fig, `fl-p${i}`, heads, at, s.head);
+    }
+    return [s];
+  });
+}
+
+export function loadPolish(slug: string): Polish | null {
+  const f = join(POLISH_DIR, `${slug}.json`);
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Polish) : null;
 }
 
 // ---------- the questbook's wiring ----------
@@ -408,7 +476,7 @@ export function chromeOf(): string {
 export function deckHtml(note: Note, slides: Slide[], chrome = chromeOf()): string {
   const n = slides.length, desc = shorten(sentences(note.summary)[0] ?? note.title, 170);
   const bar = `  <div class="presentation__bar">\n    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/${note.status === "PUBLISHED" ? "notes" : "drafts"}/${note.slug}">read the note</a></p>\n    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>\n  </div>\n\n`;
-  return HEAD(note, desc) + `\n<div class="presentation" data-present data-deck data-hash data-minutes="${minutesFor(n)}" data-channel="${note.slug}" ${VERSION_ATTR} ${GENERATED_ATTR}>\n\n${bar}${slides.map(slideHtml).join("")}${chrome.replace(/\d+ \/ \d+/g, `1 / ${n}`)}`;
+  return HEAD(note, desc) + `\n<div class="presentation" data-present data-deck data-hash data-minutes="${minutesFor(n)}" data-channel="${note.slug}" ${VERSION_ATTR} ${GENERATED_ATTR}${loadPolish(note.slug) ? ` ${POLISHED_ATTR}` : ""}>\n\n${bar}${slides.map(slideHtml).join("")}${chrome.replace(/\d+ \/ \d+/g, `1 / ${n}`)}`;
 }
 
 // ---------- the index ----------

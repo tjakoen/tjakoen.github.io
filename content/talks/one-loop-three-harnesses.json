@@ -1,0 +1,9 @@
+{
+  "slides": {
+    "the-day-one-of-them-ran-out": { "head": "What I am buying is usage, not access.", "fig": { "kind": "flow", "labels": ["Claude ran out", "I opened Codex on the same branch", "And finished the work"], "emph": 1 } },
+    "three-harnesses-one-standard": { "fig": { "kind": "cards", "labels": ["Claude", "Codex", "DeepSeek"], "emph": 0, "name": "Three harnesses, one standard: Claude, Codex and DeepSeek." } },
+    "the-model-is-a-routing-decision": { "head": "The loop is portable. The model is the part I rent.", "fig": { "kind": "cards", "labels": ["The loop is portable", "The model is the part I rent"], "emph": 1 } },
+    "the-line-i-do-not-cross": { "fig": { "kind": "cards", "labels": ["The machine", "The account"], "emph": 0, "name": "What separates work from personal: the machine and the account, not the room." } },
+    "the-part-i-keep": { "head": "I am loyal to the loop that lets me switch.", "fig": { "kind": "flow", "labels": ["The plans will change", "The models will change", "The loop is the part I keep"], "emph": 2 } }
+  }
+}

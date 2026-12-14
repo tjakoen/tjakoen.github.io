@@ -1,0 +1,11 @@
+{
+  "slides": {
+    "a-plan-is-a-list-you-can-tick-off": { "fig": { "kind": "flow", "labels": ["The goal, from your brief", "A list of small steps, in order", "What done looks like under each"], "emph": 2 } },
+    "talk-about-the-stack-first": { "head": "I put the stack at the top of the plan.", "fig": { "kind": "flow", "labels": ["Ask what the usual ways to build it are", "Pick one you know", "Put the stack at the top of the plan"], "emph": 2 } },
+    "let-the-ai-draft-it-then-you-edit-it": { "head": "I don't write the plan from scratch.", "fig": { "kind": "flow", "labels": ["Give it the brief, the drawing and the stack", "Ask for a plan, no code yet", "The edit is where your judgment goes"], "emph": 2 } },
+    "use-what-your-harness-already-has": { "fig": { "kind": "cards", "labels": ["Planning mode", "A goal feature"], "emph": 0, "name": "Two things Claude Code and Codex already have: planning mode and a goal feature." } },
+    "one-step-at-a-time": { "fig": { "kind": "flow", "labels": ["Do step 1 only", "Stop and show me", "Check it against the plan", "Then step 2"], "emph": 2 } },
+    "keep-it-where-it-survives": { "fig": { "kind": "cards", "labels": ["In a chat: gone when the session ends", "In a file in the project: it survives"], "emph": 1 } },
+    "your-turn": { "fig": { "kind": "flow", "labels": ["Talk through the stack", "Ask for small steps with a done line each", "Split one step, cut one, fix the order"], "emph": 2 } }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "slides": {
+    "thinking-and-typing-are-different-jobs": { "head": "Thinking and typing are different jobs.", "fig": { "kind": "cards", "labels": ["Thinking: what to change, in which files, in what order", "Typing: write the function once it is decided"], "emph": 0 } },
+    "try-low-effort-before-you-assume-high": { "head": "Try low effort before you assume high.", "fig": { "kind": "flow", "labels": ["Pick twenty ordinary tasks", "Ten on medium, ten on low", "Log each one as it finishes", "Compare the two halves"], "emph": 3 } },
+    "the-lesson": { "head": "Plan and review on the big model. Implement on the small one.", "fig": { "kind": "cards", "labels": ["Plan and review on the big model", "Implement on the small one", "Delegate only what is decided", "Measure low against medium", "Fix a miss with a written rule"], "emph": 0 } },
+    "the-same-pattern-in-codex": { "head": "The stronger model plans and reviews, the cheaper one types.", "fig": { "kind": "flow", "labels": ["Stronger model plans", "Cheaper model types", "Stronger model reviews"], "emph": 1 } }
+  }
+}

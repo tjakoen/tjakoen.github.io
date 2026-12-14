@@ -1,0 +1,8 @@
+{
+  "slides": {
+    "i-was-building-the-wrong-thing-carefully": { "fig": { "kind": "flow", "labels": ["I kept asking how to build it", "The better question: what did I want to see?", "Ask Claude for a dashboard instead"], "emph": 1 } },
+    "the-review-kit-now-with-a-window": { "head": "It never approves or merges; approval stays mine.", "fig": { "kind": "flow", "labels": ["Reviews my team's pull requests", "Posts under my name", "Never approves or merges"], "emph": 2 } },
+    "my-whole-ai-policy-is-a-demo": { "head": "Nobody gets inspired by a mandate.", "fig": { "kind": "flow", "labels": ["I build it and show the team", "They decide it looks easy enough to try", "Two weeks later they show me theirs"], "emph": 1 } },
+    "the-rule-that-comes-with-the-tokens": { "head": "It is not allowed to think for you.", "fig": { "kind": "flow", "labels": ["Push hard for AI", "With one rule", "It is not allowed to think for you"], "emph": 2 } }
+  }
+}

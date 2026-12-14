@@ -1,0 +1,18 @@
+{
+  "slides": {
+    "catch-it-in-one-line": {
+      "fig": { "kind": "flow", "labels": ["An idea shows up", "Write one line", "Back to what you were doing"], "emph": 1 }
+    },
+    "then-dont-build-from-the-line": {
+      "fig": { "kind": "flow", "labels": ["Catch it in one line", "Let the AI interview you into a brief", "Then build"], "emph": 1 }
+    },
+    "most-ideas-should-stay-in-the-inbox": {
+      "head": "Most of your ideas should never get built.",
+      "fig": { "kind": "cards", "labels": ["One active project at a time", "One next step you could start in ten minutes", "Everything else waits in the inbox"], "emph": 0 }
+    },
+    "your-turn": {
+      "head": "For one day, write every idea down in one line.",
+      "fig": { "kind": "flow", "labels": ["Write every idea in one line", "Pick the one that surprised you", "Interview it into a brief"], "emph": 2 }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "slides": {
+    "a-skill-is-a-prompt-youve-earned": { "fig": { "kind": "flow", "labels": ["Type the prompt by hand", "Type it a third time", "Save it as a skill"], "emph": 2 } },
+    "let-your-agent-write-it-then-you-edit-it": { "head": "Turn what we just did into a skill.", "fig": { "kind": "flow", "labels": ["A session where the prompt worked", "Ask for a skill", "Read it like a plan, then edit"], "emph": 2 } },
+    "keep-judgment-manual": { "head": "I run my audits by hand.", "fig": { "kind": "flow", "labels": ["My loop says one is due", "I decide to go", "I run it by hand"], "emph": 1 } },
+    "when-a-skill-earns-a-routine": { "head": "It has to be repeated, boring, and checkable.", "fig": { "kind": "cards", "labels": ["Repeated", "Boring", "Checkable"], "emph": 2, "name": "What a routine needs: it is repeated, it is boring, and it is checkable." } },
+    "your-turn": { "head": "Pick the prompt you have typed most.", "fig": { "kind": "flow", "labels": ["Pick the prompt you have typed most", "Ask your agent to turn it into a skill", "Edit it and save it in your project"], "emph": 1 } }
+  }
+}

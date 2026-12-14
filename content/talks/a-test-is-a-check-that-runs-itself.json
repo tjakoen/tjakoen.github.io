@@ -1,0 +1,19 @@
+{
+  "slides": {
+    "its-the-check-you-already-do": {
+      "head": "A test is the check you already do, written down as a program.",
+      "fig": { "kind": "flow", "labels": ["You check by hand", "Write the check as a program", "A machine runs it in a second"], "emph": 1 }
+    },
+    "two-kinds-worth-knowing-by-name": {
+      "fig": { "kind": "cards", "labels": ["Unit test: one small piece, runs in a blink", "End-to-end test: drives the whole app like a user"], "emph": 0 }
+    },
+    "make-the-ai-write-them-as-it-builds": {
+      "head": "The AI writes the tests as it builds.",
+      "fig": { "kind": "flow", "labels": ["Each done line in your plan", "gets a test", "No step is finished until it passes"], "emph": 2 }
+    },
+    "your-turn": {
+      "head": "Break the link on purpose and watch the check fail.",
+      "fig": { "kind": "flow", "labels": ["Add a test for one done line", "Watch it fail first", "Then watch it pass"], "emph": 1 }
+    }
+  }
+}

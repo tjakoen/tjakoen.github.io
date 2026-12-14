@@ -1,0 +1,7 @@
+{
+  "slides": {
+    "one-run-in-a-hundred-and-sixty-five-sessions": { "head": "Not one in ten. One.", "fig": { "kind": "stat", "n": "1 of 165", "label": "sessions ran the check" } },
+    "then-i-ran-it-myself-from-the-wrong-folder": { "head": "It could not find its own program.", "fig": { "kind": "flow", "labels": ["Open the client project", "Run the check by hand", "It could not find its own program"], "emph": 2 } },
+    "what-it-says-now": { "head": "The path is fixed.", "fig": { "kind": "flow", "labels": ["The check was never in the room", "The path is fixed", "It resolves from an absolute path"], "emph": 1 } }
+  }
+}
