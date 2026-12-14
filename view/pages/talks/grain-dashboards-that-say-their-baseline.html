@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboards That Say What They Compare Against · the talk</title>
+  <meta name="description" content="GRAIN had a stat tile, a trend chart and a data table, and nothing that put them on a page.">
+  <meta name="robots" content="noindex">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note grain-dashboards-that-say-their-baseline: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="8" data-channel="grain-dashboards-that-say-their-baseline" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/drafts/grain-dashboards-that-say-their-baseline">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">Dashboards That Say What They Compare Against</h1>
+    <p class="slide-lede" data-grade="grain">Most of what I build on GRAIN turns into a dashboard, and every one of them reinvented its own grid.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note Dashboards That Say What They Compare Against. The note has the detail; this has the shape.</li>
+      <li>GRAIN had a stat tile, a trend chart and a data table, and nothing that put them on a page.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">5 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 5 parts of this talk, in order: The page states its baseline, What I took, and what I left, Operable like everything else, The other half of the ask and Sources."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="35.36" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 page states its</tspan><tspan x="186" dy="27.599999999999998">baseline</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 What I took, and</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Operable like</tspan><tspan x="186" dy="27.599999999999998">everything else</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 other half of the</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 5 parts. This talk takes them one at a time: The page states its baseline, What I took, and what I left, Operable like everything else, The other half of the ask and Sources.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The page states its baseline" data-id="the-page-states-its-baseline" data-sections="the-page-states-its-baseline">
+    <p class="slide-eyebrow settles">The page states its baseline</p>
+    <h2 class="slide-head settles" data-size="sm">A delta of 12 percent means nothing until you know what it is 12 percent of.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 12 percent means nothing, the figure this slide is about."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">12</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">percent means nothing</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>So the dashboard head holds three things: the title, the period, and what every delta on the page compares against, in plain text.</li>
+      <li>Each tile then carries a one-word baseline beside its change, and the sentence lives once, in the head, instead of under every number.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I took, and what I left" data-id="what-i-took-and-what-i-left" data-sections="what-i-took-and-what-i-left">
+    <p class="slide-eyebrow settles">What I took, and what I left</p>
+    <h2 class="slide-head settles" data-size="sm">The skill ships Tailwind tokens and red and green deltas.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 100 percent, the figure this slide is about."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">100</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">percent</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>From the skill I took the encodings: a slim share bar along each row of a ranked list instead of a tinted block behind it, a bullet graph instead of a radial gauge.</li>
+      <li>I also took its habit of checking on screenshots at a phone and a desktop width before calling the work done.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Operable like everything else" data-id="operable-like-everything-else" data-sections="operable-like-everything-else">
+    <p class="slide-eyebrow settles">Operable like everything else</p>
+    <h2 class="slide-head settles" data-size="sm">A panel the AI is writing wears the same dashed in-transit edge as every other GRAIN surface.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 5, Operable like everything else, after What I took, and what I left, before The other half of the ask."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">page states</tspan><tspan x="68.5" dy="19.549999999999997">its</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What I took,</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Operable</tspan><tspan x="378.5" dy="19.549999999999997">like</tspan><tspan x="378.5" dy="19.549999999999997">everything</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">other half</tspan><tspan x="533.5" dy="19.549999999999997">of</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Every tile and panel carries a data-surface address, so a tour, a spotlight or the reasoner can point at one number rather than at the page.</li>
+      <li>No new verb was needed.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The other half of the ask" data-id="the-other-half-of-the-ask" data-sections="the-other-half-of-the-ask">
+    <p class="slide-eyebrow settles">The other half of the ask</p>
+    <h2 class="slide-head settles" data-size="sm">I will build it once I have decided how far behind counts as due.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 5, The other half of the ask, after Operable like everything else, before Sources."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">page states</tspan><tspan x="68.5" dy="19.549999999999997">its</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What I took,</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Operable</tspan><tspan x="378.5" dy="19.549999999999997">like</tspan><tspan x="378.5" dy="19.549999999999997">everything</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">other half</tspan><tspan x="533.5" dy="19.549999999999997">of</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The same request asked for the loop to notice which GRAIN packages a repo uses and to say when it has fallen behind.</li>
+      <li>That touches PANTRY and my agent config, so it is a plan, not code: a doctor row that compares the resolved versions with the latest release, and an upgrade note per release that names a codemod when markup has to change.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Sources" data-id="sources" data-sections="sources">
+    <p class="slide-eyebrow settles">Sources</p>
+    <h2 class="slide-head settles" data-size="sm">The typing, by design, is not.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">Ram Maheshwari, LinkedIn post on a dashboard skill, the prompt for this work.</li>
+      <li class="frag">Otabek Abdiraimov, dashboard-design-skill, the source of the share bar.</li>
+    </ul>
+<svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 5, Sources, after The other half of the ask."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">page states</tspan><tspan x="68.5" dy="19.549999999999997">its</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What I took,</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Operable</tspan><tspan x="378.5" dy="19.549999999999997">like</tspan><tspan x="378.5" dy="19.549999999999997">everything</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">other half</tspan><tspan x="533.5" dy="19.549999999999997">of</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Ram Maheshwari, LinkedIn post on a dashboard skill, the prompt for this work.</li>
+      <li>Otabek Abdiraimov, dashboard-design-skill, the source of the share bar, the one-word baseline, &quot;was 1&quot;, the bullet graph, the panel states and the screenshot check.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="sources">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/drafts/grain-dashboards-that-say-their-baseline">Read the note, ~3 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 8</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 8</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

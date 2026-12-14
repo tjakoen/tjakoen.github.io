@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Got Cheap to Write. Nobody Priced the Keeping. · the talk</title>
+  <meta name="description" content="The third chapter of my code reviewer story at Career Team.">
+  <meta name="robots" content="noindex">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note cheap-to-write-expensive-to-keep: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="12" data-channel="cheap-to-write-expensive-to-keep" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/drafts/cheap-to-write-expensive-to-keep">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">Code Got Cheap to Write. Nobody Priced the Keeping.</h1>
+    <p class="slide-lede" data-grade="grain">Duplication in our main repository went from 14.4 to 26.0 percent in ten months. So I taught my code reviewer one more thing to say.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note Code Got Cheap to Write. Nobody Priced the Keeping.. The note has the detail; this has the shape.</li>
+      <li>The third chapter of my code reviewer story at Career Team.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">9 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 9 parts of this talk, in order: The number I had wrong first, What ten months did to the codebase, The outside numbers have the same shape, What the reviewer already knew, Scripts find it, a model only drafts it and The replay, and the 0.75 and 3 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 number I had wrong</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 What ten months did</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 outside numbers have</tspan><tspan x="186" dy="27.599999999999998">the</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 What the reviewer</tspan><tspan x="568" dy="27.599999999999998">already</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 Scripts find it, a</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 4 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 9 parts. This talk takes them one at a time: The number I had wrong first, What ten months did to the codebase, The outside numbers have the same shape, What the reviewer already knew, Scripts find it, a model only drafts it, The replay, and the 0.75, The part I trust most and What I have not shown.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The number I had wrong first" data-id="the-number-i-had-wrong-first" data-sections="the-number-i-had-wrong-first">
+    <p class="slide-eyebrow settles">The number I had wrong first</p>
+    <h2 class="slide-head settles" data-size="sm">The faint bar is the one I almost led with.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 26.0 percent, the figure this slide is about."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">26.0</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">percent</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The first chart I made for this note said our main repository went from 5.5 percent duplicated lines to 26.0 percent in a year.</li>
+      <li>It was a great chart.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What ten months did to the codebase" data-id="what-ten-months-did-to-the-codebase" data-sections="what-ten-months-did-to-the-codebase">
+    <p class="slide-eyebrow settles">What ten months did to the codebase</p>
+    <h2 class="slide-head settles" data-size="sm">The median merged pull request added 35 lines in December 2025.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 35 lines, the figure this slide is about."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">35</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">lines</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I pulled every merged pull request since the consolidation, 15,416 of them, and a snapshot of main at the start of each month.</li>
+      <li>Three things moved together.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The outside numbers have the same shape" data-id="the-outside-numbers-have-the-same-shape" data-sections="the-outside-numbers-have-the-same-shape">
+    <p class="slide-eyebrow settles">The outside numbers have the same shape</p>
+    <h2 class="slide-head settles" data-size="sm">AI made code cheap to write and expensive to keep.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 211 million changed lines, the figure this slide is about."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">211</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">million changed lines</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>GitClear's 2025 study of 211 million changed lines found blocks of duplicated code rose about eightfold during 2024, the first year copied lines outnumbered moved ones.</li>
+      <li>GitClear sells code analytics, so read it as a vendor with a stake, but its later report says the rise kept going every year since.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What the reviewer already knew" data-id="what-the-reviewer-already-knew" data-sections="what-the-reviewer-already-knew">
+    <p class="slide-eyebrow settles">What the reviewer already knew</p>
+    <h2 class="slide-head settles" data-size="sm">My reviewer was not silent about this.</h2>
+    <svg class="fig" viewBox="0 0 572 258" role="img" aria-label="3 things: The principle, by name, The better way and The repository's own."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="560" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="286" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="286" dy="0">The principle, by name</tspan></text><rect x="6" y="94" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">The better way</tspan></text><rect x="6" y="182" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">The repository's own</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The principle, by name. DRY, YAGNI, a middle man. Taken from a fixed catalog built on Fowler's refactoring vocabulary, never made up on the spot.</li>
+      <li>The better way. A suggestion block the author can commit, or one sentence when the fix reaches outside the lines they changed.</li>
+      <li>The repository's own evidence. The helper's file and line, how many files already use it, the other two copies. Not &quot;best practice says.&quot; This codebase says.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Scripts find it, a model only drafts it" data-id="scripts-find-it-a-model-only-drafts-it" data-sections="scripts-find-it-a-model-only-drafts-it">
+    <p class="slide-eyebrow settles">Scripts find it, a model only drafts it</p>
+    <h2 class="slide-head settles" data-size="sm">The model sits between two scripts and is not allowed to go looking.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 9, Scripts find it, a model only drafts it, after What the reviewer already knew, before The replay, and the 0.75."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">outside</tspan><tspan x="68.5" dy="19.549999999999997">numbers have</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What the</tspan><tspan x="223.5" dy="19.549999999999997">reviewer</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Scripts find</tspan><tspan x="378.5" dy="19.549999999999997">it,</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">replay, and</tspan><tspan x="533.5" dy="19.549999999999997">the</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">part I trust</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Every version of my reviewer has taught me the same lesson: a model that searches freely finds things, and some of them are not there.</li>
+      <li>So this layer is built the other way around.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The replay, and the 0.75" data-id="the-replay-and-the-075" data-sections="the-replay-and-the-075">
+    <p class="slide-eyebrow settles">The replay, and the 0.75</p>
+    <h2 class="slide-head settles" data-size="sm">The 9 of 9 was fitted to the very sample it was scored on.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 18 largest merged pull, the figure this slide is about."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">18</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">largest merged pull</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Before any of it went near a real pull request, I replayed it on the 18 largest merged pull requests of the last six months from one team, at the commit each one merged from, posting nothing.</li>
+      <li>The bar I set was a precision of 0.8, and no suggestion that was both verified and wrong.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The part I trust most" data-id="the-part-i-trust-most" data-sections="the-part-i-trust-most">
+    <p class="slide-eyebrow settles">The part I trust most</p>
+    <h2 class="slide-head settles" data-size="sm">The number I trust in this replay is not the 9 of 9.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 7 of 9, The part I trust most, after The replay, and the 0.75, before What I have not shown."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Scripts find</tspan><tspan x="68.5" dy="19.549999999999997">it,</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">replay, and</tspan><tspan x="223.5" dy="19.549999999999997">the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">part I trust</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>It is 13.</li>
+      <li>Thirteen drafts were dropped because the two pieces of code looked the same and behaved differently.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I have not shown" data-id="what-i-have-not-shown" data-sections="what-i-have-not-shown">
+    <p class="slide-eyebrow settles">What I have not shown</p>
+    <h2 class="slide-head settles" data-size="sm">I have not shown that the layer stops the duplication rising.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 26.0 percent before any, the figure this slide is about."><defs><marker id="fl-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">26.0</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">percent before any</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The repository went from 14.4 to 26.0 percent before any of this existed, and nothing here has run long enough to bend that line.</li>
+      <li>I have not shown that AI caused the growth either; the trailers only prove they rose together, and they undercount.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Sources" data-id="sources" data-sections="sources">
+    <p class="slide-eyebrow settles">Sources</p>
+    <h2 class="slide-head settles" data-size="sm">The typing, by design, is not.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">GitClear, AI Copilot Code Quality, 2025, and its follow-up on the maintainability gap.</li>
+      <li class="frag">DORA, Accelerate State of DevOps Report 2024.</li>
+      <li class="frag">METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer.</li>
+      <li class="frag">RevMate, an LLM review assistant studied at Mozilla and Ubisoft, arXiv 2411.07091.</li>
+      <li class="frag">Martin Fowler, the refactoring catalog the principle names come from.</li>
+    </ul>
+<svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 9 of 9, Sources, after What I have not shown."><defs><marker id="fl-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Scripts find</tspan><tspan x="68.5" dy="19.549999999999997">it,</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">replay, and</tspan><tspan x="223.5" dy="19.549999999999997">the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">part I trust</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>GitClear, AI Copilot Code Quality, 2025, and its follow-up on the maintainability gap.</li>
+      <li>DORA, Accelerate State of DevOps Report 2024.</li>
+      <li>METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.</li>
+      <li>RevMate, an LLM review assistant studied at Mozilla and Ubisoft, arXiv 2411.07091.</li>
+      <li>Martin Fowler, the refactoring catalog the principle names come from.</li>
+      <li>jscpd, the clone detector behind the duplication numbers.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="sources">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/drafts/cheap-to-write-expensive-to-keep">Read the note, ~9 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 12</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 12</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

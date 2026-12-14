@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Checker Said My Fix Was Worse · the talk</title>
+  <meta name="description" content="I borrowed the checks in drawio-design by Mitchell Stares, built them into GRAIN's diagrams before touching the router.">
+  <meta name="robots" content="noindex">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note the-checker-said-my-fix-was-worse: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="12" data-channel="the-checker-said-my-fix-was-worse" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/drafts/the-checker-said-my-fix-was-worse">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">The Checker Said My Fix Was Worse</h1>
+    <p class="slide-lede" data-grade="grain">I borrowed a diagram checker from someone else's project, built it before the fix, and it told me the fix I was proud of broke real flowcharts.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note The Checker Said My Fix Was Worse. The note has the detail; this has the shape.</li>
+      <li>I borrowed the checks in drawio-design by Mitchell Stares, built them into GRAIN's diagrams before touching the router, and used them to catch my own first fix making real flowcharts worse.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">7 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 7 parts of this talk, in order: Four of the five flows ran on a slant, I built the checker before the fix, The fix that read well, What each step measured, The defect the checker could not see and What is still not right and 1 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 Four of the five</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 I built the checker</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 fix that read well</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 What each step measured</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="211.35999999999999" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 defect the checker</tspan><tspan x="186" dy="27.599999999999998">could</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 2 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 7 parts. This talk takes them one at a time: Four of the five flows ran on a slant, I built the checker before the fix, The fix that read well, What each step measured, The defect the checker could not see, What is still not right and Whose ideas these are.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Four of the five flows ran on a slant" data-id="four-of-the-five-flows-ran-on-a-slant" data-sections="four-of-the-five-flows-ran-on-a-slant">
+    <p class="slide-eyebrow settles">Four of the five flows ran on a slant</p>
+    <h2 class="slide-head settles" data-size="sm">I only ran the script because of a link.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 7, Four of the five flows ran on a slant, before I built the checker before the fix."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">Four of the</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">I built the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">fix that</tspan><tspan x="378.5" dy="19.549999999999997">read</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What each</tspan><tspan x="533.5" dy="19.549999999999997">step</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">defect the</tspan><tspan x="688.5" dy="19.549999999999997">checker</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I had a data flow diagram for a small booking app, five flows between seven boxes, and it had been in my own docs for weeks.</li>
+      <li>When I finally ran a script over the drawn SVG, four of the five flows were slanted lines from the middle of one box to the edge of another.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="I built the checker before the fix" data-id="i-built-the-checker-before-the-fix" data-sections="i-built-the-checker-before-the-fix">
+    <p class="slide-eyebrow settles">I built the checker before the fix</p>
+    <h2 class="slide-head settles" data-size="sm">This is the order I would defend.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 7, I built the checker before the fix, after Four of the five flows ran on a slant, before The fix that read well."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Four of the</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">I built the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">fix that</tspan><tspan x="378.5" dy="19.549999999999997">read</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What each</tspan><tspan x="533.5" dy="19.549999999999997">step</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">defect the</tspan><tspan x="688.5" dy="19.549999999999997">checker</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>A checker that runs on the code you already have tells you how bad things are, and a fix with no checker only tells you that you feel better.</li>
+      <li>The checker reads the SVG a renderer returns and reports slanted edges, an edge coming in on a point where another leaves, a label sitting on a box, boxes on top of each other, and more than nine nodes or twelve edges.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The fix that read well" data-id="the-fix-that-read-well" data-sections="the-fix-that-read-well">
+    <p class="slide-eyebrow settles">The fix that read well</p>
+    <h2 class="slide-head settles" data-size="sm">The Avero diagram went from four slanted flows to none.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 7, The fix that read well, after I built the checker before the fix, before What each step measured."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Four of the</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">I built the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">fix that</tspan><tspan x="378.5" dy="19.549999999999997">read</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What each</tspan><tspan x="533.5" dy="19.549999999999997">step</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">defect the</tspan><tspan x="688.5" dy="19.549999999999997">checker</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The router came next: pick a side of each box, give every edge its own port along that side, and join the ports at right angles.</li>
+      <li>A branching flowchart looked like a flowchart.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The fix that read well, said plainly" data-id="the-fix-that-read-well-quote" data-sections="the-fix-that-read-well">
+    <p class="slide-eyebrow settles">The fix that read well</p>
+    <p class="claim" data-grade="grain">The checker had caught my fix being worse on the real thing, and the real thing was my own notes.</p>
+    <ul class="slide-notes" hidden>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What each step measured" data-id="what-each-step-measured" data-sections="what-each-step-measured">
+    <p class="slide-eyebrow settles">What each step measured</p>
+    <h2 class="slide-head settles" data-size="sm">The three over the budget are real.</h2>
+    <svg class="fig" viewBox="0 0 760 136" role="img" aria-label="Step in order: Straight lines, First router and Decision exits and."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="20" width="224" height="96" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="118" y="76.84" text-anchor="middle" style="fill:var(--color-fg);font-size:26px;font-weight:400"><tspan x="118" dy="0">Straight lines</tspan></text><line x1="234" y1="68" x2="264" y2="68" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="268" y="20" width="224" height="96" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="76.84" text-anchor="middle" style="fill:var(--color-fg);font-size:26px;font-weight:400"><tspan x="380" dy="0">First router</tspan></text><line x1="496" y1="68" x2="526" y2="68" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="530" y="20" width="224" height="96" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="642" y="61.89" text-anchor="middle" style="fill:var(--color-bg);font-size:26px;font-weight:600"><tspan x="642" dy="0">Decision exits</tspan><tspan x="642" dy="29.9">and</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Straight lines, center to edge: 4 of 5 flows slanted: Not measured yet</li>
+      <li>First router: 0 slanted: 7 shared ports, plus edges through boxes seen by eye</li>
+      <li>Decision exits and obstacles: 0 slanted: 0 failures, 3 over the node budget, 1 fork</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The defect the checker could not see" data-id="the-defect-the-checker-could-not-see" data-sections="the-defect-the-checker-could-not-see">
+    <p class="slide-eyebrow settles">The defect the checker could not see</p>
+    <h2 class="slide-head settles" data-size="sm">After the second fix the checker passed every drawing.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 7, The defect the checker could not see, after What each step measured, before What is still not right."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">fix that</tspan><tspan x="68.5" dy="19.549999999999997">read</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What each</tspan><tspan x="223.5" dy="19.549999999999997">step</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">defect the</tspan><tspan x="378.5" dy="19.549999999999997">checker</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What is</tspan><tspan x="533.5" dy="19.549999999999997">still</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Whose ideas</tspan><tspan x="688.5" dy="19.549999999999997">these</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I rendered them anyway, because the checker had already been wrong once about what it could see.</li>
+      <li>One drawing, the delegate flow, had two edges running along the same vertical line for a stretch, so they read as one thick line.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What is still not right" data-id="what-is-still-not-right" data-sections="what-is-still-not-right">
+    <p class="slide-eyebrow settles">What is still not right</p>
+    <h2 class="slide-head settles" data-size="sm">In the work drawing, a label sits on a line.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 6 of 7, What is still not right, after The defect the checker could not see, before Whose ideas these are."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">fix that</tspan><tspan x="68.5" dy="19.549999999999997">read</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What each</tspan><tspan x="223.5" dy="19.549999999999997">step</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">defect the</tspan><tspan x="378.5" dy="19.549999999999997">checker</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">What is</tspan><tspan x="533.5" dy="19.549999999999997">still</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Whose ideas</tspan><tspan x="688.5" dy="19.549999999999997">these</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The delegate drawing still has one crossing, where a long run from one box crosses the arrow into another.</li>
+      <li>It no longer overlaps anything, and it still reads a little busy.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Whose ideas these are" data-id="whose-ideas-these-are" data-sections="whose-ideas-these-are">
+    <p class="slide-eyebrow settles">Whose ideas these are</p>
+    <h2 class="slide-head settles" data-size="sm">The repository's release notes credit both.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 7 of 7, Whose ideas these are, after What is still not right."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">fix that</tspan><tspan x="68.5" dy="19.549999999999997">read</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What each</tspan><tspan x="223.5" dy="19.549999999999997">step</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">defect the</tspan><tspan x="378.5" dy="19.549999999999997">checker</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What is</tspan><tspan x="533.5" dy="19.549999999999997">still</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Whose ideas</tspan><tspan x="688.5" dy="19.549999999999997">these</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The checks, the budget and the idea that a diagram can fail come from drawio-design by Mitchell Stares, which is itself a port of diagram-design by Cathryn Lavery.</li>
+      <li>The focal rule, one accent on the flow that is the point, comes through the same chain, and it matched something my own figures standard already said.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="whose-ideas-these-are">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/drafts/the-checker-said-my-fix-was-worse">Read the note, ~5 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 11</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 11</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

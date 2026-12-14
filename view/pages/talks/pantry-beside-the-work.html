@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Built a Command Center and Then Forgot to Turn It On · the talk</title>
+  <meta name="description" content="PANTRY is my local command center for AI coding sessions: a plan board, claims and heartbeats so two sessions never take the same work, a doctor that checks the loop.">
+  <meta name="robots" content="noindex">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note pantry-beside-the-work: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="14" data-channel="pantry-beside-the-work" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/drafts/pantry-beside-the-work">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">I Built a Command Center and Then Forgot to Turn It On</h1>
+    <p class="slide-lede" data-grade="grain">PANTRY was supposed to be where my AI sessions and I agreed on what to do next. For two months it sat in a folder.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note I Built a Command Center and Then Forgot to Turn It On. The note has the detail; this has the shape.</li>
+      <li>PANTRY is my local command center for AI coding sessions: a plan board, claims and heartbeats so two sessions never take the same work, a doctor that checks the loop, and an MCP server agents call.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">9 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 9 parts of this talk, in order: Jul 8 · It started as a cockpit, Jul 26 · Then it got a doctor, Aug 10 · It could serve a project, one at a time, Sep and Oct · Nine commits, Nov 4 · Then it stopped waiting to be started and Nov 14 · Then it moved beside the work and 3 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 Jul 8 · It</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 Jul 26 · Then</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Aug 10 · It</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 Sep and Oct ·</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 Nov 4 · Then</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 4 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 9 parts. This talk takes them one at a time: Jul 8 · It started as a cockpit, Jul 26 · Then it got a doctor, Aug 10 · It could serve a project, one at a time, Sep and Oct · Nine commits, Nov 4 · Then it stopped waiting to be started, Nov 14 · Then it moved beside the work, Nov 19 · Then it had to tell me where I was and What I have not shown.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Jul 8 · It started as a cockpit" data-id="jul-8-it-started-as-a-cockpit" data-sections="jul-8-it-started-as-a-cockpit">
+    <p class="slide-eyebrow settles">Jul 8 · It started as a cockpit</p>
+    <h2 class="slide-head settles" data-size="sm">The idea was simple and I still believe it.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 9, Jul 8 · It started as a cockpit, before Jul 26 · Then it got a doctor."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">Jul 8 ·</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Jul 26 ·</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Aug 10 ·</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Sep and Oct</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Nov 4 ·</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The first commit is a plan, and the plan was big: The idea was simple and I still believe it.</li>
+      <li>I work across half a dozen repositories with Claude and Codex doing most of the typing, and lately DeepSeek too, and none of those sessions remembers the last one.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Jul 26 · Then it got a doctor" data-id="jul-26-then-it-got-a-doctor" data-sections="jul-26-then-it-got-a-doctor">
+    <p class="slide-eyebrow settles">Jul 26 · Then it got a doctor</p>
+    <h2 class="slide-head settles" data-size="sm">The doctor is the part of PANTRY that never needed me to open anything.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 165 Sessions, the figure this slide is about."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">165</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">Sessions</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>It runs from a hook at the start of every session and prints the rows you can see at the top of my own transcripts: worktrees against live sessions, run reports falling behind, a graph older than its code.</li>
+      <li>August was its best month.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Aug 10 · It could serve a project" data-id="aug-10-it-could-serve-a-project-one-at-a" data-sections="aug-10-it-could-serve-a-project-one-at-a-time">
+    <p class="slide-eyebrow settles">Aug 10 · It could serve a project, one at a time</p>
+    <h2 class="slide-head settles" data-size="sm">A second project meant a second server on a second port.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 9, Aug 10 · It could serve a project, one at a time, after Jul 26 · Then it got a doctor, before Sep and Oct · Nine commits."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Jul 8 ·</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Jul 26 ·</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Aug 10 ·</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Sep and Oct</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Nov 4 ·</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>This is the commit that made PANTRY a real web app, and the one that set up the problem.</li>
+      <li>Each project got its own server.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Sep and Oct · Nine commits" data-id="sep-and-oct-nine-commits" data-sections="sep-and-oct-nine-commits">
+    <p class="slide-eyebrow settles">Sep and Oct · Nine commits</p>
+    <h2 class="slide-head settles" data-size="sm">The board still got the occasional page.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 9, Sep and Oct · Nine commits, after Aug 10 · It could serve a project, one at a time, before Nov 4 · Then it stopped waiting to be started."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Jul 26 ·</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Aug 10 ·</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Sep and Oct</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Nov 4 ·</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Nov 14 ·</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The doctor still got checks, since the doctor was the bit I actually saw.</li>
+      <li>But the commit count tells you how often I opened the thing, and it was close to never.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Nov 4 · Then it stopped waiting to be" data-id="nov-4-then-it-stopped-waiting-to-be" data-sections="nov-4-then-it-stopped-waiting-to-be-started">
+    <p class="slide-eyebrow settles">Nov 4 · Then it stopped waiting to be started</p>
+    <h2 class="slide-head settles" data-size="sm">One day, eighteen commits, and it is the day PANTRY started working.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 9, Nov 4 · Then it stopped waiting to be started, after Sep and Oct · Nine commits, before Nov 14 · Then it moved beside the work."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Aug 10 ·</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Sep and Oct</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Nov 4 ·</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Nov 14 ·</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Nov 19 ·</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The hub was one Docker container that served every project at once, so there is nothing to start and no port to remember.</li>
+      <li>And the agents stopped needing me to open the board, because the board came to them.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Nov 14 · Then it moved beside the work" data-id="nov-14-then-it-moved-beside-the-work" data-sections="nov-14-then-it-moved-beside-the-work">
+    <p class="slide-eyebrow settles">Nov 14 · Then it moved beside the work</p>
+    <h2 class="slide-head settles" data-size="sm">The pane beside the chat.</h2>
+    <svg class="fig" viewBox="0 0 572 258" role="img" aria-label="3 key terms: The dashboard, The desktop app and The public release."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="560" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="286" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="286" dy="0">The dashboard</tspan></text><rect x="6" y="94" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">The desktop app</tspan></text><rect x="6" y="182" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">The public release</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Where the board lived.</li>
+      <li>Each step took one more thing off the list of what I had to remember.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Nov 14 · Then it moved beside, said plainly" data-id="nov-14-then-it-moved-beside-the-work-quote" data-sections="nov-14-then-it-moved-beside-the-work">
+    <p class="slide-eyebrow settles">Nov 14 · Then it moved beside the work</p>
+    <p class="claim" data-grade="grain">PANTRY only works if it is already open when the work starts. Everything since November is that one sentence.</p>
+    <ul class="slide-notes" hidden>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Nov 19 · Then it had to tell me where I" data-id="nov-19-then-it-had-to-tell-me-where-i" data-sections="nov-19-then-it-had-to-tell-me-where-i-was">
+    <p class="slide-eyebrow settles">Nov 19 · Then it had to tell me where I was</p>
+    <h2 class="slide-head settles" data-size="sm">Being beside the work turned out to be half of it.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 7 of 9, Nov 19 · Then it had to tell me where I was, after Nov 14 · Then it moved beside the work, before What I have not shown."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Nov 4 ·</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Nov 14 ·</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Nov 19 ·</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Where it</tspan><tspan x="688.5" dy="19.549999999999997">sits</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The other half is the question I ask most mornings: what is going on, where am I, and what needs me.</li>
+      <li>I run about twenty projects across three machines and three harnesses, I write notes and do research beside them, and some of the work takes days because a token budget runs out and has to refresh.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I have not shown" data-id="what-i-have-not-shown" data-sections="what-i-have-not-shown">
+    <p class="slide-eyebrow settles">What I have not shown</p>
+    <h2 class="slide-head settles" data-size="sm">All of the evidence here is mine.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 8 of 9, What I have not shown, after Nov 19 · Then it had to tell me where I was, before Where it sits now."><defs><marker id="fl-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Nov 4 ·</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Nov 14 ·</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Nov 19 ·</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Where it</tspan><tspan x="688.5" dy="19.549999999999997">sits</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>One person, a handful of repositories, a few months, and a commit count I am reading as a usage count, which it only roughly is.</li>
+      <li>I have not watched anyone else set PANTRY up, and the public release exists precisely to find out what breaks when they do.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Where it sits now" data-id="where-it-sits-now" data-sections="where-it-sits-now">
+    <p class="slide-eyebrow settles">Where it sits now</p>
+    <h2 class="slide-head settles" data-size="sm">In July I built a command center, and then I mostly stepped around it.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 9 of 9, Where it sits now, after What I have not shown."><defs><marker id="fl-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Nov 4 ·</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Nov 14 ·</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Nov 19 ·</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Where it</tspan><tspan x="688.5" dy="19.549999999999997">sits</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>It was not that the board was wrong.</li>
+      <li>It stood between me and the code, and anything that stands there gets walked past.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="where-it-sits-now">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/drafts/pantry-beside-the-work">Read the note, ~12 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 13</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 13</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

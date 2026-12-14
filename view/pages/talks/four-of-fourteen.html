@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four of Fourteen: Borrowing Brad Frost's Skills for GRAIN · the talk</title>
+  <meta name="description" content="Brad Frost published a set of agent skills for design systems, product design and healthy AI habits.">
+  <meta name="robots" content="noindex">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note four-of-fourteen: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="10" data-channel="four-of-fourteen" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/drafts/four-of-fourteen">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">Borrowing Brad Frost's Skills for GRAIN</p>
+    <h1 class="slide-head" data-size="xl">Four of Fourteen</h1>
+    <p class="slide-lede" data-grade="grain">Someone whose book shaped how I build just published his skills for AI agents. I took four, left ten, and wrote down why for each one.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note Four of Fourteen: Borrowing Brad Frost's Skills for GRAIN. The note has the detail; this has the shape.</li>
+      <li>Brad Frost published a set of agent skills for design systems, product design and healthy AI habits.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">6 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 6 parts of this talk, in order: Fourteen skills on a Saturday, Where borrowed skills live, The four I kept, The ten I left, and the reasons, What I have not done yet and Credit where it's due."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 Fourteen skills on a</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="35.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 Where borrowed skills</tspan><tspan x="568" dy="27.599999999999998">live</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 four I kept</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 ten I left, and</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 What I have not</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">6 Credit where it's due</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 6 parts. This talk takes them one at a time: Fourteen skills on a Saturday, Where borrowed skills live, The four I kept, The ten I left, and the reasons, What I have not done yet and Credit where it's due.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Fourteen skills on a Saturday" data-id="fourteen-skills-on-a-saturday" data-sections="fourteen-skills-on-a-saturday">
+    <p class="slide-eyebrow settles">Fourteen skills on a Saturday</p>
+    <h2 class="slide-head settles" data-size="sm">Three folders and a setup script.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 6, Fourteen skills on a Saturday, before Where borrowed skills live."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">Fourteen</tspan><tspan x="68.5" dy="19.549999999999997">skills on</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Where</tspan><tspan x="223.5" dy="19.549999999999997">borrowed</tspan><tspan x="223.5" dy="19.549999999999997">skills</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">four I kept</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">ten I left,</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Fourteen skills.</li>
+      <li>One author whose idea of atoms, molecules and organisms is how I still think about components. [Confirm, or swap in how Atomic Design actually reached you.] Brad Frost published his skills for AI agents, under MIT, and the timing was rude.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Where borrowed skills live" data-id="where-borrowed-skills-live" data-sections="where-borrowed-skills-live">
+    <p class="slide-eyebrow settles">Where borrowed skills live</p>
+    <h2 class="slide-head settles" data-size="sm">My own skills, the ones I wrote, sit in one folder and get linked into every tool I use.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">the Dashboard Design plugin by UXKIN, MIT, which I audit PANTRY's pages against;</li>
+      <li class="frag">Anthropic's Design plugin, from their knowledge-work plugins.</li>
+    </ul>
+<svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 6, Where borrowed skills live, after Fourteen skills on a Saturday, before The four I kept."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Fourteen</tspan><tspan x="68.5" dy="19.549999999999997">skills on</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">Where</tspan><tspan x="223.5" dy="19.549999999999997">borrowed</tspan><tspan x="223.5" dy="19.549999999999997">skills</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">four I kept</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">ten I left,</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>the Dashboard Design plugin by UXKIN, MIT, which I audit PANTRY's pages against;</li>
+      <li>Anthropic's Design plugin, from their knowledge-work plugins, which ships without a licence file and is noted that way.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The four I kept" data-id="the-four-i-kept" data-sections="the-four-i-kept">
+    <p class="slide-eyebrow settles">The four I kept</p>
+    <h2 class="slide-head settles" data-size="sm">GRAIN makes four promises it can be held to.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="4 things: ds-token-architecture, ds-ai-rails, ds-inspection and vibe-killer."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">ds-token-architecture</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">ds-ai-rails</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">ds-inspection</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">vibe-killer</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>ds-token-architecture checks a token set against a three-tier ladder, from definitions to usage to components. That is the tokens-only rule, examined by a stranger who did not write it.</li>
+      <li>ds-ai-rails asks whether a coding agent actually stays on the system or quietly freehands its own CSS. That is the one-vocabulary rule, seen from the agent's chair.</li>
+      <li>ds-inspection walks a design system through ten stations, including accessibility, machine-readable docs and agent access. Those last two are where GRAIN's MCP server and its contracts live.</li>
+      <li>vibe-killer takes a page full of bespoke CSS and rebuilds it from real components. MILL pages and these notes drift into one-off styling more often than I'd like to admit, and this is the cleanup I keep doing by hand.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The ten I left, and the reasons" data-id="the-ten-i-left-and-the-reasons" data-sections="the-ten-i-left-and-the-reasons">
+    <p class="slide-eyebrow settles">The ten I left, and the reasons</p>
+    <h2 class="slide-head settles" data-size="sm">The two Storybook skills move screens between a product and its Storybook, in each direction.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 6, The ten I left, and the reasons, after The four I kept, before What I have not done yet."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Where</tspan><tspan x="68.5" dy="19.549999999999997">borrowed</tspan><tspan x="68.5" dy="19.549999999999997">skills</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">four I kept</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">ten I left,</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Credit where</tspan><tspan x="688.5" dy="19.549999999999997">it's</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>GRAIN has no Storybook.</li>
+      <li>Its catalog is a living page the AI can drive, which is sort of the point of it, so these would be solving a problem I deliberately don't have.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The ten I left, and the, said plainly" data-id="the-ten-i-left-and-the-reasons-quote" data-sections="the-ten-i-left-and-the-reasons">
+    <p class="slide-eyebrow settles">The ten I left, and the reasons</p>
+    <p class="claim" data-grade="grain">A borrowed skill is a second opinion. It becomes a rule the day I write its finding into my own standard.</p>
+    <ul class="slide-notes" hidden>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I have not done yet" data-id="what-i-have-not-done-yet" data-sections="what-i-have-not-done-yet">
+    <p class="slide-eyebrow settles">What I have not done yet</p>
+    <h2 class="slide-head settles" data-size="sm">I have not run any of the four against GRAIN.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 6, What I have not done yet, after The ten I left, and the reasons, before Credit where it's due."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Where</tspan><tspan x="68.5" dy="19.549999999999997">borrowed</tspan><tspan x="68.5" dy="19.549999999999997">skills</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">four I kept</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">ten I left,</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Credit where</tspan><tspan x="688.5" dy="19.549999999999997">it's</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>They sit on the shelf, copied and credited, and they are not even loaded into a session yet, because the folder they live in is not wired into my tools.</li>
+      <li>Every reason above is a reading of what each skill says it does, not a measurement of what it found. [Run ds-token-architecture and ds-inspection on GRAIN and record what they caught.] I also don't know yet whether a three-tier ladder fits.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Credit where it's due" data-id="credit-where-its-due" data-sections="credit-where-its-due">
+    <p class="slide-eyebrow settles">Credit where it's due</p>
+    <h2 class="slide-head settles" data-size="sm">The skills repository is MIT, copyright Brad Frost Web LLC.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 6 of 6, Credit where it's due, after What I have not done yet."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Where</tspan><tspan x="68.5" dy="19.549999999999997">borrowed</tspan><tspan x="68.5" dy="19.549999999999997">skills</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">four I kept</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">ten I left,</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Credit where</tspan><tspan x="688.5" dy="19.549999999999997">it's</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Brad Frost wrote the four skills I kept, and the Atomic Design idea GRAIN is built on.</li>
+      <li>The other two sets on the same shelf belong to UXKIN and to Anthropic.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="credit-where-its-due">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/drafts/four-of-fourteen">Read the note, ~6 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 10</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 10</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>
