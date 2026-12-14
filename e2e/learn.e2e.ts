@@ -837,7 +837,7 @@ test("Questbook reading controls and transcript pacing work on the Harbor lesson
   await book.getByRole("button", { name: "Increase text size" }).click();
   expect(await note.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(size);
   await book.getByRole("button", { name: "Bionic" }).click();
-  await expect(note.locator(".bk__lead").first()).toBeVisible();
+  await expect(note.locator(".bk__lead:visible").first()).toBeVisible();
   await expect(note.locator("mark.hl").first()).toHaveCSS("outline-style", "none");
   await expect(note.locator("mark.hl").first()).toHaveCSS("font-weight", "400");
   await book.getByRole("button", { name: "Bionic" }).click();
@@ -907,7 +907,7 @@ test("on a phone the Questbook takes keyboard focus and returns it to the select
   await frame.evaluate(() => selectQuest("start-here"));
   const book = frame.locator(".bk");
   await frame.locator('[data-act="begin"]').click();
-  const note = book.getByRole("region", { name: "Lesson note" });
+  const note = book.getByRole("tabpanel", { name: "Lesson note" });
   await expect(note).toBeFocused();
   await expect(frame.locator("[inert] #panel, #panel[inert]")).toHaveCount(1);
   await note.evaluate((el) => { el.scrollTop = 0; });
