@@ -345,13 +345,12 @@
         <div class="bk__tools" role="group" aria-label="Reading controls">
           <button data-size="-1" aria-label="Decrease text size" title="Decrease text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6')}</button><output aria-live="polite">100%</output>
           <button data-size="1" aria-label="Increase text size" title="Increase text size">${icon('M3 18 8 6l5 12M5 13h6m4 0h6m-3-3v6')}</button>
-          <button data-talk hidden aria-pressed="false" aria-label="Show the talk version" title="Show the talk version">${icon('M3 5h18v12H3zM9 21h6M12 17v4')}</button>
           <button data-bionic aria-label="Bionic" title="Bionic reading" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           <button data-expand aria-label="Expand questbook" title="Expand questbook" aria-pressed="false">${icon('M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}${icon('M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5')}</button>
           <button class="bk__x" aria-label="Back to map" title="Back to map">${icon('m6 6 12 12M18 6 6 18')}</button></div>
         <div class="bk__pg"><button data-page="note">Note</button><button data-page="guide">Lesson</button></div></div>
       <div class="tb bk__tabs" role="tablist" aria-label="Questbook pages"><span id="bk-tab-book" data-tab="book" role="tab" aria-controls="bk-current">Guide</span><span id="bk-tab-script" data-tab="script" role="tab" aria-controls="bk-extra">Script</span><span id="bk-tab-runes" data-tab="runes" role="tab" aria-controls="bk-extra">Runes</span><span id="bk-tab-pack" data-tab="pack" role="tab" aria-controls="bk-extra">Pack</span></div>
-      <div class="leaf bk__leafnote"><div class="bk__note" id="bk-note" tabindex="0" role="tabpanel" aria-label="Lesson note"></div><div class="bk__talk" id="bk-talk" role="tabpanel" aria-label="Talk version" hidden><iframe title="Talk version of the note" loading="lazy"></iframe></div></div>
+      <div class="leaf bk__leafnote"><div class="bk__view" role="group" aria-label="Note or talk" hidden><button type="button" class="bk__toggle" role="switch" aria-checked="false" aria-label="Talk version" title="Switch between the note and the talk"><span>Note</span><span>Talk</span></button><button type="button" data-view-play class="bk__view-play" aria-label="Play the lesson with the talk" title="Play the lesson with the talk (P)">${icon(PLAY_ICON)}</button></div><div class="bk__note" id="bk-note" tabindex="0" role="tabpanel" aria-label="Lesson note"></div><div class="bk__talk" id="bk-talk" role="tabpanel" aria-label="Talk version" hidden><iframe title="Talk version of the note" loading="lazy"></iframe></div></div>
       <div class="leaf bk__leafguide"><div class="bk__guide" id="bk-current" role="tabpanel" aria-labelledby="bk-tab-book"></div><div class="bk__alt" id="bk-extra" role="tabpanel" hidden></div>
         <div class="controls bk__ctl"><details class="bk__objectives"><summary>Objectives <small></small></summary><ol></ol></details><div class="bk__finish" hidden><p role="status"></p><div class="bk__finish-actions"><button data-do="review">Scroll to Trial</button><button class="primary" data-do="marktrial">Mark trial done</button><button data-do="nextquest" hidden>Next quest</button></div></div><div class="bk__prog"><div class="ribbonbar" aria-hidden="true"><i></i><u></u></div><div class="stops"><span class="bk__dots"></span></div></div>
           </div></div>
@@ -399,9 +398,13 @@
         const beat = beatOf(); light(beat.section, beat.quote, beat.figure); markRunes(beat);
       }
     });
-    root.querySelector('[data-talk]').addEventListener('click', () => showLeft(talk.view === 'talk' ? 'note' : 'talk'));
+    root.querySelector('.bk__toggle').addEventListener('click', () => showLeft(talk.view === 'talk' ? 'note' : 'talk'));
+    /* Play runs the lesson's own transport with the talk showing, so the slides follow the script. */
+    const playBtn = root.querySelector('[data-view-play]'), footPlay = () => root.querySelector('.bk__transport [data-do="play"]');
+    playBtn.addEventListener('click', () => { if (talk.view !== 'talk') showLeft('talk'); footPlay()?.click(); });
+    new MutationObserver(() => { const f = footPlay(); if (!f) return; const on = f.getAttribute('aria-label') === 'Pause'; playBtn.innerHTML = icon(on ? PAUSE_ICON : PLAY_ICON); playBtn.setAttribute('aria-label', on ? 'Pause the lesson' : 'Play the lesson with the talk'); playBtn.title = playBtn.getAttribute('aria-label'); }).observe(root.querySelector('.bk__transport'), { subtree: true, attributes: true, attributeFilter: ['aria-label'] });
     /* The talk link under a note's summary is the same block the note page shows; in the book it switches tabs instead of leaving. */
-    ui.note.addEventListener('click', (e) => { const a = e.target.closest('[data-note-talk-link]'); if (a) { e.preventDefault(); showLeft('talk'); root.querySelector('[data-talk]').focus(); } });
+    ui.note.addEventListener('click', (e) => { const a = e.target.closest('[data-note-talk-link]'); if (a) { e.preventDefault(); showLeft('talk'); root.querySelector('.bk__toggle').focus(); } });
     const expand = root.querySelector('[data-expand]');
     expand.addEventListener('click', () => setFull(!root.classList.contains('bk--full')));
     document.addEventListener('click', (e) => { if (ui.stopPicker?.open && !ui.stopPicker.contains(e.target)) ui.stopPicker.open = false; }, true);
@@ -990,20 +993,19 @@
      The deck is /talks/<slug>?embed in an iframe. Each slide names the note sections it comes from (data-sections), so a lesson beat
      that lights a section in the Note tab moves the deck to that section's slide in the Talk tab. A section with several beats walks
      through its slides in order. */
-  const MONITOR_ICON = 'M3 5h18v12H3zM9 21h6M12 17v4', NOTE_ICON = 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h4';
+  const PLAY_ICON = 'M7 4v16l13-8z', PAUSE_ICON = 'M6 4h4v16H6zM14 4h4v16h-4z';
   const talk = { slug: '', view: 'note', slides: [], loaded: '', full: null, current: '' };
   function talkSlugIn(box) { const a = box && box.querySelector('[data-note-talk-link]'); return a ? a.getAttribute('href').replace(/^\/talks\//, '') : ''; }
   function setLeftTabs(slug) {
     talk.slug = slug || ''; talk.view = 'note';
-    root.querySelector('[data-talk]').hidden = !talk.slug;
+    root.querySelector('.bk__view').hidden = !talk.slug;
     if (talk.full !== null) { setFull(talk.full); talk.full = null; }
     showLeft('note');
   }
   function showLeft(view) {
     talk.view = view;
-    const pane = root.querySelector('.bk__talk'), frame = pane.querySelector('iframe'), btn = root.querySelector('[data-talk]');
-    btn.setAttribute('aria-pressed', String(view === 'talk')); btn.innerHTML = view === 'talk' ? icon(NOTE_ICON) : icon(MONITOR_ICON);
-    btn.setAttribute('aria-label', view === 'talk' ? 'Show the note' : 'Show the talk version'); btn.title = btn.getAttribute('aria-label');
+    const pane = root.querySelector('.bk__talk'), frame = pane.querySelector('iframe');
+    root.querySelector('.bk__toggle').setAttribute('aria-checked', String(view === 'talk'));
     /* The talk gets the whole page: the book expands for it and goes back to how the reader had it. */
     if (view === 'talk' && talk.full === null) { talk.full = root.classList.contains('bk--full'); if (!talk.full) setFull(true); }
     else if (view === 'note' && talk.full !== null) { setFull(talk.full); talk.full = null; }

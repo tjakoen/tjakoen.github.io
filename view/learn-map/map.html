@@ -305,10 +305,19 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk__pg { display:none; gap:.25rem; } .bk__pg button { padding:.05rem .5rem; font:.72rem ui-monospace,monospace; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); }
 .bk .leaf { min-height:0; overflow:hidden; position:relative; z-index:1; display:flex; flex-direction:column; padding:0; gap:0; }
 .bk__leafnote { grid-area:2 / 1 / 5 / 2; border-radius:2px 0 0 2px; } .bk__leafguide { grid-area:3 / 2; border-radius:0 2px 2px 0; }
-.bk__talk[hidden], .bk__note[hidden] { display:none; } .bk__tools [data-talk][hidden] { display:none; } .bk__tools [data-talk][aria-pressed="true"] { background:var(--q-ink); color:var(--q-paper); }
+.bk__talk[hidden], .bk__note[hidden] { display:none; } .bk__view[hidden] { display:none; }
+.bk__view { flex:none; display:flex; gap:.5rem; align-items:center; margin:0; padding:.6rem 1.1rem .6rem 2.6rem; border-bottom:2px dashed var(--q-ink); background:var(--q-paper); }
+.bk__view button { border:2px solid var(--q-ink); border-radius:0; background:var(--q-paper); color:var(--q-ink); font:.78rem/1.2 ui-monospace,monospace; box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; }
+.bk__toggle { display:inline-grid; grid-template-columns:1fr 1fr; min-height:2.2rem; padding:0; }
+.bk__toggle span { display:grid; place-items:center; padding:.3rem 1rem; } .bk__toggle span:first-child { background:var(--q-ink); color:var(--q-paper); }
+.bk__toggle[aria-checked="true"] span:first-child { background:var(--q-paper); color:var(--q-ink); } .bk__toggle[aria-checked="true"] span:last-child { background:var(--q-ink); color:var(--q-paper); }
+.bk__view .bk__view-play { display:grid; place-items:center; width:2.2rem; height:2.2rem; padding:0; margin-left:auto; background:var(--q-accent); color:var(--q-accent-ink); }
+.bk__view .bk__view-play svg { width:1rem; height:1rem; fill:currentColor; stroke:none; }
+.bk__view button:active { transform:translate(2px,2px); box-shadow:none; }
+.bk__view button:focus-visible { outline:2px dashed var(--q-accent); outline-offset:3px; }
 /* The talk card under a note's summary, drawn like the rest of the book: square 2px ink borders, the panel fill, Georgia for the sentence,
    the monospace label and the same button as the finish and trial buttons. */
-.bk__note .note-talk { display:grid; justify-items:start; gap:.75rem; margin:1.1rem 0 1.5rem; padding:1rem 1.15rem 1.1rem; border:2px solid var(--q-ink); border-radius:0; background:var(--q-panel); color:var(--q-ink); }
+.bk__note .note-talk { display:none; } .bk__note .note-talk--unused { display:grid; justify-items:start; gap:.75rem; margin:1.1rem 0 1.5rem; padding:1rem 1.15rem 1.1rem; border:2px solid var(--q-ink); border-radius:0; background:var(--q-panel); color:var(--q-ink); }
 .bk__note .note-talk__text { margin:0; font:calc(.9rem * var(--bk-scale, 1))/1.6 Georgia,serif; }
 .bk__note .note-talk__text strong { display:block; margin-bottom:.4rem; font:700 .8rem/1.4 ui-monospace,monospace; letter-spacing:.01em; }
 .bk__note .note-talk a.note-talk__go { margin:0; padding:.3rem .8rem; border:2px solid var(--q-ink); border-radius:0; background:var(--q-accent); color:var(--q-accent-ink); font:.75rem/1.3 ui-monospace,monospace; text-decoration:none; cursor:pointer; box-shadow:3px 3px 0 var(--q-ink); }
