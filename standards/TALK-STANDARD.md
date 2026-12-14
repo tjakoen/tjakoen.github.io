@@ -137,6 +137,16 @@ deck that was edited by hand unless told to. What it cannot do is judge: whether
 of its section, whether a figure shape fits, and whether a slide says more than the note does. That is the
 read before a talk is called finished, and the create-talk skill walks it.
 
+## Polishing a generated deck
+
+A judged fix goes in a polish file, not in the deck. The file is `content/talks/<slug>.json`, and the
+generator applies it on top of every cut, so a recut keeps the fix. A deck built with one carries
+`data-polished`. The file holds a `slides` object keyed by slide id (the section slug, which may be given in
+full because ids are cut at forty characters). Each entry may set `head`, `quote`, `lede`, `eyebrow`, `title`,
+`beats`, `notes`, `drop`, or `fig`. A figure is `{ "kind": "flow" | "cards" | "stat", "labels": [...], "emph": 0 }`,
+and a stat takes `n` and `label` instead of labels. An entry that names a slide that does not exist stops
+the run with an error, so a typo cannot pass silently. Recut with `--force` after editing the file.
+
 ## What is enforced and what is judged
 
 | Rule | Enforced by |

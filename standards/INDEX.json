@@ -4071,7 +4071,7 @@
       "title": "TALK-STANDARD.md — the talk standard",
       "summary": "How a talk deck is built here - the page contract, the shape of a talk version of a note, what a slide may carry, how every slide gets a figure, how the questbook follows it, and which of it a test enforces.",
       "when": "Read this BEFORE building or editing any file under view/pages/talks: a talk version of a note, a talk given to a room, or the generator that cuts one from a note. It owns the artifact (the page contract, the slide anatomy, the figure rule, the wiring the Learn questbook follows, the index listing); NOTE-STANDARD owns the rule that every note has one, FIGURES owns how a figure is drawn, and VOICE owns how the words read. Don't skip because a deck already exists to copy - the decks differ on purpose in what they say, and the parts that must not differ are the ones this file lists.",
-      "lines": 154,
+      "lines": 164,
       "lead": {
         "lines": [
           14,
@@ -4174,11 +4174,22 @@
         },
         {
           "level": 2,
+          "heading": "Polishing a generated deck",
+          "anchor": "polishing-a-generated-deck",
+          "lines": [
+            140,
+            148
+          ],
+          "summary": "A judged fix goes in a polish file, not in the deck.",
+          "refs": []
+        },
+        {
+          "level": 2,
           "heading": "What is enforced and what is judged",
           "anchor": "what-is-enforced-and-what-is-judged",
           "lines": [
-            140,
-            154
+            150,
+            164
           ],
           "summary": "A table: Rule, Enforced by.",
           "refs": []
