@@ -44,7 +44,8 @@ if (embedded) {
     const q = squash(quote), f = squash(figure);
     let hit = null;
     if (f) hit = [...slide.querySelectorAll('[aria-label]')].find((n) => squash(n.getAttribute('aria-label')).includes(f));
-    if (!hit && q) hit = [...slide.querySelectorAll('[data-lit]')].find((n) => { const k = squash(n.dataset.lit); return q.includes(k) || k.includes(q); });
+    if (!hit && q) hit = [...slide.querySelectorAll('[data-lit]')].find((n) => n.dataset.lit.split('|').some((p) => { const k = squash(p); return k && (q.includes(k) || k.includes(q)); }));
+    if (!hit && (q || f)) hit = slide.querySelector('.slide-head');   /* a line the slide has no phrase for still lights what the slide is about */
     if (hit) hit.classList.add('talk-lit');
   }
   /* The way back to the note, top right. The book moves the note to the section the slide on screen comes from. */
@@ -56,4 +57,11 @@ if (embedded) {
     parent.postMessage({ type: 'talk:back', id: cur?.dataset.id || '' }, location.origin);
   });
   deck.append(back);
+  /* A link to the note, on the last slide, would load the note in place of the whole book. Inside the book it means the same as the back button. */
+  deck.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[data-note-link]');
+    if (!a) return;
+    e.preventDefault();
+    back.click();
+  });
 }

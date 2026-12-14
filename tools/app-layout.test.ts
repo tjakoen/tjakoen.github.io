@@ -57,8 +57,8 @@ function pagesUnder(dir: string): string[] {
 const pages = [...pagesUnder(join(VIEW, "pages")), ...pagesUnder(join(VIEW, "unlisted"))].map((f) => ({ rel: relative(VIEW, f), html: readFileSync(f, "utf8") }));
 
 test("every page is an app view or a listed document", () => {
-  const undeclared = pages.filter(({ rel, html }) => !/<body[^>]*\bdata-app\b/.test(html) && !DOCUMENT_PAGES.has(rel)).map((p) => p.rel);
-  expect(undeclared, "add data-app to the body (app in an app, see view/components/pages/app/app.css) or list the page in DOCUMENT_PAGES").toEqual([]);
+  const undeclared = pages.filter(({ rel, html }) => !/<body[^>]*\bdata-app\b/.test(html) && !/<body[^>]*\bdata-deck-only\b/.test(html) && !DOCUMENT_PAGES.has(rel)).map((p) => p.rel);
+  expect(undeclared, "add data-app to the body (app in an app, see view/components/pages/app/app.css), list the page in DOCUMENT_PAGES, or make it a deck (data-deck-only)").toEqual([]);
 });
 
 test("the document list holds no page that has since become an app view", () => {
