@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Turned a GitHub Org Into My Whole Classroom · the talk</title>
+  <meta name="description" content="The maker's story of a GitHub-native course platform: GitHub is the LMS, a repo is the coursework, a push is a submission, and grading is an Action.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note how-i-turned-github-into-a-classroom: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="10" data-channel="how-i-turned-github-into-a-classroom" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/how-i-turned-github-into-a-classroom">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">How I Turned a GitHub Org Into My Whole Classroom</h1>
+    <p class="slide-lede" data-grade="grain">No hosted app, no server to babysit, no budget. Just a GitHub org, a pile of Actions, and one rule I refused to break.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note How I Turned a GitHub Org Into My Whole Classroom. The note has the detail; this has the shape.</li>
+      <li>The maker's story of a GitHub-native course platform: GitHub is the LMS, a repo is the coursework, a push is a submission, and grading is an Action.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">6 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 6 parts of this talk, in order: I built a whole platform out of pure cheapness, The whole design in one breath, Building it with an AI, briefly, The unglamorous part was the actual work, Does it actually work? and It is not a product, and that is the point."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 I built a whole</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 whole design in one</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Building it with an</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 unglamorous part was</tspan><tspan x="568" dy="27.599999999999998">the</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 Does it actually work?</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">6 It is not a</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 6 parts. This talk takes them one at a time: I built a whole platform out of pure cheapness, The whole design in one breath, Building it with an AI, briefly, The unglamorous part was the actual work, Does it actually work? and It is not a product, and that is the point.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="I built a whole platform out of pure" data-id="i-built-a-whole-platform-out-of-pure" data-sections="i-built-a-whole-platform-out-of-pure-cheapness">
+    <p class="slide-eyebrow settles">I built a whole platform out of pure cheapness</p>
+    <h2 class="slide-head settles" data-size="sm">I did not set out to build a teaching platform.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 6, I built a whole platform out of pure cheapness, before The whole design in one breath."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">I built a</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">whole design</tspan><tspan x="223.5" dy="19.549999999999997">in</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Building it</tspan><tspan x="378.5" dy="19.549999999999997">with</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">unglamorous</tspan><tspan x="533.5" dy="19.549999999999997">part was</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Does it</tspan><tspan x="688.5" dy="19.549999999999997">actually</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I set out to not pay for one, and to not run a server I would have to keep alive between semesters.</li>
+      <li>Everything good about the thing came out of that constraint.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The whole design in one breath" data-id="the-whole-design-in-one-breath" data-sections="the-whole-design-in-one-breath">
+    <p class="slide-eyebrow settles">The whole design in one breath</p>
+    <h2 class="slide-head settles" data-size="sm">The invariant I will not break: the engine is identical across every course.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="4 things: One org per course, One teacher control repo, One workspace repo and Grading and publishing."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">One org per course</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">One teacher control repo</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">One workspace repo</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">Grading and publishing</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>One org per course, locked down so a student sees only their own repos.</li>
+      <li>One teacher control repo that holds the engine: the scripts, the workflows, the canonical grader tests I keep private, and the gradebook. The gradebook is the single source of truth. If it is not in the gradebook.</li>
+      <li>One workspace repo per student. It is both their graded coursework and their personal scratch space, which is exactly why the next rule matters so much.</li>
+      <li>Grading and publishing are two separate steps, on purpose. The grader clones each submission and scores it off the student's repo, against my tests.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Building it with an AI, briefly" data-id="building-it-with-an-ai-briefly" data-sections="building-it-with-an-ai-briefly">
+    <p class="slide-eyebrow settles">Building it with an AI, briefly</p>
+    <h2 class="slide-head settles" data-size="sm">What that meant here, on this particular build, was two rules.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 6, Building it with an AI, briefly, after The whole design in one breath, before The unglamorous part was the actual work."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">I built a</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">whole design</tspan><tspan x="223.5" dy="19.549999999999997">in</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Building it</tspan><tspan x="378.5" dy="19.549999999999997">with</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">unglamorous</tspan><tspan x="533.5" dy="19.549999999999997">part was</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Does it</tspan><tspan x="688.5" dy="19.549999999999997">actually</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I built this with an AI driving the keyboard, and it says so on the front of the repo, in a badge, not a footnote.</li>
+      <li>How I actually work with one is its own post, Ten Times Zero Is Still Zero: the short version is I don't prompt and pray, I prompt and prove, and the rails go up before the throttle goes down.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The unglamorous part was the actual work" data-id="the-unglamorous-part-was-the-actual-work" data-sections="the-unglamorous-part-was-the-actual-work">
+    <p class="slide-eyebrow settles">The unglamorous part was the actual work</p>
+    <h2 class="slide-head settles" data-size="sm">Access control is the whole ballgame.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 6, The unglamorous part was the actual work, after Building it with an AI, briefly, before Does it actually work?."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">whole design</tspan><tspan x="68.5" dy="19.549999999999997">in</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Building it</tspan><tspan x="223.5" dy="19.549999999999997">with</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">unglamorous</tspan><tspan x="378.5" dy="19.549999999999997">part was</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Does it</tspan><tspan x="533.5" dy="19.549999999999997">actually</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">It is not</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here is the thing nobody tells you about &quot;just use GitHub.</li>
+      <li>The interesting engineering was never the grading.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Does it actually work?" data-id="does-it-actually-work" data-sections="does-it-actually-work">
+    <p class="slide-eyebrow settles">Does it actually work?</p>
+    <h2 class="slide-head settles" data-size="sm">Get every student a correctly named workspace.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 6, Does it actually work?, after The unglamorous part was the actual work, before It is not a product, and that is the point."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">whole design</tspan><tspan x="68.5" dy="19.549999999999997">in</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Building it</tspan><tspan x="223.5" dy="19.549999999999997">with</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">unglamorous</tspan><tspan x="378.5" dy="19.549999999999997">part was</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">Does it</tspan><tspan x="533.5" dy="19.549999999999997">actually</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">It is not</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The test I set myself was small and honest: go from an empty org to a graded hello-world for a real student, and be able to point at every step in between and say that works.</li>
+      <li>That loop is now how I open every term.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="It is not a product, and that is the" data-id="it-is-not-a-product-and-that-is-the" data-sections="it-is-not-a-product-and-that-is-the-point">
+    <p class="slide-eyebrow settles">It is not a product, and that is the point</p>
+    <h2 class="slide-head settles" data-size="sm">You can go and look, which I would rather do than ask you to believe me.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 6 of 6, It is not a product, and that is the point, after Does it actually work?."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">whole design</tspan><tspan x="68.5" dy="19.549999999999997">in</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Building it</tspan><tspan x="223.5" dy="19.549999999999997">with</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">unglamorous</tspan><tspan x="378.5" dy="19.549999999999997">part was</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Does it</tspan><tspan x="533.5" dy="19.549999999999997">actually</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">It is not</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I am not trying to sell this.</li>
+      <li>It is a teacher's tool that happens to be built like real software, with tests and dry runs and audits, because that is the only way I trust a machine anywhere near my students' grades.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="it-is-not-a-product-and-that-is-the-point">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/how-i-turned-github-into-a-classroom">Read the note, ~7 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 9</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 9</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

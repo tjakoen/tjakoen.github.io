@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Built a Whole Stack Because No To-Do App Would Have Me · the talk</title>
+  <meta name="description" content="How trying to organize my own life turned into a no-build stack, a design system, a content engine, and an AI that manages me.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note origin-story: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="14" data-channel="origin-story" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/origin-story">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">I Built a Whole Stack Because No To-Do App Would Have Me</h1>
+    <p class="slide-lede" data-grade="grain">The honest story of how trying to get my own life organized turned into a no-build web stack, a design system, a little content engine.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note I Built a Whole Stack Because No To-Do App Would Have Me. The note has the detail; this has the shape.</li>
+      <li>How trying to organize my own life turned into a no-build stack, a design system, a content engine, and an AI that manages me.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">9 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 9 parts of this talk, in order: A confession, up front, Build for the one user I understand, Then a class I did not ask for lit the fuse, The real idea: an AI that manages me, BATCH: the backend that skips the build and GRAIN: making the machine visible and 3 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 confession, up front</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 Build for the one</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Then a class I</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 real idea: an AI</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 BATCH: the backend that</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 4 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 9 parts. This talk takes them one at a time: A confession, up front, Build for the one user I understand, Then a class I did not ask for lit the fuse, The real idea: an AI that manages me, BATCH: the backend that skips the build, GRAIN: making the machine visible, MILL: because I refuse to write raw HTML and Slowing down long enough to get it right.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="A confession, up front" data-id="a-confession-up-front" data-sections="a-confession-up-front">
+    <p class="slide-eyebrow settles">A confession, up front</p>
+    <h2 class="slide-head settles" data-size="sm">I would not describe myself as a fully functional adult.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 9, A confession, up front, before Build for the one user I understand."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">confession,</tspan><tspan x="68.5" dy="19.549999999999997">up front</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Build for</tspan><tspan x="223.5" dy="19.549999999999997">the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Then a class</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">real idea:</tspan><tspan x="533.5" dy="19.549999999999997">an</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">BATCH: the</tspan><tspan x="688.5" dy="19.549999999999997">backend</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I am a developer, I hold down a real job, I teach on the side, and I still cannot reliably tell you what I am supposed to be doing on Thursday.</li>
+      <li>I am disorganized in a way that has outlasted every tool built to fix it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="A confession, up front, said plainly" data-id="a-confession-up-front-quote" data-sections="a-confession-up-front">
+    <p class="slide-eyebrow settles">A confession, up front</p>
+    <p class="claim" data-grade="grain">I wanted to stay exactly as disorganized as I am, and have the software deal with it.</p>
+    <ul class="slide-notes" hidden>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Build for the one user I understand" data-id="build-for-the-one-user-i-understand" data-sections="build-for-the-one-user-i-understand">
+    <p class="slide-eyebrow settles">Build for the one user I understand</p>
+    <h2 class="slide-head settles" data-size="sm">Some people decompress with the gym, or gaming, or are into a specific sport.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 9, Build for the one user I understand, after A confession, up front, before Then a class I did not ask for lit the fuse."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">confession,</tspan><tspan x="68.5" dy="19.549999999999997">up front</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">Build for</tspan><tspan x="223.5" dy="19.549999999999997">the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Then a class</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">real idea:</tspan><tspan x="533.5" dy="19.549999999999997">an</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">BATCH: the</tspan><tspan x="688.5" dy="19.549999999999997">backend</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Recently my life got good in a quiet way: a stable job I care about, room to be passionate about the work instead of just surviving it.</li>
+      <li>But good does not mean roomy.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Then a class I did not ask for lit the" data-id="then-a-class-i-did-not-ask-for-lit-the" data-sections="then-a-class-i-did-not-ask-for-lit-the-fuse">
+    <p class="slide-eyebrow settles">Then a class I did not ask for lit the fuse</p>
+    <h2 class="slide-head settles" data-size="sm">No framework, no build step, just the platform.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 9, Then a class I did not ask for lit the fuse, after Build for the one user I understand, before The real idea: an AI that manages me."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">confession,</tspan><tspan x="68.5" dy="19.549999999999997">up front</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Build for</tspan><tspan x="223.5" dy="19.549999999999997">the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Then a class</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">real idea:</tspan><tspan x="533.5" dy="19.549999999999997">an</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">BATCH: the</tspan><tspan x="688.5" dy="19.549999999999997">backend</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>One of my teaching classes became INTROWEB: basic HTML and CSS.</li>
+      <li>It was not supposed to be mine, but it got added to my load.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The real idea: an AI that manages me" data-id="the-real-idea-an-ai-that-manages-me" data-sections="the-real-idea-an-ai-that-manages-me">
+    <p class="slide-eyebrow settles">The real idea: an AI that manages me</p>
+    <h2 class="slide-head settles" data-size="sm">In this project, the AI is the writer.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 9, The real idea: an AI that manages me, after Then a class I did not ask for lit the fuse, before BATCH: the backend that skips the build."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Build for</tspan><tspan x="68.5" dy="19.549999999999997">the</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Then a class</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">real idea:</tspan><tspan x="378.5" dy="19.549999999999997">an</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">BATCH: the</tspan><tspan x="533.5" dy="19.549999999999997">backend</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">GRAIN:</tspan><tspan x="688.5" dy="19.549999999999997">making the</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here is the thing I actually want to build.</li>
+      <li>Not another place to type tasks, but an assistant whose whole job is to manage me.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The real idea: an AI that, said plainly" data-id="the-real-idea-an-ai-that-manages-me-quote" data-sections="the-real-idea-an-ai-that-manages-me">
+    <p class="slide-eyebrow settles">The real idea: an AI that manages me</p>
+    <p class="claim" data-grade="grain">Rebooked your afternoon, moved the thesis panel to Thursday, held the gym.</p>
+    <ul class="slide-notes" hidden>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="BATCH: the backend that skips the build" data-id="batch-the-backend-that-skips-the-build" data-sections="batch-the-backend-that-skips-the-build">
+    <p class="slide-eyebrow settles">BATCH: the backend that skips the build</p>
+    <h2 class="slide-head settles" data-size="sm">No build, no dist folder: the page is composed fresh on every request.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 9, BATCH: the backend that skips the build, after The real idea: an AI that manages me, before GRAIN: making the machine visible."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Then a class</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">real idea:</tspan><tspan x="223.5" dy="19.549999999999997">an</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">BATCH: the</tspan><tspan x="378.5" dy="19.549999999999997">backend</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">GRAIN:</tspan><tspan x="533.5" dy="19.549999999999997">making the</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">MILL:</tspan><tspan x="688.5" dy="19.549999999999997">because I</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The assistant needed a surface to drive, and my no-framework rule needed a backend that would not fight me about it.</li>
+      <li>So I built BATCH on one stubborn bet: there is no build step, because the server is the build step.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="GRAIN: making the machine visible" data-id="grain-making-the-machine-visible" data-sections="grain-making-the-machine-visible">
+    <p class="slide-eyebrow settles">GRAIN: making the machine visible</p>
+    <h2 class="slide-head settles" data-size="sm">I am a design-systems person to my core.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 6 of 9, GRAIN: making the machine visible, after BATCH: the backend that skips the build, before MILL: because I refuse to write raw HTML."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">real idea:</tspan><tspan x="68.5" dy="19.549999999999997">an</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">BATCH: the</tspan><tspan x="223.5" dy="19.549999999999997">backend</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">GRAIN:</tspan><tspan x="378.5" dy="19.549999999999997">making the</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">MILL:</tspan><tspan x="533.5" dy="19.549999999999997">because I</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Slowing down</tspan><tspan x="688.5" dy="19.549999999999997">long</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The next step was enabling the thing I wanna build to be able to look and behave like something.</li>
+      <li>After learning about it, Brad Frost's atomic design became more or less my love language when designing frontend.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="MILL: because I refuse to write raw HTML" data-id="mill-because-i-refuse-to-write-raw-html" data-sections="mill-because-i-refuse-to-write-raw-html">
+    <p class="slide-eyebrow settles">MILL: because I refuse to write raw HTML</p>
+    <h2 class="slide-head settles" data-size="sm">The last piece was born of pure cheapness.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 7 of 9, MILL: because I refuse to write raw HTML, after GRAIN: making the machine visible, before Slowing down long enough to get it right."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">BATCH: the</tspan><tspan x="68.5" dy="19.549999999999997">backend</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">GRAIN:</tspan><tspan x="223.5" dy="19.549999999999997">making the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">MILL:</tspan><tspan x="378.5" dy="19.549999999999997">because I</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Slowing down</tspan><tspan x="533.5" dy="19.549999999999997">long</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">thing I am</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Once this was worth showing people, I wanted it free to host and boring to babysit: a static site on GitHub Pages, which a no-build stack can just export itself into.</li>
+      <li>But static means no database, and I am not about to hand-type my own writing into HTML like it is 2004.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Slowing down long enough to get it right" data-id="slowing-down-long-enough-to-get-it-right" data-sections="slowing-down-long-enough-to-get-it-right">
+    <p class="slide-eyebrow settles">Slowing down long enough to get it right</p>
+    <h2 class="slide-head settles" data-size="sm">The younger version of me would have.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 8 of 9, Slowing down long enough to get it right, after MILL: because I refuse to write raw HTML, before The thing I am actually building."><defs><marker id="fl-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">BATCH: the</tspan><tspan x="68.5" dy="19.549999999999997">backend</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">GRAIN:</tspan><tspan x="223.5" dy="19.549999999999997">making the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">MILL:</tspan><tspan x="378.5" dy="19.549999999999997">because I</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">Slowing down</tspan><tspan x="533.5" dy="19.549999999999997">long</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">thing I am</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here is the part I am proud of, and it is not a feature.</li>
+      <li>I could have rushed straight at the big app, hacked the assistant together on whatever held it up and called the mess a foundation.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The thing I am actually building" data-id="the-thing-i-am-actually-building" data-sections="the-thing-i-am-actually-building">
+    <p class="slide-eyebrow settles">The thing I am actually building</p>
+    <h2 class="slide-head settles" data-size="sm">The assistant that manages me does not fully exist yet, not the real one.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 9 of 9, The thing I am actually building, after Slowing down long enough to get it right."><defs><marker id="fl-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">BATCH: the</tspan><tspan x="68.5" dy="19.549999999999997">backend</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">GRAIN:</tspan><tspan x="223.5" dy="19.549999999999997">making the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">MILL:</tspan><tspan x="378.5" dy="19.549999999999997">because I</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Slowing down</tspan><tspan x="533.5" dy="19.549999999999997">long</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">thing I am</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>No to-do app would have me.</li>
+      <li>So I stopped trying to become the kind of person that software wanted, and started building software shaped like the person I already am.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="the-thing-i-am-actually-building">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/origin-story">Read the note, ~9 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 14</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 14</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

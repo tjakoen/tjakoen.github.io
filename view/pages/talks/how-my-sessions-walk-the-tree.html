@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How My Sessions Walk the Tree: graphify, tokensave and PANTRY · the talk</title>
+  <meta name="description" content="The tool-by-tool half of the retrieval behind my AI loop: the usual similarity steps drawn out, each layer of the tree my sessions walk.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note how-my-sessions-walk-the-tree: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="14" data-channel="how-my-sessions-walk-the-tree" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/how-my-sessions-walk-the-tree">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">graphify, tokensave and PANTRY</p>
+    <h1 class="slide-head" data-size="xl">How My Sessions Walk the Tree</h1>
+    <p class="slide-lede" data-grade="grain">How a session steps through skills, two code graphs and a project index to reach one section instead of a whole file.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note How My Sessions Walk the Tree: graphify, tokensave and PANTRY. The note has the detail; this has the shape.</li>
+      <li>The tool-by-tool half of the retrieval behind my AI loop: the usual similarity steps drawn out, each layer of the tree my sessions walk, a decision chain for what to build, and what has landed since the first draft.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">10 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 10 parts of this talk, in order: What RAG gets used for, The usual way, step by step, The tree, one layer at a time, graphify and tokensave index the code, PANTRY is the project's contents page and One question, walked down the tree and 4 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 What RAG gets used</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 usual way, step by</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 tree, one layer at</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 graphify and tokensave</tspan><tspan x="568" dy="27.599999999999998">index</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 PANTRY is the project's</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 5 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 10 parts. This talk takes them one at a time: What RAG gets used for, The usual way, step by step, The tree, one layer at a time, graphify and tokensave index the code, PANTRY is the project's contents page, One question, walked down the tree, Two real versions of the contents-page idea and Which one to reach for.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What RAG gets used for" data-id="what-rag-gets-used-for" data-sections="what-rag-gets-used-for">
+    <p class="slide-eyebrow settles">What RAG gets used for</p>
+    <h2 class="slide-head settles" data-size="sm">Retraining a model on your documents is slow and goes stale the day a policy changes.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="5 rows of Use: A support bot, A company assistant, Reading a contract or a, A coding assistant and An AI loop that builds."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">A support bot</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">A company assistant</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">Reading a contract or a</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">A coding assistant</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">An AI loop that builds</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>A support bot: The help center, and past answers</li>
+      <li>A company assistant: The wiki, the policies, old tickets</li>
+      <li>Reading a contract or a financial filing: One long document with real structure</li>
+      <li>A coding assistant: The repository</li>
+      <li>An AI loop that builds software (mine): The standards, the plans, the code and the state of the project</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The usual way, step by step" data-id="the-usual-way-step-by-step" data-sections="the-usual-way-step-by-step">
+    <p class="slide-eyebrow settles">The usual way, step by step</p>
+    <h2 class="slide-head settles" data-size="sm">The lead note describes similarity retrieval in a paragraph.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 10, The usual way, step by step, after What RAG gets used for, before The tree, one layer at a time."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">What RAG</tspan><tspan x="68.5" dy="19.549999999999997">gets</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">usual way,</tspan><tspan x="223.5" dy="19.549999999999997">step</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">tree, one</tspan><tspan x="378.5" dy="19.549999999999997">layer</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">graphify and</tspan><tspan x="533.5" dy="19.549999999999997">tokensave</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">PANTRY is</tspan><tspan x="688.5" dy="19.549999999999997">the</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here it is in three steps: chop, turn into numbers, fetch the nearest.</li>
+      <li>The usual way, start to finish.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The tree, one layer at a time" data-id="the-tree-one-layer-at-a-time" data-sections="the-tree-one-layer-at-a-time">
+    <p class="slide-eyebrow settles">The tree, one layer at a time</p>
+    <h2 class="slide-head settles" data-size="sm">The standards are the named sections.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 10, The tree, one layer at a time, after The usual way, step by step, before graphify and tokensave index the code."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">What RAG</tspan><tspan x="68.5" dy="19.549999999999997">gets</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">usual way,</tspan><tspan x="223.5" dy="19.549999999999997">step</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">tree, one</tspan><tspan x="378.5" dy="19.549999999999997">layer</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">graphify and</tspan><tspan x="533.5" dy="19.549999999999997">tokensave</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">PANTRY is</tspan><tspan x="688.5" dy="19.549999999999997">the</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Each session gets 29 of them as skills, among them voice, figures and the note standard.</li>
+      <li>(That is a snapshot, since the number grows.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="graphify and tokensave index the code" data-id="graphify-and-tokensave-index-the-code" data-sections="graphify-and-tokensave-index-the-code">
+    <p class="slide-eyebrow settles">graphify and tokensave index the code</p>
+    <h2 class="slide-head settles" data-size="sm">A neighborhood is a lead, never a verdict.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="4 rows of The question: Where is this defined, How do the modules, Where does this literal and How do I work in this repo."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">Where is this defined</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">How do the modules</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">Where does this literal</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">How do I work in this</tspan><tspan x="568" dy="27.599999999999998">repo</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Where is this defined, what calls it, what would a change touch: tokensave: An exact lookup, no similarity</li>
+      <li>How do the modules, docs and plans connect: graphify, or PANTRY's map: A walk over a structure</li>
+      <li>Where does this literal string appear: grep: Exact text</li>
+      <li>How do I work in this repo: CLAUDE.md, the skills, PANTRY's index: Read the contents page</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="PANTRY is the project's contents page" data-id="pantry-is-the-projects-contents-page" data-sections="pantry-is-the-projects-contents-page">
+    <p class="slide-eyebrow settles">PANTRY is the project's contents page</p>
+    <h2 class="slide-head settles" data-size="sm">A session's first call is to PANTRY.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 18,203 characters here today, the figure this slide is about."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">18,203</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">characters here today</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>CLAUDE.md says how to work.</li>
+      <li>It does not say what is going on in the project today.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="One question, walked down the tree" data-id="one-question-walked-down-the-tree" data-sections="one-question-walked-down-the-tree">
+    <p class="slide-eyebrow settles">One question, walked down the tree</p>
+    <h2 class="slide-head settles" data-size="sm">Five stops, and the last one reads thirty-six lines.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 94 percent never read, the figure this slide is about."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">94</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">percent never read</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here is the path for one real question: can I put a backtick in a note?</li>
+      <li>I traced it by hand with the standards index rather than from a log, so read it as the route the setup allows.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Two real versions of the contents-page" data-id="two-real-versions-of-the-contents-page" data-sections="two-real-versions-of-the-contents-page-idea">
+    <p class="slide-eyebrow settles">Two real versions of the contents-page idea</p>
+    <h2 class="slide-head settles" data-size="sm">The best-known version is PageIndex, an MIT-licensed project from Vectify AI.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 98.7 percent, the figure this slide is about."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">98.7</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">percent</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>It builds a tree index for each document and lets a model search the tree and read the pages it lands on.</li>
+      <li>Its README adds a complaint about vectors, that you cannot see why a chunk was chosen, and a number: 98.7 percent on FinanceBench against 50 percent for vector RAG.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Which one to reach for" data-id="which-one-to-reach-for" data-sections="which-one-to-reach-for">
+    <p class="slide-eyebrow settles">Which one to reach for</p>
+    <h2 class="slide-head settles" data-size="sm">The ink box is where my own setup sits.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 8 of 10, Which one to reach for, after Two real versions of the contents-page idea, before What landed since the first draft."><defs><marker id="fl-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">One</tspan><tspan x="68.5" dy="19.549999999999997">question,</tspan><tspan x="68.5" dy="19.549999999999997">walked</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Two real</tspan><tspan x="223.5" dy="19.549999999999997">versions</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Which one to</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What landed</tspan><tspan x="533.5" dy="19.549999999999997">since</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>My read, not a benchmark.</li>
+      <li>Nobody has run these head to head on my files, and the one benchmark number I quoted in the lead note is a vendor's own.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What landed since the first draft" data-id="what-landed-since-the-first-draft" data-sections="what-landed-since-the-first-draft">
+    <p class="slide-eyebrow settles">What landed since the first draft</p>
+    <h2 class="slide-head settles" data-size="sm">The first draft listed three pieces of work as in flight.</h2>
+    <svg class="fig" viewBox="0 0 572 258" role="img" aria-label="3 things: A standards index, A staleness check and A retrieval trace,."><defs><marker id="fl-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="560" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="286" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="286" dy="0">A standards index</tspan></text><rect x="6" y="94" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">A staleness check</tspan></text><rect x="6" y="182" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">A retrieval trace,</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>A standards index. A tool lists every standard with its sections, 31 standards and 279 sections today, so a session reads one section by name. The walk above runs on it.</li>
+      <li>A staleness check. It warns at session start when a skill or the graph is behind its source, which is the warning PANTRY showed me this morning. A tree pointing at a file that changed underneath it is worse than no tree.</li>
+      <li>A retrieval trace, half done. A run report from 2026-11-21 lists the files the session read, with a catch: the session writes it and no tool captures it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Sources" data-id="sources" data-sections="sources">
+    <p class="slide-eyebrow settles">Sources</p>
+    <h2 class="slide-head settles" data-size="sm">What the figures above rest on.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">Vectify AI, PageIndex. I read the README. The FinanceBench claim links to a write-up and.</li>
+      <li class="frag">Boris Cherny on Latent Space, 2025-05-07. The agentic search passage is about forty-five.</li>
+      <li class="frag">Anthropic, Introducing Contextual Retrieval, 2024-09-19. The 200,000 token rule and the.</li>
+      <li class="frag">graphify, tokensave and PANTRY. The figures are counted from my own repository.</li>
+      <li class="frag">The RAG paper, the AGENTS.md convention and Shivani Virdi's post are listed in the lead.</li>
+    </ul>
+<svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 10 of 10, Sources, after What landed since the first draft."><defs><marker id="fl-s9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">One</tspan><tspan x="68.5" dy="19.549999999999997">question,</tspan><tspan x="68.5" dy="19.549999999999997">walked</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Two real</tspan><tspan x="223.5" dy="19.549999999999997">versions</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Which one to</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What landed</tspan><tspan x="533.5" dy="19.549999999999997">since</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Vectify AI, PageIndex. I read the README. The FinanceBench claim links to a write-up and an evaluation repo that I did not open.</li>
+      <li>Boris Cherny on Latent Space, 2025-05-07. The agentic search passage is about forty-five minutes into the transcript, and I checked the quoted words against it.</li>
+      <li>Anthropic, Introducing Contextual Retrieval, 2024-09-19. The 200,000 token rule and the 5.7 to 1.9 percent figures are theirs. I read the page and did not reproduce the results.</li>
+      <li>graphify, tokensave and PANTRY. The figures are counted from my own repository, my own tokensave and my own running PANTRY on 2026-11-26.</li>
+      <li>The RAG paper, the AGENTS.md convention and Shivani Virdi's post are listed in the lead note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="sources">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/how-my-sessions-walk-the-tree">Read the note, ~9 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 13</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 13</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

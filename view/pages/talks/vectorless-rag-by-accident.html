@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My AI Loop Runs on Vectorless RAG and I Didn't Call It That · the talk</title>
+  <meta name="description" content="I build with an AI loop that starts blank every session, so it needs a way to find the one file that applies.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note vectorless-rag-by-accident: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="16" data-channel="vectorless-rag-by-accident" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/vectorless-rag-by-accident">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">My AI Loop Runs on Vectorless RAG and I Didn't Call It That</h1>
+    <p class="slide-lede" data-grade="grain">I build with an AI loop, and the loop only works if a session that remembers nothing can find the right file by itself. That finding step is.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note My AI Loop Runs on Vectorless RAG and I Didn't Call It That. The note has the detail; this has the shape.</li>
+      <li>I build with an AI loop that starts blank every session, so it needs a way to find the one file that applies.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">12 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 12 parts of this talk, in order: The short version, What RAG is, Two ways to pick the pages, I thought I was just being tidy, The map, in one picture and What one question costs and 6 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 short version</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 What RAG is</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Two ways to pick</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 I thought I was</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 map, in one picture</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 7 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 12 parts. This talk takes them one at a time: The short version, What RAG is, Two ways to pick the pages, I thought I was just being tidy, The map, in one picture, What one question costs, What it does for the loop and Why this kind fits a loop.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The short version" data-id="the-short-version" data-sections="the-short-version">
+    <p class="slide-eyebrow settles">The short version</p>
+    <h2 class="slide-head settles" data-size="sm">Vectorless RAG means pointing your agent in the right direction.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 12, The short version, before What RAG is."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">short</tspan><tspan x="68.5" dy="19.549999999999997">version</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What RAG is</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Two ways to</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">I thought I</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">map, in one</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The name is bigger than the idea.</li>
+      <li>You build it a map, a contents page that says what lives where, and it uses the map to find what it needs on its own.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What RAG is" data-id="what-rag-is" data-sections="what-rag-is">
+    <p class="slide-eyebrow settles">What RAG is</p>
+    <h2 class="slide-head settles" data-size="sm">Pasting a document into a chat and asking about it is RAG by hand.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 12, What RAG is, after The short version, before Two ways to pick the pages."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">short</tspan><tspan x="68.5" dy="19.549999999999997">version</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">What RAG is</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Two ways to</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">I thought I</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">map, in one</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>A language model knows what it learned in training and what is in the prompt right now.</li>
+      <li>It has never seen your syllabus, your wiki or your repository, so if you ask about them it guesses, fluently, which is the worst way to be wrong.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Two ways to pick the pages" data-id="two-ways-to-pick-the-pages" data-sections="two-ways-to-pick-the-pages">
+    <p class="slide-eyebrow settles">Two ways to pick the pages</p>
+    <h2 class="slide-head settles" data-size="sm">The usual way is to find what looks similar.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 12, Two ways to pick the pages, after What RAG is, before I thought I was just being tidy."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">short</tspan><tspan x="68.5" dy="19.549999999999997">version</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What RAG is</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Two ways to</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">I thought I</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">map, in one</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Cut the documents into chunks, turn each chunk into a list of numbers so that similar meaning gives similar numbers, turn the question into numbers the same way, and fetch the nearest chunks.</li>
+      <li>That works even when the question and the answer share no words.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="I thought I was just being tidy" data-id="i-thought-i-was-just-being-tidy" data-sections="i-thought-i-was-just-being-tidy">
+    <p class="slide-eyebrow settles">I thought I was just being tidy</p>
+    <h2 class="slide-head settles" data-size="sm">None of this started as retrieval, or as a loop.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 12, I thought I was just being tidy, after Two ways to pick the pages, before The map, in one picture."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">What RAG is</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Two ways to</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">I thought I</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">map, in one</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What one</tspan><tspan x="688.5" dy="19.549999999999997">question</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I am disorganized and the AI is not, and I needed it to find things without me pointing.</li>
+      <li>Every repo opens with a CLAUDE.md, and the harness loads it first.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="I thought I was just being, said plainly" data-id="i-thought-i-was-just-being-tidy-quote" data-sections="i-thought-i-was-just-being-tidy">
+    <p class="slide-eyebrow settles">I thought I was just being tidy</p>
+    <p class="claim" data-grade="grain">I was not building a retrieval system. I was writing a table of contents for a reader who reads every word and remembers none of it tomorrow.</p>
+    <ul class="slide-notes" hidden>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The map, in one picture" data-id="the-map-in-one-picture" data-sections="the-map-in-one-picture">
+    <p class="slide-eyebrow settles">The map, in one picture</p>
+    <h2 class="slide-head settles" data-size="sm">The root and the branches are built from files I wrote for other reasons.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="4 things: Skills, Code graphs, PANTRY and A CLAUDE.md per folder."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">Skills</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">Code graphs</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">PANTRY</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">A CLAUDE.md per folder</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Skills are the named sections: 29 standards, each with a one-line description of when to read it.</li>
+      <li>Code graphs (graphify and tokensave) answer where something is defined and what calls it, with no model involved.</li>
+      <li>PANTRY is the project's contents page: what is in flight, what waits on me, what drifted.</li>
+      <li>A CLAUDE.md per folder is a subtree that loads when a session first reads a file inside it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What one question costs" data-id="what-one-question-costs" data-sections="what-one-question-costs">
+    <p class="slide-eyebrow settles">What one question costs</p>
+    <h2 class="slide-head settles" data-size="sm">I traced that by hand from the index, not from a log.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 49,380 characters, the figure this slide is about."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">49,380</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">characters</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here is one real question: can I put a backtick in a note?</li>
+      <li>CLAUDE.md points at the voice standard, its skill description says to read it before any prose with my byline, the standards index lists its sections, and the session opens one of them, lines 159 to 194.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What it does for the loop" data-id="what-it-does-for-the-loop" data-sections="what-it-does-for-the-loop">
+    <p class="slide-eyebrow settles">What it does for the loop</p>
+    <h2 class="slide-head settles" data-size="sm">The ink box is the retrieval step, and it is the only box this note is about.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="4 things: I do not brief a session, I do not, I do not babysit the index and I do not."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">I do not brief a session</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">I do not</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">I do not babysit the</tspan><tspan x="186" dy="27.599999999999998">index</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">I do not</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I do not brief a session. I give one line of what I want, and it finds the standard that applies.</li>
+      <li>I do not carry state between sessions. A session that stops leaves a resume card in its plan, and the next one, in any of the three tools, starts there.</li>
+      <li>I do not babysit the index. A hook refreshes the code graph after every edit, and a check at session start says when a skill or the graph has fallen behind its source.</li>
+      <li>I do not guess where it went wrong. I ask which file it read, and the answer is a path. That is watching its hands.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Why this kind fits a loop" data-id="why-this-kind-fits-a-loop" data-sections="why-this-kind-fits-a-loop">
+    <p class="slide-eyebrow settles">Why this kind fits a loop</p>
+    <h2 class="slide-head settles" data-size="sm">I have not benchmarked it against a vector index on my own files.</h2>
+    <svg class="fig" viewBox="0 0 572 258" role="img" aria-label="3 things: The library is, A wrong pick and It costs nothing."><defs><marker id="fl-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="560" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="286" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="286" dy="0">The library is</tspan></text><rect x="6" y="94" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">A wrong pick</tspan></text><rect x="6" y="182" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">It costs nothing</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The library is small and already has headings. Thirty-one standards and a contents page. Vectors earn their place when there is far more text than a model can scan and no structure to follow.</li>
+      <li>A wrong pick is something I can fix. I reword one line of a description. A wrong similarity hit is a distance between two lists of numbers, and there is nothing there to edit.</li>
+      <li>It costs nothing to keep, and every tool can read it. The pages are files I write anyway, and Claude, Codex and OpenCode all read plain Markdown and a symlink.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Where it runs out" data-id="where-it-runs-out" data-sections="where-it-runs-out">
+    <p class="slide-eyebrow settles">Where it runs out</p>
+    <h2 class="slide-head settles" data-size="sm">I have not built that half, and I am labelling it a guess.</h2>
+    <svg class="fig" viewBox="0 0 572 258" role="img" aria-label="3 things: Every drill-down is a read, The tree has to fit and Some of it is not a tree."><defs><marker id="fl-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="560" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="286" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="286" dy="0">Every drill-down is a read</tspan></text><rect x="6" y="94" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">The tree has to fit</tspan></text><rect x="6" y="182" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">Some of it is not a tree</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Every drill-down is a read. A session walks CLAUDE.md, then a skill, then the file before it has done any work. That is cheap on a big question and silly on a trivial one.</li>
+      <li>The tree has to fit. Twenty-nine descriptions work because they are short. PANTRY's index is already bigger, 18,203 characters against 14,257, and it grows with every plan.</li>
+      <li>Some of it is not a tree. There are 38 notes in this folder, plus run reports and finished plans in their own. When a session needs to know whether I have already written about something, it has grep and my memory.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Who checks the table of contents" data-id="who-checks-the-table-of-contents" data-sections="who-checks-the-table-of-contents">
+    <p class="slide-eyebrow settles">Who checks the table of contents</p>
+    <h2 class="slide-head settles" data-size="sm">I ran it once across all 30 standards.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 30 standards, the figure this slide is about."><defs><marker id="fl-s9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">30</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">standards</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>After I posted this, Stanimir Tenev asked the question the note had skipped: when my table of contents points at the wrong file, how do I notice?</li>
+      <li>Most of the map cannot drift, because the index and the skills are rebuilt from the standards and hashed against their source.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The name was the only part missing" data-id="the-name-was-the-only-part-missing" data-sections="the-name-was-the-only-part-missing">
+    <p class="slide-eyebrow settles">The name was the only part missing</p>
+    <h2 class="slide-head settles" data-size="sm">Other people gave it a name, a benchmark and a GitHub repository.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 11 of 12, The name was the only part missing, after Who checks the table of contents, before Sources."><defs><marker id="fl-s10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Why this</tspan><tspan x="68.5" dy="19.549999999999997">kind</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s10)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Where it</tspan><tspan x="223.5" dy="19.549999999999997">runs</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s10)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Who checks</tspan><tspan x="378.5" dy="19.549999999999997">the</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s10)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">name was the</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s10)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I would still describe all of this as &quot;I keep good docs,&quot; and I would still be telling the truth.</li>
+      <li>Good docs, written for a reader who reads every word and forgets them by tomorrow, turn out to be a retrieval system with the serial numbers filed off.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Sources" data-id="sources" data-sections="sources">
+    <p class="slide-eyebrow settles">Sources</p>
+    <h2 class="slide-head settles" data-size="sm">What the claims above rest on, and what I did and did not check.</h2>
+    <ul class="beats" data-size="sm">
+      <li class="frag">The AGENTS.md convention. The symlinks are checked in this repo, the standards folder.</li>
+      <li class="frag">PageIndex, the Cherny interview and Anthropic's contextual retrieval are cited in the.</li>
+      <li class="frag">Shivani Virdi, a LinkedIn post, November 2026. It is where I met the name &quot;vectorless.</li>
+      <li class="frag">Stanimir Tenev, a comment thread under the LinkedIn version of this note.</li>
+      <li class="frag">The loop, effort and resume-card claims are my own experience of running it.</li>
+    </ul>
+<svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 12 of 12, Sources, after The name was the only part missing."><defs><marker id="fl-s11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Why this</tspan><tspan x="68.5" dy="19.549999999999997">kind</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s11)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Where it</tspan><tspan x="223.5" dy="19.549999999999997">runs</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s11)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Who checks</tspan><tspan x="378.5" dy="19.549999999999997">the</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s11)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">name was the</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s11)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The AGENTS.md convention. The symlinks are checked in this repo, the standards folder, PANTRY and GRAIN, and in the global links for Claude, Codex and OpenCode.</li>
+      <li>PageIndex, the Cherny interview and Anthropic's contextual retrieval are cited in the companion, with what I checked.</li>
+      <li>Shivani Virdi, a LinkedIn post, November 2026. It is where I met the name &quot;vectorless RAG&quot;, and why I went looking. I read the post, and the primary sources are what the claims rest on.</li>
+      <li>Stanimir Tenev, a comment thread under the LinkedIn version of this note, December 2026. His description of his task board and his second-model check comes from his comments. I have not run his tool.</li>
+      <li>The loop, effort and resume-card claims are my own experience of running it, and they are not measured. The counts and character figures are from my own repository on 2026-11-26.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="sources">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/vectorless-rag-by-accident">Read the note, ~10 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 16</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 16</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

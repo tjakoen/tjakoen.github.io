@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our CTO Said Move Bugs to the Left. My Tech Lead Built the Tool. · the talk</title>
+  <meta name="description" content="Kercwin, the tech lead of my team, built an epic checker that keeps a busy project aligned to its architecture plan.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note move-bugs-left: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="10" data-channel="move-bugs-left" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/move-bugs-left">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">Our CTO Said Move Bugs to the Left. My Tech Lead Built the Tool.</h1>
+    <p class="slide-lede" data-grade="grain">Matt's standing rule is that a wrong assumption gets cheaper the earlier you catch it. Kercwin turned that rule into an epic checker that reads every.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note Our CTO Said Move Bugs to the Left. My Tech Lead Built the Tool.. The note has the detail; this has the shape.</li>
+      <li>Kercwin, the tech lead of my team, built an epic checker that keeps a busy project aligned to its architecture plan.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">7 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 7 parts of this talk, in order: Matt's rule, Who built it, How the epic checker works, What came back to me, What my reviewer already learned the hard way and What the board says so far and 1 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 Matt's rule</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 Who built it</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 How the epic checker</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 What came back to</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="211.35999999999999" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 What my reviewer</tspan><tspan x="186" dy="27.599999999999998">already</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 2 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 7 parts. This talk takes them one at a time: Matt's rule, Who built it, How the epic checker works, What came back to me, What my reviewer already learned the hard way, What the board says so far and What I have not earned yet.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Matt's rule" data-id="matts-rule" data-sections="matts-rule">
+    <p class="slide-eyebrow settles">Matt's rule</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="Move bugs as far to the left in the process as possible.">The idea underneath it is not his or mine.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 7, Matt's rule, before Who built it."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">Matt's rule</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Who built it</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">How the epic</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What came</tspan><tspan x="533.5" dy="19.549999999999997">back</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What my</tspan><tspan x="688.5" dy="19.549999999999997">reviewer</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>An epic at Career Team has a lot of hands on it. The plan owner, product, leads from maybe more than one team, and the developers doing the work. Decisions change while the work is moving, and the code written last sprint can quietly drift from the decision made this sprint. It comes from our CTO, and it is his standing rule, at least as I remember it from a knowledge-sharing session. Move bugs as far to the left in the process as possible. Those are my words for it, not his exact ones. A wrong assumption caught on a ticket is cheaper than one caught in review, which is cheaper than one caught in production. Every step right costs more than the one before it. The epic checker is that rule turned into a tool.</li>
+      <li>It comes from Matt, our CTO, and it is his standing rule: A wrong assumption caught on a ticket is cheaper than one caught in review, which is cheaper than one caught in production.</li>
+      <li>The epic checker is that rule turned into a tool.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Who built it" data-id="who-built-it" data-sections="who-built-it">
+    <p class="slide-eyebrow settles">Who built it</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="Same tool, opposite direction, and both of them right.">Before he built anything, he showed the team how he makes Claude talk to him.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 7, Who built it, after Matt's rule, before How the epic checker works."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Matt's rule</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">Who built it</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">How the epic</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What came</tspan><tspan x="533.5" dy="19.549999999999997">back</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What my</tspan><tspan x="688.5" dy="19.549999999999997">reviewer</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Full credit for it goes to my tech lead. He went from developer to tech lead in about a year, which is fast for anyone. I pushed him into the role because I saw something in him before he did, and that is a feeling I know from the other side. Before he built anything, he showed the team how he makes Claude talk to him. Tables, diagrams, specific wording, a format his brain reads fast. Every rule I have written is about how the AI should sound when it writes as me. His is about how it should sound when it writes to him. Same tool, opposite direction, and both of them right.</li>
+      <li>Full credit goes to Kercwin.</li>
+      <li>He went from developer to tech lead in about a year, which is fast for anyone.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="How the epic checker works" data-id="how-the-epic-checker-works" data-sections="how-the-epic-checker-works">
+    <p class="slide-eyebrow settles">How the epic checker works</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="architecture plan in Confluence is the source of truth.|The checker does not decide anything.">Inspired by my review board, he built the epic checker.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 7, How the epic checker works, after Who built it, before What came back to me."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Matt's rule</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Who built it</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">How the epic</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What came</tspan><tspan x="533.5" dy="19.549999999999997">back</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What my</tspan><tspan x="688.5" dy="19.549999999999997">reviewer</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The checker does not decide anything. It puts the decision in front of the person who owns it, with a recommendation and three buttons, and a person picks one. That is the rule I hold the whole team to. The tool is allowed to type, and someone with their name on it signs.</li>
+      <li>Here is how it works. The architecture plan lives in Confluence, and it is the source of truth. A ticket, before any code exists, or a pull request, while it is still open, goes into the epic check. The check reads it against the plan and against every other open pull request. What comes out is new decisions, conflicts between pull requests, and ticket problems, each one a row someone owns. Those land on a decision board. The plan owner ticks decisions, drafts tickets and moves conflicts, and every decision goes back into the plan.</li>
+      <li>It keeps an epic's code and tickets aligned with its architecture plan, so he can stay on top of technical decisions while they are still moving.</li>
+      <li>The plan stays the source of truth.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What came back to me" data-id="what-came-back-to-me" data-sections="what-came-back-to-me">
+    <p class="slide-eyebrow settles">What came back to me</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="I did not plan that, and I like it a lot.">His tool now makes my reviews smarter.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 81 commits, the figure this slide is about."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">81</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">commits</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I helped him plan the epic checker, and then I did the most flattering thing a manager can do to a teammate's project. I started using it and sending commits. That last one is the part I would point at first. A tool built for one tech lead's epics ended up improving a reviewer that runs on every pull request the team opens. My reviews now know which deviations from an epic were decided on purpose, so a deliberate change no longer gets flagged like a mistake. I did not plan that, and I like it a lot.</li>
+      <li>I helped him plan it, and then I did the most flattering thing a manager can do to a teammate's project: I started using it and sending commits.</li>
+      <li>As a snapshot, the history has about 81 commits from him and 14 from me.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What my reviewer already learned the" data-id="what-my-reviewer-already-learned-the" data-sections="what-my-reviewer-already-learned-the-hard-way">
+    <p class="slide-eyebrow settles">What my reviewer already learned the hard way</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="graded by what happened next">The same three lessons, carried from one tool to the other.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 7, What my reviewer already learned the hard way, after What came back to me, before What the board says so far."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">How the epic</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What came</tspan><tspan x="223.5" dy="19.549999999999997">back</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">What my</tspan><tspan x="378.5" dy="19.549999999999997">reviewer</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What the</tspan><tspan x="533.5" dy="19.549999999999997">board</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The first is to keep score. My reviewer only got good once every comment it left was graded by what happened next. Fixed, answered, closed without a change, or ignored. A decision that got accepted, changed or rejected is a result. A flag nobody ever touched is a result too, just a less flattering one. The second is to read the scores per topic, never as one average. My reviewer can be sharp on database changes and noisy on frontend speed, and the mean of those two looks fine. The third is that a miss is worth more than a hit. When my reviewer lets something through, the fix to its lens is replayed on the exact commit it missed before the fix counts.</li>
+      <li>My review kit has been through this road, and the story of it is in Seven Hundred Commits to Teach a Reviewer It Was Wrong.</li>
+      <li>Three of its lessons carry straight over to an epic checker, and I have been passing them to Kercwin.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What the board says so far" data-id="what-the-board-says-so-far" data-sections="what-the-board-says-so-far">
+    <p class="slide-eyebrow settles">What the board says so far</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="These numbers do not say whether a flag was right.">Everything the checker produces lands in Confluence and Jira, so the numbers are easy to count.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="5 rows of What: Architecture plans the, Conflict pages it has, Conflicts already closed, Follow-up tickets it and Of those, already done."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">Architecture plans the</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">Conflict pages it has</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">Conflicts already closed</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">Follow-up tickets it</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">Of those, already done</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>As a snapshot on November 10, about ten days after the space was set up, it was reading against 16 architecture plans. It had opened about 19 conflict pages and 7 were already closed. It had drafted 48 follow-up tickets, and 28 of those were done. Those numbers do not say whether a flag was right. A closed conflict can mean two pull requests merged cleanly, or that someone decided it was not a conflict at all, and the board does not grade that yet. That is the first lesson, waiting to be applied.</li>
+      <li>Architecture plans the checker reads against: 16</li>
+      <li>Conflict pages it has opened: about 19</li>
+      <li>Conflicts already closed: 7</li>
+      <li>Follow-up tickets it drafted, labeled epic-review: 48</li>
+      <li>Of those, already done: 28</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I have not earned yet" data-id="what-i-have-not-earned-yet" data-sections="what-i-have-not-earned-yet">
+    <p class="slide-eyebrow settles">What I have not earned yet</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="It is a few weeks old.">The typing, by design, is not.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 7 of 7, What I have not earned yet, after What the board says so far."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">How the epic</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What came</tspan><tspan x="223.5" dy="19.549999999999997">back</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">What my</tspan><tspan x="378.5" dy="19.549999999999997">reviewer</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What the</tspan><tspan x="533.5" dy="19.549999999999997">board</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>It is a few weeks old. I do not know yet whether it still gets opened in three months, or whether leads on other teams will trust its flags enough to act without double-checking. The cheaper-to-the-left curve is a well-worn rule, but I have no number of my own yet for bugs it caught early. What I can say is smaller. When the checker flags a drift, it flags it on the ticket or the open pull request, in front of the person who owns the decision, which is exactly where our CTO said it belongs. That is the end of this lesson. Next, take a look at your own review loop and ask what it is keeping score of.</li>
+      <li>It is a few weeks old.</li>
+      <li>I do not know yet whether it still gets opened in three months, or whether the leads on other teams come to trust its flags enough to act on them without double-checking.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="what-i-have-not-earned-yet">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/move-bugs-left">Read the note, ~7 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 10</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 10</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

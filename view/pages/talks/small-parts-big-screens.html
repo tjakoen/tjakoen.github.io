@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small Parts, Big Screens: Atomic Design in Plain Words · the talk</title>
+  <meta name="description" content="Atomic design is Brad Frost's way of describing an interface as five levels: atoms, molecules, organisms, templates and pages.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note small-parts-big-screens: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="10" data-channel="small-parts-big-screens" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/small-parts-big-screens">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">Atomic Design in Plain Words</p>
+    <h1 class="slide-head" data-size="xl">Small Parts, Big Screens</h1>
+    <p class="slide-lede" data-grade="grain" data-lit="By the fortieth you have forty buttons">Every screen is built from smaller screens, and every one of those from buttons. Brad Frost gave that idea five names. They are the cheapest way I.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>Here is the problem. Ask an AI for a button, then ask again next week in a new session, and you get a different button. It has no memory of the first. By the fortieth you have forty of them, and one bug to fix forty times. That is not carelessness. It is a teammate nobody told where the parts live.</li>
+      <li>This is the talk version of the note Small Parts, Big Screens: Atomic Design in Plain Words. The note has the detail; this has the shape.</li>
+      <li>Atomic design is Brad Frost's way of describing an interface as five levels: atoms, molecules, organisms, templates and pages.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">5 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 5 parts of this talk, in order: The chemistry class, Why this helps when an AI does the typing, What it looks like in my own system, You don't need a design system yet and Your turn."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 chemistry class</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 Why this helps when</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 What it looks like</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 You don't need a</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 5 parts. This talk takes them one at a time: The chemistry class, Why this helps when an AI does the typing, What it looks like in my own system, You don't need a design system yet and Your turn.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The chemistry class" data-id="the-chemistry-class" data-sections="the-chemistry-class">
+    <p class="slide-eyebrow settles">The chemistry class</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="every website is made from the same short list of HTML elements|A label, an input and a button become a search form">Brad Frost wrote a book called Atomic Design, free to read online.</h2>
+    <svg class="fig" viewBox="0 0 760 136" role="img" aria-label="Level in order: Atom, Molecule, Organism, Template and Page."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="20" width="119" height="96" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="65.5" y="76.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="65.5" dy="0">Atom</tspan></text><line x1="129" y1="68" x2="159" y2="68" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="163" y="20" width="119" height="96" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="222.5" y="76.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="222.5" dy="0">Molecule</tspan></text><line x1="286" y1="68" x2="316" y2="68" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="320" y="20" width="119" height="96" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="379.5" y="76.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="379.5" dy="0">Organism</tspan></text><line x1="443" y1="68" x2="473" y2="68" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="477" y="20" width="119" height="96" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="536.5" y="76.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="536.5" dy="0">Template</tspan></text><line x1="600" y1="68" x2="630" y2="68" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="634" y="20" width="119" height="96" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="693.5" y="76.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="693.5" dy="0">Page</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The five levels run from atoms to pages. Frost is clear that this is a way of thinking and not a procedure. You do not walk through it in order, you use it to ask what the parts are.</li>
+      <li>Hold on to one example. On their own, a label, an input and a button do nothing. Put them together and you have something that searches. That is a molecule. Put that search form in a header with a logo and a navigation and you have an organism.</li>
+      <li>Brad Frost is a designer who wrote a free book on this. He went looking for a deliberate order to build interfaces in, and remembered his chemistry class. Atoms make molecules, molecules make organisms. His point is that every website uses the same short list of HTML elements, so interfaces can be built the same way.</li>
+      <li>Atom: A basic element that can't be broken down and still work: A label, an input, a button</li>
+      <li>Molecule: A small group of atoms working as one unit: A label, an input and a button become a search form</li>
+      <li>Organism: A distinct section made of molecules and atoms: A site header: a logo, a navigation and that search form</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Why this helps when an AI does the" data-id="why-this-helps-when-an-ai-does-the" data-sections="why-this-helps-when-an-ai-does-the-typing">
+    <p class="slide-eyebrow settles">Why this helps when an AI does the typing</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="Use the existing button atom">When you can say &quot;that's a molecule&quot; you can give an instruction that has a place in it.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 5, Why this helps when an AI does the typing, after The chemistry class, before What it looks like in my own system."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">chemistry</tspan><tspan x="68.5" dy="19.549999999999997">class</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">Why this</tspan><tspan x="223.5" dy="19.549999999999997">helps</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">What it</tspan><tspan x="378.5" dy="19.549999999999997">looks</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">You don't</tspan><tspan x="533.5" dy="19.549999999999997">need</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>An instruction with a level in it is harder to misread. Use the existing button atom tells the agent where the part lives. Add a button tells it nothing, and you get a new one.</li>
+      <li>&quot;Use the existing button atom&quot; is a much better sentence than &quot;add a button&quot;, because the first one names where the part already lives.</li>
+      <li>&quot;Make the search form a molecule I can reuse in the header and on the results page&quot; tells the AI to build the thing once.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Why this helps when an AI does, said plainly" data-id="why-this-helps-when-an-ai-does-the-quote" data-sections="why-this-helps-when-an-ai-does-the-typing">
+    <p class="slide-eyebrow settles">Why this helps when an AI does the typing</p>
+    <p class="claim" data-grade="grain" data-lit="you fix the atom">&quot;Use the existing button atom&quot; is a much better sentence than &quot;add a button&quot;.</p>
+    <ul class="slide-notes" hidden>
+      <li>The second habit is about fixing. When something is wrong everywhere, you fix the atom, and every molecule and organism built from it is fixed. A new color is an atom, a new field is a molecule, a new section is an organism.</li>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What it looks like in my own system" data-id="what-it-looks-like-in-my-own-system" data-sections="what-it-looks-like-in-my-own-system">
+    <p class="slide-eyebrow settles">What it looks like in my own system</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="each one lives in exactly one of them|The atoms stay simple, the molecules carry the meaning, and the organisms just arrange them.">The origin story tells how I got there.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 5, What it looks like in my own system, after Why this helps when an AI does the typing, before You don't need a design system yet."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">chemistry</tspan><tspan x="68.5" dy="19.549999999999997">class</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Why this</tspan><tspan x="223.5" dy="19.549999999999997">helps</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">What it</tspan><tspan x="378.5" dy="19.549999999999997">looks</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">You don't</tspan><tspan x="533.5" dy="19.549999999999997">need</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>There is a rule in there that shows why the levels matter. The atom that sets the text face knows nothing about who wrote the text. A molecule, like a message bubble, is what marks itself as written by the AI. The organisms just arrange the result.</li>
+      <li>This is how my own design system, GRAIN, is laid out. Its components sit in folders called atoms, molecules and organisms, and each one lives in exactly one. A stat tile is built from atoms. A dashboard is built from stat tiles.</li>
+      <li>GRAIN is the design system behind everything you see in this portfolio, and it's built in the shape of Frost's words.</li>
+      <li>The sorting is real: its components live in folders called atoms, molecules and organisms, and each one lives in exactly one of them.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="You don't need a design system yet" data-id="you-dont-need-a-design-system-yet" data-sections="you-dont-need-a-design-system-yet">
+    <p class="slide-eyebrow settles">You don't need a design system yet</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="ask what the atoms are|make the entry once">For your portfolio it would be a lot of ceremony around a single page.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 5, You don't need a design system yet, after What it looks like in my own system, before Your turn."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">chemistry</tspan><tspan x="68.5" dy="19.549999999999997">class</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Why this</tspan><tspan x="223.5" dy="19.549999999999997">helps</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">What it</tspan><tspan x="378.5" dy="19.549999999999997">looks</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">You don't</tspan><tspan x="533.5" dy="19.549999999999997">need</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Then tell your AI to make the entry once and use it for every row. That sentence alone saves you the forty buttons.</li>
+      <li>I am not telling you to build a design system. For one portfolio page it would be a lot of ceremony. Borrow the question. Ask what the atoms are, a date, a title, a link. What the molecule is, one roadmap entry. And what the organism is, the list.</li>
+      <li>I'm not telling you to build one.</li>
+      <li>What I'm telling you to do is borrow the question.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Your turn" data-id="your-turn" data-sections="your-turn">
+    <p class="slide-eyebrow settles">Your turn</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="The five levels are a way of talking, and a blurry one.">Read what it says and fix one thing you disagree with.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 5, Your turn, after You don't need a design system yet."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">chemistry</tspan><tspan x="68.5" dy="19.549999999999997">class</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Why this</tspan><tspan x="223.5" dy="19.549999999999997">helps</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">What it</tspan><tspan x="378.5" dy="19.549999999999997">looks</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">You don't</tspan><tspan x="533.5" dy="19.549999999999997">need</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>And where I might be wrong. People argue about whether something is a molecule or an organism, and for a small project the argument costs more than it saves. Use the words while they make your instructions clearer. Drop them the day they do not.</li>
+      <li>Take the wireframe from the drawing note and ask your AI to label it in Frost's five levels: which parts are atoms, which are molecules, which is the organism.</li>
+      <li>Then ask it to build one roadmap entry as a single reusable piece, and to say where it saved it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="your-turn">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/small-parts-big-screens">Read the note, ~6 min</a> · <a href="/talks/plan-it-then-build-from-the-plan">Next: Plan It, Then Build From the Plan</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+      <li>Next in the series: Plan It, Then Build From the Plan.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 9</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 9</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

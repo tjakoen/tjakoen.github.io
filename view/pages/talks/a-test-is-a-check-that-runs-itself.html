@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Test Is a Check That Runs Itself · the talk</title>
+  <meta name="description" content="A test is the check you already do by hand, written down so a machine runs it.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note a-test-is-a-check-that-runs-itself: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="8" data-channel="a-test-is-a-check-that-runs-itself" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/a-test-is-a-check-that-runs-itself">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">The Harbor, part 7</p>
+    <h1 class="slide-head">A Test Is a Check That Runs Itself</h1>
+    <p class="slide-lede" data-grade="grain" data-lit="They're the seatbelt that lets me drive fast.">Testing often gets skipped in school. It's the least glamorous rule I follow and the one that does the most work: the seatbelt that lets me go fast.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>Tests are the least glamorous rule I follow, and they do the most work. They're the seatbelt that lets me drive fast. In my own repos, the type-checker and the tests have to come back green before I call anything done.</li>
+      <li>This is the talk version of the note A Test Is a Check That Runs Itself. The note has the detail; this has the shape.</li>
+      <li>A test is the check you already do by hand, written down so a machine runs it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="you're in good company">4 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="The 4 parts of this talk, in order: It's the check you already do, Two kinds worth knowing by name, Make the AI write them as it builds and Your turn."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 It's the check you</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 Two kinds worth knowing</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Make the AI write</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Testing often gets skipped in school. If this is new to you, you're in good company. So here's the idea from scratch.</li>
+      <li>The note has 4 parts. This talk takes them one at a time: It's the check you already do, Two kinds worth knowing by name, Make the AI write them as it builds and Your turn.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="It's the check you already do" data-id="its-the-check-you-already-do" data-sections="its-the-check-you-already-do">
+    <p class="slide-eyebrow settles">It's the check you already do</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="A test is that same check written down as a little program">You open the page, click the button and see if it works.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 4, It's the check you already do, before Two kinds worth knowing by name."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="164" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="88" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="88" dy="0">It's the check</tspan></text><line x1="173" y1="53" x2="197" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="200" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="282" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="282" dy="0">Two kinds worth</tspan></text><line x1="367" y1="53" x2="391" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="394" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="476" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="476" dy="0">Make the AI</tspan></text><line x1="561" y1="53" x2="585" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="588" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="670" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="670" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>You already test your work. You open the page, click the button, see if it works. A test is that same check, written down as a little program. A machine runs it in a second, as often as you want, and never forgets a step. It says pass or fail, and a fail tells you where to look.</li>
+      <li>You already test your work.</li>
+      <li>A test is that same check written down as a little program, so a machine can run it in a second, as often as you like, without forgetting a step.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Two kinds worth knowing by name" data-id="two-kinds-worth-knowing-by-name" data-sections="two-kinds-worth-knowing-by-name">
+    <p class="slide-eyebrow settles">Two kinds worth knowing by name</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="it checks one small piece on its own|drives the whole app the way a user would">Many small tests at the base, a few whole-app tests on top.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 4, Two kinds worth knowing by name, after It's the check you already do, before Make the AI write them as it builds."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="88" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="88" dy="0">It's the check</tspan></text><line x1="173" y1="53" x2="197" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="200" y="14" width="164" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="282" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="282" dy="0">Two kinds worth</tspan></text><line x1="367" y1="53" x2="391" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="394" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="476" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="476" dy="0">Make the AI</tspan></text><line x1="561" y1="53" x2="585" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="588" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="670" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="670" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here is how the two kinds fit. Many unit tests at the base, because each checks one small piece and runs in a blink. A few end-to-end tests on top, because they drive the whole app the way a user would, and they're slower. The Practical Test Pyramid article linked in the note tells the longer version if you want it.</li>
+      <li>An end-to-end test drives the whole app the way a user would. Open your portfolio, find the roadmap, click an evidence link, check it opens. Slower, fewer of them, and the closest thing to asking whether it really works. The note links to good explanations of both. I'm not teaching the tools. Every language has a standard way to test, so ask your agent what yours is.</li>
+      <li>Two kinds to know by name. A unit test checks one small piece on its own, and you can have hundreds.</li>
+      <li>That one is a unit test: it checks one small piece on its own, and it runs in a blink, so you can have hundreds.</li>
+      <li>An end-to-end test, or e2e test, drives the whole app the way a user would: open your portfolio, find the roadmap, click an evidence link, check it opens.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Make the AI write them as it builds" data-id="make-the-ai-write-them-as-it-builds" data-sections="make-the-ai-write-them-as-it-builds">
+    <p class="slide-eyebrow settles">Make the AI write them as it builds</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="the AI writes the tests as it builds">You don't need to read every test line by line yet.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 4, Make the AI write them as it builds, after Two kinds worth knowing by name, before Your turn."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="88" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="88" dy="0">It's the check</tspan></text><line x1="173" y1="53" x2="197" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="200" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="282" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="282" dy="0">Two kinds worth</tspan></text><line x1="367" y1="53" x2="391" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="394" y="14" width="164" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="476" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="476" dy="0">Make the AI</tspan></text><line x1="561" y1="53" x2="585" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="588" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="670" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="670" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Here's the habit I'd wire in from day one, and put right in your brief. The AI writes the tests as it builds. Every done line in your plan gets a test, and a step isn't finished until its tests pass. Now it's accountable to its own definition of done. It can't say done while a test is failing.</li>
+      <li>Here's the habit I'd wire in from the start, and put right in your brief: the AI writes the tests as it builds.</li>
+      <li>Each done line in your plan gets a test, and a step isn't finished until its tests pass.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Make the AI write them as it, said plainly" data-id="make-the-ai-write-them-as-it-builds-quote" data-sections="make-the-ai-write-them-as-it-builds">
+    <p class="slide-eyebrow settles">Make the AI write them as it builds</p>
+    <p class="claim" data-grade="grain" data-lit="The tests are a memory that runs.|ask to see a new test fail before it passes">A test that has never failed might not be checking anything.</p>
+    <ul class="slide-notes" hidden>
+      <li>One trick. Ask to see each new test fail before it passes. A test that has never failed might not be checking anything.</li>
+      <li>And it helps whoever comes next. Tomorrow's session is another forgetful AI. It can change the code, run the tests, and find out whether it broke something. The tests are a memory that runs.</li>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Your turn" data-id="your-turn" data-sections="your-turn">
+    <p class="slide-eyebrow settles">Your turn</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="I'd skip them">Use the check you wrote in Quest 5 and ran by hand in Quest 6.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 4, Your turn, after Make the AI write them as it builds."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="88" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="88" dy="0">It's the check</tspan></text><line x1="173" y1="53" x2="197" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="200" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="282" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="282" dy="0">Two kinds worth</tspan></text><line x1="367" y1="53" x2="391" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="394" y="14" width="164" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="476" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="476" dy="0">Make the AI</tspan></text><line x1="561" y1="53" x2="585" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="588" y="14" width="164" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="670" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="670" dy="0">Your turn</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>And where I might be wrong. Tests can be weak, and they cost time to keep. For a one-evening experiment I'd skip them. The moment something matters to me, I add them.</li>
+      <li>If your done line says a roadmap entry opens its evidence, try a known fixture: one entry and a link you control.</li>
+      <li>Break the link on purpose and watch the check fail.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="your-turn">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/a-test-is-a-check-that-runs-itself">Read the note, ~4 min</a> · <a href="/talks/the-fundamentals-you-still-own">Next: The Fundamentals You Still Own</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+      <li>Next in the series: The Fundamentals You Still Own.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 8</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 8</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

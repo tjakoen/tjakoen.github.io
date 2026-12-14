@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Was Shipping Faster Than I Could Understand It · the talk</title>
+  <meta name="description" content="How I got back on top of AI-assisted work across a dozen repos: one shared workflow instead of a dozen improvised ones.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note one-loop-every-repo: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="12" data-channel="one-loop-every-repo" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/one-loop-every-repo">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">I Was Shipping Faster Than I Could Understand It</h1>
+    <p class="slide-lede" data-grade="grain">I run about a dozen repositories with an AI, and one week I realized I could no longer explain half of what had shipped. So I stopped adding features.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note I Was Shipping Faster Than I Could Understand It. The note has the detail; this has the shape.</li>
+      <li>How I got back on top of AI-assisted work across a dozen repos: one shared workflow instead of a dozen improvised ones.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">8 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 8 parts of this talk, in order: The week I couldn't explain my own work, First, an honest look at what I was doing wrong, So I stopped building features and read, The first thing I fixed was where the plan lives, One heartbeat, and it fires while I'm already working and The contract that keeps an unattended run honest and 2 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 week I couldn't explain</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 First, an honest look</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 So I stopped building</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 first thing I fixed</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 One heartbeat, and it</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 3 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 8 parts. This talk takes them one at a time: The week I couldn't explain my own work, First, an honest look at what I was doing wrong, So I stopped building features and read, The first thing I fixed was where the plan lives, One heartbeat, and it fires while I'm already working, The contract that keeps an unattended run honest, What I am honest about and Where that leaves me.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The week I couldn't explain my own work" data-id="the-week-i-couldnt-explain-my-own-work" data-sections="the-week-i-couldnt-explain-my-own-work">
+    <p class="slide-eyebrow settles">The week I couldn't explain my own work</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="It all worked. The tests were green.">The speed was never the thing to protect.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 8, The week I couldn't explain my own work, before First, an honest look at what I was doing wrong."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">week I</tspan><tspan x="68.5" dy="19.549999999999997">couldn't</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">First, an</tspan><tspan x="223.5" dy="19.549999999999997">honest</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">So I stopped</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">first thing</tspan><tspan x="533.5" dy="19.549999999999997">I</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">One</tspan><tspan x="688.5" dy="19.549999999999997">heartbeat,</tspan><tspan x="688.5" dy="19.549999999999997">and</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>There was a week where I looked at what had shipped across my repositories and could not, off the top of my head, explain half of it. It all worked. The tests were green. And I could feel a gap opening between the code that existed and the code I actually understood. The output went up and up. But output going up while understanding stays flat is not a productivity win. It is debt with a nice green dashboard on top. Ten times zero is still zero. The AI multiplies what I bring. If what I bring is a shrinking understanding of my own estate, then the faster it goes, the worse the problem gets.</li>
+      <li>There was a week where I looked at what had shipped across my repositories and could not, off the top of my head, explain half of it.</li>
+      <li>It all worked.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="First, an honest look at what I was" data-id="first-an-honest-look-at-what-i-was-doing" data-sections="first-an-honest-look-at-what-i-was-doing-wrong">
+    <p class="slide-eyebrow settles">First, an honest look at what I was doing wrong</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="The embarrassing part is that I had built the trap myself">Every repo worked a little differently.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 8, First, an honest look at what I was doing wrong, after The week I couldn't explain my own work, before So I stopped building features and read."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">week I</tspan><tspan x="68.5" dy="19.549999999999997">couldn't</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">First, an</tspan><tspan x="223.5" dy="19.549999999999997">honest</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">So I stopped</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">first thing</tspan><tspan x="533.5" dy="19.549999999999997">I</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">One</tspan><tspan x="688.5" dy="19.549999999999997">heartbeat,</tspan><tspan x="688.5" dy="19.549999999999997">and</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The embarrassing part is that I built the trap myself, one reasonable decision at a time. Every repo worked a little differently. One kept its plans in a document. Another kept them in my head. A third kept them in whatever the last session's handoff prompt happened to capture. The deeper one was that &quot;how I work with AI here&quot; had a different answer in every folder, so nothing I learned in one repo made the next one safer. Twelve repos, twelve slightly different workflows, and me the only thing they had in common. One person can run a dozen repos only if the twelfth one behaves exactly like the first.</li>
+      <li>The embarrassing part is that I had built the trap myself, one reasonable decision at a time.</li>
+      <li>This one kept its plans in a document, that one in my head, a third in whatever the last session's handoff prompt happened to capture.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="So I stopped building features and read" data-id="so-i-stopped-building-features-and-read" data-sections="so-i-stopped-building-features-and-read">
+    <p class="slide-eyebrow settles">So I stopped building features and read</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="half, the &quot;70 percent problem,&quot;|I stole the shape the field already agreed on">Instead of adding more, I went and read the people who had thought about this harder than I had.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 70 percent problem, the figure this slide is about."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">70</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">percent problem</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>What I am about to describe is the earlier version of my loop. The principles still hold. One instruction file, one plan, one report, one session check, one human gate. So I did not invent a workflow. I stole the shape the field already agreed on, and made every one of my repos run it.</li>
+      <li>The most useful was Addy Osmani's writing on what he calls loop engineering. It makes the case that durable AI work is built from a small set of reusable parts, not a clever prompt. He calls it the seventy percent problem, where an AI gets you most of the way and the last stretch is exactly where unmanaged work rots. A documentation standard from aerospace, written decades before the web, so that an aircraft maintenance manual reads the same in every hangar on earth. Plain verbs, one name for each thing, no decorative fog. The surprise is how well that discipline lands on a language model. Hand a machine a system to follow and it writes like it. Hand it a wish and it writes like a wish.</li>
+      <li>The most useful was Addy Osmani's writing on what he calls loop engineering: the case that durable AI work is built from a small set of reusable parts, not a clever prompt.</li>
+      <li>His companion book carries the harder half, the &quot;70 percent problem,&quot; where an AI gets you most of the way and the last stretch is exactly where unmanaged work rots, and the argument that quality gates are not optional.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The first thing I fixed was where the" data-id="the-first-thing-i-fixed-was-where-the" data-sections="the-first-thing-i-fixed-was-where-the-plan-lives">
+    <p class="slide-eyebrow settles">The first thing I fixed was where the plan lives</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="plan per markdown file, in a plans folder">The obvious move would have been a better handoff prompt.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 8, The first thing I fixed was where the plan lives, after So I stopped building features and read, before One heartbeat, and it fires while I'm already working."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">First, an</tspan><tspan x="68.5" dy="19.549999999999997">honest</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">So I stopped</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">first thing</tspan><tspan x="378.5" dy="19.549999999999997">I</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">One</tspan><tspan x="533.5" dy="19.549999999999997">heartbeat,</tspan><tspan x="533.5" dy="19.549999999999997">and</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">contract</tspan><tspan x="688.5" dy="19.549999999999997">that keeps</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The obvious move would have been a better handoff prompt. I went the other way and took the plan out of the conversation entirely. One plan per markdown file, in a plans folder, with a small header. An id, a status of todo, doing, done or blocked, an optional track, what it depends on, what code it touches, and whose plan it is. The AI already edits markdown. It is the most native motion it has. So keeping a plan current costs it one line. It flips the status field in the file it is already working in.</li>
+      <li>I went the other way and took the plan out of the conversation entirely.</li>
+      <li>One plan per markdown file, in a plans folder, with a small frontmatter: an id, a status (todo, doing, done, blocked), an optional track, what it depends on, what code it touches, and whose plan it is.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The first thing I fixed was, said plainly" data-id="the-first-thing-i-fixed-was-where-the-quote" data-sections="the-first-thing-i-fixed-was-where-the-plan-lives">
+    <p class="slide-eyebrow settles">The first thing I fixed was where the plan lives</p>
+    <p class="claim" data-grade="grain" data-lit="The board writes nothing. It is a window, not a database.">The output has provenance. The intent has none.</p>
+    <ul class="slide-notes" hidden>
+      <li>Then a separate little tool reads that folder and renders it as a kanban board in the browser, built out of my own design system. The board writes nothing. It is a window, not a database. Delete the tool and the plans are still sitting there as readable markdown in git. The output has provenance. The intent has none. The rest lands on me. I get to glance at a wall instead of interrogating a chat window. If I sold this as an AI productivity tool, I would be lying about which side the value falls on.</li>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="One heartbeat, and it fires while I'm" data-id="one-heartbeat-and-it-fires-while-im" data-sections="one-heartbeat-and-it-fires-while-im-already-working">
+    <p class="slide-eyebrow settles">One heartbeat, and it fires while I'm already working</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="The fix is not discipline, because discipline is exactly the thing|the doctor; the doctor surfaces">The fix is to make skipping visible.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 8, One heartbeat, and it fires while I'm already working, after The first thing I fixed was where the plan lives, before The contract that keeps an unattended run honest."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">So I stopped</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">first thing</tspan><tspan x="223.5" dy="19.549999999999997">I</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">One</tspan><tspan x="378.5" dy="19.549999999999997">heartbeat,</tspan><tspan x="378.5" dy="19.549999999999997">and</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">contract</tspan><tspan x="533.5" dy="19.549999999999997">that keeps</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I am</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Then the loop goes like this. The doctor surfaces what is due. A session drafts a fix on a branch. A second pass verifies it, never the one that wrote it. Then I land it. The loop drafts. The human, who still understands the code, lands. A green doctor is what day one done means for a new repo. A red one is a to-do list I did not have to remember to write.</li>
+      <li>It did nothing about the chores nobody flips a status field for. The end-to-end suite, the lint pass, the audit that is three weeks overdue. The fix is not discipline, because discipline is exactly the thing that fails at 1am. The fix is to make skipping visible. Not at 3am. A robot that finds a problem in the middle of the night has nobody to hand it to, and its report competes with every other notification I ignore. The heartbeat fires when I am already working. A check on every push, and a doctor as the first thing every session does when I sit down. It is not clever. It is grep, exit codes and file-age math. Its whole job is to put the due work in front of the one person who is about to change the code anyway.</li>
+      <li>The chores that get skipped are the boring recurring ones: the end-to-end suite, the lint pass, the audit that is three weeks overdue.</li>
+      <li>The fix is not discipline, because discipline is exactly the thing that fails at 1am.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The contract that keeps an unattended" data-id="the-contract-that-keeps-an-unattended" data-sections="the-contract-that-keeps-an-unattended-run-honest">
+    <p class="slide-eyebrow settles">The contract that keeps an unattended run honest</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="None of it is exotic.">The heartbeat surfaces the work.</h2>
+    <svg class="fig" viewBox="0 0 572 258" role="img" aria-label="3 things: Evidence or it, A declared envelope and No grading your."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="560" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="286" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="286" dy="0">Evidence or it</tspan></text><rect x="6" y="94" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">A declared envelope</tspan></text><rect x="6" y="182" width="560" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="286" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="286" dy="0">No grading your</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>So there is a contract. It is deliberately mechanical, a checklist a run has to satisfy rather than a feeling I have about it. Before an unattended run starts, it states the files it may touch and the lines it may not cross. No merge, no push to the main branch, no deletes, nothing that reaches the outside world. A change is verified by a pass that did not write it. The author's own &quot;looks right&quot; does not count. None of it is exotic. It is human verification, written down so it happens the same way every time, instead of the way I feel like doing it at midnight.</li>
+      <li>Evidence or it didn't happen. A run claims the plan item before it edits, leaves a short note at each real decision, and closes with a report that carries the actual gate output.</li>
+      <li>A declared envelope. Before an unattended run starts, it states the files it may touch and the lines it may not cross: no merge, no push to the main branch, no deletes.</li>
+      <li>No grading your own homework. A change is verified by a pass that did not write it. The author's own &quot;looks right&quot; does not count.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I am honest about" data-id="what-i-am-honest-about" data-sections="what-i-am-honest-about">
+    <p class="slide-eyebrow settles">What I am honest about</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="This is one person's estate, not a study.|script could not find its own program">A correction, dated the twentieth of August.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 165 Sessions, the figure this slide is about."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">165</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">Sessions</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>It was not a discipline problem. The script could not find its own program from any directory except the one it was written beside. So it announced itself unavailable and exited quietly with a success code. The path is fixed and the rollout is real now. But a rollout is not a result. I left the sentence as published rather than editing it, because the gap between what I claimed and what was running is the more useful thing to keep.</li>
+      <li>This is one person's estate, not a study. It is not proof it scales to a team. Everything here works because there is exactly one human in the loop who still understands the code and gates every merge. Whether the same shape holds with five of those humans is a real open question, and I have not earned an answer yet. And then there is the correction, dated the twentieth of August. This note's subtitle says every one of my repositories runs the same workflow, and I wrote that believing it. Three weeks later I queried my own session store. The doctor had run once in a hundred and sixty-five sessions in my largest client project, and not at all in three of the others.</li>
+      <li>This is one person's estate, not a study.</li>
+      <li>Two things I will not overclaim.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Where that leaves me" data-id="where-that-leaves-me" data-sections="where-that-leaves-me">
+    <p class="slide-eyebrow settles">Where that leaves me</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="It was to stop shipping things I could not explain.">The point of all this was never to ship more.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 8 of 8, Where that leaves me, after What I am honest about."><defs><marker id="fl-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">first thing</tspan><tspan x="68.5" dy="19.549999999999997">I</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">One</tspan><tspan x="223.5" dy="19.549999999999997">heartbeat,</tspan><tspan x="223.5" dy="19.549999999999997">and</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">contract</tspan><tspan x="378.5" dy="19.549999999999997">that keeps</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I am</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">Where that</tspan><tspan x="688.5" dy="19.549999999999997">leaves</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The point of all this was never to ship more. It was to stop shipping things I could not explain. Now, when I sit down, the doctor tells me what is out of shape before I touch anything. When a run finishes, it hands me evidence instead of a shrug. And nothing reaches the main branch of any repo until I sign off. I can explain what shipped this week again. That is the whole win. The multiplier is real, and it is only worth having if you stay worth multiplying.</li>
+      <li>It was to stop shipping things I could not explain.</li>
+      <li>So now, when I sit down, the doctor tells me what is out of shape before I touch anything.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="where-that-leaves-me">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/one-loop-every-repo">Read the note, ~10 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 12</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 12</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

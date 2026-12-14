@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Check Ran Once in 165 Sessions, and I Got the Reason Wrong · the talk</title>
+  <meta name="description" content="I built a check that fires when I sit down to work, rolled it across a dozen repositories, and wrote a note about it.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note the-check-that-never-ran: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="10" data-channel="the-check-that-never-ran" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/the-check-that-never-ran">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">The Check Ran Once in 165 Sessions, and I Got the Reason Wrong</h1>
+    <p class="slide-lede" data-grade="grain">Three weeks after I published a note saying every one of my repos runs the same workflow.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note The Check Ran Once in 165 Sessions, and I Got the Reason Wrong. The note has the detail; this has the shape.</li>
+      <li>I built a check that fires when I sit down to work, rolled it across a dozen repositories, and wrote a note about it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">6 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 6 parts of this talk, in order: One run in a hundred and sixty-five sessions, The story I told myself, and it was a good one, Then I ran it myself, from the wrong folder, Why the wrong answer was so comfortable, What I still cannot reproduce, including one I got wrong twice and What it says now."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 One run in a</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 story I told myself,</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Then I ran it</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 Why the wrong answer</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 What I still cannot</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">6 What it says now</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 6 parts. This talk takes them one at a time: One run in a hundred and sixty-five sessions, The story I told myself, and it was a good one, Then I ran it myself, from the wrong folder, Why the wrong answer was so comfortable, What I still cannot reproduce, including one I got wrong twice and What it says now.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="One run in a hundred and sixty-five" data-id="one-run-in-a-hundred-and-sixty-five" data-sections="one-run-in-a-hundred-and-sixty-five-sessions">
+    <p class="slide-eyebrow settles">One run in a hundred and sixty-five sessions</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="Not one in ten. One.">The number above is what it looked like on the nineteenth of August.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 6, One run in a hundred and sixty-five sessions, before The story I told myself, and it was a good one."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">One run in</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">story I told</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Then I ran</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Why the</tspan><tspan x="533.5" dy="19.549999999999997">wrong</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I still</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>On a Wednesday night, three weeks after I published a note about how well my workflow was going, I ran a query. A hundred and sixty-five AI sessions in my largest client project since early July. One of them ran the check that's supposed to fire at the start of every single one. Not one in ten. One. And I'd written, in those words, that I'd made every one of my repos run it. That sentence went out on the thirtieth of July. The number is from the nineteenth of August.</li>
+      <li>Here is the query I ran on a Wednesday night, three weeks after publishing a note about how well my workflow was going.</li>
+      <li>One hundred and sixty-five AI sessions in my largest client project since early July.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The story I told myself" data-id="the-story-i-told-myself-and-it-was-a" data-sections="the-story-i-told-myself-and-it-was-a-good-one">
+    <p class="slide-eyebrow settles">The story I told myself, and it was a good one</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="which is a warning sign I did not read at the time">I still like it, which is a warning sign I did not read at the time.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 6, The story I told myself, and it was a good one, after One run in a hundred and sixty-five sessions, before Then I ran it myself, from the wrong folder."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">One run in</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">story I told</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Then I ran</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Why the</tspan><tspan x="533.5" dy="19.549999999999997">wrong</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I still</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I didn't shrug. I took the numbers seriously and built an explanation, and it was about discipline. A check that fires when you sit down costs you right now. It interrupts, it hands you a list, it delays what you came to do. Whatever it buys you comes later, often for somebody else. In my case that's a future me who's forgotten why any of this is here. Cost now, payoff later and elsewhere. That machinery gets skipped. Every time. I still like it, which was a warning sign I didn't read.</li>
+      <li>I want to be precise about what I did next, because the mistake is the whole note and it does not look like a mistake from the inside.</li>
+      <li>I did not shrug.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Then I ran it myself" data-id="then-i-ran-it-myself-from-the-wrong" data-sections="then-i-ran-it-myself-from-the-wrong-folder">
+    <p class="slide-eyebrow settles">Then I ran it myself, from the wrong folder</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="It could not find its own program.|hundred and sixty-five sessions being told">Late in the day I did the thing I should have done first.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 6, Then I ran it myself, from the wrong folder, after The story I told myself, and it was a good one, before Why the wrong answer was so comfortable."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">One run in</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">story I told</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Then I ran</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Why the</tspan><tspan x="533.5" dy="19.549999999999997">wrong</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I still</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Those hundred and sixty-five sessions weren't declining a check. They were being told it was unavailable, in a message so small that neither I nor the machine reading it ever treated it as a fault. The one recorded run was a human typing the command. That human was me, standing in the one folder where it works.</li>
+      <li>Late that day I did what I should have done first. I opened the client project and ran the check by hand. It could not find its own program. Its job is to find my tooling and ask what's out of shape in the repo. Finding the tooling took three tries. So from anywhere but that directory, all three miss. The script prints a line saying the check didn't run, and it exits quietly with a success code.</li>
+      <li>I opened the client project and ran the check by hand.</li>
+      <li>It could not find its own program.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Why the wrong answer was so comfortable" data-id="why-the-wrong-answer-was-so-comfortable" data-sections="why-the-wrong-answer-was-so-comfortable">
+    <p class="slide-eyebrow settles">Why the wrong answer was so comfortable</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="There is only a path with two dots in it.">A behavior story flatters you a little even when it accuses you.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 6, Why the wrong answer was so comfortable, after Then I ran it myself, from the wrong folder, before What I still cannot reproduce, including one I got wrong twice."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">story I told</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Then I ran</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Why the</tspan><tspan x="378.5" dy="19.549999999999997">wrong</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I still</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What it says</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I spent a day on the wrong diagnosis, and it isn't because I'm careless with data. The wrong diagnosis was a story about behavior, and I already had a moral ready for it. A behavior story flatters you a little, even when it accuses you. It says the tool is sound and the human is weak, and I know how to fix that. More discipline, better nudges, a rule written down somewhere. A plumbing story says the tool never worked and you didn't check. There's no moral in that. There's only a path with two dots in it.</li>
+      <li>The reason I spent a day on the wrong diagnosis is not that I am careless with data.</li>
+      <li>It is that the wrong diagnosis was a story about behavior, and I already had a moral ready for it.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Why the wrong answer was so, said plainly" data-id="why-the-wrong-answer-was-so-comfortable-quote" data-sections="why-the-wrong-answer-was-so-comfortable">
+    <p class="slide-eyebrow settles">Why the wrong answer was so comfortable</p>
+    <p class="claim" data-grade="grain" data-lit="measurement tells you what did not happen.">A measurement tells you what did not happen. It will never tell you why, and the distance between those two is exactly the size of a confident wrong.</p>
+    <ul class="slide-notes" hidden>
+      <li>A measurement tells you what didn't happen. It will never tell you why. The gap between those two is exactly the size of a confident wrong answer. Every number I had was correct. The reading I laid on top of them was invented. It survived three weeks because it was plausible and because nobody, me included, ran the one command that would have killed it in five seconds.</li>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I still cannot reproduce" data-id="what-i-still-cannot-reproduce-including" data-sections="what-i-still-cannot-reproduce-including-one-i-got-wrong-twice">
+    <p class="slide-eyebrow settles">What I still cannot reproduce, including one I got wrong twice</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="Measuring the loop is loop work.">The store held four hundred and fifty-four sessions that night.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 6, What I still cannot reproduce, including one I got wrong twice, after Why the wrong answer was so comfortable, before What it says now."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">story I told</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Then I ran</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Why the</tspan><tspan x="378.5" dy="19.549999999999997">wrong</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">What I still</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What it says</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The first is that I labelled a number wrong. The two hundred and eighty-eight is the sum of the four other repositories in my table. So there's a confession inside the confession. While writing up how I misread my measurement, I misread a different one, on the same page. On that night, fifty-three of the hundred and forty-eight sessions here were about the workflow, the standards, the tooling or an audit, not anything a visitor would ever see. Roughly a third of the work was the machinery, not the thing the machinery is for. Of the six since, five were about the workflow. Measuring the loop is loop work.</li>
+      <li>Since the whole point here is not trusting figures you have not checked, I had this note's numbers re-derived from the store before writing it, and two things came back that I am obliged to print.</li>
+      <li>The first is that &quot;two hundred and eighty-eight sessions&quot; is exact arithmetic and I originally labelled it wrong.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What it says now" data-id="what-it-says-now" data-sections="what-it-says-now">
+    <p class="slide-eyebrow settles">What it says now</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="that is a rollout and not a result">If they are not, the check was simply never in the room.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 6 of 6, What it says now, after What I still cannot reproduce, including one I got wrong twice."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">story I told</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Then I ran</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Why the</tspan><tspan x="378.5" dy="19.549999999999997">wrong</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I still</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">What it says</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I pointed it at the client project, and for the first time in a hundred and sixty-five sessions it answered. Twenty-one checks, none failing, three due. A stale code graph, a missing end to end suite, and a context budget I'd blown by seven thousand characters. Eleven repositories now carry the config and the instructions, and the check reaches all of them. And I have to stop there, because that's a rollout and not a result. Calling a rollout a result is what I got wrong last time. So it's a hypothesis with a date on it. If I run the same query in October and the four quiet repos are still quiet, my discipline theory was right and I owe it an apology. If they aren't, the check was simply never in the room.</li>
+      <li>The path is fixed.</li>
+      <li>The Pantry CLI source now resolves that tool from an absolute path as the fourth rung on the ladder, so the script can find its tooling from anywhere on this machine.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="what-it-says-now">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/the-check-that-never-ran">Read the note, ~7 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 10</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 10</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

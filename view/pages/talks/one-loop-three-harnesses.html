@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Loop Outlives the Model. · the talk</title>
+  <meta name="description" content="How I run Claude, Codex and DeepSeek on one shared loop.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note one-loop-three-harnesses: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="14" data-channel="one-loop-three-harnesses" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/one-loop-three-harnesses">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head" data-size="xl">The Loop Outlives the Model.</h1>
+    <p class="slide-lede" data-grade="grain" data-lit="deleted the DeepSeek Harness app, and DeepSeek">Three models, one loop: how I use Claude, Codex and DeepSeek at the same time with almost no friction.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>Since I wrote it I deleted the DeepSeek Harness app. DeepSeek now reaches me through OpenCode, next to free models and the Codex plan, behind a layer that picks the model for me. And the privacy line you'll hear about later became a hard rule, enforced by guards. What follows is how it looked when I wrote it.</li>
+      <li>This is the talk version of the note The Loop Outlives the Model.. The note has the detail; this has the shape.</li>
+      <li>How I run Claude, Codex and DeepSeek on one shared loop.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">10 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 10 parts of this talk, in order: The day one of them ran out, The loop was the thing I had not written down, What the loop actually is, Three harnesses, one standard, The model is a routing decision and A week with one to five projects and 4 more."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 day one of them</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 loop was the thing</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 What the loop actually</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 Three harnesses, one</tspan><tspan x="568" dy="27.599999999999998">standard</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 model is a routing</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">and 5 more</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 10 parts. This talk takes them one at a time: The day one of them ran out, The loop was the thing I had not written down, What the loop actually is, Three harnesses, one standard, The model is a routing decision, A week with one to five projects, The line I do not cross and What I have not solved.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The day one of them ran out" data-id="the-day-one-of-them-ran-out" data-sections="the-day-one-of-them-ran-out">
+    <p class="slide-eyebrow settles">The day one of them ran out</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="opened Codex, checked out the same branch, and finished|What I am buying is usage, not access.">Work introduced me to it, and I liked that Anthropic built for developers first.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 10, The day one of them ran out, before The loop was the thing I had not written down."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">day one of</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">loop was the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">What the</tspan><tspan x="378.5" dy="19.549999999999997">loop</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Three</tspan><tspan x="533.5" dy="19.549999999999997">harnesses,</tspan><tspan x="533.5" dy="19.549999999999997">one</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">model is a</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>So here is my setup. Three devices, two subscriptions, one usage account, and a private repo for my AI settings. On the entry plans I still get the top model. What I'm buying is usage, not access. The usage is the cheap part. The loop is the expensive part, and I built it myself.</li>
+      <li>So I tried Codex. I'd heard good things, and it had a free month. I used it when Claude ran out. The first time that happened in the middle of a task, I opened Codex, checked out the same branch, and finished the work without changing a single instruction. That should have felt like freedom. It exposed a problem instead. Moving between providers in the middle of a project is not smooth unless something holds the state. That was the day I stopped thinking of the model as the thing I was buying.</li>
+      <li>I was all in on Claude.</li>
+      <li>I started using it for my personal projects.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The loop was the thing I had not written" data-id="the-loop-was-the-thing-i-had-not-written" data-sections="the-loop-was-the-thing-i-had-not-written-down">
+    <p class="slide-eyebrow settles">The loop was the thing I had not written down</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="A loop that is remembered is not a loop.">A loop that is remembered is not a loop.</h2>
+    <svg class="fig" viewBox="0 0 760 208" role="img" aria-label="One number: 165 sessions, the figure this slide is about."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="748" height="196" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="380" y="140" text-anchor="middle" style="fill:var(--color-fg);font-size:104px;font-weight:600">165</text><text x="380" y="188" text-anchor="middle" style="fill:var(--color-muted);font-size:30px;font-weight:400">sessions</text></svg>
+    <ul class="slide-notes" hidden>
+      <li>That note carries a correction. Three weeks after I published it, I found the doctor, the check that is supposed to start every session, had run once in a hundred and sixty-five sessions. The script couldn't find its own program from any folder but the one beside it. It said it was unavailable and quietly exited. I left the claim and the correction both in public, because the gap is the useful part. A loop that is remembered is not a loop. It has to be checked.</li>
+      <li>I already wrote the long version of the loop across repositories: I Was Shipping Faster Than I Could Understand It.</li>
+      <li>That note carries a correction.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What the loop actually is" data-id="what-the-loop-actually-is" data-sections="what-the-loop-actually-is">
+    <p class="slide-eyebrow settles">What the loop actually is</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="A plans folder is enough; it is just what I use.">The board is a window on those files, not a database.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 3 of 10, What the loop actually is, after The loop was the thing I had not written down, before Three harnesses, one standard."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">day one of</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">loop was the</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">What the</tspan><tspan x="378.5" dy="19.549999999999997">loop</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">Three</tspan><tspan x="533.5" dy="19.549999999999997">harnesses,</tspan><tspan x="533.5" dy="19.549999999999997">one</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s2)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">model is a</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>So what is the loop? A plan is a markdown file. The board is a window on those files, not a database. And you don't need PANTRY. A folder of plans is enough. It's just what I use. The doctor runs first and puts what's due in front of me. A run leaves a report with the checks it actually ran. That's five pieces. One instruction file, one plan, one checklist, one report and a human gate.</li>
+      <li>A plan is a markdown file.</li>
+      <li>Mine is PANTRY, the orchestrator I built: it reads the plans, shows what is ready, and lets a session claim a plan and put it back.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Three harnesses, one standard" data-id="three-harnesses-one-standard" data-sections="three-harnesses-one-standard">
+    <p class="slide-eyebrow settles">Three harnesses, one standard</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="The rules did not change.">The word harness has two meanings, and I have used both.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 10, Three harnesses, one standard, after What the loop actually is, before The model is a routing decision."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">loop was the</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">What the</tspan><tspan x="223.5" dy="19.549999999999997">loop</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">Three</tspan><tspan x="378.5" dy="19.549999999999997">harnesses,</tspan><tspan x="378.5" dy="19.549999999999997">one</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">model is a</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">week with</tspan><tspan x="688.5" dy="19.549999999999997">one</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Every rule in my loop standards assumes something is running the hooks, and for a long time I didn't say what. Then I started moving between harnesses, and the loop had to prove it wasn't the harness. In Everybody Wants the Agent it meant the scaffolding around a model: what it sees, what it may touch, who checks the result. Here I mean the program that runs the session. Claude Code, Codex, DeepSeek Harness. The loop sits above both meanings. I use all three. The first two get the loop through a settings file. DeepSeek got it through a small plugin. The rules did not change.</li>
+      <li>The harness was the next gap.</li>
+      <li>Every rule in the loop standards assumes something is running the hooks, and for a long time I did not say what.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Three harnesses, one standard, said plainly" data-id="three-harnesses-one-standard-quote" data-sections="three-harnesses-one-standard">
+    <p class="slide-eyebrow settles">Three harnesses, one standard</p>
+    <p class="claim" data-grade="grain">The loop had to prove it was not the harness.</p>
+    <ul class="slide-notes" hidden>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The model is a routing decision" data-id="the-model-is-a-routing-decision" data-sections="the-model-is-a-routing-decision">
+    <p class="slide-eyebrow settles">The model is a routing decision</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="entry window is enough. Two entry plans plus|The model switch is not a crisis. It is a Tuesday.">I had to unlearn the idea that I was buying a model.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="4 rows of Work shape: The shape is still moving, The plan is clear and the, One allowance is and A wide read with a small."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">The shape is still moving</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">The plan is clear and the</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">One allowance is</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">A wide read with a small</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I pick an owner model per project. The owner is the one I reach for first, not a lock. I've pushed one too hard, hit the five-hour or the weekly window, and moved the same project to the other. The loop is what makes that safe. The work is committed, the main branch is clean, the work sits on its own branch, and the handoff says what it is and where it stops. That's the part I didn't expect. The model switch is not a crisis. It's a Tuesday.</li>
+      <li>A plan is not a model. It's the size of the window, and the entry window is enough. Two entry plans plus the cheap DeepSeek meter cost me less and do more than the big plan on one. I won't quote numbers. The shape is what matters. I max the allowance out on purpose, so I don't feel like I'm wasting money. A fixed window is predictable, and it forces me to choose the work. An open-ended token meter makes me hesitate, and hesitation is a tax.</li>
+      <li>The shape is still moving, or the bug is hard: Claude Opus 5.5, Low, then Medium when it earns it: The plan is the hard part; a wrong one costs more later</li>
+      <li>The plan is clear and the build is long: GPT Sol, Low or Medium: It holds a long build</li>
+      <li>One allowance is exhausted, or both are, or the experiment is cheap: DeepSeek: The backup, and the cheap experiment</li>
+      <li>A wide read with a small answer: A subagent on any model: It reads wide; I get the short answer</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="A week with one to five projects" data-id="a-week-with-one-to-five-projects" data-sections="a-week-with-one-to-five-projects">
+    <p class="slide-eyebrow settles">A week with one to five projects</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="hand it off and go do something else.">Outside work I run one to five projects at a time.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 6 of 10, A week with one to five projects, after The model is a routing decision, before The line I do not cross."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="39.230000000000004" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">Three</tspan><tspan x="68.5" dy="19.549999999999997">harnesses,</tspan><tspan x="68.5" dy="19.549999999999997">one</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">model is a</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">week with</tspan><tspan x="378.5" dy="19.549999999999997">one</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">line I do</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Outside work I run one to five projects at a time. The big one is the next course platform. Last semester's native course platform proved the shape works, and this one is the proper hosted platform. I wouldn't have started it without the loop. The loop is good enough that when an idea arrives, I can hand it off and go do something else. That's what changed my week, not the model. And this isn't a flex about volume. I do a lot with AI because the loop makes the volume safe to carry, not because I can hold it all in my head. I can't.</li>
+      <li>The big one is the next course platform.</li>
+      <li>Last semester's native course platform was the proof that the shape works.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The line I do not cross" data-id="the-line-i-do-not-cross" data-sections="the-line-i-do-not-cross">
+    <p class="slide-eyebrow settles">The line I do not cross</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="The separation is the machine and the account, not the room.">The privacy question is not one question.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 7 of 10, The line I do not cross, after A week with one to five projects, before What I have not solved."><defs><marker id="fl-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">model is a</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">week with</tspan><tspan x="223.5" dy="19.549999999999997">one</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">line I do</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">What I have</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s6)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">sources</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I work from home, so the work laptop sits in the same room as the personal machines. The separation is the machine and the account, not the room. Work projects stay on the work laptop and in company accounts. Personal projects stay on the personal machines. The work devices have security that would flag or block a personal project before it got far. That separation isn't a disclaimer. It's what lets me use one loop for both without lying about which is which. I use it for work that's already public or disposable, and for experiments where cost matters. Never for student data, employer code, or anything private.</li>
+      <li>I work from home, so the work laptop sits in the same room as the personal machines.</li>
+      <li>The separation is the machine and the account, not the room.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I have not solved" data-id="what-i-have-not-solved" data-sections="what-i-have-not-solved">
+    <p class="slide-eyebrow settles">What I have not solved</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="It cannot prove the work is good.">DeepSeek has no stop signal I can catch, so the close check fills the gap.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 8 of 10, What I have not solved, after The line I do not cross, before The sources."><defs><marker id="fl-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">week with</tspan><tspan x="68.5" dy="19.549999999999997">one</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">line I do</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">What I have</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">sources</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s7)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">part I keep</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The checklist can prove the loop loaded. It cannot prove the work is good. The second reader is still the thing that catches the work. This is one person's setup, not a study, and tool preference is not evidence. The private config is one point of failure. If it breaks, all three machines break. But it's not three drifting copies. Each machine links to the same config, and the checklist catches a machine that has slipped.</li>
+      <li>The loop is finished enough for me.</li>
+      <li>It reads the session log, scopes the dirty paths to this session, and says whether the session can be archived.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The sources" data-id="the-sources" data-sections="the-sources">
+    <p class="slide-eyebrow settles">The sources</p>
+    <h2 class="slide-head settles" data-size="sm">The standards are public; the guide has the links.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 9 of 10, The sources, after What I have not solved, before The part I keep."><defs><marker id="fl-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">week with</tspan><tspan x="68.5" dy="19.549999999999997">one</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">line I do</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">What I have</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">sources</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s8)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">part I keep</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The people whose work this builds on are on the reading page: Addy Osmani for the loop and the comprehension-debt warning, Alfonso Graziano for writing down what I meant, and Cole Medin for the project as one artifact.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The part I keep" data-id="the-part-i-keep" data-sections="the-part-i-keep">
+    <p class="slide-eyebrow settles">The part I keep</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="I am loyal to the loop that lets me switch.">The setup is its own note: Set Up the Loop With One Prompt.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 10 of 10, The part I keep, after The sources."><defs><marker id="fl-s9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">week with</tspan><tspan x="68.5" dy="19.549999999999997">one</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">line I do</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">What I have</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">sources</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s9)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">part I keep</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The plans will change, and so will the models. The loop is the part I keep: the plan, the gate, the evidence, the human who lands it. I'm not loyal to a model. I'm loyal to the loop that lets me switch.</li>
+      <li>The story is why; the guide is how.</li>
+      <li>The plans will change.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="the-part-i-keep">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/one-loop-three-harnesses">Read the note, ~11 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 14</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 14</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>

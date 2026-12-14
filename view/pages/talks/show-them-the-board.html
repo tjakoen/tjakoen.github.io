@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="sourdough baguette brioche">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Showed My Team a Dashboard. Two Weeks Later They Showed Me Theirs. · the talk</title>
+  <meta name="description" content="I stalled for a month building a people app the way a developer would, screen by screen.">
+</head>
+<!-- A TALK OWNS THE WINDOW. Same contract as the other decks (TALK-STANDARD). This is the talk version of the note show-them-the-board: cut from it by
+     tools/note-to-talk.ts, and played inside the questbook, where /site/talk-embed.js lets the book move it to a slide. -->
+<body data-screen="talk" data-deck-only>
+
+<div class="presentation" data-present data-deck data-hash data-minutes="12" data-channel="show-them-the-board" data-talk-version data-generated>
+
+  <div class="presentation__bar">
+    <p class="presentation__meta"><a href="/talks">← all talks</a> · <a href="/notes/show-them-the-board">read the note</a></p>
+    <p class="presentation__hint">← → move · <kbd>D</kbd> light/dark · <kbd>.</kbd> blank</p>
+  </div>
+
+  <section class="presentation__slide" data-title="Title" data-id="title" data-sections="intro">
+    <p class="slide-eyebrow settles">A talk version of the note</p>
+    <h1 class="slide-head">I Showed My Team a Dashboard. Two Weeks Later They Showed Me Theirs.</h1>
+    <p class="slide-lede" data-grade="grain">I spent a month building a people app the slow way, then replaced it in an afternoon with a Claude dashboard. The better part came after I demoed it.</p>
+    <hr class="slide-rule">
+    <p class="slide-sig settles"><b>Tjakoen Stolk</b> · development manager, tech lead, part-time software engineering teacher</p>
+    <ul class="slide-notes" hidden>
+      <li>This is the talk version of the note I Showed My Team a Dashboard. Two Weeks Later They Showed Me Theirs.. The note has the detail; this has the shape.</li>
+      <li>I stalled for a month building a people app the way a developer would, screen by screen, then rebuilt it in an afternoon as a Claude dashboard once I started thinking like an orchestrator.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The shape" data-id="shape" data-sections="intro">
+    <p class="slide-eyebrow settles">What is in here</p>
+    <h2 class="slide-head settles" data-size="sm">6 parts, in the note's order.</h2>
+    <svg class="fig" viewBox="0 0 760 258" role="img" aria-label="The 6 parts of this talk, in order: I was building the wrong thing, carefully, The review kit, now with a window, Crew Watch, attempt number four, My whole AI policy is a demo, The rule that comes with the tokens and What I have not earned yet."><defs><marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">1 I was building the</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">2 review kit, now with</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="123.36" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">3 Crew Watch, attempt</tspan><tspan x="186" dy="27.599999999999998">number</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">4 My whole AI policy</tspan></text><rect x="6" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">5 rule that comes with</tspan></text><rect x="388" y="182" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="225.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">6 What I have not</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>The note has 6 parts. This talk takes them one at a time: I was building the wrong thing, carefully, The review kit, now with a window, Crew Watch, attempt number four, My whole AI policy is a demo, The rule that comes with the tokens and What I have not earned yet.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="I was building the wrong thing" data-id="i-was-building-the-wrong-thing-carefully" data-sections="i-was-building-the-wrong-thing-carefully">
+    <p class="slide-eyebrow settles">I was building the wrong thing, carefully</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="I was thinking like a developer, not like an AI orchestrator.">For about a month I was writing an app called People Manager.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 1 of 6, I was building the wrong thing, carefully, before The review kit, now with a window."><defs><marker id="fl-s0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="68.5" dy="0">I was</tspan><tspan x="68.5" dy="19.549999999999997">building</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">review kit,</tspan><tspan x="223.5" dy="19.549999999999997">now</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Crew Watch,</tspan><tspan x="378.5" dy="19.549999999999997">attempt</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">My whole AI</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s0)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">rule that</tspan><tspan x="688.5" dy="19.549999999999997">comes</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I was thinking like a developer, not like an AI orchestrator. Meanwhile the tokens that could have built it were being eaten by the other thing I had made, the robot that reviews my team's pull requests. So I was spending the machine on the work and spending myself on the typing. That is exactly backwards. I kept asking how to build it. The better question was what I wanted to see.</li>
+      <li>It was going to be the one place I looked at my engineering team at Career Team: tickets, pull requests, cycle time, the things I bring to a one-on-one.</li>
+      <li>It had a plan folder, a design, a few hundred commits.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="I was building the wrong, said plainly" data-id="i-was-building-the-wrong-thing-carefully-quote" data-sections="i-was-building-the-wrong-thing-carefully">
+    <p class="slide-eyebrow settles">I was building the wrong thing, carefully</p>
+    <p class="claim" data-grade="grain" data-lit="asked Claude for a dashboard instead">I kept asking how to build it. The better question was what I wanted to see.</p>
+    <ul class="slide-notes" hidden>
+      <li>So one afternoon I asked the better question. I asked Claude for a dashboard instead of an app. I pointed it at the data and handed it People Manager as a reference for what I wanted. It was done before I had finished being skeptical about it. Then Anthropic shipped Claude Dashboards on October 8, and what I had been doing by hand got easier. A dashboard became a thing you ask for, pin and keep, instead of a page you coax into existence. That launch is what got me to try the lazy version of People Manager at all. Every screen in this note runs on mock data. The dashboards are the real ones, but every person, ticket, pull request and number in them is invented.</li>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The review kit, now with a window" data-id="the-review-kit-now-with-a-window" data-sections="the-review-kit-now-with-a-window">
+    <p class="slide-eyebrow settles">The review kit, now with a window</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="It never approves or merges; approval stays mine.">What changed most is that I stopped managing it from a terminal.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 2 of 6, The review kit, now with a window, after I was building the wrong thing, carefully, before Crew Watch, attempt number four."><defs><marker id="fl-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">I was</tspan><tspan x="68.5" dy="19.549999999999997">building</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="223.5" dy="0">review kit,</tspan><tspan x="223.5" dy="19.549999999999997">now</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">Crew Watch,</tspan><tspan x="378.5" dy="19.549999999999997">attempt</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">My whole AI</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s1)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">rule that</tspan><tspan x="688.5" dy="19.549999999999997">comes</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>That is the set of Claude skills that reviews my team's pull requests and posts under my name. It never approves or merges; approval stays mine. What changed most is that I stopped managing it from a terminal. Every pull request the kit has touched has a card on the board, in the column of whoever owes the next move. I can queue one by pasting a link. I can correct a finding, see which lens has been wrong lately, and watch whether precision and cost are moving the right way. The kit goes round in a loop. Review, verdict, follow up, re-review. The one step it cannot take, approval, sits outside the circle with me.</li>
+      <li>The first dashboard I leaned on was the board for my PR review kit, the set of Claude skills that reviews my team's pull requests and posts under my name.</li>
+      <li>It never approves or merges; approval stays mine.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Crew Watch, attempt number four" data-id="crew-watch-attempt-number-four" data-sections="crew-watch-attempt-number-four">
+    <p class="slide-eyebrow settles">Crew Watch, attempt number four</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="DevLake measured the pipeline. My questions were about the people in it.">Crew Watch is the view I take into one-on-ones and planning.</h2>
+    <svg class="fig" viewBox="0 0 760 170" role="img" aria-label="4 things: Someone moves really fast, Someone has a, Someone is a senior and How do your."><defs><marker id="fl-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="6" width="360" height="70" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="186" y="49.16" text-anchor="middle" style="fill:var(--color-bg);font-size:24px;font-weight:600"><tspan x="186" dy="0">Someone moves really fast</tspan></text><rect x="388" y="6" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="49.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">Someone has a</tspan></text><rect x="6" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="186" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="186" dy="0">Someone is a senior</tspan></text><rect x="388" y="94" width="360" height="70" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="568" y="137.16" text-anchor="middle" style="fill:var(--color-fg);font-size:24px;font-weight:400"><tspan x="568" dy="0">How do your</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>It took me four tries to get there, and the first three were all reasonable at the time. The first was a spreadsheet pulling GitHub data. The second was Apache DevLake, and DevLake deserves more credit than one box in a diagram. Before it, I had opinions about how the team was doing. After it, I had real data and a set of queries that defined each metric precisely. That part carried forward. DevLake answered the questions it was built for. It just was not built for mine. DevLake measured the pipeline. My questions were about the people in it.</li>
+      <li>Someone moves really fast. Good. Maybe we should look harder at code quality on their work, so the speed is not borrowing from later.</li>
+      <li>Someone has a lot of kickbacks. Then the question is why. Perhaps the tickets are not written well, perhaps the ticket is not being read closely. Either one is fixable, and they are fixed in different places.</li>
+      <li>Someone is a senior. How many code reviews do they do compared to the team? A senior should be carrying more of the reviewing, and the number shows whether that is happening.</li>
+      <li>How do your story points weigh against how long the work takes, compared to the team average? That is a conversation about estimating, not about effort.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Crew Watch, attempt number, said plainly" data-id="crew-watch-attempt-number-four-quote" data-sections="crew-watch-attempt-number-four">
+    <p class="slide-eyebrow settles">Crew Watch, attempt number four</p>
+    <p class="claim" data-grade="grain" data-lit="The app did not ship. The thinking inside it did.|compared, anonymously, to the rest of the team|grade, and they are read over a quarter">DevLake measured the pipeline. My questions were about the people in it.</p>
+    <ul class="slide-notes" hidden>
+      <li>The numbers are a diagnostic, not a grade, and they are read over a quarter rather than one sprint. That framing is what lets someone hear &quot;your kickbacks are high&quot; as a puzzle we solve together. As a snapshot, over five weeks of one-on-ones, the dashboard came up in most of them and nobody pushed back. One developer said seeing their numbers next to the team's finally gave them a clear direction. Several left with one concrete thing to work on. That is a handful of people saying so out loud, not a survey, and I would rather say that plainly than round it up.</li>
+      <li>Before, we looked at the usual numbers. Commits, lines changed, pull requests opened. I think those are unproductive stats. They count activity, and nobody walks out of a one-on-one knowing what to do differently because their commit count was average. So I built Crew Watch to be about people. Each person is compared, anonymously, to the rest of the team, so the comparison points at where to focus instead of at who is ahead. If someone moves really fast, maybe we look harder at code quality, so the speed is not borrowing from later. If someone has a lot of kickbacks, the question is why. Maybe the tickets are not written well, maybe they are not being read closely, and those get fixed in different places.</li>
+      <li>Crew Watch was fast because People Manager already existed. A month of deciding what the view should show, which numbers I trusted, and which questions I actually ask in a one-on-one was sitting in a plan folder. The dashboard got to read all of it. The app did not ship. The thinking inside it did. The expensive work was never the code. It was deciding what matters, and no model did that for me. A month of my judgment, written down, is what let an afternoon of Claude's typing land.</li>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="My whole AI policy is a demo" data-id="my-whole-ai-policy-is-a-demo" data-sections="my-whole-ai-policy-is-a-demo">
+    <p class="slide-eyebrow settles">My whole AI policy is a demo</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="Nobody gets inspired by a mandate.">I do not hand my team an AI policy and hope.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 4 of 6, My whole AI policy is a demo, after Crew Watch, attempt number four, before The rule that comes with the tokens."><defs><marker id="fl-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">review kit,</tspan><tspan x="68.5" dy="19.549999999999997">now</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Crew Watch,</tspan><tspan x="223.5" dy="19.549999999999997">attempt</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="378.5" dy="0">My whole AI</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">rule that</tspan><tspan x="533.5" dy="19.549999999999997">comes</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s3)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>I do not hand my team an AI policy and hope. I show them what I built, rough edges included, and let them decide it looks easy enough to try. Nobody gets inspired by a mandate. A couple of weeks ago I demoed the review board and Crew Watch. In that couple of weeks, three of them built their own. I did not assign any of them. The best thing a demo can do is make someone else open their own session.</li>
+      <li>I show them what I built, rough edges included, and let them decide it looks easy enough to try.</li>
+      <li>Nobody gets inspired by a mandate.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="My whole AI policy is a demo, said plainly" data-id="my-whole-ai-policy-is-a-demo-quote" data-sections="my-whole-ai-policy-is-a-demo">
+    <p class="slide-eyebrow settles">My whole AI policy is a demo</p>
+    <p class="claim" data-grade="grain" data-lit="board, he built an epic checker.">The best thing a demo can do is make someone else open their own session.</p>
+    <ul class="slide-notes" hidden>
+      <li>The tech lead on my team built an epic checker. It reads every ticket and open pull request against the epic's architecture plan in Confluence, and puts each new decision or conflict in front of the person who owns it. I started sending it commits, and one of them lets my review kit fold the epic check's decided deviations into its verdict. His tool now makes my reviews smarter. A junior on my team showed me, in our one-on-one, a board he had built in Obsidian to run his own work. His tickets, his pull requests, what is waiting on him and what is waiting on someone else. Nobody asked him to, and it is not for me. It is for him.</li>
+      <li>Say it as it is written in the note.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="The rule that comes with the tokens" data-id="the-rule-that-comes-with-the-tokens" data-sections="the-rule-that-comes-with-the-tokens">
+    <p class="slide-eyebrow settles">The rule that comes with the tokens</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="It is not allowed to think for you.">Make it readable by a human, because a human is going to read it.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 5 of 6, The rule that comes with the tokens, after My whole AI policy is a demo, before What I have not earned yet."><defs><marker id="fl-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">review kit,</tspan><tspan x="68.5" dy="19.549999999999997">now</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Crew Watch,</tspan><tspan x="223.5" dy="19.549999999999997">attempt</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">My whole AI</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="533.5" dy="0">rule that</tspan><tspan x="533.5" dy="19.549999999999997">comes</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s4)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>But the push always comes with the same rule, and it is the one I give my students. You own what you ship. If Claude wrote it, you still have to explain it, defend it in a review, and say why it is right. Do not post a comment, open a pull request or send a message you could not have written yourself. The tool is allowed to type. It is not allowed to think for you. None of my team's tools decide anything either. The machine drafts, and someone with their name on it signs.</li>
+      <li>I push hard for AI, because I think it is where the work is going and I would rather my team arrive early than late.</li>
+      <li>But the push always comes with the same rule, and it is the one I give my students.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="What I have not earned yet" data-id="what-i-have-not-earned-yet" data-sections="what-i-have-not-earned-yet">
+    <p class="slide-eyebrow settles">What I have not earned yet</p>
+    <h2 class="slide-head settles" data-size="sm" data-lit="Two weeks and three tools is a good story, not a trend.">Two weeks and three tools is a good story, not a trend.</h2>
+    <svg class="fig" viewBox="0 0 760 108" role="img" aria-label="Where this slide sits in the talk: part 6 of 6, What I have not earned yet, after The rule that comes with the tokens."><defs><marker id="fl-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-muted)"/></marker></defs><rect x="6" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="68.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="68.5" dy="0">review kit,</tspan><tspan x="68.5" dy="19.549999999999997">now</tspan></text><line x1="134" y1="53" x2="158" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="161" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="223.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="223.5" dy="0">Crew Watch,</tspan><tspan x="223.5" dy="19.549999999999997">attempt</tspan></text><line x1="289" y1="53" x2="313" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="316" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="378.5" y="58.78" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="378.5" dy="0">My whole AI</tspan></text><line x1="444" y1="53" x2="468" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="471" y="14" width="125" height="78" rx="8" style="fill:none;stroke:var(--color-line);stroke-width:2"/><text x="533.5" y="49.005" text-anchor="middle" style="fill:var(--color-fg);font-size:17px;font-weight:400"><tspan x="533.5" dy="0">rule that</tspan><tspan x="533.5" dy="19.549999999999997">comes</tspan></text><line x1="599" y1="53" x2="623" y2="53" style="stroke:var(--color-muted);stroke-width:2.5;fill:none" marker-end="url(#fl-s5)"/><rect x="626" y="14" width="125" height="78" rx="8" style="fill:var(--color-fg);stroke:var(--color-fg)"/><text x="688.5" y="58.78" text-anchor="middle" style="fill:var(--color-bg);font-size:17px;font-weight:600"><tspan x="688.5" dy="0">What I have</tspan></text></svg>
+    <ul class="slide-notes" hidden>
+      <li>Two weeks and three tools is a good story, not a trend. I do not know yet whether this sticks, or whether the epic checker still gets opened in three months. Crew Watch replacing People Manager is my judgment after a short run, and the app is parked rather than deleted in case I am wrong. And a dashboard is only as honest as the data under it. If you lead people and you have built something, show them. The worst case is they nod.</li>
+      <li>I do not know yet whether this sticks, whether the rest of the team builds something, or whether the epic checker still gets opened in three months.</li>
+      <li>Crew Watch replacing People Manager is my judgment after a short run, not a proven fact, and the app is parked rather than deleted in case I am wrong.</li>
+    </ul>
+  </section>
+
+  <section class="presentation__slide" data-align="top" data-title="Read the note" data-id="read" data-sections="what-i-have-not-earned-yet">
+    <p class="slide-eyebrow settles">The rest is in the note</p>
+    <h2 class="slide-head settles" data-size="sm">The note has the detail.</h2>
+    <p class="slide-lede"><a data-note-link href="/notes/show-them-the-board">Read the note, ~14 min</a></p>
+    <ul class="slide-notes" hidden>
+      <li>Point at the note. Everything here is cut from it, and the note says more.</li>
+    </ul>
+  </section>
+
+  <!-- deck chrome: dots on the left, one control cluster on the right. -->
+  <nav class="presentation__dots" data-dots aria-label="Slides"></nav>
+  <div class="presentation__controls">
+    <button class="presentation__ctl" type="button" data-ctl="prev" title="Back (←)" aria-label="Back">‹</button>
+    <span class="presentation__ctl" data-wide aria-hidden="true"><span data-pos>1 / 12</span></span>
+    <button class="presentation__ctl" type="button" data-ctl="next" title="Forward (→)" aria-label="Forward">›</button>
+    <button class="presentation__ctl" type="button" data-ctl="grid" aria-pressed="false" title="Overview (O)" aria-label="Overview">⊞</button>
+    <button class="presentation__ctl" type="button" data-ctl="notes" aria-pressed="false" title="Speaker notes (N)" aria-label="Speaker notes">☰</button>
+    <button class="presentation__ctl" type="button" data-ctl="presenter" title="Presenter window (P)" aria-label="Presenter window">◫</button>
+    <button class="presentation__ctl" type="button" data-toggle-scheme title="Light or dark (D)" aria-label="Light or dark">☾</button>
+    <button class="presentation__ctl" type="button" data-present-toggle title="Present (F)" aria-label="Present">
+      <span class="off-present">⤢</span><span class="on-present">✕</span>
+    </button>
+  </div>
+  <div class="presentation__notes" data-inline-notes aria-live="polite"></div>
+  <div class="presentation__grid" data-grid></div>
+
+<div class="presenter">
+  <div class="presenter__now">
+    <span class="presenter__pos" data-p-pos>1 / 12</span>
+    <span class="presenter__clock" data-p-clock>00:00</span>
+  </div>
+  <div>
+    <h2 class="presenter__title" data-p-title></h2>
+    <ul class="presenter__notes" data-p-notes></ul>
+  </div>
+  <div class="presenter__next">
+    <h3>Next</h3>
+    <p data-p-next></p>
+  </div>
+  <p class="presenter__hint">Arrows here drive the main window · T resets the clock · the clock turns accent past 20 minutes</p>
+</div>
+
+<script type="module" src="/scripts/presentation.js"></script>
+<script type="module" src="/site/talk-embed.js"></script>
+</body>
+</html>
