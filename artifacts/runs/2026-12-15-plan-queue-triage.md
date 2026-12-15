@@ -7,18 +7,30 @@ branch: main
 scope:
   - plans/chat-2026-12-03-383d674f.md
   - plans/chat-2026-11-17-a4ca1216.md
+  - plans/chat-2026-12-15-5957bf65.md
+  - plans/pantry-review-layer.md
+  - content/data/desk-feed.json
+  - content/data/mailbox.json
   - artifacts/runs/
 touched:
   - plans/chat-2026-12-03-383d674f.md
   - plans/chat-2026-11-17-a4ca1216.md
+  - plans/chat-2026-12-15-5957bf65.md
+  - plans/pantry-review-layer.md
+  - content/data/desk-feed.json
+  - content/data/mailbox.json
   - artifacts/runs/2026-12-15-plan-queue-triage.md
 plans:
   - chat-2026-12-03-383d674f
   - chat-2026-11-17-a4ca1216
+  - chat-2026-12-15-5957bf65
+  - pantry-review-layer
 consulted:
   - skill:brief
-diffstat: 3 files, no code changed; two plan files flipped to done and this report added.
-unpushed: 2 | local commits, not pushed; pushing is the owner's call
+  - skill:portfolio-freshness
+  - skill:voice
+diffstat: 6 files, no code changed; two plans closed, one unblocked, four desk feed entries and two mailbox letters written, and this report added.
+unpushed: 0
 verifiedBy: Open both plan files and compare each against the commit it names, 6e59134a, 5bd65782 and 612ace28 for the Learn path note, and the existing grain-lint Sources section and the two drafted notes for the other.
 doctor: the session-start doctor reported 26 checks, 0 failing, 5 due. The stale talk-standard skill was cleared by a sync; the other four stay carried.
 ---
@@ -50,6 +62,22 @@ flagging. The honest repair is a rule going forward, not forged history.
 - Two uncommitted paths in agent-config, which the owner has not yet ruled on.
 - Four live sessions on one worktree, and three of them with no plan.
 - Stale code graph and two stale when-lines, which the doctor reports and this run did not touch.
+
+## What needs human eyes
+
+- **The desk feed and letter prose is mine, not yours.** Four feed entries, the new shipped letter and the
+  edit to the About letter went out under your byline after a voice pass but without you reading them. Check
+  the hackathon line, the usage page line and the BUILD-TEST gloss, since each rests on a commit message
+  and not on something I watched.
+- **pantry-review-layer was unblocked on my reading.** Both plans it waited on are done, so it went from
+  blocked to todo. Whether P4 is the right next piece of PANTRY work is your call, and so is whether
+  pantry-control-center stays blocked behind it.
+- **Three stale plans were left alone on purpose:** chat-2026-11-26-f03a36b6 (an expired claim and one open
+  task), pantry-control-center and similarity-layer-assessment.
+- **The lint gate regressed by nine lints from other sessions' talk work.** The baseline was not accepted.
+  Deciding whether to fix the 107 raw colours in the design talk or accept them is yours.
+- **The verify rule is unsatisfied.** I wrote the changes and ran the gates. LOOP section 2 asks for a pass
+  by someone who did not write them, and that is owed.
 
 ## Gate output
 
