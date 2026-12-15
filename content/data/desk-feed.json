@@ -108,5 +108,49 @@
     "links": [{ "href": "/mail", "label": "Open Contact" }],
     "link": "/mail",
     "icon": "✉️"
+  },
+  {
+    "id": "build-test",
+    "date": "2026-12-07",
+    "kind": "shipped",
+    "title": "BUILD-TEST joins the skill library",
+    "body": "A short standard for building something that needs tests: the order of work, and what the report has to say. It exists because a test that never failed proves nothing.",
+    "tags": ["standards", "testing"],
+    "links": [{ "href": "/standards", "label": "Read the standards" }],
+    "link": "/standards",
+    "icon": "📏"
+  },
+  {
+    "id": "agents-page",
+    "date": "2026-12-07",
+    "kind": "shipped",
+    "title": "A page for the agents that visit",
+    "body": "If you are an AI reading this site, there is now a page that says where to start, how to cite it and what I deliberately do not publish. It is listed in llms.txt too.",
+    "tags": ["ai", "docs"],
+    "links": [{ "href": "/agents", "label": "Open the agents page" }],
+    "link": "/agents",
+    "icon": "🤖"
+  },
+  {
+    "id": "questbook-talk",
+    "date": "2026-12-12",
+    "kind": "shipped",
+    "title": "Every lesson has a Note and a Talk",
+    "body": "Open a lesson in the questbook and you can read the note or play its talk, with a switch between them and a play icon on the talk. The talk lights each slide's element as the voice reaches it.",
+    "tags": ["learn", "talks"],
+    "links": [{ "href": "/learn", "label": "Open Learn" }],
+    "link": "/learn",
+    "icon": "▶️"
+  },
+  {
+    "id": "talks-for-notes",
+    "date": "2026-12-14",
+    "kind": "shipped",
+    "title": "A talk for the notes that have a lesson",
+    "body": "A talk version can now be cut from any note, and the ones with a lesson got a polish pass: the claim on each slide, the figure, the speaker notes. One went out as a guest talk on human-centered design.",
+    "tags": ["talks", "notes"],
+    "links": [{ "href": "/talks", "label": "See the talks" }],
+    "link": "/talks",
+    "icon": "🎤"
   }
 ]

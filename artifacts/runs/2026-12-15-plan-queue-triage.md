@@ -18,7 +18,7 @@ plans:
 consulted:
   - skill:brief
 diffstat: 3 files, no code changed; two plan files flipped to done and this report added.
-unpushed: 0
+unpushed: 2 | local commits, not pushed; pushing is the owner's call
 verifiedBy: Open both plan files and compare each against the commit it names, 6e59134a, 5bd65782 and 612ace28 for the Learn path note, and the existing grain-lint Sources section and the two drafted notes for the other.
 doctor: the session-start doctor reported 26 checks, 0 failing, 5 due. The stale talk-standard skill was cleared by a sync; the other four stay carried.
 ---
@@ -50,3 +50,18 @@ flagging. The honest repair is a rule going forward, not forged history.
 - Two uncommitted paths in agent-config, which the owner has not yet ruled on.
 - Four live sessions on one worktree, and three of them with no plan.
 - Stale code graph and two stale when-lines, which the doctor reports and this run did not touch.
+
+## Gate output
+
+Static gates, verbatim. The lint gate is advisory and reports regressions that come from other sessions' talk and
+questbook work, not from the plan files and run report this run touched; the baseline was not accepted.
+
+```text
+## bun run check
+$ tsc --noEmit
+## lint-gate
+lint gate: 9 lint(s) regressed against tools/lint-baseline.json:
+  color:view/pages/talks/human-centered-design.html: baseline 0 -> now 107 (+107)
+  voice:backtick: baseline 2309 -> now 2315 (+6)
+  voice:emoji: baseline 61 -> now 62 (+1)
+```

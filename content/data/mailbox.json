@@ -29,8 +29,8 @@
       "from": "The Desk",
       "subject": "About this mailbox",
       "snippet": "What's real here, what isn't, and which controls work.",
-      "date": "2026-12-06",
-      "body": "A panel on the desk, dressed as a mailbox: folders, a message list, and the letter itself. Most of it is costume. Every letter here was written by me ahead of time, and the folder chrome doesn't do anything but sort them.\n\nThree things are real. Compose, and the Reply on the pinned letter, open a message in your own mail app, already addressed to me. That's the contact form. Archive moves a letter for this visit only, and the pinned one stays put on purpose.\n\nSo read this like a letters page, not a live inbox. The letters are real things I actually did. The inbox around them is the costume.",
+      "date": "2026-12-16",
+      "body": "A panel on the desk, dressed as a mailbox: folders, a message list, and the letter itself. Most of it is costume. Every letter here was written by me ahead of time, and the folder chrome doesn't do anything but sort them.\n\nThree things are real. Compose, and the Reply on the pinned letter, open a message in your own mail app, already addressed to me. That's the contact form. Archive moves a letter for this visit only, and the pinned one stays put on purpose.\n\nSo read this like a letters page, not a live inbox. The letters are real things I actually did. The inbox around them is the costume. On a phone it shows the list or one letter at a time.",
       "links": []
     },
     {
@@ -50,6 +50,20 @@
     {
       "id": "shipped",
       "folder": "inbox",
+      "from": "The Desk",
+      "subject": "What shipped recently",
+      "snippet": "Talks for the questbook, a page for visiting agents, and a mailbox that fits a phone.",
+      "date": "2026-12-16",
+      "body": "The last version of this letter is in the Archive now. It went stale in ten days, which beat the November one by about three weeks, so the check that flagged it is earning its keep.\n\nWhat grew since is the talks. Every lesson in the questbook has a Note and a Talk with a switch between them, and the talk lights the part of the slide being spoken about as the voice plays. A talk can be cut from any note now, and the ones with a lesson got a polish pass on the claim, the figure and the speaker notes. One of them is a talk on human-centered design that I gave to a hackathon.\n\nThe smaller pieces: an agents page for the AI that visits, listed in llms.txt. A BUILD-TEST standard in the skill library. One shared layout for every tool page. A usage page that I keep out of the menu. And this mailbox shows the list or one letter at a time on a phone.",
+      "links": [
+        { "href": "/learn", "label": "Learn AI with me" },
+        { "href": "/talks", "label": "The talks" },
+        { "href": "/agents", "label": "For agents" }
+      ]
+    },
+    {
+      "id": "shipped-2026-12-06",
+      "folder": "archive",
       "from": "The Desk",
       "subject": "What shipped recently",
       "snippet": "A questbook, notes that read in order, a request you can walk through, and this inbox answering the door.",
