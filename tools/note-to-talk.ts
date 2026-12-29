@@ -73,19 +73,19 @@ export function blocksOf(raw: string): Block[] {
   while (i < lines.length) {
     const l = lines[i]!;
     if (blank(l)) { i++; continue; }
-    if (/^```/.test(l)) { i++; while (i < lines.length && !/^```/.test(lines[i]!)) i++; i++; out.push({ k: "other" }); continue; }
+    if (l.startsWith("```")) { i++; while (i < lines.length && !lines[i]!.startsWith("```")) i++; i++; out.push({ k: "other" }); continue; }
     const tag = /^<(svg|figure|div|details|table|aside|section|picture|video)\b/.exec(l);
     if (tag) { while (i < lines.length && !new RegExp(`</${tag[1]}>`).test(lines[i]!)) i++; i++; out.push({ k: "other" }); continue; }
-    if (/^\|/.test(l)) {
+    if (l.startsWith("|")) {
       const rows: string[][] = [];
-      while (i < lines.length && /^\|/.test(lines[i]!)) { rows.push(lines[i]!.split("|").slice(1, -1).map((c) => plain(c))); i++; }
+      while (i < lines.length && lines[i]!.startsWith("|")) { rows.push(lines[i]!.split("|").slice(1, -1).map((c) => plain(c))); i++; }
       const body = rows.filter((r) => !r.every((c) => /^:?-{2,}:?$/.test(c)));
       if (body.length >= 2) out.push({ k: "table", head: body[0]!, rows: body.slice(1) }); else out.push({ k: "other" });
       continue;
     }
-    if (/^>/.test(l)) {
+    if (l.startsWith(">")) {
       const q: string[] = [];
-      while (i < lines.length && /^>/.test(lines[i]!)) { q.push(lines[i]!.replace(/^>\s?/, "")); i++; }
+      while (i < lines.length && lines[i]!.startsWith(">")) { q.push(lines[i]!.replace(/^>\s?/, "")); i++; }
       out.push({ k: "quote", t: plain(q.join(" ")) });
       continue;
     }

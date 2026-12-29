@@ -82,7 +82,7 @@ async function probe() {
         fields { name description }
       }
     }
-  `) as any;
+  `) as { __type?: unknown; dims?: unknown };
   console.log(JSON.stringify(data, null, 2));
 
   // What scoping values actually exist on this account. Printed because guessing a filter value is
@@ -225,7 +225,8 @@ FORMAT JSON`;
 export function foldEvents(body: unknown): EventRow[] {
   const data = (body as { data?: unknown })?.data;
   if (!Array.isArray(data)) return [];
-  return parseEventRows(data.map((r: any) => ({ name: r?.name, label: r?.label ?? "", path: r?.path ?? "", from: r?.src ?? "", day: r?.day, n: Number(r?.n) })));
+  const rows = data as ({ name?: unknown; label?: unknown; path?: unknown; src?: unknown; day?: unknown; n?: unknown } | null)[];
+  return parseEventRows(rows.map((r) => ({ name: r?.name, label: r?.label ?? "", path: r?.path ?? "", from: r?.src ?? "", day: r?.day, n: Number(r?.n) })));
 }
 
 async function pullEvents(): Promise<EventRow[]> {

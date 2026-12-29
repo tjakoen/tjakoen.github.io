@@ -71,15 +71,16 @@ export function unreadBeats(script: string): string[] {
 
 /** A lesson from the text of its two files, or null while its script has no beats yet (a scaffold is not a lesson). */
 export function buildLesson(id: string, ymlText: string, scriptText: string): Lesson | null {
-  const y = Bun.YAML.parse(ymlText) as Record<string, any>;
+  const y = Bun.YAML.parse(ymlText) as Record<string, unknown> | null;
+  if (!y || !Array.isArray(y.stops)) throw new Error(`${id}.yml: expected a list of stops`);
   const beats = beatsOf(scriptText);
   if (!beats.some((b) => b.length)) return null;
   const unread = unreadBeats(scriptText);
   if (unread.length) throw new Error(`${id}.script.md: ${unread.join("; ")}`);
-  const stops: Stop[] = (y.stops as any[]).map((s, i) => ({
+  const stops: Stop[] = (y.stops as Record<string, unknown>[]).map((s, i) => ({
     title: String(s.title ?? ""), note: String(s.note ?? y.note ?? ""), from: String(s.from ?? ""), to: String(s.to ?? ""),
-    beats: beats[i] ?? [], runes: (s.runes ?? []).map((r: any) => ({ id: String(r.id), section: String(r.section), quote: String(r.quote) })),
-    trial: String(s.trial ?? ""), digest: (s.digest ?? []).map(String),
+    beats: beats[i] ?? [], runes: ((s.runes ?? []) as Record<string, unknown>[]).map((r) => ({ id: String(r.id), section: String(r.section), quote: String(r.quote) })),
+    trial: String(s.trial ?? ""), digest: ((s.digest ?? []) as unknown[]).map(String),
   }));
   return { id, title: String(y.title ?? id), summary: String(y.summary ?? ""), audio: String(y.audio ?? ""), ...(y.external ? { external: String(y.external) } : {}), stops };
 }
