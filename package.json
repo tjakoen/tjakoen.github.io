@@ -8,8 +8,8 @@
   "author": "Tjakoen Stolk <tjakoen.s@gmail.com> (https://portfolio.tjakoen.com)",
   "homepage": "https://portfolio.tjakoen.com",
   "dependencies": {
-    "@tjakoen/batch": "^0.3.0",
-    "@tjakoen/crumb": "^0.1.10",
+    "@tjakoen/batch": "^0.4.0",
+    "@tjakoen/crumb": "^0.1.11",
     "@tjakoen/grain": "^0.1.49",
     "@tjakoen/mill": "^0.4.4",
     "@tjakoen/proof": "^0.1.5",

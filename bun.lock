@@ -5,8 +5,8 @@
     "": {
       "name": "tjakoen.github.io",
       "dependencies": {
-        "@tjakoen/batch": "^0.3.0",
-        "@tjakoen/crumb": "^0.1.10",
+        "@tjakoen/batch": "^0.4.0",
+        "@tjakoen/crumb": "^0.1.11",
         "@tjakoen/grain": "^0.1.49",
         "@tjakoen/mill": "^0.4.4",
         "@tjakoen/proof": "^0.1.5",
@@ -78,9 +78,9 @@
 
     "@playwright/test": ["@playwright/test@1.62.0", "", { "dependencies": { "playwright": "1.62.0" }, "bin": { "playwright": "cli.js" } }, "sha512-9zOJ6ZQRAena31MpOH9VSzIz8Ou3YJ/wtY/eQm5T2uhfhG7/U3COrMS8xOtUrZrp9OgdmzEnIYODye3nY1VqzA=="],
 
-    "@tjakoen/batch": ["@tjakoen/batch@0.3.0", "", {}, "sha512-D2HRWcF0YsiGzLvg02hR5V4VtWMhg5s9xHgAXidU46kVUHAUKwXO3HekbzqaX9jSavY11a6/iI7dVEASURNMYQ=="],
+    "@tjakoen/batch": ["@tjakoen/batch@0.4.0", "", { "peerDependencies": { "@playwright/test": ">=1.40.0" }, "optionalPeers": ["@playwright/test"] }, "sha512-lM61kSKtXESn2cKcd6Q5IyhGQB9wqavN5GKdb6HQ3+e7jVZz/oMwmHzoqaVzv4l3zW7pc8VL70w0ysRAvEYPbg=="],
 
-    "@tjakoen/crumb": ["@tjakoen/crumb@0.1.10", "", { "dependencies": { "@tjakoen/grain": "^0.1.8", "@tjakoen/mill": "^0.2.0" }, "bin": { "crumb": "cli.ts" } }, "sha512-Kx/5oOzc2tJL9iwQICvVL4I3i9rHO/qMFMl5zHhJs0i4D2ksylwbGBCLLP26SAnc4H9POoRzFm/8YKRyl2/KSg=="],
+    "@tjakoen/crumb": ["@tjakoen/crumb@0.1.11", "", { "dependencies": { "@tjakoen/grain": "^0.1.8", "@tjakoen/mill": "^0.2.0" }, "bin": { "crumb": "cli.ts" } }, "sha512-+T8fz+OtVm7cnK+R7P5UAqtJlGIDbUdfoFcoeWvv+hTKsiBDpshyVegDoXkfPy2ieQO5LkGq2zRAD8dhzvqYvg=="],
 
     "@tjakoen/grain": ["@tjakoen/grain@0.1.49", "", {}, "sha512-sVnTILm2t6Kicyy5wFmElA2EzODSBFj04laiFR5b3GL4rhtP+k3olUCbIY+JKJoakQgUYltH6etHU4vqX63+sg=="],
 
@@ -309,8 +309,6 @@
     "undici-types": ["undici-types@8.3.0", "", {}, "sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ=="],
 
     "uuid": ["uuid@14.0.2", "", { "bin": { "uuid": "dist-node/bin/uuid" } }, "sha512-xZe/16rV4aa+HGSOCiY2YeLT1OybRLrrkL/Rqaq7p7GMVXjFh+6wN4oMYgjFmnSnhY8t6Xpdl2l9qmnHYuMHwQ=="],
-
-    "@tjakoen/crumb/@tjakoen/grain": ["@tjakoen/grain@0.1.23", "", {}, "sha512-TsRetdKqKnjax4/0nZDQdJnYEuDOpNnQSyjOgKNIN2+DVoTtEqzoYWFEiuU4/WLZjTluKIfu1furcEFKuhOG3g=="],
 
     "@tjakoen/crumb/@tjakoen/mill": ["@tjakoen/mill@0.2.2", "", { "dependencies": { "@tjakoen/grain": "^0.1.8" } }, "sha512-cT7Hh3a1owWw9xfCV3W0+Gl0e1+5ir4arZ/iBG+CprebHk16mztbBo9qO/RzkNyyyq9BpeUu5T1uzbLvrWzUXA=="],
 
