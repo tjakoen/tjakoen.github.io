@@ -290,6 +290,7 @@ one go on the Mac.
   readable limits from the first request at the cost of allowance spent on work the free model does
   for nothing. The order is reviewed on 2026-11-30 against a week of usage records in PANTRY, split by
   provider: how often the free cap ran out, and how much of the Go allowance was left.
+  No result of that review is recorded as of 2026-12-29, so the order stands.
 - D13. The main session takes a strong Go model, not a light one (owner, 2026-11-24). D12 stays for
   light work. The conversation the owner sits in does not drop to a light model while the Go plan can
   answer, because the cost of a light model there is the reader's clarity rather than tokens. DeepSeek

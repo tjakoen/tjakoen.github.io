@@ -22,7 +22,7 @@ summary: >
   recommendation from one model to the next.
 social: |
   I spent three days of my vacation seeing if my vanilla CSS portfolio could do 3D. (I really need
-  to get a hobby 😅)
+  to get a hobby)
 
   Version one looked like a floating rectangle. The ball only started rolling when I stopped
   describing the room in chat, and asked Gemini Chat to paint a proper mockup based on the progress

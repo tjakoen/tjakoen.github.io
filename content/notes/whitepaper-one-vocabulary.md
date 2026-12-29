@@ -545,7 +545,7 @@ human click does, through the one door, with the grade following.
 **Out of scope (measured, but not evidence for this thesis).** What is built with GRAIN, how it is bundled,
 and where it is deployed do not bear on the modality and are not evaluated here. For completeness, the
 substrate's no-build / native-first cost has since been measured directly: the same reference app built
-four ways and audited by one harness ([framework-bench](https://portfolio.tjakoen.com/framework-bench/), memory framework-comparison-methodology). On
+four ways and audited by one harness ([framework-bench](https://portfolio.tjakoen.com/framework-bench/)). On
 the one measured interaction the native / BATCH build ships about 2kb of JavaScript against Next.js's
 118kb for the identical filter, roughly 60× less (and against the lightest stack, Astro, the whole field spans about 160×), with the SEO/AEO head held identical across all four so
 the comparison is fair. Those numbers are real and we stand behind them, but they measure the *substrate*,
@@ -572,7 +572,7 @@ of the thesis.
   present it as such, corroborated where possible by neutral sources.
 - **Scope of the claim.** Our approach suits content, dashboards, and hypermedia surfaces; rich client
   interactivity, offline, and very large dynamic UIs remain genuinely harder, an honest cost we accept
-  (cf. ARCHITECTURE §0.5).
+ .
 - **Symmetry has limits.** Some AI-only or push-only surfaces exist (narration/console); the claim is
   symmetry of the *operable* vocabulary, not that every surface is bidirectional.
 

@@ -308,16 +308,17 @@ moved. The habit didn't.
 
 If the docs number makes me sound slow and fussy, the tempo says otherwise. Here's the shape of the build:
 
-- 503 commits on this repo alone, and every single one of them was co-authored with an AI. That's
-  not the machine writing while I watched, I still write plenty of the code myself. Co-authored is
-  the honest word: two sets of hands, on every commit.
+- 503 commits on this repo alone by 22 August, and every single one of them was co-authored with an
+  AI. That's not the machine writing while I watched, I still write plenty of the code myself.
+  Co-authored is the honest word: two sets of hands, on every commit. I have since taken the
+  co-author trailers out of the history, so git no longer shows that one for you.
 - Across the seven repositories I keep, 1,246 commits between 27 June and 22 August. Eight weeks.
 - One night in the middle of that, 4 July: **50 commits between 9pm and half past three, 4,269 lines
   added before it got light.** One every eight minutes. That's vibe coding at full tilt, the machine
   keeping up with the ideas as fast as I could aim them.
 - Small commits, on purpose. Each one is a thing that already works, which is what makes the next
   one cheap to check. Fifty tiny commits you can verify beat five big ones you can't.
-- 88,018 lines added to this repo since the first one. Real output.
+- 88,018 lines added to this repo between the first commit and 22 August. Real output.
 
 Both things are true at once, and that's the entire point: fast *and* documented. The reason I can
 sprint for ten hours and not wake up to a pile of nonsense isn't
@@ -645,7 +646,7 @@ and I harden the design so neither of us slips there again.
 
 ## The tell is the ratio
 
-Strip all of it down and you land right back at that first number. **52% writing.** About as much
+Strip all of it down and you land right back at that first number. **57% writing.** About as much
 spec as implementation, in a repo whose whole reputation is supposed to be the opposite.
 
 An amateur and I could type the exact same request into the exact same model and get back the exact

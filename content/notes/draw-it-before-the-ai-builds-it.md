@@ -229,7 +229,7 @@ flowchart TD
   Sketch --> Compare["Read the drawing together before building"]
 ```
 
-I ran into this on the room in [Close the Window, Find a Room](/drafts/close-the-window-find-a-room).
+I ran into this on the room in [Close the Window, Find a Room](close-the-window-find-a-room.md).
 There was a lot of back and forth. The reference pictures finally gave us something specific to
 compare the result with: where the furniture sat, what the chair looked like, and how the room felt.
 

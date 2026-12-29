@@ -239,7 +239,8 @@ runs, the board and the code map are reachable, and the tree is clean. It ends w
 Agentic Loop Loaded, or not loaded with the failing rows named.
 
 This is the checklist from this repo, shortened to fit. The rows are my machine; yours will name
-your plan, your tests and your board.
+your plan, your tests and your board. The sample was captured in a DSH session, a harness I have
+since put on hold, so read its two DSH rows as whichever harness you run.
 
 <div class="note-terminal" role="region" aria-label="The session checklist output" style="margin:1.5rem 0;padding:1rem 1.1rem;border-radius:6px;background:var(--color-fg);color:var(--color-bg);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;line-height:1.65">
 <pre style="margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;white-space:pre">Agentic loop check, tjakoen.github.io (PANTRY project, DSH)

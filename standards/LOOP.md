@@ -568,7 +568,7 @@ revisited after the read. And none of these sources is a study of *this* estate;
 field agrees on, and this file is one person applying it, not proof it scales to a team.
 
 **The critical-thinking half is named, and it is the one this file answers with habits rather than
-gates.** Osmani's [Critical thinking when agents do the work](https://www.linkedin.com/posts/addyosmani_ai-programming-softwareengineering-share_7524690987357470720-cLIK/)
+gates.** Osmani's *Critical thinking when agents do the work* (a LinkedIn post whose link no longer resolves)
 sorts the postures toward an agent's output into three. Offloading keeps ownership of the result, and is
 the one to aim for. Deferral lets the output become your input, at which point it stops being a
 hypothesis. Surrender lets it quietly become your own. The defence is four questions asked before the

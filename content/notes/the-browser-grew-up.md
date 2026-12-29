@@ -121,7 +121,7 @@ If it helps to see the whole trade in one view, here is my stack next to a typic
 | Who builds the HTML | The browser, from JavaScript (or on the server, then hydrated) | The server, once, per request |
 | Client framework shipped | Yes, the React runtime plus your components | None |
 | JavaScript sent to the browser | The app bundle | One script for the AI. Reads go through htmx |
-| Third-party runtime dependencies | Many, the whole tree | No dependency tree. One small vendored library (htmx) on pages that need reads |
+| Third-party runtime dependencies | Many, the whole tree | A short one: my own layers, one highlighter, and htmx vendored on pages that need reads |
 | Server and client state | A sync problem you design and maintain | Nothing to sync. The server is the source |
 | Static hosting | Possible, with a build or a static-generation step | Crawl the live app and freeze it to files |
 | Ten years from now | Migrations across major versions | Standards. Backwards compatible |
@@ -228,7 +228,7 @@ The portfolio you are reading has no server at all. The AI is now the same way: 
 
 The honest, checkable advantages first.
 
-**Fewer moving parts I do not control.** Zero runtime dependencies, and that is not a vibe, it is in the package file. Nothing in the tree to rot, to catch a security advisory, or to break on a Tuesday because a maintainer three levels down shipped a major version.
+**Fewer moving parts I do not control.** Six runtime dependencies, five of them my own layers and one a code highlighter, and that is not a vibe, it is in the package file. Very little in the tree can rot, catch a security advisory, or break on a Tuesday because a maintainer three levels down shipped a major version.
 
 **I own the whole surface.** The thing that always bugged me about frameworks is the same thing that bugs me about productivity apps: they make you do it their way. Vanilla means the only opinions in the code are mine, for better and for worse. Usually better. Sometimes gloriously worse, but at least they are mine.
 

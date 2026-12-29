@@ -255,7 +255,7 @@ The second round is for the moments that go wrong.
 
 Seven rounds of independent audit went through the second round before I called it ready.
 
-**What I have seen work, and what I have not.** I have seen Go take light work after its allowance was checked, live on my Mac. I have not yet seen the free model run out in the middle of a task and Go take over by itself, a main session move on when it runs out, the Codex side of the checks, or Sol take light work on OpenCode. Those are tested, not yet seen. Continuing a cut-off session is still half by hand: I click to archive the old one. On 30 November I look at a week of records and decide whether free should still go first.
+**What I have seen work, and what I have not.** I have seen Go take light work after its allowance was checked, live on my Mac. I have not yet seen the free model run out in the middle of a task and Go take over by itself, a main session move on when it runs out, the Codex side of the checks, or Sol take light work on OpenCode. Those are tested, not yet seen. Continuing a cut-off session is still half by hand: I click to archive the old one. I set 30 November to look at a week of records and decide whether free should still go first. As of 29 December I have not recorded that review.
 
 ## The rule I will not bend
 

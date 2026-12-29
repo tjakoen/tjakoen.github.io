@@ -34,7 +34,7 @@
       "bullets": [
         "Lecture and mentor 150 to 300 students each term across up to seven classes on software engineering, modern frameworks, and architecture.",
         "Designed full-stack web and mobile curricula with React, Vue, Node.js, Express, PHP, MySQL, and PostgreSQL.",
-        "Built a GitHub-native course platform with signed QR attendance and human-reviewed AI grading. AI drafts; I sign. Student data stays off servers.",
+        "Built a GitHub-native course platform with signed QR attendance and human-reviewed AI grading. AI drafts; I sign. Grading data stays out of the public repository.",
         "Spoke on responsible AI-assisted development at the GDGoC General Assembly in August 2026."
       ],
       "links": [
@@ -193,6 +193,6 @@
   "projects": [
     { "name": "BREAD Stack", "href": "/bread", "summary": "Creator of an open-source, no-build, server-rendered hypermedia stack in Bun and TypeScript. It powers this site." },
     { "name": "GRAIN", "href": "/grain", "summary": "An AI-interaction design system where people and AI use the same controls, and human review marks AI-authored content." },
-    { "name": "Course Console", "href": "/native-github-classroom", "summary": "A GitHub-native course platform with signed QR attendance and reviewed AI grading. Student data stays off servers." }
+    { "name": "Course Console", "href": "/native-github-classroom", "summary": "A GitHub-native course platform with signed QR attendance and reviewed AI grading. Grading data stays out of the public repository." }
   ]
 }

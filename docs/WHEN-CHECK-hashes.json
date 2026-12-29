@@ -88,7 +88,7 @@
     "when": "Read this BEFORE claiming a harness runs the model policy in MODELS.md, after a harness or its adapter updates, after the registry changes, and when confirming a model identifier still marked unverified. It owns the verify prompt and its pass criteria; MODELS.md owns the policy being verified. Don't skip because the checklist row is green - the row is configured and tested evidence, and the probes here are the part only a running session can show."
   },
   "note-standard": {
-    "hash": "7e60aced3b975ebe27458775eb410caf8c85bdac796a33a176268dd9f988c1a9",
+    "hash": "754a5c5975ae9687bdfac2098235017582e394e813f0f0a26ea2572a33c6e051",
     "when": "Read this BEFORE creating or finishing any file under content/notes: a blog post, a note, the whitepaper. It owns the artifact (the frontmatter block, the stakes-first opener, the figure requirement, the exact sign-off footer, where the file lives); VOICE owns how the words read, so the two are read together, not instead of each other. Don't skip because the note is only a draft or because you already know the voice - a note missing its frontmatter, its figure, or its footer is unfinished no matter how well it reads."
   },
   "prompt": {
@@ -102,6 +102,10 @@
   "session-loop": {
     "hash": "5f7768c68765a8aae1946978244fe801ab66c46e332b99557b87c44245c96886",
     "when": "Read this BEFORE orienting in a repo you have not worked today, and again BEFORE writing an agent-memory entry, a handoff prompt, or a plan file. It owns the inside of one session: how to orient cold, the loop to repeat, the recurring chores, what belongs in memory versus a committed doc, and how to end so the next session starts oriented. LOOP.md is the sibling that owns the gates across sessions and repos. Don't skip because you already have the context - context is the exact thing the next session will not have."
+  },
+  "talk-standard": {
+    "hash": "8b48cf723344c098a721563068b91f04ca4bb7fdc3c12a7949c76b25a9407cfc",
+    "when": "Read this BEFORE building or editing any file under view/pages/talks: a talk version of a note, a talk given to a room, or the generator that cuts one from a note. It owns the artifact (the page contract, the slide anatomy, the figure rule, the wiring the Learn questbook follows, the index listing); NOTE-STANDARD owns the rule that every note has one, FIGURES owns how a figure is drawn, and VOICE owns how the words read. Don't skip because a deck already exists to copy - the decks differ on purpose in what they say, and the parts that must not differ are the ones this file lists."
   },
   "tour-standard": {
     "hash": "bc732b26eba55fd32e86620cb6e86858a383d453ddb376562c9cc331b58e5715",
