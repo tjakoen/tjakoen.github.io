@@ -63,7 +63,7 @@ session that wanted it closed, and a fifth adversarial pass re-ran every check a
 | grain's CSS token debt needs a reviewed pass with a tour | `plans/grain-token-debt.md` carries `status: done`, all five slices dated 2026-08-11, and `artifacts/runs/2026-08-11-grain-token-debt-g1-g4.md` records the tour walked in both presentations |
 | Walk `review-grain-status` and finish the card | Answered 2026-08-11: candidate B, a doubled rule, chips following the same answer. Status is weight, never hue |
 | Press Record once on the answer-channel tour | Closed by deleting the button. Pantry `36a058e`, and the tour's own verify line now says there is nothing to press |
-| ph-live is checked out on `security/env-to-secrets` | It is on `main` with a clean tree. The branch still exists locally at `30dd3d8` and is still unpushed |
+| client-b is checked out on `security/env-to-secrets` | It is on `main` with a clean tree. The branch still exists locally at `30dd3d8` and is still unpushed |
 | steward has no CLAUDE.md and no kit at all | `git ls-files` returns both `CLAUDE.md` and `pantry.config.json`, newest commit `d81c32d` |
 | Whether greenroom is meant to be remoteless | It has `origin https://github.com/tjakoen/greenroom.git`, 89 commits, clean at `539d7d1` |
 | Two run reports flagged for missing evidence | The doctor flags one of 35, and it is a report written tonight. Neither named report appears |
@@ -83,7 +83,7 @@ Every one of these was checked and every one survived. `content/notes/watch-its-
 carries `status: DRAFT`. `@tjakoen/pantry` is genuinely unpublished, `npm view` returning E404, and
 whether to publish it is still a call. `pantry/config.ts:235` still reads
 `raw.projectName ?? basename(cwd) ?? "project"`, unchanged, dead fallback intact. None of the ten
-`data-surface` attributes are applied in ph-live, which greps to zero matches. Both ph-live deploy
+`data-surface` attributes are applied in client-b, which greps to zero matches. Both client-b deploy
 workflows still read `vars.` rather than `secrets.` at line 36, on the working tree and on `main`
 alike, so that exposure is confirmed open rather than closed.
 
@@ -187,6 +187,6 @@ The whole point of the file is that its remaining entries are the owner's, so th
 Two things earn attention beyond that. **The file went nine days carrying finished work as open**, and
 the closest thing to a cause is that nothing writes to it except the session that adds a bullet.
 Adding is cheap and closing is nobody's job, which is the same shape as the stale lint baseline this
-run also closed. **And the ph-live credential exposure is the one confirmed-open item with a real
+run also closed. **And the client-b credential exposure is the one confirmed-open item with a real
 deadline**, still riding an Actions variable on `main`, with an unpushed fix branch nobody can
 complete but the owner.

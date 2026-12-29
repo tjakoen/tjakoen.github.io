@@ -42,5 +42,5 @@ This is the phase that had to prove the whole layer is not portfolio-shaped, so 
 asking is not whether it worked here but whether it is worth pointing at something real.
 - ask: address-quality | Did lighting an element by name read as more useful than a screenshot would have? | more useful, about the same, a screenshot would do
 - ask: attributes-worth-it | Is sprinkling data-surface into a real app's markup a price worth paying for this? | yes, only on reviewed surfaces, no
-- template: Continue the PANTRY review layer (tour {tour}).\nOn addressability versus screenshots: {address-quality}\nOn putting data-surface into a real app: {attributes-worth-it}\nPlan: plans/pantry-review-layer.md. P4a-c are done; P4d (capture at run time) and the ph-live attribute diff are what these answers steer.
+- template: Continue the PANTRY review layer (tour {tour}).\nOn addressability versus screenshots: {address-quality}\nOn putting data-surface into a real app: {attributes-worth-it}\nPlan: plans/pantry-review-layer.md. P4a-c are done; P4d (capture at run time) and the client-b attribute diff are what these answers steer.
 - handoff: https://claude.ai/new?q={payload}

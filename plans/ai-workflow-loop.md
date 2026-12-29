@@ -8,7 +8,7 @@ touches:
   - plans/
   - ../pantry/
   - ../greenroom/
-  - ../../lakbay-ph/
+  - ../../client-a/
   - ../../thesis-advising/
   - content/notes/
 owner: ai
@@ -42,10 +42,10 @@ agents; decided 2026-07-26: the loop is work-triggered, standards hold AS we wor
 - Canon already covers 3 of 5 loop primitives (skills = standards + CLAUDE.md kit; state = memory
   discipline + PROOF board; sub-agents = model economy). Missing: automations (heartbeat) and
   worktrees. Connectors built (grain-mcp, pantry retrieval) but not standardized.
-- Diverged forks of AI-DEVELOPMENT/AI-REPO-STANDARD in `lakbay-ph/` + `thesis-advising/` (July 6–8
+- Diverged forks of AI-DEVELOPMENT/AI-REPO-STANDARD in `client-a/` + `thesis-advising/` (July 6–8
   snapshots) — violates reference-don't-fork.
 - No kit at all: `pocket-tickets-api`, `framework-bench`, `thesis-advising`, `test-results`.
-  Partial (CLAUDE.md, no AGENTS symlink): `batch-stack`, `ph-live`, `lakbay-ph`.
+  Partial (CLAUDE.md, no AGENTS symlink): `batch-stack`, `client-b`, `client-a`.
 - grader-ui + the GitHub-Native Course Platform are already a human-gated AI loop in production —
   the case study.
 
@@ -54,12 +54,12 @@ agents; decided 2026-07-26: the loop is work-triggered, standards hold AS we wor
 ### P0 — compliance sweep (retrofit the estate)
 - [x] Diff the forked standards files against canon; harvest, then delete and re-point.
       **Done 2026-07-26.** All forks were strict older subsets of canon, nothing to upstream:
-      lakbay-ph (AI-DEVELOPMENT + AI-REPO-STANDARD), thesis-advising (AI-DEVELOPMENT +
+      client-a (AI-DEVELOPMENT + AI-REPO-STANDARD), thesis-advising (AI-DEVELOPMENT +
       AI-REPO-STANDARD + VOICE), and a third the sweep missed — batch-stack/AI-REPO-STANDARD.md.
-      lakbay-ph forks deleted + CLAUDE.md/README.md re-pointed to URL canon (commit f3456e9).
+      client-a forks deleted + CLAUDE.md/README.md re-pointed to URL canon (commit f3456e9).
       thesis-advising forks LEFT in place (owner call: repo is non-git, skip until git-inited).
-- [x] Add missing `AGENTS.md → CLAUDE.md` symlinks. **Done 2026-07-26.** ph-live (28356f7e),
-      lakbay-ph (in f3456e9). Correction: the sweep's "batch-stack" was stale intel — that dir was
+- [x] Add missing `AGENTS.md → CLAUDE.md` symlinks. **Done 2026-07-26.** client-b (28356f7e),
+      client-a (in f3456e9). Correction: the sweep's "batch-stack" was stale intel — that dir was
       the DEAD pre-split monorepo (frozen 2026-07-08, fully split into bread-repos/*); its local
       copy was deleted (owner call) and the symlink work redirected to the live split. Added root
       CLAUDE.md + AGENTS symlink to bread-repos/grain (336e057, had per-package files but no root

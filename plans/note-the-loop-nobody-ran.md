@@ -24,7 +24,7 @@ created: 2026-08-19
 >   the sentence that makes them. A precise match on the doctor command in the store returns 52 and
 >   a match on edited run-report paths returns 45; the original pass used a broader rule that a
 >   second pass could not reconstruct. The parts that reproduce exactly are the ones the argument
->   rests on: ph-live 165 sessions with 1 doctor run, and zero run reports in any workspace outside
+>   rests on: client-b 165 sessions with 1 doctor run, and zero run reports in any workspace outside
 >   the portfolio.
 > - **53 of 148 is a 2026-08-19 snapshot with a moving denominator.** The store held 454 sessions
 >   that night and holds 460 now; all six are portfolio sessions spawned on the night of the 19th,
@@ -56,10 +56,10 @@ ever wrote a run report:
 
 | workspace | sessions | ran doctor | run report |
 |---|---|---|---|
-| ph-live | 165 | 1 | 0 |
+| client-b | 165 | 1 | 0 |
 | tjakoen.github.io | 148 | 87 | 62 |
 | HAU | 55 | 0 | 0 |
-| lakbay-ph | 42 | 0 | 0 |
+| client-a | 42 | 0 | 0 |
 | admin-interface | 26 | 0 | 0 |
 
 288 sessions outside the portfolio. One ran the doctor. None wrote a run report. Four of those repos
@@ -67,9 +67,9 @@ already carried `pantry.config.json`.
 
 **Do not write the note around adoption, because that reading was checked and is wrong.** The
 machine-level session-start hook resolves pantry through `../pantry/cli.ts`, which only exists
-relative to `bread-repos/`. From ph-live every resolution path fails and the hook prints
+relative to `bread-repos/`. From client-b every resolution path fails and the hook prints
 `doctor NOT RUN`. The loop was never reachable outside one directory, so the one doctor run in
-ph-live's 165 sessions was a human typing it. The honest subject is a diagnosis that survived six
+client-b's 165 sessions was a human typing it. The honest subject is a diagnosis that survived six
 weeks because the usage numbers looked like an answer.
 
 **The loop's cost was paid inside the loop.** 53 of 148 portfolio sessions were about the loop, the

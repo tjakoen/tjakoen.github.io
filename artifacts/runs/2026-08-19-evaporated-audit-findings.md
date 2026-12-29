@@ -10,7 +10,7 @@ skills:
   - loop-standard
 scope:
   - the Nimbalyst session store (read-only, from the backup)
-  - read-only verification against admin-interface, lakbay-ph, ph-live, HAU, batch, greenroom, tjakoen.github.io
+  - read-only verification against admin-interface, client-a, client-b, HAU, batch, greenroom, tjakoen.github.io
   - artifacts/runs/
 touched:
   - artifacts/runs/2026-08-19-evaporated-audit-findings.md
@@ -63,20 +63,20 @@ The drop rate is not evenly spread, and where it clusters is the actual finding.
 | Repo | Checked | Still true | Dropped | Drop rate |
 |---|---|---|---|---|
 | admin-interface | 5 | 0 | 5 | 100% |
-| ph-live | 15 | 6 | 9 | 60% |
+| client-b | 15 | 6 | 9 | 60% |
 | tjakoen.github.io | 15 | 9 | 6 | 40% |
 | HAU | 10 | 3 | 7 | 70% |
-| lakbay-ph | 5 | 2 | 3 | 60% |
+| client-a | 5 | 2 | 3 | 60% |
 | batch and greenroom | 5 | 2 | 3 | 60% |
 
-One of the twenty-one is a security-shaped item in ph-live. It was surfaced directly to the owner
+One of the twenty-one is a security-shaped item in client-b. It was surfaced directly to the owner
 rather than filed here, per the envelope this run was given, and it is not in the tables below. It is
 counted in the twenty-one.
 
 ## One thing to say before the list
 
 The premise that outside the portfolio the findings had nowhere to go turns out to be wrong in the
-two repos that ran the most audits. ph-live keeps `docs/reports/` with five dated audit reports, and
+two repos that ran the most audits. client-b keeps `docs/reports/` with five dated audit reports, and
 a plan board entry at `plans/audit-2026-08-01-followups.md` with a checkbox per finding, correction
 notes where the audit was wrong, and a `status: blocked` header naming the one section still open.
 admin-interface keeps `plans/0008-ui-audit.md` with the same shape. Both of those are run ledgers in
@@ -113,7 +113,7 @@ install instructions in the README (a Quick start section exists), the two dead 
 descriptions (not re-counted, so dropped as unverified) and the one mechanical-fix blocker in the
 2026-08-17 report (not verified in this pass).
 
-### ph-live
+### client-b
 
 Six still true of fifteen checked, one of which was surfaced separately.
 
@@ -155,14 +155,14 @@ findings, the four repos needing a manual rename, the duplicate collision in APS
 `student.json` on a held capstone and the note-count mismatch in 2134 are all GitHub or gradebook
 state rather than code, and none could be verified read-only from the tree.
 
-### lakbay-ph
+### client-a
 
 Two still true of five checked.
 
 | File and line | Severity | Finding | Audit |
 |---|---|---|---|
 | `.gitignore:45`, against `tools/scraper/airbnb_pampanga_all_with_coords.json` and `tools/scraper/klook_all_pages.json` | major | The 2026-07-20 audit reported these scraped JSON files as "gitignored plus untracked". The gitignore rule landed. The untracking did not, and `git ls-files` still lists both, 924 KB of scraped third-party listing data carried in every clone. A gitignore entry over a tracked file changes nothing, which makes this the silent-no-op shape: the guard reads as done and the thing it guards is still there. | Comprehensive project audit, 2026-07-20 |
-| `packages/design_system/lib/src/tokens/lakbay_typography.dart:35` | minor | `LakbayType.editorial` is defined, documented, and has zero consumers across `apps/` and `packages/`. The Fraunces family it names was kept by an explicit founder override on 2026-07-13 for long-form prose that has not been written yet. | Comprehensive project audit, 2026-07-20 |
+| `packages/design_system/lib/src/tokens/client-a_typography.dart:35` | minor | `client-aType.editorial` is defined, documented, and has zero consumers across `apps/` and `packages/`. The Fraunces family it names was kept by an explicit founder override on 2026-07-13 for long-form prose that has not been written yet. | Comprehensive project audit, 2026-07-20 |
 
 Dropped here: `map_screen.dart` is 330 lines, not 819. The responsive wrap on the four pushed routes
 shipped. The scraped JSON remaining in git history was recorded at the time as accepted for a private
@@ -205,7 +205,7 @@ Per repo, the place that already exists or the smallest place that would work. T
 should build the convention, not the storage: every one of these repos can already hold a report, and
 what none of them can do is find one written by a session in a different repo.
 
-**ph-live.** It already has the right answer, in two halves. `docs/reports/audit-<date>.md` holds the
+**client-b.** It already has the right answer, in two halves. `docs/reports/audit-<date>.md` holds the
 evidence and `plans/audit-<date>-followups.md` holds the board entry with one checkbox per finding.
 Keep both. The gap is that the 2026-07-10 code audit landed at `plans/code-audit.md` instead, marked
 `status: done` while three of its findings are still open, so a reader who trusts the header is
@@ -223,10 +223,10 @@ finding about the term. `memory/` holds one audit note from July and nothing sin
 findings as the first entries, because a defect in the audit tool is the one class that cannot be
 found by running the audit tool.
 
-**lakbay-ph.** `docs/AUDIT.md` exists and was reframed as a frozen historical baseline on 2026-07-10,
+**client-a.** `docs/AUDIT.md` exists and was reframed as a frozen historical baseline on 2026-07-10,
 which left the repo with a file named AUDIT that is explicitly not where an audit goes. Later audits
 then had nowhere to land and went into memory and a commit message. Either unfreeze it as a running
-log or add `docs/reports/` the way ph-live has it. The frozen baseline should not keep the name.
+log or add `docs/reports/` the way client-b has it. The frozen baseline should not keep the name.
 
 **batch and greenroom.** These are the only genuine evaporation in the set. Both findings were made by
 a portfolio session reading across the estate, written into `docs/AUDIT-2026-08-17.md` in this repo,

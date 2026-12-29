@@ -250,7 +250,7 @@ later hardening pass:
         one that is not is started only from a `previewCommand` a human wrote. See the owner call
         below, because that key crosses a line this plan drew.
   - [ ] **P4e. The proof, and the diff nobody applied yet.** A scratch Next app carrying real
-        `data-surface` attributes, walked in a browser; and the attribute diff for ph-live handed
+        `data-surface` attributes, walked in a browser; and the attribute diff for client-b handed
         over rather than committed — see the owner call below.
         **The walk is done 2026-08-10** against a Next 15.5 production build in `/tmp/tier1-proof`
         carrying five `data-surface` attributes and nothing else. All three steps of
@@ -261,7 +261,7 @@ later hardening pass:
         recorded above.
         **PARKED 2026-08-11 by the owner, and the half that is parked is the half that touches
         somebody else's repo.** The proof is done; what is left is applying the `data-surface`
-        attributes to ph-live for real, and the owner's call is to wait until this layer has settled
+        attributes to client-b for real, and the owner's call is to wait until this layer has settled
         rather than push attributes into a live app to prove a tool that is still changing shape.
         P5 is the argument for waiting: it rewrote the write path on the day of its first human use.
         Attributes are cheap to add and awkward to take back out of a codebase other people work in,
@@ -290,13 +290,13 @@ later hardening pass:
 
 ## The owner call P4 was built around
 
-**ph-live is the target, and nothing was written into it.** Asked on 2026-08-10 and answered: build
+**client-b is the target, and nothing was written into it.** Asked on 2026-08-10 and answered: build
 the whole PANTRY side, prove Tier 1 on a scratch app, hand over the attribute diff rather than commit
 it. So the proof is a fixture and the real target is untouched, which is the right way round — the
 attributes are the only thing Tier 1 asks a project for, and asking is the owner's to do.
 
 Worth stating because the plan's own wording invited the wrong repo: two checkouts answer to
-"pocket-tickets" on this machine, and the one the plan meant is `~/Local/Development/ph-live`
+"pocket-tickets" on this machine, and the one the plan meant is `~/Local/Development/client-b`
 (remote `tjakoen/pocket-tickets`, a Next 15 app under `apps/web`, already carrying a
 `pantry.config.json`). The other sits next to the employer repo that is off limits and is not part of
 this estate.
