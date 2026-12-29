@@ -23,7 +23,7 @@
     <portfolio-frame />
     <main class="app-shell__main" id="main-content">
       <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Learn</h1>
-      <iframe class="learn__frame" id="learn-frame" title="Learn AI with me: a map of the notes" src="/learn-map/map.html?v=2026-12-30"></iframe>
+      <iframe class="learn__frame" id="learn-frame" title="Learn AI with me: a map of the notes" src="/learn-map/map.html?v=2026-12-30-2"></iframe>
     </main>
   </div>
   <script>
@@ -35,7 +35,7 @@
       if (strip) { name(); new MutationObserver(name).observe(strip, { childList: true, subtree: true }); }
       var f = document.getElementById("learn-frame");
       function pass() { var h = location.hash; if (f.contentWindow && f.contentWindow.location.hash !== h) f.contentWindow.location.hash = h; }
-      if (location.hash) f.src = "/learn-map/map.html?v=2026-12-30" + location.hash;
+      if (location.hash) f.src = "/learn-map/map.html?v=2026-12-30-2" + location.hash;
       window.addEventListener("hashchange", pass);
     })();
   </script>
