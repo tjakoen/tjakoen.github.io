@@ -994,21 +994,17 @@
      that lights a section in the Note tab moves the deck to that section's slide in the Talk tab. A section with several beats walks
      through its slides in order. */
   const PLAY_ICON = 'M7 4v16l13-8z', PAUSE_ICON = 'M6 4h4v16H6zM14 4h4v16h-4z';
-  const talk = { slug: '', view: 'note', slides: [], loaded: '', full: null, current: '' };
+  const talk = { slug: '', view: 'note', slides: [], loaded: '', current: '' };
   function talkSlugIn(box) { const a = box && box.querySelector('[data-note-talk-link]'); return a ? a.getAttribute('href').replace(/^\/talks\//, '') : ''; }
   function setLeftTabs(slug) {
     talk.slug = slug || ''; talk.view = 'note';
     root.querySelector('.bk__view').hidden = !talk.slug;
-    if (talk.full !== null) { setFull(talk.full); talk.full = null; }
     showLeft('note');
   }
   function showLeft(view) {
     talk.view = view;
     const pane = root.querySelector('.bk__talk'), frame = pane.querySelector('iframe');
     root.querySelector('.bk__toggle').setAttribute('aria-checked', String(view === 'talk'));
-    /* The talk gets the whole page: the book expands for it and goes back to how the reader had it. */
-    if (view === 'talk' && talk.full === null) { talk.full = root.classList.contains('bk--full'); if (!talk.full) setFull(true); }
-    else if (view === 'note' && talk.full !== null) { setFull(talk.full); talk.full = null; }
     root.classList.toggle('bk--talk', view === 'talk');
     ui.note.hidden = view === 'talk'; pane.hidden = view !== 'talk';
     if (view === 'talk' && talk.slug && talk.loaded !== talk.slug) {

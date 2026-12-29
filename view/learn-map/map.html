@@ -313,15 +313,15 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk .bk__view button { box-shadow:none; }
 .bk__view svg { width:1.15rem; height:1.15rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
 .bk__toggle { display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; }
-.bk__toggle span, .bk__view .bk__view-play { position:relative; isolation:isolate; display:grid; place-items:center start; width:2.1rem; height:2.3rem; padding-left:.45rem; color:#f7ead0; transition:width .12s ease; }
+.bk__toggle span, .bk__view .bk__view-play { position:relative; isolation:isolate; box-sizing:border-box; display:grid; place-items:center; width:2.35rem; height:2.3rem; padding:0 .55rem 0 0; color:#f7ead0; transition:width .12s ease; }
 .bk__toggle span::before, .bk__view-play::before { content:""; position:absolute; inset:0; z-index:-1; background:#8c3b2a; clip-path:polygon(0 0,100% 0,calc(100% - .55rem) 50%,100% 100%,0 100%); }
-.bk__toggle[aria-checked="false"] span:first-child, .bk__toggle[aria-checked="true"] span:last-child { width:2.6rem; color:var(--q-accent-ink); }
+.bk__toggle[aria-checked="false"] span:first-child, .bk__toggle[aria-checked="true"] span:last-child { width:2.85rem; color:var(--q-accent-ink); }
 .bk__toggle[aria-checked="false"] span:first-child::before, .bk__toggle[aria-checked="true"] span:last-child::before { background:var(--q-accent); }
-.bk__view .bk__view-play svg { width:1rem; height:1rem; fill:currentColor; stroke:none; }
+.bk__view .bk__view-play svg { width:1rem; height:1rem; fill:currentColor; stroke:none; transform:translateX(-1px); }
 .bk__view [data-tip]::after { content:attr(data-tip); position:absolute; left:calc(100% + .6rem); top:50%; transform:translateY(-50%); padding:.3rem .55rem; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); font:.72rem/1.2 ui-monospace,monospace; white-space:nowrap; box-shadow:2px 2px 0 var(--q-ink); opacity:0; pointer-events:none; }
 @media (hover:hover) {
   .bk__view [data-tip]:hover::after { opacity:1; }
-  .bk__toggle[aria-checked="false"] span:last-child:hover, .bk__toggle[aria-checked="true"] span:first-child:hover, .bk__view .bk__view-play:hover { width:2.4rem; }
+  .bk__toggle[aria-checked="false"] span:last-child:hover, .bk__toggle[aria-checked="true"] span:first-child:hover, .bk__view .bk__view-play:hover { width:2.6rem; }
 }
 /* A keyboard reader sees the label of the view the switch leads to. */
 .bk__toggle[aria-checked="false"]:focus-visible span:last-child::after, .bk__toggle[aria-checked="true"]:focus-visible span:first-child::after, .bk__view-play:focus-visible::after { opacity:1; }
@@ -329,7 +329,7 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 @media (prefers-reduced-motion:reduce) { .bk__toggle span, .bk__view .bk__view-play { transition:none; } }
 .bk__view button:focus-visible { outline:2px dashed var(--q-accent); outline-offset:3px; }
 /* Keep the page clear of the bookmarks where its own left padding is too narrow for them. */
-.bk__view:not([hidden]) ~ .bk__talk { padding-left:3.25rem; } .bk .bk__view:not([hidden]) ~ .bk__note { padding-left:3.75rem; }
+.bk__view:not([hidden]) ~ .bk__talk { padding-left:3.5rem; } .bk .bk__view:not([hidden]) ~ .bk__note { padding-left:4rem; }
 .bk--figmodal .bk__view { display:none; }
 /* The talk card under a note's summary, drawn like the rest of the book: square 2px ink borders, the panel fill, Georgia for the sentence,
    the monospace label and the same button as the finish and trial buttons. */
