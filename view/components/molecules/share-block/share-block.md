@@ -12,7 +12,7 @@ social: |
   I spoke at the general assembly of Google Developer Groups on Campus, Holy Angel University.
 
   Thanks to the team for having me. Slides and the writeup:
-  https://tjakoen.github.io/calendar/gdgoc-hau-general-assembly
+  https://portfolio.tjakoen.com/calendar/gdgoc-hau-general-assembly
 ```
 
 An event with no `social:` key renders no block at all, so this is opt-in per post.
@@ -32,7 +32,7 @@ without JavaScript; with JavaScript the button puts the whole block on the clipb
   <pre class="share-block__text" data-share-text>…</pre>
   <p class="share-block__row">
     <button class="share-block__copy" type="button" data-share-copy>Copy</button>
-    <a class="share-block__link" href="https://tjakoen.github.io/calendar/…">https://tjakoen.github.io/calendar/…</a>
+    <a class="share-block__link" href="https://portfolio.tjakoen.com/calendar/…">https://portfolio.tjakoen.com/calendar/…</a>
   </p>
 </details>
 ```

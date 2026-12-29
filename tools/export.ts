@@ -256,6 +256,9 @@ try {
   }
 
   const failed = report.pages.filter((p) => !p.ok);
+  // Browsers ask for /favicon.ico whatever the page declares. Copied as bytes: a data route is text.
+  await Bun.write(join(DIST, "favicon.ico"), Bun.file(join(config.pagesDir, "..", "favicon.ico")));
+
   console.log(`\n[export] wrote ${report.distDir}`);
   console.log(`[export] serve it with e.g.  bunx serve ${DIST}   (or push to GitHub Pages)`);
   console.log(`[export] note: opening dist/index.html via file:// renders UNSTYLED — the asset paths are root-absolute (/styles/…), so it needs a server.`);

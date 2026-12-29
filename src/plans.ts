@@ -9,6 +9,8 @@
 // same URLs (§18: content pages must export — this is what makes that true for /plans).
 import { loadPlans } from "@tjakoen/proof/loader.ts";
 import { fileURLToPath } from "node:url";
+import { existsSync } from "node:fs";
+import { join, relative, resolve, sep } from "node:path";
 
 /** the plans folder this repo's own board reads (also handed to createProofRoutes in server.ts) */
 export const PLANS_DIR = fileURLToPath(new URL("../plans", import.meta.url));
@@ -48,4 +50,23 @@ export function withPlanStateLine(boardHtml: string): string {
   const line = planStateLine(boardHtml);
   if (!line || boardHtml.includes("proof-state")) return boardHtml;
   return boardHtml.replace(/(<p class="proof-lede">[\s\S]*?<\/p>)/, `$1\n  <p class="proof-state" data-plan-state>${line}</p>`);
+}
+
+const REPO_DIR = join(PLANS_DIR, "..");
+const REPO_BLOB = "https://github.com/tjakoen/tjakoen.github.io/blob/main/";
+
+/** A plan body links files the way an editor resolves them, so on the board a relative href points
+ *  under /plans/ and 404s. Send another plan to its page and a repository file to GitHub, and keep
+ *  only the text of a link whose file is not here. */
+export function fixPlanBodyLinks(html: string): string {
+  return html.replace(/<a href="(?![a-z][a-z0-9+.-]*:|\/|#)([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_link, href: string, text: string) => {
+    const [path = "", hash] = href.split("#");
+    const file = [resolve(PLANS_DIR, path), resolve(REPO_DIR, path)]
+      .find((f) => f.startsWith(REPO_DIR + sep) && existsSync(f));
+    if (!file) return text;
+    const rel = relative(REPO_DIR, file).split(sep).join("/");
+    const plan = rel.match(/^plans\/([^/]+)\.md$/)?.[1];
+    const url = plan ? `${PLANS_PREFIX}/plan/${plan}` : `${REPO_BLOB}${rel}`;
+    return `<a href="${url}${hash ? `#${hash}` : ""}">${text}</a>`;
+  });
 }

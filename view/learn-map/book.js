@@ -25,7 +25,7 @@
   /* One shape for both sides of a comparison: straight quotes, single spaces, no non-breaking spaces. */
   const squash = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/ /g, ' ').replace(/\s+/g, ' ');
   const h = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- pixel art: the Guide and the runes, whole pixels like the rest of the map ---------- */
   /* The Guide is the wizard when Tjakoen's own recording plays, and a robot in the same hat and robe when the AI voice plays. */

@@ -8,7 +8,6 @@ import { watchComponents } from "@tjakoen/batch/platform/watch.ts";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { watch, readFileSync, existsSync } from "node:fs";   // the portfolio's own client modules: see the hot-reload block below
-import { stat, readdir } from "node:fs/promises";
 import { makeStatic } from "@tjakoen/batch/http/static.ts";
 import { makePageServer } from "@tjakoen/batch/http/pages.ts";
 import { createSitemap } from "@tjakoen/batch/http/sitemap.ts";
@@ -103,7 +102,7 @@ import { enrichHead, rewriteLegacySiteLinks } from "./seo.ts";          // per-p
 import { analytics, injectViews } from "./analytics.ts";   // the status bar's view counts, baked in at build time
 // --- PROOF mount: portfolio serves its OWN plans/ as a rendered board at /plans (proof = a layer) ---
 import { createProofRoutes } from "@tjakoen/proof/routes.ts";
-import { PLANS_DIR, PLANS_PREFIX, listPlanRoutes, withPlanStateLine } from "./plans.ts";
+import { PLANS_DIR, PLANS_PREFIX, fixPlanBodyLinks, listPlanRoutes, withPlanStateLine } from "./plans.ts";
 import { createPlanDates } from "./plan-dates.ts";
 import { fileURLToPath } from "node:url";
 // --- CRUMB mount: the guided-tour layer. Serves tour DATA (tours/*.md → JSON) under /crumb; the
@@ -385,7 +384,9 @@ const LEARN_MIME: Record<string, string> = { ".html": "text/html; charset=utf-8"
 const DIAGRAM_CSS = fileURLToPath(import.meta.resolve("@tjakoen/grain/components/organisms/diagram/diagram.css"));
 const LIVE_FIGURE_CSS = join(config.pagesDir, "..", "components", "molecules", "live-figure", "live-figure.css");
 async function serveLearnMap(pathname: string, req: Request): Promise<Response> {
-  const rel = decodeURIComponent(pathname.slice("/learn-map/".length));
+  let rel: string;
+  try { rel = decodeURIComponent(pathname.slice("/learn-map/".length)); }
+  catch { return new Response("Not found", { status: 404 }); }
   if (rel === "diagram.css") {
     return new Response(Bun.file(DIAGRAM_CSS), { headers: { "Content-Type": "text/css; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-cache" } });
   }
@@ -664,7 +665,7 @@ async function fixProofCardLinks(res: Response): Promise<Response> {
     fixed = fixed.replace(/(<a class="proof-back"[^>]*>[\s\S]*?<\/a>)/,
       `$1\n<h1 class="proof-masthead">${pageTitle}</h1>`);
   }
-  return new Response(fixed, { status: res.status, headers: res.headers });
+  return new Response(fixPlanBodyLinks(fixed), { status: res.status, headers: res.headers });
 }
 const styles = createStyleBundle(bunRuntime, config.styleRoots);        // per-component CSS + GRAIN's AI module → /components.css
 // The bundle joins every component's CSS with a path comment above each file, which made it the
@@ -1082,6 +1083,8 @@ Bun.serve({
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
       return new Response(xml, { headers: { "Content-Type": "application/xml" } });
     },
+    "/favicon.ico": () =>
+      new Response(Bun.file(join(config.pagesDir, "..", "favicon.ico")), { headers: { "Content-Type": "image/x-icon" } }),
     "/robots.txt": (req: Request) =>
       new Response(`User-agent: *\nAllow: /\nSitemap: ${new URL(req.url).origin}/sitemap.xml\n`,
         { headers: { "Content-Type": "text/plain" } }),
