@@ -1,7 +1,7 @@
 # Audit lane 6: pantry and batch (2026-12-09)
 
-Read-only audit of `/Users/tjakoenstolk/Local/Development/bread-repos/pantry` and
-`/Users/tjakoenstolk/Local/Development/bread-repos/batch`, against AUDIT-STANDARD section 2 (nine
+Read-only audit of `../pantry` and
+`../batch`, against AUDIT-STANDARD section 2 (nine
 dimensions) and each repo's own `AUDIT.md`. Nothing was edited or committed in either repo. Counterfactual
 scripts live in the session scratchpad, not in the repos.
 
@@ -21,7 +21,7 @@ Both `AUDIT.md` files say `audited: never`. This is the first pass for each.
 
 ## 1. Gate output, verbatim
 
-### pantry (`/Users/tjakoenstolk/Local/Development/bread-repos/pantry`)
+### pantry (`../pantry`)
 
 ```
 $ bun run check
@@ -57,7 +57,7 @@ Warnings by rule, for the fix wave: 21 `unicorn(no-array-sort)`, 3 `eslint(no-sh
 `design.ts:259`), `promise(no-multiple-resolved)` at `session-door.ts:130`, `promise(always-return)` at
 `pantry-map.js:41`, `eslint(no-unmodified-loop-condition)` at `answers.ts:512` (`settleMs`).
 
-### batch (`/Users/tjakoenstolk/Local/Development/bread-repos/batch`)
+### batch (`../batch`)
 
 ```
 $ bun run check

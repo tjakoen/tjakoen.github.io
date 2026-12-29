@@ -278,7 +278,7 @@ answer, flag or clearance can lift them.
 
 - **D11. Work context runs only on the company's Claude and Codex.** A session is in work context when
   the machine is a work machine (tjakoens-windows-pc and tjakoens-macbook-pro) or the repository is a
-  work repository (its origin remote is under the CareerEdgeDevOps organization). In work context:
+  work repository (its origin remote is under the Career Team organization). In work context:
   DeepSeek Harness and OpenCode do not start, and Claude Code and Codex run only when signed in to a
   company account, an account whose email domain is the company's. The company accounts may still run
   personal projects. The loop, its hooks and the standards apply in every context; this guard only

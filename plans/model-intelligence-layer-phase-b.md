@@ -245,7 +245,7 @@ built or missing, with the file that proves it. That check was a read, not a tes
   - A lock older than 30 seconds counts as left behind and is removed before the next try. Each
     removal writes one line to `~/.claude/state/worktrees.log`, so a stuck lock leaves a trace.
 - **The Docker command on Windows:**
-  `MSYS_NO_PATHCONV=1 docker run --rm -v C:/Users/tjako/claude-config:/app -w /app
+  `MSYS_NO_PATHCONV=1 docker run --rm -v <claude-config>:/app -w /app
   oven/bun:1.4.2-slim bun test shared/tools`, run from Git Bash. The same image runs the BREAD
   gates. On the Mac, tests run on the host, where symlinks work.
 - **The Mac payload.** The Codex hook payload that the Mac's MODELS-VERIFY run records goes to
@@ -398,7 +398,7 @@ output and then the green one. A step marked OWNER APPLIES stops at the `link-ma
 ## Hard stops
 
 - No push, merge or delete; the owner does those.
-- No CareerEdgeDevOps/edge, and work context stays on company Claude and Codex.
+- No Career Team repository, and work context stays on company Claude and Codex.
 - No session writes `~/.claude/settings.json` or `~/.codex/*`.
 - No change to `human-lane.sh` or pr-review-kit.
 - No AI trailers in commits.

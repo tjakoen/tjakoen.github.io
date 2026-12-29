@@ -95,7 +95,7 @@ ten and the no-control-regex count to zero.
   which files.
 - No CRUMB dev tour. A screenshot was used instead.
 - The Playwright suite, the doctor, the map-freshness check, and grain's own Stop hook were not run.
-- No branch was deleted or rewritten, and nothing under CareerEdgeDevOps/edge was touched.
+- No branch was deleted or rewritten, and nothing in the Career Team repository was touched.
 
 ## Needs human eyes
 
