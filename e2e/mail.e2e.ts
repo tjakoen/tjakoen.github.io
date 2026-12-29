@@ -9,6 +9,10 @@
 import { test, expect } from "@playwright/test";
 import mailbox from "../content/data/mailbox.json" with { type: "json" };
 
+// Read from the data, so dating a new letter cannot turn this suite red. Noon keeps the day stable in any zone.
+const welcomeWhen = new Date(`${mailbox.messages.find((m) => m.id === "welcome")!.date}T12:00:00`)
+  .toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
 const FIXED_NOW = new Date("2026-07-16T12:00:00");
 const folderCount = (id: string) => mailbox.messages.filter((m) => m.folder === id).length;
 const TOTAL = mailbox.messages.length;
@@ -201,7 +205,7 @@ test.describe("the /mail mailbox (JS on)", () => {
     await expect(when).toHaveText("4 days ago");
     await expect(when).toHaveAttribute("title", "Jul 12, 2026");
     // anything dated after the frozen clock stays absolute rather than reading as a negative age
-    await expect(page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when')).toHaveText("Dec 6");
+    await expect(page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when')).toHaveText(welcomeWhen);
     // the Sent preview has no date → the island leaves its literal label alone
     await expect(page.locator('a.mailbox__item[href="#msg-sent-preview"] .mailbox__item-when')).toHaveText("Not sent");
   });
@@ -272,7 +276,7 @@ test.describe("the /mail mailbox (no JS)", () => {
 
     // no read-tracking claim without JS: zero unread dots, and dates stay absolute (never relativized)
     await expect(page.locator(".mailbox__item.is-unread")).toHaveCount(0);
-    await expect(page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when')).toHaveText("Dec 6");
+    await expect(page.locator('a.mailbox__item[href="#msg-welcome"] .mailbox__item-when')).toHaveText(welcomeWhen);
 
     await expect(page.locator("#compose")).toBeVisible();
     await expect(page.locator("[data-compose]")).toBeVisible();
