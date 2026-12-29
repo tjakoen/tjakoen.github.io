@@ -306,15 +306,28 @@ pre { margin:0; padding:1rem 1.2rem; overflow:auto; font-size:.8rem; line-height
 .bk .leaf { min-height:0; overflow:hidden; position:relative; z-index:1; display:flex; flex-direction:column; padding:0; gap:0; }
 .bk__leafnote { grid-area:2 / 1 / 5 / 2; border-radius:2px 0 0 2px; } .bk__leafguide { grid-area:3 / 2; border-radius:0 2px 2px 0; }
 .bk__talk[hidden], .bk__note[hidden] { display:none; } .bk__view[hidden] { display:none; }
-.bk__view { flex:none; display:flex; gap:.5rem; align-items:center; margin:0; padding:.6rem 1.1rem .6rem 2.6rem; border-bottom:2px dashed var(--q-ink); background:var(--q-paper); }
-.bk__view button { border:2px solid var(--q-ink); border-radius:0; background:var(--q-paper); color:var(--q-ink); font:.78rem/1.2 ui-monospace,monospace; box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; }
-.bk__toggle { display:inline-grid; grid-template-columns:1fr 1fr; min-height:2.2rem; padding:0; }
-.bk__toggle span { display:grid; place-items:center; padding:.3rem 1rem; } .bk__toggle span:first-child { background:var(--q-ink); color:var(--q-paper); }
-.bk__toggle[aria-checked="true"] span:first-child { background:var(--q-paper); color:var(--q-ink); } .bk__toggle[aria-checked="true"] span:last-child { background:var(--q-ink); color:var(--q-paper); }
-.bk__view .bk__view-play { display:grid; place-items:center; width:2.2rem; height:2.2rem; padding:0; margin-left:auto; background:var(--q-accent); color:var(--q-accent-ink); }
+/* Note or talk: icon bookmarks in the page's left margin, so the switch takes no height from the note. */
+.bk__view { position:absolute; left:.2rem; top:.9rem; z-index:4; display:flex; flex-direction:column; gap:.5rem; margin:0; }
+.bk__view button { position:relative; border:2px solid var(--q-ink); border-radius:0; background:var(--q-paper); color:var(--q-ink); box-shadow:2px 2px 0 var(--q-ink); cursor:pointer; }
+.bk__view svg { width:1.15rem; height:1.15rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.bk__toggle { display:flex; flex-direction:column; width:2.1rem; padding:0; }
+.bk__toggle span { position:relative; display:grid; place-items:center; height:2.75rem; }
+.bk__toggle[aria-checked="false"] span:first-child, .bk__toggle[aria-checked="true"] span:last-child { background:var(--q-ink); color:var(--q-paper); }
+.bk__view .bk__view-play { display:grid; place-items:center; width:2.1rem; height:2.1rem; padding:0; background:var(--q-accent); color:var(--q-accent-ink); }
 .bk__view .bk__view-play svg { width:1rem; height:1rem; fill:currentColor; stroke:none; }
+.bk__view [data-tip]::after { content:attr(data-tip); position:absolute; left:calc(100% + .6rem); top:50%; transform:translateY(-50%); padding:.3rem .55rem; border:2px solid var(--q-ink); background:var(--q-paper); color:var(--q-ink); font:.72rem/1.2 ui-monospace,monospace; white-space:nowrap; box-shadow:2px 2px 0 var(--q-ink); opacity:0; pointer-events:none; }
+@media (hover:hover) {
+  .bk__view [data-tip]:hover::after { opacity:1; }
+  .bk__toggle[aria-checked="false"] span:last-child:hover, .bk__toggle[aria-checked="true"] span:first-child:hover { background:var(--q-panel); }
+  .bk__view .bk__view-play:hover { filter:brightness(1.1); }
+}
+/* A keyboard reader sees the label of the view the switch leads to. */
+.bk__toggle[aria-checked="false"]:focus-visible span:last-child::after, .bk__toggle[aria-checked="true"]:focus-visible span:first-child::after, .bk__view-play:focus-visible::after { opacity:1; }
 .bk__view button:active { transform:translate(2px,2px); box-shadow:none; }
 .bk__view button:focus-visible { outline:2px dashed var(--q-accent); outline-offset:3px; }
+/* Keep the page clear of the bookmarks where its own left padding is too narrow for them. */
+.bk__view:not([hidden]) ~ .bk__talk { padding-left:3.25rem; } .bk .bk__view:not([hidden]) ~ .bk__note { padding-left:3.75rem; }
+.bk--figmodal .bk__view { display:none; }
 /* The talk card under a note's summary, drawn like the rest of the book: square 2px ink borders, the panel fill, Georgia for the sentence,
    the monospace label and the same button as the finish and trial buttons. */
 .bk__note .note-talk { display:none; } .bk__note .note-talk--unused { display:grid; justify-items:start; gap:.75rem; margin:1.1rem 0 1.5rem; padding:1rem 1.15rem 1.1rem; border:2px solid var(--q-ink); border-radius:0; background:var(--q-panel); color:var(--q-ink); }
